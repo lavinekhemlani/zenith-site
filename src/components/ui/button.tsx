@@ -18,6 +18,7 @@ const buttonVariants = cva(
         zenith: "border border-foreground bg-transparent text-foreground hover:bg-foreground hover:text-background rounded-sm",
         "zenith-filled": "bg-foreground text-background hover:bg-foreground/90 rounded-sm",
         "zenith-ghost": "bg-transparent text-foreground hover:bg-muted rounded-sm",
+        "zenith-cta": "bg-zenith-lime text-foreground font-semibold hover:bg-zenith-lime/90 rounded-sm shadow-sm",
       },
       size: {
         default: "h-11 px-6 py-2",

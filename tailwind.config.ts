@@ -55,6 +55,7 @@ export default {
           warm: "hsl(var(--zenith-warm))",
           charcoal: "hsl(var(--zenith-charcoal))",
           "light-gray": "hsl(var(--zenith-light-gray))",
+          lime: "hsl(var(--zenith-lime))",
         },
       },
       borderRadius: {
