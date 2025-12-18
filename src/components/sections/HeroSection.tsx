@@ -1,8 +1,26 @@
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
+import { useState } from "react";
+import { useToast } from "@/hooks/use-toast";
+import { ArrowRight } from "lucide-react";
 
 export function HeroSection() {
+  const [email, setEmail] = useState("");
+  const { toast } = useToast();
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (email) {
+      toast({
+        title: "Thanks for your interest!",
+        description: "We'll be in touch shortly.",
+      });
+      setEmail("");
+    }
+  };
+
   return (
     <section className="section-padding">
       <div className="container-wide">
@@ -19,14 +37,37 @@ export function HeroSection() {
             <p className="body-lg text-muted-foreground mt-6 max-w-xl">
               Fractional CFO Services without the $300k salary.
             </p>
-            <div className="mt-8">
-              <Button variant="zenith" size="lg" asChild>
-                <Link to="/contact">
-                  Book a Consultation
-                  <span className="ml-1">›</span>
-                </Link>
-              </Button>
-            </div>
+            
+            {/* Email CTA */}
+            <form onSubmit={handleSubmit} className="mt-8">
+              <div className="flex flex-col sm:flex-row gap-3 max-w-lg">
+                <Input
+                  type="email"
+                  placeholder="What's your work email?"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="flex-1 h-12 bg-background border-border rounded-sm px-4"
+                  required
+                />
+                <Button 
+                  type="submit" 
+                  variant="zenith-cta" 
+                  size="lg"
+                  className="whitespace-nowrap"
+                >
+                  Get started for free
+                </Button>
+              </div>
+            </form>
+
+            <Link 
+              to="/services" 
+              className="inline-flex items-center gap-2 mt-6 body-sm text-muted-foreground hover:text-foreground transition-colors group"
+            >
+              Explore services
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            </Link>
+
             <p className="body-sm text-muted-foreground mt-12">
               Trusted by 50+ founders at
             </p>
