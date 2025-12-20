@@ -17,103 +17,73 @@ import jamesLiu from "@/assets/founders/james-liu.jpg";
 import annaRodriguez from "@/assets/founders/anna-rodriguez.jpg";
 import chrisThompson from "@/assets/founders/chris-thompson.jpg";
 
-const testimonials = [
-  // Far left column
+// Organized in columns with varying vertical offsets
+const columns = [
+  // Column 1 (far left)
   {
-    quote: "Zenith showed us exactly which expenses to cut without hurting the business. Their fractional CFO model gave us enterprise-level financial strategy at a fraction of the cost.",
-    author: "Brandon Weaver",
-    role: "Founder, Navigate",
-    image: brandonWeaver,
-    position: { top: "15%", left: "1%" },
+    left: "0%",
+    items: [
+      { image: brandonWeaver, author: "Brandon Weaver", role: "Founder, Navigate", quote: "Zenith showed us exactly which expenses to cut without hurting the business. Their fractional CFO model gave us enterprise-level financial strategy at a fraction of the cost.", offsetY: 40 },
+      { image: leonFischer, author: "Leon Fischer-Brocks", role: "Co-Founder, Bloxley", quote: "Zenith helped us build professional forecasts that impressed investors and structured our cap table properly. Got our seed round done faster than expected.", offsetY: 200 },
+    ],
   },
+  // Column 2
   {
-    quote: "Zenith helped us build professional forecasts that impressed investors and structured our cap table properly. Got our seed round done faster than expected.",
-    author: "Leon Fischer-Brocks",
-    role: "Co-Founder, Bloxley",
-    image: leonFischer,
-    position: { top: "55%", left: "3%" },
+    left: "12%",
+    items: [
+      { image: sarahChen, author: "Sarah Chen", role: "CEO, TechFlow", quote: "The financial clarity Zenith provided helped us make confident decisions about scaling. They understood our industry challenges immediately.", offsetY: 0 },
+      { image: michaelTorres, author: "Michael Torres", role: "Founder, DataPulse", quote: "Working with Zenith transformed how we approach financial planning. Their strategic insights were invaluable during our Series A.", offsetY: 180 },
+    ],
   },
-  // Left-center area
+  // Column 3 (left of center)
   {
-    quote: "The financial clarity Zenith provided helped us make confident decisions about scaling. They understood our industry challenges immediately.",
-    author: "Sarah Chen",
-    role: "CEO, TechFlow",
-    image: sarahChen,
-    position: { top: "5%", left: "14%" },
+    left: "24%",
+    items: [
+      { image: emilyZhang, author: "Emily Zhang", role: "COO, CloudSync", quote: "Zenith's team became an extension of ours. They helped us navigate complex financial decisions with confidence and clarity.", offsetY: 60 },
+    ],
   },
+  // Column 4 (right of center)
   {
-    quote: "Working with Zenith transformed how we approach financial planning. Their strategic insights were invaluable during our Series A.",
-    author: "Michael Torres",
-    role: "Founder, DataPulse",
-    image: michaelTorres,
-    position: { top: "48%", left: "12%" },
+    left: "64%",
+    items: [
+      { image: davidPark, author: "David Park", role: "CEO, Momentum", quote: "The ROI on working with Zenith was immediate. They identified savings we never knew existed and optimized our burn rate.", offsetY: 50 },
+    ],
   },
-  // Center-left
+  // Column 5
   {
-    quote: "Zenith's team became an extension of ours. They helped us navigate complex financial decisions with confidence and clarity.",
-    author: "Emily Zhang",
-    role: "COO, CloudSync",
-    image: emilyZhang,
-    position: { top: "22%", left: "26%" },
+    left: "76%",
+    items: [
+      { image: rachelKim, author: "Rachel Kim", role: "Founder, Elevate", quote: "Zenith brought enterprise-level financial expertise to our startup. Game-changer for our investor relations.", offsetY: 10 },
+      { image: jamesLiu, author: "James Liu", role: "CEO, NextStep", quote: "Their fractional model gave us exactly what we needed - strategic CFO support without the full-time cost.", offsetY: 190 },
+    ],
   },
-  // Center-right
+  // Column 6 (far right)
   {
-    quote: "The ROI on working with Zenith was immediate. They identified savings we never knew existed and optimized our burn rate.",
-    author: "David Park",
-    role: "CEO, Momentum",
-    image: davidPark,
-    position: { top: "18%", left: "64%" },
-  },
-  // Right-center area
-  {
-    quote: "Zenith brought enterprise-level financial expertise to our startup. Game-changer for our investor relations.",
-    author: "Rachel Kim",
-    role: "Founder, Elevate",
-    image: rachelKim,
-    position: { top: "8%", left: "77%" },
-  },
-  {
-    quote: "Their fractional model gave us exactly what we needed - strategic CFO support without the full-time cost.",
-    author: "James Liu",
-    role: "CEO, NextStep",
-    image: jamesLiu,
-    position: { top: "52%", left: "75%" },
-  },
-  // Far right column
-  {
-    quote: "Zenith helped us prepare for due diligence like pros. Our acquisition went smoothly thanks to their preparation.",
-    author: "Anna Rodriguez",
-    role: "Founder, Catalyst",
-    image: annaRodriguez,
-    position: { top: "0%", left: "90%" },
-  },
-  {
-    quote: "From cash flow management to investor updates, Zenith handles it all with precision and professionalism.",
-    author: "Chris Thompson",
-    role: "CEO, Horizon",
-    image: chrisThompson,
-    position: { top: "42%", left: "88%" },
+    left: "88%",
+    items: [
+      { image: annaRodriguez, author: "Anna Rodriguez", role: "Founder, Catalyst", quote: "Zenith helped us prepare for due diligence like pros. Our acquisition went smoothly thanks to their preparation.", offsetY: 30 },
+      { image: chrisThompson, author: "Chris Thompson", role: "CEO, Horizon", quote: "From cash flow management to investor updates, Zenith handles it all with precision and professionalism.", offsetY: 210 },
+    ],
   },
 ];
 
-// Faded placeholder rectangles - scattered at varying heights
+// Faded placeholder rectangles in empty spaces
 const placeholderRects = [
-  { top: "-5%", left: "8%", opacity: 0.15 },
-  { top: "38%", left: "0%", opacity: 0.08 },
-  { top: "0%", left: "22%", opacity: 0.1 },
-  { top: "60%", left: "20%", opacity: 0.06 },
-  { top: "-3%", left: "70%" , opacity: 0.12 },
-  { top: "35%", left: "66%", opacity: 0.08 },
-  { top: "25%", left: "82%", opacity: 0.1 },
-  { top: "65%", left: "92%", opacity: 0.08 },
+  { top: 80, left: "24%", opacity: 0.1 },
+  { top: 220, left: "24%", opacity: 0.08 },
+  { top: 0, left: "36%", opacity: 0.12 },
+  { top: 160, left: "36%", opacity: 0.06 },
+  { top: 20, left: "52%", opacity: 0.1 },
+  { top: 180, left: "52%", opacity: 0.08 },
+  { top: 100, left: "64%", opacity: 0.06 },
+  { top: 260, left: "64%", opacity: 0.08 },
 ];
 
 export function TestimonialsSection() {
   return (
     <section className="py-12 md:py-16 relative overflow-hidden">
       <div className="container-wide">
-        {/* Floating testimonial avatars */}
-        <div className="relative h-[420px] md:h-[480px]">
+        <div className="relative h-[380px] md:h-[420px]">
           
           {/* Faded placeholder rectangles */}
           {placeholderRects.map((rect, idx) => (
@@ -123,66 +93,71 @@ export function TestimonialsSection() {
               whileInView={{ opacity: rect.opacity, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: idx * 0.03 }}
-              className="absolute w-24 md:w-32 lg:w-36 h-28 md:h-40 lg:h-44 rounded-xl bg-muted/50 border border-border/20"
+              className="absolute w-20 md:w-28 lg:w-32 h-24 md:h-36 lg:h-40 rounded-xl bg-muted/50 border border-border/20"
               style={{
-                top: rect.top,
+                top: `${rect.top}px`,
                 left: rect.left,
               }}
             />
           ))}
 
-          {/* Testimonial cards - all same size */}
-          {testimonials.map((testimonial, index) => (
-            <HoverCard key={testimonial.author} openDelay={100} closeDelay={100}>
-              <HoverCardTrigger asChild>
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.85 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: index * 0.05 }}
-                  className="absolute cursor-pointer group"
-                  style={{
-                    top: testimonial.position.top,
-                    left: testimonial.position.left,
-                  }}
-                >
-                  <motion.div
-                    whileHover={{ scale: 1.05, y: -4 }}
-                    transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                    className="w-24 md:w-32 lg:w-36 h-28 md:h-40 lg:h-44 rounded-xl overflow-hidden border-2 border-border/20 shadow-lg group-hover:shadow-xl group-hover:border-primary/30 transition-all duration-300"
+          {/* Testimonial columns */}
+          {columns.map((column, colIdx) => (
+            <div
+              key={colIdx}
+              className="absolute"
+              style={{ left: column.left }}
+            >
+              {column.items.map((item, itemIdx) => (
+                <HoverCard key={item.author} openDelay={100} closeDelay={100}>
+                  <HoverCardTrigger asChild>
+                    <motion.div
+                      initial={{ opacity: 0, scale: 0.85 }}
+                      whileInView={{ opacity: 1, scale: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.5, delay: (colIdx * 0.08) + (itemIdx * 0.05) }}
+                      className="absolute cursor-pointer group"
+                      style={{ top: `${item.offsetY}px` }}
+                    >
+                      <motion.div
+                        whileHover={{ scale: 1.05, y: -4 }}
+                        transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                        className="w-20 md:w-28 lg:w-32 h-24 md:h-36 lg:h-40 rounded-xl overflow-hidden border-2 border-border/20 shadow-lg group-hover:shadow-xl group-hover:border-primary/30 transition-all duration-300"
+                      >
+                        <img 
+                          src={item.image} 
+                          alt={item.author}
+                          className="w-full h-full object-cover object-top"
+                        />
+                      </motion.div>
+                    </motion.div>
+                  </HoverCardTrigger>
+                  <HoverCardContent 
+                    className="w-80 p-5 bg-card/95 backdrop-blur-sm border-border/50 shadow-2xl"
+                    side="bottom"
+                    sideOffset={8}
                   >
-                    <img 
-                      src={testimonial.image} 
-                      alt={testimonial.author}
-                      className="w-full h-full object-cover object-top"
-                    />
-                  </motion.div>
-                </motion.div>
-              </HoverCardTrigger>
-              <HoverCardContent 
-                className="w-80 p-5 bg-card/95 backdrop-blur-sm border-border/50 shadow-2xl"
-                side="bottom"
-                sideOffset={8}
-              >
-                <div className="space-y-3">
-                  <div className="text-2xl text-muted-foreground/40 font-serif leading-none">"</div>
-                  <p className="body-sm text-foreground/90 leading-relaxed">
-                    {testimonial.quote}
-                  </p>
-                  <div className="pt-2 border-t border-border/50 flex items-center gap-3">
-                    <img 
-                      src={testimonial.image} 
-                      alt={testimonial.author}
-                      className="w-10 h-10 rounded-full object-cover"
-                    />
-                    <div>
-                      <p className="font-medium text-sm">{testimonial.author}</p>
-                      <p className="text-xs text-muted-foreground">{testimonial.role}</p>
+                    <div className="space-y-3">
+                      <div className="text-2xl text-muted-foreground/40 font-serif leading-none">"</div>
+                      <p className="body-sm text-foreground/90 leading-relaxed">
+                        {item.quote}
+                      </p>
+                      <div className="pt-2 border-t border-border/50 flex items-center gap-3">
+                        <img 
+                          src={item.image} 
+                          alt={item.author}
+                          className="w-10 h-10 rounded-full object-cover"
+                        />
+                        <div>
+                          <p className="font-medium text-sm">{item.author}</p>
+                          <p className="text-xs text-muted-foreground">{item.role}</p>
+                        </div>
+                      </div>
                     </div>
-                  </div>
-                </div>
-              </HoverCardContent>
-            </HoverCard>
+                  </HoverCardContent>
+                </HoverCard>
+              ))}
+            </div>
           ))}
 
           {/* Center text */}
@@ -192,7 +167,6 @@ export function TestimonialsSection() {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
             className="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none px-4"
-            style={{ top: "25%" }}
           >
             <SectionLabel>Testimonials</SectionLabel>
             <h2 className="heading-lg max-w-lg">
