@@ -61,7 +61,7 @@ export function HeroSection() {
                 </AnimatePresence>
               </span>
             </h1>
-            <p className="body-lg text-muted-foreground mt-6 max-w-2xl">
+            <p className="body-lg text-muted-foreground mt-6 max-w-2xl text-lg">
               From cash flow clarity to exit maximization - we remove the anxiety
             </p>
 
