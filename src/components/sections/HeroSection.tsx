@@ -31,7 +31,7 @@ export function HeroSection() {
   return (
     <section className="section-padding">
       <div className="container-wide">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 xl:gap-24 items-center">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           <motion.div
             initial={{
               opacity: 0,
@@ -45,7 +45,7 @@ export function HeroSection() {
               duration: 0.6,
             }}
           >
-            <h1 className="heading-xl lg:whitespace-nowrap">
+            <h1 className="heading-xl">
               Financial infrastructure
               <br />
               that scales with{" "}
@@ -217,7 +217,7 @@ export function HeroSection() {
 
               {/* Person overlay */}
               <motion.div
-                className="absolute -right-8 -bottom-8 w-48 h-64 z-20"
+                className="absolute right-0 -bottom-4 w-40 h-56 z-20"
                 initial={{ opacity: 0, x: 40 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.8, duration: 0.6 }}
@@ -236,11 +236,11 @@ export function HeroSection() {
 
               {/* Floating card */}
               <motion.div
-                className="absolute -left-4 bottom-4 bg-card border border-border rounded-xl p-3 shadow-xl z-30"
+                className="absolute left-4 bottom-4 bg-card border border-border rounded-xl p-3 shadow-xl z-30"
                 animate={{ y: [0, -6, 0] }}
                 transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
               >
                 <div className="flex items-center gap-2">
                   <div className="w-8 h-8 rounded-full bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center">
