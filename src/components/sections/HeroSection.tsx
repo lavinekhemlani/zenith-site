@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
 import { useToast } from "@/hooks/use-toast";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, TrendingUp, PiggyBank, Target, CheckCircle2 } from "lucide-react";
 const rotatingWords = ["ambition", "growth", "complexity", "you"];
 export function HeroSection() {
   const [email, setEmail] = useState("");
@@ -99,98 +99,117 @@ export function HeroSection() {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
+            initial={{ opacity: 0, x: 40 }}
+            animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="relative lg:min-h-[450px] flex items-center justify-center"
+            className="relative"
           >
-            {/* Abstract geometric composition */}
-            <div className="relative w-80 h-80 lg:w-96 lg:h-96">
-              {/* Background glow */}
-              <div className="absolute inset-0 bg-primary/10 rounded-full blur-3xl" />
-              
-              {/* Outer ring */}
+            {/* Stacked cards layout */}
+            <div className="relative space-y-4">
+              {/* Main metrics card */}
               <motion.div
-                className="absolute inset-0 border-2 border-primary/20 rounded-full"
-                animate={{ rotate: 360 }}
-                transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
-              />
-              
-              {/* Middle ring with dots */}
-              <motion.div
-                className="absolute inset-8 border border-border rounded-full"
-                animate={{ rotate: -360 }}
-                transition={{ duration: 45, repeat: Infinity, ease: "linear" }}
-              >
-                {[0, 90, 180, 270].map((deg) => (
-                  <div
-                    key={deg}
-                    className="absolute w-2 h-2 bg-primary rounded-full"
-                    style={{
-                      top: '50%',
-                      left: '50%',
-                      transform: `rotate(${deg}deg) translateX(calc(50% + 4rem)) translateY(-50%)`,
-                    }}
-                  />
-                ))}
-              </motion.div>
-              
-              {/* Inner content circle */}
-              <motion.div
-                className="absolute inset-16 bg-gradient-to-br from-muted to-background border border-border rounded-full flex items-center justify-center"
-                initial={{ scale: 0.8 }}
-                animate={{ scale: 1 }}
-                transition={{ delay: 0.4, duration: 0.6 }}
-              >
-                <div className="text-center">
-                  <motion.p
-                    className="text-4xl lg:text-5xl font-bold text-foreground"
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.6 }}
-                  >
-                    $2.4M
-                  </motion.p>
-                  <motion.p
-                    className="text-sm text-muted-foreground mt-1"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: 0.8 }}
-                  >
-                    Revenue Growth
-                  </motion.p>
-                  <motion.span
-                    className="inline-block mt-2 text-sm font-medium text-green-500"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: 1 }}
-                  >
-                    +34.2%
-                  </motion.span>
-                </div>
-              </motion.div>
-              
-              {/* Floating accent cards */}
-              <motion.div
-                className="absolute -top-2 right-8 bg-background border border-border rounded-xl px-4 py-3 shadow-lg"
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.9 }}
-              >
-                <p className="text-xs text-muted-foreground">Runway</p>
-                <p className="text-lg font-semibold text-foreground">18 months</p>
-              </motion.div>
-              
-              <motion.div
-                className="absolute -bottom-2 left-8 bg-background border border-border rounded-xl px-4 py-3 shadow-lg"
+                className="bg-gradient-to-br from-muted/80 to-background border border-border rounded-2xl p-6 shadow-xl"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 1.1 }}
+                transition={{ delay: 0.3 }}
               >
-                <p className="text-xs text-muted-foreground">Burn Rate</p>
-                <p className="text-lg font-semibold text-foreground">$42K/mo</p>
+                <div className="flex items-center justify-between mb-6">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
+                      <TrendingUp className="w-5 h-5 text-primary" />
+                    </div>
+                    <div>
+                      <p className="font-semibold text-foreground">Revenue Overview</p>
+                      <p className="text-xs text-muted-foreground">Last 12 months</p>
+                    </div>
+                  </div>
+                  <span className="text-xs bg-green-500/10 text-green-500 px-2 py-1 rounded-full font-medium">
+                    On track
+                  </span>
+                </div>
+                
+                {/* Simple bar chart */}
+                <div className="flex items-end gap-2 h-24 mb-4">
+                  {[40, 55, 45, 60, 75, 65, 80, 90, 85, 95, 88, 100].map((height, i) => (
+                    <motion.div
+                      key={i}
+                      className="flex-1 bg-primary/20 rounded-t"
+                      initial={{ height: 0 }}
+                      animate={{ height: `${height}%` }}
+                      transition={{ delay: 0.5 + i * 0.05, duration: 0.4 }}
+                    >
+                      <div 
+                        className="w-full bg-primary rounded-t transition-all"
+                        style={{ height: i >= 9 ? '100%' : '0%' }}
+                      />
+                    </motion.div>
+                  ))}
+                </div>
+                
+                <div className="flex justify-between text-xs text-muted-foreground">
+                  <span>Jan</span>
+                  <span>Dec</span>
+                </div>
+              </motion.div>
+
+              {/* Two column metrics */}
+              <div className="grid grid-cols-2 gap-4">
+                <motion.div
+                  className="bg-background border border-border rounded-xl p-5"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.5 }}
+                >
+                  <div className="flex items-center gap-2 mb-3">
+                    <PiggyBank className="w-4 h-4 text-muted-foreground" />
+                    <span className="text-xs text-muted-foreground">Runway</span>
+                  </div>
+                  <p className="text-2xl font-bold text-foreground">18 mo</p>
+                  <p className="text-xs text-green-500 mt-1">+3 months vs last quarter</p>
+                </motion.div>
+
+                <motion.div
+                  className="bg-background border border-border rounded-xl p-5"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.6 }}
+                >
+                  <div className="flex items-center gap-2 mb-3">
+                    <Target className="w-4 h-4 text-muted-foreground" />
+                    <span className="text-xs text-muted-foreground">Burn Rate</span>
+                  </div>
+                  <p className="text-2xl font-bold text-foreground">$42K</p>
+                  <p className="text-xs text-green-500 mt-1">-8% optimized</p>
+                </motion.div>
+              </div>
+
+              {/* Checklist card */}
+              <motion.div
+                className="bg-background border border-border rounded-xl p-5"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.7 }}
+              >
+                <p className="text-sm font-medium text-foreground mb-3">Q4 Financial Goals</p>
+                <div className="space-y-2">
+                  {["Close Series A modeling", "Board deck prepared", "Tax optimization complete"].map((item, i) => (
+                    <motion.div
+                      key={item}
+                      className="flex items-center gap-2"
+                      initial={{ opacity: 0, x: -10 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.8 + i * 0.1 }}
+                    >
+                      <CheckCircle2 className="w-4 h-4 text-green-500" />
+                      <span className="text-sm text-muted-foreground">{item}</span>
+                    </motion.div>
+                  ))}
+                </div>
               </motion.div>
             </div>
+
+            {/* Decorative blur */}
+            <div className="absolute -bottom-8 -right-8 w-48 h-48 bg-primary/10 rounded-full blur-3xl -z-10" />
           </motion.div>
         </div>
       </div>
