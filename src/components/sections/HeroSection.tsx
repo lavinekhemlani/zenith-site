@@ -39,7 +39,7 @@ export function HeroSection() {
             <h1 className="heading-xl lg:whitespace-nowrap">
               Financial infrastructure<br />
               that scales with{" "}
-              <span className="relative inline-flex flex-col h-[1.3em] w-[10ch] overflow-hidden align-baseline">
+              <span className="inline-flex h-[1.3em] w-[10ch] overflow-hidden align-baseline">
                 <AnimatePresence mode="wait">
                   <motion.span
                     key={rotatingWords[wordIndex]}
@@ -52,13 +52,6 @@ export function HeroSection() {
                     {rotatingWords[wordIndex]}
                   </motion.span>
                 </AnimatePresence>
-                <motion.span
-                  key={`underline-${rotatingWords[wordIndex]}`}
-                  className="absolute bottom-0 left-0 h-[2px] bg-primary"
-                  initial={{ width: 0 }}
-                  animate={{ width: "100%" }}
-                  transition={{ duration: 0.5, delay: 0.2, ease: "easeOut" }}
-                />
               </span>
             </h1>
             <p className="body-lg text-muted-foreground mt-6 max-w-xl">
