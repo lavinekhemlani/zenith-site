@@ -37,7 +37,8 @@ export function HeroSection() {
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 xl:gap-24 items-center">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
             <h1 className="heading-xl lg:whitespace-nowrap">
-              Financial infrastructure<br />
+              Financial infrastructure
+              <br />
               that scales with{" "}
               <span className="inline-flex h-[1.3em] w-[10ch] overflow-hidden align-baseline">
                 <AnimatePresence mode="wait">
@@ -55,7 +56,7 @@ export function HeroSection() {
               </span>
             </h1>
             <p className="body-lg text-muted-foreground mt-6 max-w-xl">
-              Fractional CFO Services without the $300k salary.
+              From cash flow clarity to exit maximization - we remove the anxiety
             </p>
 
             {/* Email CTA */}
