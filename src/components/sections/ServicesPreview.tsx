@@ -124,14 +124,14 @@ export function ServicesPreview() {
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-start">
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-stretch">
           {/* Left: Service List */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="space-y-2"
+            className="lg:max-h-[480px] lg:overflow-y-auto lg:pr-2 space-y-2 scrollbar-thin scrollbar-thumb-muted scrollbar-track-transparent"
           >
             {services.map((service, index) => {
               const Icon = service.icon;
