@@ -37,14 +37,14 @@ const columns = [
   },
   // Column 3 (left of center)
   {
-    left: "24%",
+    left: "22%",
     items: [
       { image: emilyZhang, author: "Emily Zhang", role: "COO, CloudSync", quote: "Zenith's team became an extension of ours. They helped us navigate complex financial decisions with confidence and clarity.", offsetY: 60 },
     ],
   },
   // Column 4 (right of center)
   {
-    left: "64%",
+    left: "68%",
     items: [
       { image: davidPark, author: "David Park", role: "CEO, Momentum", quote: "The ROI on working with Zenith was immediate. They identified savings we never knew existed and optimized our burn rate.", offsetY: 50 },
     ],
@@ -69,14 +69,10 @@ const columns = [
 
 // Faded placeholder rectangles in empty spaces
 const placeholderRects = [
-  { top: 80, left: "24%", opacity: 0.1 },
-  { top: 220, left: "24%", opacity: 0.08 },
-  { top: 0, left: "36%", opacity: 0.12 },
-  { top: 160, left: "36%", opacity: 0.06 },
-  { top: 20, left: "52%", opacity: 0.1 },
-  { top: 180, left: "52%", opacity: 0.08 },
-  { top: 100, left: "64%", opacity: 0.06 },
-  { top: 260, left: "64%", opacity: 0.08 },
+  { top: 80, left: "10%", opacity: 0.1 },
+  { top: 220, left: "22%", opacity: 0.08 },
+  { top: 100, left: "70%", opacity: 0.06 },
+  { top: 260, left: "80%", opacity: 0.08 },
 ];
 
 export function TestimonialsSection() {
