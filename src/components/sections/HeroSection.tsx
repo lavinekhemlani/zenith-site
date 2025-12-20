@@ -1,10 +1,8 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
 import { useToast } from "@/hooks/use-toast";
-import { ArrowRight } from "lucide-react";
 import cfoProfessional from "@/assets/cfo-professional.png";
 
 const rotatingWords = ["ambition", "growth", "complexity", "you"];
@@ -31,7 +29,7 @@ export function HeroSection() {
   return (
     <section className="section-padding">
       <div className="container-wide">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <div className="grid lg:grid-cols-[1fr,auto] gap-8 lg:gap-12 items-center">
           <motion.div
             initial={{
               opacity: 0,
@@ -87,13 +85,6 @@ export function HeroSection() {
               </div>
             </form>
 
-            <Link
-              to="/services"
-              className="inline-flex items-center gap-2 mt-6 body-sm text-muted-foreground hover:text-foreground transition-colors group"
-            >
-              Explore services
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </Link>
 
             <p className="body-sm text-muted-foreground mt-12">Trusted by 50+ founders at</p>
             <div className="flex items-center gap-8 mt-4">
@@ -111,7 +102,7 @@ export function HeroSection() {
             {/* Financial model + person composition */}
             <div className="relative">
               {/* Main dashboard panel */}
-              <div className="bg-slate-900 rounded-2xl p-4 shadow-2xl overflow-hidden">
+              <div className="bg-slate-900 rounded-2xl p-3 shadow-2xl overflow-hidden w-[340px]">
                 {/* Header bar */}
                 <div className="flex items-center gap-2 mb-4">
                   <div className="w-3 h-3 rounded-full bg-rose-500" />
@@ -236,24 +227,6 @@ export function HeroSection() {
                 </div>
               </motion.div>
 
-              {/* Floating card */}
-              <motion.div
-                className="absolute left-4 bottom-4 bg-card border border-border rounded-xl p-3 shadow-xl z-30"
-                animate={{ y: [0, -6, 0] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-              >
-                <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-full bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center">
-                    <span className="text-white text-xs font-bold">✓</span>
-                  </div>
-                  <div>
-                    <p className="text-xs text-muted-foreground">Model Updated</p>
-                    <p className="text-sm font-bold text-foreground">Just now</p>
-                  </div>
-                </div>
-              </motion.div>
             </div>
           </motion.div>
         </div>
