@@ -38,7 +38,7 @@ export function HeroSection() {
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
             <h1 className="heading-xl">
               <span className="whitespace-nowrap">Financial infrastructure</span> that scales with{" "}
-              <span className="inline-flex h-[1.2em] align-baseline">
+              <span className="inline-flex h-[1.2em] overflow-hidden align-baseline">
                 <AnimatePresence mode="wait">
                   <motion.span
                     key={rotatingWords[wordIndex]}
