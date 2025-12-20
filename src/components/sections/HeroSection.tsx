@@ -4,7 +4,8 @@ import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
 import { useToast } from "@/hooks/use-toast";
-import { ArrowRight, Users, Heart, TrendingUp, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import cfoProfessional from "@/assets/cfo-professional.png";
 
 const rotatingWords = ["ambition", "growth", "complexity", "you"];
 export function HeroSection() {
@@ -105,150 +106,152 @@ export function HeroSection() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="relative"
           >
-            {/* Stacked dashboard composition */}
+            {/* Financial model + person composition */}
             <div className="relative">
-              {/* Background layer - spreadsheet/model hint */}
-              <motion.div
-                className="absolute -top-4 -right-4 w-72 h-48 bg-gradient-to-br from-slate-100 to-slate-50 dark:from-slate-800 dark:to-slate-900 rounded-2xl border border-border/50 p-4 shadow-lg"
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 0.8, x: 0 }}
-                transition={{ delay: 0.4 }}
-              >
-                {/* Mini spreadsheet grid */}
-                <div className="grid grid-cols-4 gap-1 opacity-60">
-                  {Array.from({ length: 16 }).map((_, i) => (
-                    <div key={i} className="h-4 bg-muted/50 rounded-sm" />
-                  ))}
-                </div>
-              </motion.div>
-
-              {/* Main dashboard card */}
-              <motion.div
-                className="relative bg-card border border-border rounded-2xl p-5 shadow-2xl z-10"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.2 }}
-              >
-                {/* Header with team avatars */}
-                <div className="flex items-center justify-between mb-5">
-                  <div>
-                    <p className="text-xs text-muted-foreground">Q4 Performance</p>
-                    <p className="text-lg font-semibold text-foreground">Revenue Dashboard</p>
-                  </div>
-                  <div className="flex -space-x-2">
-                    {["from-rose-400 to-pink-500", "from-violet-400 to-purple-500", "from-amber-400 to-orange-500"].map((gradient, i) => (
-                      <motion.div
-                        key={i}
-                        className={`w-8 h-8 rounded-full bg-gradient-to-br ${gradient} border-2 border-card flex items-center justify-center shadow-sm`}
-                        initial={{ scale: 0 }}
-                        animate={{ scale: 1 }}
-                        transition={{ delay: 0.5 + i * 0.1, type: "spring" }}
-                      >
-                        <span className="text-white text-xs font-medium">
-                          {["S", "J", "A"][i]}
-                        </span>
-                      </motion.div>
-                    ))}
-                  </div>
+              {/* Main dashboard panel */}
+              <div className="bg-slate-900 rounded-2xl p-4 shadow-2xl overflow-hidden">
+                {/* Header bar */}
+                <div className="flex items-center gap-2 mb-4">
+                  <div className="w-3 h-3 rounded-full bg-rose-500" />
+                  <div className="w-3 h-3 rounded-full bg-amber-500" />
+                  <div className="w-3 h-3 rounded-full bg-emerald-500" />
+                  <span className="ml-3 text-xs text-slate-400">Financial Model — Q4 2024</span>
                 </div>
 
-                {/* Main metric */}
-                <div className="mb-5">
-                  <div className="flex items-baseline gap-2">
-                    <motion.span
-                      className="text-4xl font-bold text-foreground"
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      transition={{ delay: 0.4 }}
-                    >
-                      $2.4M
-                    </motion.span>
-                    <span className="text-sm font-medium text-emerald-500 bg-emerald-500/10 px-2 py-0.5 rounded-full">
-                      +34%
-                    </span>
-                  </div>
-                  <p className="text-xs text-muted-foreground mt-1">Annual Recurring Revenue</p>
-                </div>
-
-                {/* Chart */}
-                <div className="h-24 flex items-end gap-1.5 mb-5">
-                  {[28, 35, 32, 45, 52, 48, 62, 58, 72, 68, 78, 85].map((height, i) => (
+                {/* Top metrics row */}
+                <div className="grid grid-cols-4 gap-2 mb-4">
+                  {[
+                    { label: "Revenue", value: "$2.4M", change: "+34%" },
+                    { label: "EBITDA", value: "$892K", change: "+28%" },
+                    { label: "Runway", value: "18mo", change: "" },
+                    { label: "Valuation", value: "$12M", change: "+2.1x" },
+                  ].map((metric, i) => (
                     <motion.div
                       key={i}
-                      className="flex-1 rounded-t-sm bg-gradient-to-t from-violet-500 to-rose-400"
-                      initial={{ height: 0 }}
-                      animate={{ height: `${height}%` }}
-                      transition={{ delay: 0.5 + i * 0.05, duration: 0.4 }}
-                    />
+                      className="bg-slate-800/80 rounded-lg p-2"
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.3 + i * 0.1 }}
+                    >
+                      <p className="text-[10px] text-slate-400">{metric.label}</p>
+                      <p className="text-sm font-bold text-white">{metric.value}</p>
+                      {metric.change && (
+                        <p className="text-[10px] text-emerald-400">{metric.change}</p>
+                      )}
+                    </motion.div>
                   ))}
                 </div>
 
-                {/* Bottom row - mini metrics with people */}
-                <div className="grid grid-cols-3 gap-3 pt-4 border-t border-border">
-                  <div className="text-center">
-                    <div className="w-6 h-6 rounded-full bg-gradient-to-br from-emerald-400 to-teal-500 mx-auto mb-1 flex items-center justify-center">
-                      <TrendingUp className="w-3 h-3 text-white" />
+                {/* Charts row */}
+                <div className="grid grid-cols-2 gap-3 mb-4">
+                  {/* Revenue chart */}
+                  <div className="bg-slate-800/60 rounded-lg p-3">
+                    <p className="text-[10px] text-slate-400 mb-2">Revenue vs EV/Revenue</p>
+                    <div className="h-20 flex items-end gap-1">
+                      {[30, 38, 42, 48, 55, 62, 70, 78, 85, 92].map((h, i) => (
+                        <motion.div
+                          key={i}
+                          className="flex-1 bg-gradient-to-t from-blue-600 to-blue-400 rounded-t-sm"
+                          initial={{ height: 0 }}
+                          animate={{ height: `${h}%` }}
+                          transition={{ delay: 0.5 + i * 0.05, duration: 0.4 }}
+                        />
+                      ))}
                     </div>
-                    <p className="text-sm font-bold text-foreground">18mo</p>
-                    <p className="text-xs text-muted-foreground">Runway</p>
-                  </div>
-                  <div className="text-center">
-                    <div className="w-6 h-6 rounded-full bg-gradient-to-br from-violet-400 to-purple-500 mx-auto mb-1 flex items-center justify-center">
-                      <Users className="w-3 h-3 text-white" />
+                    <div className="flex justify-between mt-1">
+                      <span className="text-[8px] text-slate-500">2019</span>
+                      <span className="text-[8px] text-slate-500">2028</span>
                     </div>
-                    <p className="text-sm font-bold text-foreground">247</p>
-                    <p className="text-xs text-muted-foreground">Customers</p>
                   </div>
-                  <div className="text-center">
-                    <div className="w-6 h-6 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 mx-auto mb-1 flex items-center justify-center">
-                      <Heart className="w-3 h-3 text-white" />
+
+                  {/* EBITDA chart */}
+                  <div className="bg-slate-800/60 rounded-lg p-3">
+                    <p className="text-[10px] text-slate-400 mb-2">EBITDA Growth</p>
+                    <div className="h-20 flex items-end gap-1">
+                      {[20, 25, 32, 40, 52, 58, 68, 75, 82, 90].map((h, i) => (
+                        <motion.div
+                          key={i}
+                          className="flex-1 bg-gradient-to-t from-rose-600 to-rose-400 rounded-t-sm"
+                          initial={{ height: 0 }}
+                          animate={{ height: `${h}%` }}
+                          transition={{ delay: 0.6 + i * 0.05, duration: 0.4 }}
+                        />
+                      ))}
                     </div>
-                    <p className="text-sm font-bold text-foreground">98%</p>
-                    <p className="text-xs text-muted-foreground">Retention</p>
+                    <div className="flex justify-between mt-1">
+                      <span className="text-[8px] text-slate-500">2019</span>
+                      <span className="text-[8px] text-slate-500">2028</span>
+                    </div>
                   </div>
+                </div>
+
+                {/* Data table */}
+                <div className="bg-slate-800/40 rounded-lg p-2 text-[9px]">
+                  <div className="grid grid-cols-5 gap-2 text-slate-400 border-b border-slate-700 pb-1 mb-1">
+                    <span>Metric</span>
+                    <span className="text-right">2024</span>
+                    <span className="text-right">2025</span>
+                    <span className="text-right">2026</span>
+                    <span className="text-right">2027</span>
+                  </div>
+                  {[
+                    { metric: "Revenue", values: ["$2.4M", "$3.2M", "$4.8M", "$7.2M"] },
+                    { metric: "Gross Margin", values: ["68%", "71%", "74%", "76%"] },
+                    { metric: "Net Income", values: ["$320K", "$580K", "$920K", "$1.4M"] },
+                  ].map((row, i) => (
+                    <motion.div
+                      key={i}
+                      className="grid grid-cols-5 gap-2 text-slate-300 py-0.5"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{ delay: 0.8 + i * 0.1 }}
+                    >
+                      <span className="text-slate-400">{row.metric}</span>
+                      {row.values.map((val, j) => (
+                        <span key={j} className="text-right font-medium">{val}</span>
+                      ))}
+                    </motion.div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Person overlay */}
+              <motion.div
+                className="absolute -right-8 -bottom-8 w-48 h-64 z-20"
+                initial={{ opacity: 0, x: 40 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.8, duration: 0.6 }}
+              >
+                <div className="relative w-full h-full">
+                  <img
+                    src={cfoProfessional}
+                    alt="CFO Professional"
+                    className="w-full h-full object-cover object-top rounded-2xl shadow-2xl"
+                  />
+                  {/* Gradient fade */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent rounded-2xl" />
+                  <div className="absolute inset-0 bg-gradient-to-r from-background/60 via-transparent to-transparent rounded-2xl" />
                 </div>
               </motion.div>
 
-              {/* Side floating cards */}
+              {/* Floating card */}
               <motion.div
-                className="absolute -left-6 top-1/3 bg-card border border-border rounded-xl p-3 shadow-xl z-20"
+                className="absolute -left-4 bottom-4 bg-card border border-border rounded-xl p-3 shadow-xl z-30"
                 animate={{ y: [0, -6, 0] }}
                 transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
               >
                 <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-full bg-gradient-to-br from-rose-400 to-pink-500 flex items-center justify-center">
-                    <span className="text-white text-xs font-bold">CF</span>
+                  <div className="w-8 h-8 rounded-full bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center">
+                    <span className="text-white text-xs font-bold">✓</span>
                   </div>
                   <div>
-                    <p className="text-xs text-muted-foreground">Cash Flow</p>
-                    <p className="text-sm font-bold text-emerald-500">+$142K</p>
+                    <p className="text-xs text-muted-foreground">Model Updated</p>
+                    <p className="text-sm font-bold text-foreground">Just now</p>
                   </div>
                 </div>
               </motion.div>
-
-              <motion.div
-                className="absolute -right-4 bottom-8 bg-card border border-border rounded-xl p-3 shadow-xl z-20"
-                animate={{ y: [0, 6, 0] }}
-                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-                initial={{ opacity: 0, x: 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-              >
-                <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-violet-400 to-purple-500 flex items-center justify-center">
-                    <Sparkles className="w-4 h-4 text-white" />
-                  </div>
-                  <div>
-                    <p className="text-xs text-muted-foreground">Forecast</p>
-                    <p className="text-sm font-bold text-foreground">$4.2M</p>
-                  </div>
-                </div>
-              </motion.div>
-
-              {/* Decorative gradient blurs */}
-              <div className="absolute -bottom-8 -left-8 w-32 h-32 bg-gradient-to-br from-rose-400/20 to-pink-500/10 rounded-full blur-2xl -z-10" />
-              <div className="absolute -top-8 -right-8 w-40 h-40 bg-gradient-to-br from-violet-400/20 to-purple-500/10 rounded-full blur-2xl -z-10" />
             </div>
           </motion.div>
         </div>
