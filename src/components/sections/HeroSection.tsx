@@ -41,20 +41,23 @@ export function HeroSection() {
             transition={{ duration: 0.6 }}
           >
             <h1 className="heading-xl">
-              <span className="whitespace-nowrap">Financial infrastructure</span> that scales with{" "}
-              <span className="inline-block h-[1.1em] overflow-hidden align-bottom">
-                <AnimatePresence mode="wait">
-                  <motion.span
-                    key={rotatingWords[wordIndex]}
-                    initial={{ y: "100%" }}
-                    animate={{ y: 0 }}
-                    exit={{ y: "-100%" }}
-                    transition={{ duration: 0.4, ease: "easeInOut" }}
-                    className="inline-block italic-emphasis"
-                  >
-                    {rotatingWords[wordIndex]}
-                  </motion.span>
-                </AnimatePresence>
+              <span className="whitespace-nowrap">Financial infrastructure</span>{" "}
+              <span className="whitespace-nowrap">
+                that scales with{" "}
+                <span className="inline-block h-[1.1em] overflow-hidden align-bottom">
+                  <AnimatePresence mode="wait">
+                    <motion.span
+                      key={rotatingWords[wordIndex]}
+                      initial={{ y: "100%" }}
+                      animate={{ y: 0 }}
+                      exit={{ y: "-100%" }}
+                      transition={{ duration: 0.4, ease: "easeInOut" }}
+                      className="inline-block italic-emphasis"
+                    >
+                      {rotatingWords[wordIndex]}
+                    </motion.span>
+                  </AnimatePresence>
+                </span>
               </span>
             </h1>
             <p className="body-lg text-muted-foreground mt-6 max-w-xl">
