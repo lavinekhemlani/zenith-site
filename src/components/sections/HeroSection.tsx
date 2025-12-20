@@ -2,10 +2,9 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { useState, useEffect, Suspense } from "react";
+import { useState, useEffect } from "react";
 import { useToast } from "@/hooks/use-toast";
-import { ArrowRight } from "lucide-react";
-import { FinancialTrajectory3D } from "@/components/FinancialTrajectory3D";
+import { ArrowRight, TrendingUp, Shield, Zap } from "lucide-react";
 
 const rotatingWords = ["ambition", "growth", "complexity", "you"];
 export function HeroSection() {
@@ -101,28 +100,122 @@ export function HeroSection() {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, x: 40 }}
-            animate={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-[#0a1628] to-[#0f2744] border border-primary/10"
+            className="relative"
           >
-            <Suspense fallback={
-              <div className="w-full min-h-[400px] lg:min-h-[450px] flex items-center justify-center">
-                <div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin" />
-              </div>
-            }>
-              <FinancialTrajectory3D />
-            </Suspense>
-            
-            {/* Labels overlay */}
-            <div className="absolute bottom-4 left-4 right-4 flex justify-between text-xs text-muted-foreground/70">
-              <span>Pre-seed</span>
-              <span>Growth</span>
-              <span>Exit</span>
+            {/* Stacked glass cards */}
+            <div className="relative">
+              {/* Background card (deepest) */}
+              <motion.div
+                className="absolute top-8 left-8 right-0 bottom-0 bg-muted/30 backdrop-blur-sm border border-border/50 rounded-2xl"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 0.6, y: 0 }}
+                transition={{ delay: 0.4 }}
+              />
+              
+              {/* Middle card */}
+              <motion.div
+                className="absolute top-4 left-4 right-4 bottom-4 bg-muted/50 backdrop-blur-sm border border-border/50 rounded-2xl"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 0.8, y: 0 }}
+                transition={{ delay: 0.3 }}
+              />
+              
+              {/* Main card (front) */}
+              <motion.div
+                className="relative bg-gradient-to-br from-card to-muted/80 border border-border rounded-2xl p-6 shadow-2xl"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.2 }}
+              >
+                {/* Header */}
+                <div className="flex items-center justify-between mb-8">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center">
+                      <TrendingUp className="w-5 h-5 text-primary" />
+                    </div>
+                    <div>
+                      <p className="font-semibold text-foreground">Financial Overview</p>
+                      <p className="text-xs text-muted-foreground">Real-time metrics</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
+                    <span className="text-xs text-muted-foreground">Live</span>
+                  </div>
+                </div>
+
+                {/* Main metric */}
+                <div className="mb-8">
+                  <p className="text-xs text-muted-foreground uppercase tracking-wider mb-2">Annual Revenue</p>
+                  <div className="flex items-baseline gap-3">
+                    <motion.span
+                      className="text-5xl font-bold text-foreground tracking-tight"
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.5 }}
+                    >
+                      $2.4M
+                    </motion.span>
+                    <motion.span
+                      className="text-lg font-semibold text-green-500"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{ delay: 0.6 }}
+                    >
+                      +34%
+                    </motion.span>
+                  </div>
+                </div>
+
+                {/* Mini chart area */}
+                <div className="h-20 mb-6 flex items-end gap-1">
+                  {[35, 42, 38, 52, 48, 58, 62, 55, 68, 72, 78, 85].map((height, i) => (
+                    <motion.div
+                      key={i}
+                      className="flex-1 bg-primary/20 rounded-t relative overflow-hidden"
+                      initial={{ height: 0 }}
+                      animate={{ height: `${height}%` }}
+                      transition={{ delay: 0.6 + i * 0.04, duration: 0.4, ease: "easeOut" }}
+                    >
+                      <motion.div
+                        className="absolute inset-0 bg-gradient-to-t from-primary to-primary/60"
+                        initial={{ y: "100%" }}
+                        animate={{ y: 0 }}
+                        transition={{ delay: 0.8 + i * 0.04, duration: 0.3 }}
+                      />
+                    </motion.div>
+                  ))}
+                </div>
+
+                {/* Bottom metrics */}
+                <div className="grid grid-cols-3 gap-4 pt-4 border-t border-border/50">
+                  {[
+                    { icon: Shield, label: "Runway", value: "18mo" },
+                    { icon: Zap, label: "Burn", value: "$42K" },
+                    { icon: TrendingUp, label: "MRR", value: "$198K" },
+                  ].map((item, i) => (
+                    <motion.div
+                      key={item.label}
+                      className="text-center"
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 1 + i * 0.1 }}
+                    >
+                      <item.icon className="w-4 h-4 text-muted-foreground mx-auto mb-1" />
+                      <p className="text-lg font-bold text-foreground">{item.value}</p>
+                      <p className="text-xs text-muted-foreground">{item.label}</p>
+                    </motion.div>
+                  ))}
+                </div>
+              </motion.div>
             </div>
-            
-            {/* Decorative corner glow */}
-            <div className="absolute -bottom-8 -right-8 w-48 h-48 bg-primary/20 rounded-full blur-3xl -z-10" />
+
+            {/* Decorative elements */}
+            <div className="absolute -bottom-6 -right-6 w-32 h-32 bg-primary/10 rounded-full blur-2xl -z-10" />
+            <div className="absolute -top-6 -left-6 w-24 h-24 bg-primary/5 rounded-full blur-xl -z-10" />
           </motion.div>
         </div>
       </div>
