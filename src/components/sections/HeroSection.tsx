@@ -42,22 +42,20 @@ export function HeroSection() {
           >
             <h1 className="heading-xl">
               <span className="whitespace-nowrap">Financial infrastructure</span>{" "}
-              <span className="whitespace-nowrap">
-                that scales with{" "}
-                <span className="inline-block h-[1.1em] overflow-hidden align-bottom">
-                  <AnimatePresence mode="wait">
-                    <motion.span
-                      key={rotatingWords[wordIndex]}
-                      initial={{ y: "100%" }}
-                      animate={{ y: 0 }}
-                      exit={{ y: "-100%" }}
-                      transition={{ duration: 0.4, ease: "easeInOut" }}
-                      className="inline-block italic-emphasis"
-                    >
-                      {rotatingWords[wordIndex]}
-                    </motion.span>
-                  </AnimatePresence>
-                </span>
+              that scales with{" "}
+              <span className="inline-flex h-[1.2em] overflow-hidden align-baseline">
+                <AnimatePresence mode="wait">
+                  <motion.span
+                    key={rotatingWords[wordIndex]}
+                    initial={{ y: "100%" }}
+                    animate={{ y: 0 }}
+                    exit={{ y: "-100%" }}
+                    transition={{ duration: 0.4, ease: "easeInOut" }}
+                    className="inline-block italic-emphasis"
+                  >
+                    {rotatingWords[wordIndex]}
+                  </motion.span>
+                </AnimatePresence>
               </span>
             </h1>
             <p className="body-lg text-muted-foreground mt-6 max-w-xl">
@@ -107,10 +105,10 @@ export function HeroSection() {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="relative lg:min-h-[500px]"
+            className="relative lg:min-h-[450px] max-w-md ml-auto"
           >
             {/* Main Dashboard Card */}
-            <div className="bg-gradient-to-br from-background to-muted border border-border rounded-2xl p-6 shadow-2xl">
+            <div className="bg-gradient-to-br from-background to-muted border border-border rounded-2xl p-5 shadow-2xl">
               {/* Header */}
               <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center gap-3">
