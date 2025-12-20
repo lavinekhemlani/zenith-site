@@ -1,21 +1,36 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { motion, AnimatePresence } from "framer-motion";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useToast } from "@/hooks/use-toast";
 import cfoProfessional from "@/assets/cfo-professional.png";
 
 const rotatingWords = ["ambition", "growth", "complexity", "you"];
+
+const clients = [
+  { name: "bloxley", font: "font-mono tracking-tight" },
+  { name: "navigate", font: "font-sans font-light tracking-widest uppercase" },
+  { name: "Nood", font: "font-serif italic" },
+  { name: "visionbody", font: "font-sans font-bold tracking-tight" },
+  { name: "clearbot", font: "font-mono font-medium" },
+  { name: "zupe", font: "font-sans font-black lowercase" },
+  { name: "Nanobag", font: "font-serif font-medium" },
+  { name: "Apollo Neuro", font: "font-sans font-light tracking-wide" },
+];
+
 export function HeroSection() {
   const [email, setEmail] = useState("");
   const [wordIndex, setWordIndex] = useState(0);
   const { toast } = useToast();
+  const scrollRef = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
     const interval = setInterval(() => {
       setWordIndex((prev) => (prev + 1) % rotatingWords.length);
     }, 2500);
     return () => clearInterval(interval);
   }, []);
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (email) {
@@ -26,6 +41,7 @@ export function HeroSection() {
       setEmail("");
     }
   };
+
   return (
     <section className="section-padding">
       <div className="container-wide">
@@ -84,13 +100,6 @@ export function HeroSection() {
                 </Button>
               </div>
             </form>
-
-
-            <p className="body-sm text-muted-foreground mt-12">Trusted by 50+ founders at</p>
-            <div className="flex items-center gap-8 mt-4">
-              <span className="font-serif text-lg border border-border rounded-full px-4 py-1">Navigate</span>
-              <span className="font-serif text-lg border border-border rounded-full px-4 py-1">clearbot</span>
-            </div>
           </motion.div>
 
           <motion.div
@@ -230,6 +239,46 @@ export function HeroSection() {
             </div>
           </motion.div>
         </div>
+
+        {/* Trusted by section - moved below hero */}
+        <motion.div
+          className="mt-20 pt-12 border-t border-border"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.8, duration: 0.6 }}
+        >
+          <p className="body-sm text-muted-foreground text-center mb-8">Trusted by 50+ founders at</p>
+          
+          {/* Logo carousel */}
+          <div className="relative overflow-hidden">
+            <div className="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-background to-transparent z-10" />
+            <div className="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-background to-transparent z-10" />
+            
+            <motion.div
+              ref={scrollRef}
+              className="flex gap-12 items-center"
+              animate={{ x: [0, -1200] }}
+              transition={{
+                x: {
+                  repeat: Infinity,
+                  repeatType: "loop",
+                  duration: 25,
+                  ease: "linear",
+                },
+              }}
+            >
+              {/* Double the items for seamless loop */}
+              {[...clients, ...clients].map((client, i) => (
+                <span
+                  key={i}
+                  className={`text-xl text-muted-foreground/70 hover:text-foreground transition-colors whitespace-nowrap ${client.font}`}
+                >
+                  {client.name}
+                </span>
+              ))}
+            </motion.div>
+          </div>
+        </motion.div>
       </div>
     </section>
   );
