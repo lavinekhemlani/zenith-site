@@ -89,7 +89,7 @@ export function TestimonialsSection() {
               whileInView={{ opacity: rect.opacity, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: idx * 0.03 }}
-              className="absolute w-20 md:w-28 lg:w-32 h-24 md:h-36 lg:h-40 rounded-xl bg-muted/50 border border-border/20"
+              className="absolute z-0 w-20 md:w-28 lg:w-32 h-24 md:h-36 lg:h-40 rounded-xl bg-muted/50 border border-border/20"
               style={{
                 top: `${rect.top}px`,
                 left: rect.left,
@@ -112,7 +112,7 @@ export function TestimonialsSection() {
                       whileInView={{ opacity: 1, scale: 1 }}
                       viewport={{ once: true }}
                       transition={{ duration: 0.5, delay: (colIdx * 0.08) + (itemIdx * 0.05) }}
-                      className="absolute cursor-pointer group"
+                      className="absolute z-10 cursor-pointer group"
                       style={{ top: `${item.offsetY}px` }}
                     >
                       <motion.div
@@ -162,16 +162,18 @@ export function TestimonialsSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none px-4"
+            className="absolute inset-0 z-20 flex items-center justify-center px-4 pointer-events-none"
           >
-            <SectionLabel>Testimonials</SectionLabel>
-            <h2 className="heading-lg max-w-lg">
-              Trusted by leaders
-              <span className="block text-muted-foreground">from various industries</span>
-            </h2>
-            <p className="body-md text-muted-foreground mt-4 max-w-md">
-              Learn why founders trust Zenith to transform their financial operations.
-            </p>
+            <div className="text-center max-w-lg rounded-3xl bg-background/80 backdrop-blur-sm border border-border/40 shadow-lg px-6 py-7 md:px-10 md:py-9">
+              <SectionLabel>Testimonials</SectionLabel>
+              <h2 className="heading-lg">
+                Trusted by leaders
+                <span className="block text-muted-foreground">from various industries</span>
+              </h2>
+              <p className="body-md text-muted-foreground mt-4">
+                Learn why founders trust Zenith to transform their financial operations.
+              </p>
+            </div>
           </motion.div>
         </div>
       </div>
