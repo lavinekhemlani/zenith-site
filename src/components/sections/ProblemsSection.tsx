@@ -40,11 +40,11 @@ const stages = [
 
 function StageCard({ stage, index, totalCards }: { stage: typeof stages[0]; index: number; totalCards: number }) {
   const Icon = stage.icon;
-  const topOffset = 100 + index * 20; // Each card sticks slightly lower
+  const topOffset = 100 + index * 24; // Each card sticks slightly lower
 
   return (
     <div
-      className="sticky h-[420px] md:h-[350px]"
+      className="sticky h-[460px] md:h-[390px] mb-6"
       style={{ top: `${topOffset}px` }}
     >
       <motion.div
