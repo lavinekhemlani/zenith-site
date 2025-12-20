@@ -125,52 +125,59 @@ export function ServicesPreview() {
         </motion.div>
 
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-stretch">
-          {/* Left: Service List */}
+          {/* Left: Service List with fade masks */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="lg:max-h-[480px] lg:overflow-y-auto lg:pr-2 space-y-2 scrollbar-thin scrollbar-thumb-muted scrollbar-track-transparent"
+            className="relative h-fit lg:h-[420px]"
           >
-            {services.map((service, index) => {
-              const Icon = service.icon;
-              const isActive = index === activeIndex;
-              
-              return (
-                <motion.button
-                  key={service.name}
-                  onClick={() => setActiveIndex(index)}
-                  className={`w-full text-left p-4 rounded-xl transition-all duration-300 flex items-center gap-4 group ${
-                    isActive 
-                      ? "bg-primary text-primary-foreground shadow-lg" 
-                      : "bg-background hover:bg-muted"
-                  }`}
-                  whileHover={{ x: isActive ? 0 : 8 }}
-                  transition={{ type: "spring", stiffness: 400, damping: 25 }}
-                >
-                  <div className={`p-2.5 rounded-lg transition-colors ${
-                    isActive ? "bg-primary-foreground/20" : "bg-muted group-hover:bg-primary/10"
-                  }`}>
-                    <Icon className={`w-5 h-5 ${isActive ? "" : "text-primary"}`} />
-                  </div>
-                  <div className="flex-1">
-                    <h3 className={`font-medium ${isActive ? "" : "text-foreground"}`}>
-                      {service.name}
-                    </h3>
-                    <p className={`text-sm mt-0.5 ${
-                      isActive ? "text-primary-foreground/80" : "text-muted-foreground"
+            {/* Top fade */}
+            <div className="hidden lg:block absolute top-0 left-0 right-0 h-8 bg-gradient-to-b from-zenith-light-gray to-transparent z-10 pointer-events-none" />
+            {/* Bottom fade */}
+            <div className="hidden lg:block absolute bottom-0 left-0 right-0 h-8 bg-gradient-to-t from-zenith-light-gray to-transparent z-10 pointer-events-none" />
+            
+            <div className="lg:h-full lg:overflow-y-auto space-y-2 lg:py-2 scrollbar-none">
+              {services.map((service, index) => {
+                const Icon = service.icon;
+                const isActive = index === activeIndex;
+                
+                return (
+                  <motion.button
+                    key={service.name}
+                    onClick={() => setActiveIndex(index)}
+                    className={`w-full text-left p-4 rounded-xl transition-all duration-300 flex items-center gap-4 group ${
+                      isActive 
+                        ? "bg-primary text-primary-foreground shadow-lg" 
+                        : "bg-background hover:bg-muted"
+                    }`}
+                    whileHover={{ x: isActive ? 0 : 8 }}
+                    transition={{ type: "spring", stiffness: 400, damping: 25 }}
+                  >
+                    <div className={`p-2.5 rounded-lg transition-colors ${
+                      isActive ? "bg-primary-foreground/20" : "bg-muted group-hover:bg-primary/10"
                     }`}>
-                      {service.description}
-                    </p>
-                  </div>
-                  <motion.div
-                    animate={{ scale: isActive ? 1 : 0, opacity: isActive ? 1 : 0 }}
-                    className="w-2 h-2 rounded-full bg-primary-foreground"
-                  />
-                </motion.button>
-              );
-            })}
+                      <Icon className={`w-5 h-5 ${isActive ? "" : "text-primary"}`} />
+                    </div>
+                    <div className="flex-1">
+                      <h3 className={`font-medium ${isActive ? "" : "text-foreground"}`}>
+                        {service.name}
+                      </h3>
+                      <p className={`text-sm mt-0.5 ${
+                        isActive ? "text-primary-foreground/80" : "text-muted-foreground"
+                      }`}>
+                        {service.description}
+                      </p>
+                    </div>
+                    <motion.div
+                      animate={{ scale: isActive ? 1 : 0, opacity: isActive ? 1 : 0 }}
+                      className="w-2 h-2 rounded-full bg-primary-foreground"
+                    />
+                  </motion.button>
+                );
+              })}
+            </div>
           </motion.div>
 
           {/* Right: Detail Panel */}
