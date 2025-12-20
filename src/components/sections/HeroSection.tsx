@@ -35,15 +35,10 @@ export function HeroSection() {
     <section className="section-padding">
       <div className="container-wide">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 xl:gap-24 items-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
             <h1 className="heading-xl">
-              <span className="whitespace-nowrap">Financial infrastructure</span>{" "}
-              that scales with{" "}
-              <span className="inline-flex h-[1.2em] overflow-hidden align-baseline">
+              <span className="whitespace-nowrap">Financial infrastructure</span> that scales with{" "}
+              <span className="inline-flex h-[1.2em] align-baseline">
                 <AnimatePresence mode="wait">
                   <motion.span
                     key={rotatingWords[wordIndex]}
@@ -61,7 +56,7 @@ export function HeroSection() {
             <p className="body-lg text-muted-foreground mt-6 max-w-xl">
               Fractional CFO Services without the $300k salary.
             </p>
-            
+
             {/* Email CTA */}
             <form onSubmit={handleSubmit} className="mt-8">
               <div className="flex flex-col sm:flex-row gap-3 max-w-lg">
@@ -73,28 +68,21 @@ export function HeroSection() {
                   className="flex-1 h-12 bg-background border-border rounded-sm px-4"
                   required
                 />
-                <Button 
-                  type="submit" 
-                  variant="zenith-cta" 
-                  size="lg"
-                  className="whitespace-nowrap"
-                >
+                <Button type="submit" variant="zenith-cta" size="lg" className="whitespace-nowrap">
                   Get started for free
                 </Button>
               </div>
             </form>
 
-            <Link 
-              to="/services" 
+            <Link
+              to="/services"
               className="inline-flex items-center gap-2 mt-6 body-sm text-muted-foreground hover:text-foreground transition-colors group"
             >
               Explore services
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </Link>
 
-            <p className="body-sm text-muted-foreground mt-12">
-              Trusted by 50+ founders at
-            </p>
+            <p className="body-sm text-muted-foreground mt-12">Trusted by 50+ founders at</p>
             <div className="flex items-center gap-8 mt-4">
               <span className="font-serif text-lg border border-border rounded-full px-4 py-1">Navigate</span>
               <span className="font-serif text-lg border border-border rounded-full px-4 py-1">clearbot</span>
@@ -130,7 +118,7 @@ export function HeroSection() {
               <div className="mb-8">
                 <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">Total Revenue</p>
                 <div className="flex items-end gap-3">
-                  <motion.span 
+                  <motion.span
                     className="text-5xl font-bold text-foreground"
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -179,7 +167,7 @@ export function HeroSection() {
 
               {/* Metrics Row */}
               <div className="grid grid-cols-3 gap-4">
-                <motion.div 
+                <motion.div
                   className="bg-muted/50 rounded-xl p-4"
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -189,7 +177,7 @@ export function HeroSection() {
                   <p className="text-xl font-bold text-foreground">$198K</p>
                   <p className="text-xs text-green-500">+12%</p>
                 </motion.div>
-                <motion.div 
+                <motion.div
                   className="bg-muted/50 rounded-xl p-4"
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -199,7 +187,7 @@ export function HeroSection() {
                   <p className="text-xl font-bold text-foreground">$42K</p>
                   <p className="text-xs text-green-500">-8%</p>
                 </motion.div>
-                <motion.div 
+                <motion.div
                   className="bg-muted/50 rounded-xl p-4"
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -213,7 +201,7 @@ export function HeroSection() {
             </div>
 
             {/* Floating Elements */}
-            <motion.div 
+            <motion.div
               className="absolute -top-4 -right-4 bg-background border border-border rounded-xl p-3 shadow-lg"
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
@@ -230,7 +218,7 @@ export function HeroSection() {
               </div>
             </motion.div>
 
-            <motion.div 
+            <motion.div
               className="absolute -bottom-4 -left-4 bg-background border border-border rounded-xl p-3 shadow-lg"
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
