@@ -108,225 +108,98 @@ export function HeroSection() {
           </motion.div>
 
           <motion.div
-            initial={{
-              opacity: 0,
-              scale: 0.95,
-            }}
-            animate={{
-              opacity: 1,
-              scale: 1,
-            }}
-            transition={{
-              duration: 0.6,
-              delay: 0.2,
-            }}
-            className="relative lg:min-h-[450px] max-w-md ml-auto"
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="relative lg:min-h-[450px] flex items-center justify-center"
           >
-            {/* Main Dashboard Card */}
-            <div className="bg-gradient-to-br from-background to-muted border border-border rounded-2xl p-5 shadow-2xl">
-              {/* Header */}
-              <div className="flex items-center justify-between mb-6">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center">
-                    <div className="w-5 h-5 rounded-full bg-primary" />
-                  </div>
-                  <div>
-                    <p className="font-semibold text-foreground">Financial Dashboard</p>
-                    <p className="text-xs text-muted-foreground">Real-time analytics</p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-2">
-                  <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-                  <span className="text-xs text-muted-foreground">Live</span>
-                </div>
-              </div>
-
-              {/* Big Number */}
-              <div className="mb-8">
-                <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">Total Revenue</p>
-                <div className="flex items-end gap-3">
-                  <motion.span
-                    className="text-5xl font-bold text-foreground"
-                    initial={{
-                      opacity: 0,
-                      y: 20,
+            {/* Abstract geometric composition */}
+            <div className="relative w-80 h-80 lg:w-96 lg:h-96">
+              {/* Background glow */}
+              <div className="absolute inset-0 bg-primary/10 rounded-full blur-3xl" />
+              
+              {/* Outer ring */}
+              <motion.div
+                className="absolute inset-0 border-2 border-primary/20 rounded-full"
+                animate={{ rotate: 360 }}
+                transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
+              />
+              
+              {/* Middle ring with dots */}
+              <motion.div
+                className="absolute inset-8 border border-border rounded-full"
+                animate={{ rotate: -360 }}
+                transition={{ duration: 45, repeat: Infinity, ease: "linear" }}
+              >
+                {[0, 90, 180, 270].map((deg) => (
+                  <div
+                    key={deg}
+                    className="absolute w-2 h-2 bg-primary rounded-full"
+                    style={{
+                      top: '50%',
+                      left: '50%',
+                      transform: `rotate(${deg}deg) translateX(calc(50% + 4rem)) translateY(-50%)`,
                     }}
-                    animate={{
-                      opacity: 1,
-                      y: 0,
-                    }}
-                    transition={{
-                      delay: 0.4,
-                    }}
+                  />
+                ))}
+              </motion.div>
+              
+              {/* Inner content circle */}
+              <motion.div
+                className="absolute inset-16 bg-gradient-to-br from-muted to-background border border-border rounded-full flex items-center justify-center"
+                initial={{ scale: 0.8 }}
+                animate={{ scale: 1 }}
+                transition={{ delay: 0.4, duration: 0.6 }}
+              >
+                <div className="text-center">
+                  <motion.p
+                    className="text-4xl lg:text-5xl font-bold text-foreground"
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.6 }}
                   >
                     $2.4M
+                  </motion.p>
+                  <motion.p
+                    className="text-sm text-muted-foreground mt-1"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 0.8 }}
+                  >
+                    Revenue Growth
+                  </motion.p>
+                  <motion.span
+                    className="inline-block mt-2 text-sm font-medium text-green-500"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 1 }}
+                  >
+                    +34.2%
                   </motion.span>
-                  <span className="text-lg font-medium text-green-500 mb-2">+34.2%</span>
                 </div>
-              </div>
-
-              {/* Chart Area */}
-              <div className="h-40 mb-6 relative">
-                <svg viewBox="0 0 400 120" className="w-full h-full">
-                  {/* Grid lines */}
-                  {[0, 30, 60, 90].map((y) => (
-                    <line key={y} x1="0" y1={y} x2="400" y2={y} stroke="currentColor" strokeOpacity="0.1" />
-                  ))}
-                  {/* Area fill */}
-                  <motion.path
-                    d="M0,100 Q50,90 100,70 T200,50 T300,30 T400,20 L400,120 L0,120 Z"
-                    fill="url(#gradient)"
-                    initial={{
-                      opacity: 0,
-                    }}
-                    animate={{
-                      opacity: 1,
-                    }}
-                    transition={{
-                      delay: 0.5,
-                      duration: 0.8,
-                    }}
-                  />
-                  {/* Line */}
-                  <motion.path
-                    d="M0,100 Q50,90 100,70 T200,50 T300,30 T400,20"
-                    fill="none"
-                    stroke="hsl(var(--primary))"
-                    strokeWidth="3"
-                    initial={{
-                      pathLength: 0,
-                    }}
-                    animate={{
-                      pathLength: 1,
-                    }}
-                    transition={{
-                      delay: 0.3,
-                      duration: 1.2,
-                      ease: "easeOut",
-                    }}
-                  />
-                  {/* Gradient definition */}
-                  <defs>
-                    <linearGradient id="gradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                      <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity="0.3" />
-                      <stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity="0" />
-                    </linearGradient>
-                  </defs>
-                </svg>
-              </div>
-
-              {/* Metrics Row */}
-              <div className="grid grid-cols-3 gap-4">
-                <motion.div
-                  className="bg-muted/50 rounded-xl p-4"
-                  initial={{
-                    opacity: 0,
-                    y: 10,
-                  }}
-                  animate={{
-                    opacity: 1,
-                    y: 0,
-                  }}
-                  transition={{
-                    delay: 0.6,
-                  }}
-                >
-                  <p className="text-xs text-muted-foreground mb-1">MRR</p>
-                  <p className="text-xl font-bold text-foreground">$198K</p>
-                  <p className="text-xs text-green-500">+12%</p>
-                </motion.div>
-                <motion.div
-                  className="bg-muted/50 rounded-xl p-4"
-                  initial={{
-                    opacity: 0,
-                    y: 10,
-                  }}
-                  animate={{
-                    opacity: 1,
-                    y: 0,
-                  }}
-                  transition={{
-                    delay: 0.7,
-                  }}
-                >
-                  <p className="text-xs text-muted-foreground mb-1">Burn Rate</p>
-                  <p className="text-xl font-bold text-foreground">$42K</p>
-                  <p className="text-xs text-green-500">-8%</p>
-                </motion.div>
-                <motion.div
-                  className="bg-muted/50 rounded-xl p-4"
-                  initial={{
-                    opacity: 0,
-                    y: 10,
-                  }}
-                  animate={{
-                    opacity: 1,
-                    y: 0,
-                  }}
-                  transition={{
-                    delay: 0.8,
-                  }}
-                >
-                  <p className="text-xs text-muted-foreground mb-1">Runway</p>
-                  <p className="text-xl font-bold text-foreground">18mo</p>
-                  <p className="text-xs text-green-500">+3mo</p>
-                </motion.div>
-              </div>
+              </motion.div>
+              
+              {/* Floating accent cards */}
+              <motion.div
+                className="absolute -top-2 right-8 bg-background border border-border rounded-xl px-4 py-3 shadow-lg"
+                initial={{ opacity: 0, y: -20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.9 }}
+              >
+                <p className="text-xs text-muted-foreground">Runway</p>
+                <p className="text-lg font-semibold text-foreground">18 months</p>
+              </motion.div>
+              
+              <motion.div
+                className="absolute -bottom-2 left-8 bg-background border border-border rounded-xl px-4 py-3 shadow-lg"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 1.1 }}
+              >
+                <p className="text-xs text-muted-foreground">Burn Rate</p>
+                <p className="text-lg font-semibold text-foreground">$42K/mo</p>
+              </motion.div>
             </div>
-
-            {/* Floating Elements */}
-            <motion.div
-              className="absolute -top-4 -right-4 bg-background border border-border rounded-xl p-3 shadow-lg"
-              initial={{
-                opacity: 0,
-                x: 20,
-              }}
-              animate={{
-                opacity: 1,
-                x: 0,
-              }}
-              transition={{
-                delay: 0.9,
-              }}
-            >
-              <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-full bg-green-500/20 flex items-center justify-center">
-                  <ArrowRight className="w-4 h-4 text-green-500 rotate-[-45deg]" />
-                </div>
-                <div>
-                  <p className="text-xs text-muted-foreground">Cash Flow</p>
-                  <p className="text-sm font-semibold text-green-500">+$84K</p>
-                </div>
-              </div>
-            </motion.div>
-
-            <motion.div
-              className="absolute -bottom-4 -left-4 bg-background border border-border rounded-xl p-3 shadow-lg"
-              initial={{
-                opacity: 0,
-                x: -20,
-              }}
-              animate={{
-                opacity: 1,
-                x: 0,
-              }}
-              transition={{
-                delay: 1,
-              }}
-            >
-              <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center">
-                  <div className="w-3 h-3 rounded-full bg-primary" />
-                </div>
-                <div>
-                  <p className="text-xs text-muted-foreground">Investors</p>
-                  <p className="text-sm font-semibold text-foreground">12 Active</p>
-                </div>
-              </div>
-            </motion.div>
-
-            {/* Decorative blur */}
-            <div className="absolute -bottom-8 -right-8 w-48 h-48 bg-primary/20 rounded-full blur-3xl -z-10" />
           </motion.div>
         </div>
       </div>
