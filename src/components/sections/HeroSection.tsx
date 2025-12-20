@@ -31,8 +31,7 @@ export function HeroSection() {
             transition={{ duration: 0.6 }}
           >
             <h1 className="heading-xl">
-              A <span className="italic-emphasis">finance team</span> for the cost of a{" "}
-              <span className="italic-emphasis">hire</span>.
+              Financial infrastructure that scales with <span className="italic-emphasis">ambition</span>.
             </h1>
             <p className="body-lg text-muted-foreground mt-6 max-w-xl">
               Fractional CFO Services without the $300k salary.
