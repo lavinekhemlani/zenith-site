@@ -1,6 +1,7 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { TrendingUp, Target, FileCheck, ArrowRight } from "lucide-react";
+import { SectionLabel } from "@/components/ui/section-label";
 
 const stages = [
   {
@@ -118,9 +119,7 @@ export function ProblemsSection() {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <p className="body-sm text-muted-foreground uppercase tracking-wider mb-4">
-            Our Services
-          </p>
+          <SectionLabel>Our Services</SectionLabel>
           <h2 className="heading-lg">
             The challenges <span className="italic-emphasis">we solve</span>.
           </h2>
