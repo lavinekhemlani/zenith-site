@@ -37,20 +37,23 @@ export function HeroSection() {
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 xl:gap-24 items-center">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
             <h1 className="heading-xl">
-              <span className="whitespace-nowrap">Financial infrastructure</span> that scales with{" "}
-              <span className="inline-flex h-[1.2em] overflow-hidden align-baseline">
-                <AnimatePresence mode="wait">
-                  <motion.span
-                    key={rotatingWords[wordIndex]}
-                    initial={{ y: "100%" }}
-                    animate={{ y: 0 }}
-                    exit={{ y: "-100%" }}
-                    transition={{ duration: 0.4, ease: "easeInOut" }}
-                    className="inline-block italic-emphasis"
-                  >
-                    {rotatingWords[wordIndex]}
-                  </motion.span>
-                </AnimatePresence>
+              <span className="block">Financial infrastructure</span>
+              <span className="block">
+                that scales with{" "}
+                <span className="inline-flex h-[1.3em] w-[5ch] overflow-hidden align-baseline">
+                  <AnimatePresence mode="wait">
+                    <motion.span
+                      key={rotatingWords[wordIndex]}
+                      initial={{ y: "100%" }}
+                      animate={{ y: 0 }}
+                      exit={{ y: "-100%" }}
+                      transition={{ duration: 0.4, ease: "easeInOut" }}
+                      className="inline-block italic-emphasis"
+                    >
+                      {rotatingWords[wordIndex]}
+                    </motion.span>
+                  </AnimatePresence>
+                </span>
               </span>
             </h1>
             <p className="body-lg text-muted-foreground mt-6 max-w-xl">
