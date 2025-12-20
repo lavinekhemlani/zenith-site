@@ -2,9 +2,11 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { useState, useEffect } from "react";
+import { useState, useEffect, Suspense } from "react";
 import { useToast } from "@/hooks/use-toast";
-import { ArrowRight, TrendingUp, PiggyBank, Target, CheckCircle2 } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { FinancialTrajectory3D } from "@/components/FinancialTrajectory3D";
+
 const rotatingWords = ["ambition", "growth", "complexity", "you"];
 export function HeroSection() {
   const [email, setEmail] = useState("");
@@ -102,114 +104,25 @@ export function HeroSection() {
             initial={{ opacity: 0, x: 40 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="relative"
+            className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-[#0a1628] to-[#0f2744] border border-primary/10"
           >
-            {/* Stacked cards layout */}
-            <div className="relative space-y-4">
-              {/* Main metrics card */}
-              <motion.div
-                className="bg-gradient-to-br from-muted/80 to-background border border-border rounded-2xl p-6 shadow-xl"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.3 }}
-              >
-                <div className="flex items-center justify-between mb-6">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
-                      <TrendingUp className="w-5 h-5 text-primary" />
-                    </div>
-                    <div>
-                      <p className="font-semibold text-foreground">Revenue Overview</p>
-                      <p className="text-xs text-muted-foreground">Last 12 months</p>
-                    </div>
-                  </div>
-                  <span className="text-xs bg-green-500/10 text-green-500 px-2 py-1 rounded-full font-medium">
-                    On track
-                  </span>
-                </div>
-                
-                {/* Simple bar chart */}
-                <div className="flex items-end gap-2 h-24 mb-4">
-                  {[40, 55, 45, 60, 75, 65, 80, 90, 85, 95, 88, 100].map((height, i) => (
-                    <motion.div
-                      key={i}
-                      className="flex-1 bg-primary/20 rounded-t"
-                      initial={{ height: 0 }}
-                      animate={{ height: `${height}%` }}
-                      transition={{ delay: 0.5 + i * 0.05, duration: 0.4 }}
-                    >
-                      <div 
-                        className="w-full bg-primary rounded-t transition-all"
-                        style={{ height: i >= 9 ? '100%' : '0%' }}
-                      />
-                    </motion.div>
-                  ))}
-                </div>
-                
-                <div className="flex justify-between text-xs text-muted-foreground">
-                  <span>Jan</span>
-                  <span>Dec</span>
-                </div>
-              </motion.div>
-
-              {/* Two column metrics */}
-              <div className="grid grid-cols-2 gap-4">
-                <motion.div
-                  className="bg-background border border-border rounded-xl p-5"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.5 }}
-                >
-                  <div className="flex items-center gap-2 mb-3">
-                    <PiggyBank className="w-4 h-4 text-muted-foreground" />
-                    <span className="text-xs text-muted-foreground">Runway</span>
-                  </div>
-                  <p className="text-2xl font-bold text-foreground">18 mo</p>
-                  <p className="text-xs text-green-500 mt-1">+3 months vs last quarter</p>
-                </motion.div>
-
-                <motion.div
-                  className="bg-background border border-border rounded-xl p-5"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.6 }}
-                >
-                  <div className="flex items-center gap-2 mb-3">
-                    <Target className="w-4 h-4 text-muted-foreground" />
-                    <span className="text-xs text-muted-foreground">Burn Rate</span>
-                  </div>
-                  <p className="text-2xl font-bold text-foreground">$42K</p>
-                  <p className="text-xs text-green-500 mt-1">-8% optimized</p>
-                </motion.div>
+            <Suspense fallback={
+              <div className="w-full min-h-[400px] lg:min-h-[450px] flex items-center justify-center">
+                <div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin" />
               </div>
-
-              {/* Checklist card */}
-              <motion.div
-                className="bg-background border border-border rounded-xl p-5"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.7 }}
-              >
-                <p className="text-sm font-medium text-foreground mb-3">Q4 Financial Goals</p>
-                <div className="space-y-2">
-                  {["Close Series A modeling", "Board deck prepared", "Tax optimization complete"].map((item, i) => (
-                    <motion.div
-                      key={item}
-                      className="flex items-center gap-2"
-                      initial={{ opacity: 0, x: -10 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 0.8 + i * 0.1 }}
-                    >
-                      <CheckCircle2 className="w-4 h-4 text-green-500" />
-                      <span className="text-sm text-muted-foreground">{item}</span>
-                    </motion.div>
-                  ))}
-                </div>
-              </motion.div>
+            }>
+              <FinancialTrajectory3D />
+            </Suspense>
+            
+            {/* Labels overlay */}
+            <div className="absolute bottom-4 left-4 right-4 flex justify-between text-xs text-muted-foreground/70">
+              <span>Pre-seed</span>
+              <span>Growth</span>
+              <span>Exit</span>
             </div>
-
-            {/* Decorative blur */}
-            <div className="absolute -bottom-8 -right-8 w-48 h-48 bg-primary/10 rounded-full blur-3xl -z-10" />
+            
+            {/* Decorative corner glow */}
+            <div className="absolute -bottom-8 -right-8 w-48 h-48 bg-primary/20 rounded-full blur-3xl -z-10" />
           </motion.div>
         </div>
       </div>
