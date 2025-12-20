@@ -46,22 +46,24 @@ export function HeroSection() {
             }}
           >
             <h1 className="heading-xl">
-              Financial infrastructure
+              <span className="lg:whitespace-nowrap">Financial infrastructure</span>
               <br />
-              that scales with{" "}
-              <span className="inline-flex w-[10ch] align-baseline">
-                <AnimatePresence mode="wait">
-                  <motion.span
-                    key={rotatingWords[wordIndex]}
-                    initial={{ opacity: 0, filter: "blur(8px)", scale: 0.95 }}
-                    animate={{ opacity: 1, filter: "blur(0px)", scale: 1 }}
-                    exit={{ opacity: 0, filter: "blur(8px)", scale: 1.05 }}
-                    transition={{ duration: 0.5, ease: "easeOut" }}
-                    className="inline-block italic-emphasis"
-                  >
-                    {rotatingWords[wordIndex]}
-                  </motion.span>
-                </AnimatePresence>
+              <span className="lg:whitespace-nowrap">
+                that scales with{" "}
+                <span className="inline-flex w-[10ch] align-baseline">
+                  <AnimatePresence mode="wait">
+                    <motion.span
+                      key={rotatingWords[wordIndex]}
+                      initial={{ opacity: 0, filter: "blur(8px)", scale: 0.95 }}
+                      animate={{ opacity: 1, filter: "blur(0px)", scale: 1 }}
+                      exit={{ opacity: 0, filter: "blur(8px)", scale: 1.05 }}
+                      transition={{ duration: 0.5, ease: "easeOut" }}
+                      className="inline-block italic-emphasis"
+                    >
+                      {rotatingWords[wordIndex]}
+                    </motion.span>
+                  </AnimatePresence>
+                </span>
               </span>
             </h1>
             <p className="body-lg text-muted-foreground mt-6 max-w-2xl text-lg">
