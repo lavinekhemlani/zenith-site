@@ -41,7 +41,7 @@ export function HeroSection() {
             transition={{ duration: 0.6 }}
           >
             <h1 className="heading-xl">
-              Financial infrastructure that scales with{" "}
+              <span className="whitespace-nowrap">Financial infrastructure</span> that scales with{" "}
               <span className="inline-block h-[1.1em] overflow-hidden align-bottom">
                 <AnimatePresence mode="wait">
                   <motion.span
@@ -55,7 +55,7 @@ export function HeroSection() {
                     {rotatingWords[wordIndex]}
                   </motion.span>
                 </AnimatePresence>
-              </span>.
+              </span>
             </h1>
             <p className="body-lg text-muted-foreground mt-6 max-w-xl">
               Fractional CFO Services without the $300k salary.
