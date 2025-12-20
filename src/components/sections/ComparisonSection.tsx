@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Check, Minus } from "lucide-react";
+import { SectionLabel } from "@/components/ui/section-label";
 
 const comparisonData = {
   zenith: [
@@ -33,6 +34,7 @@ export function ComparisonSection() {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
+          <SectionLabel>Comparison</SectionLabel>
           <h2 className="heading-lg">
             Why founders choose <span className="italic-emphasis">Zenith</span>.
           </h2>

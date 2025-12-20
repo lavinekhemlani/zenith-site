@@ -2,6 +2,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
 import { TrendingUp, Wallet, Brain, BarChart3, Bot, DoorOpen, Search, Calculator } from "lucide-react";
+import { SectionLabel } from "@/components/ui/section-label";
 
 const services = [
   { 
@@ -116,6 +117,7 @@ export function ServicesPreview() {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
+          <SectionLabel>Services</SectionLabel>
           <h2 className="heading-lg">
             Your own <span className="italic-emphasis">finance team</span>.
           </h2>

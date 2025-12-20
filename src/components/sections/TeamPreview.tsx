@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
+import { SectionLabel } from "@/components/ui/section-label";
 
 const teamMembers = [
   { name: "Richard Pattle", role: "Ex-Vice Chairman Standard Chartered (Strategic Finance)" },
@@ -21,6 +22,7 @@ export function TeamPreview() {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
+          <SectionLabel>Team</SectionLabel>
           <h2 className="heading-lg">
             Your finance team. <span className="italic-emphasis">Their lessons.</span>
           </h2>
