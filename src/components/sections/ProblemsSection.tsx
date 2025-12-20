@@ -38,71 +38,72 @@ const stages = [
   },
 ];
 
-function StageCard({ stage, index }: { stage: typeof stages[0]; index: number }) {
-  const cardRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: cardRef,
-    offset: ["start end", "center center"],
-  });
-
-  const opacity = useTransform(scrollYProgress, [0, 0.5, 1], [0, 1, 1]);
-  const y = useTransform(scrollYProgress, [0, 0.5, 1], [100, 0, 0]);
-  const scale = useTransform(scrollYProgress, [0, 0.5, 1], [0.9, 1, 1]);
-
+function StageCard({ stage, index, totalCards }: { stage: typeof stages[0]; index: number; totalCards: number }) {
   const Icon = stage.icon;
+  const topOffset = 100 + index * 20; // Each card sticks slightly lower
 
   return (
-    <motion.div
-      ref={cardRef}
-      style={{ opacity, y, scale }}
-      className="zenith-card border-dashed"
+    <div
+      className="sticky h-[420px] md:h-[350px]"
+      style={{ top: `${topOffset}px` }}
     >
-      {/* Stage indicator */}
-      <div className="flex items-center gap-3 mb-6">
-        <div className="w-10 h-10 rounded-full bg-foreground/10 flex items-center justify-center">
-          <Icon className="w-5 h-5" />
-        </div>
-        <span className="body-sm text-muted-foreground uppercase tracking-wider">
-          {stage.label}
-        </span>
-      </div>
-
-      <h3 className="heading-md mb-8">{stage.problem.title}</h3>
-
-      <div className="grid md:grid-cols-2 gap-8 mb-8">
-        {/* Before */}
-        <div className="relative">
-          <div className="absolute -left-3 top-0 bottom-0 w-0.5 bg-destructive/40" />
-          <p className="body-sm text-muted-foreground uppercase tracking-wider mb-2">
-            Before
-          </p>
-          <p className="body-md text-muted-foreground">
-            {stage.problem.before}
-          </p>
+      <motion.div
+        initial={{ opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-100px" }}
+        transition={{ duration: 0.5 }}
+        className="zenith-card border-dashed bg-background shadow-lg"
+        style={{
+          transform: `scale(${1 - (totalCards - 1 - index) * 0.02})`,
+        }}
+      >
+        {/* Stage indicator */}
+        <div className="flex items-center gap-3 mb-6">
+          <div className="w-10 h-10 rounded-full bg-foreground/10 flex items-center justify-center">
+            <Icon className="w-5 h-5" />
+          </div>
+          <span className="body-sm text-muted-foreground uppercase tracking-wider">
+            {stage.label}
+          </span>
         </div>
 
-        {/* After */}
-        <div className="relative">
-          <div className="absolute -left-3 top-0 bottom-0 w-0.5 bg-zenith-gold" />
-          <p className="body-sm text-muted-foreground uppercase tracking-wider mb-2">
-            After
-          </p>
-          <p className="body-md font-medium">
-            {stage.problem.after}
-          </p>
-        </div>
-      </div>
+        <h3 className="heading-md mb-6">{stage.problem.title}</h3>
 
-      {/* Solution */}
-      <div className="pt-6 border-t border-border">
-        <div className="flex items-start gap-3">
-          <ArrowRight className="w-5 h-5 mt-0.5 text-zenith-gold flex-shrink-0" />
-          <p className="body-sm text-muted-foreground">
-            {stage.problem.solution}
-          </p>
+        <div className="grid md:grid-cols-2 gap-6 mb-6">
+          {/* Before */}
+          <div className="relative">
+            <div className="absolute -left-3 top-0 bottom-0 w-0.5 bg-destructive/40" />
+            <p className="body-sm text-muted-foreground uppercase tracking-wider mb-2">
+              Before
+            </p>
+            <p className="body-md text-muted-foreground">
+              {stage.problem.before}
+            </p>
+          </div>
+
+          {/* After */}
+          <div className="relative">
+            <div className="absolute -left-3 top-0 bottom-0 w-0.5 bg-zenith-gold" />
+            <p className="body-sm text-muted-foreground uppercase tracking-wider mb-2">
+              After
+            </p>
+            <p className="body-md font-medium">
+              {stage.problem.after}
+            </p>
+          </div>
         </div>
-      </div>
-    </motion.div>
+
+        {/* Solution */}
+        <div className="pt-4 border-t border-border">
+          <div className="flex items-start gap-3">
+            <ArrowRight className="w-5 h-5 mt-0.5 text-zenith-gold flex-shrink-0" />
+            <p className="body-sm text-muted-foreground">
+              {stage.problem.solution}
+            </p>
+          </div>
+        </div>
+      </motion.div>
+    </div>
   );
 }
 
@@ -125,11 +126,18 @@ export function ProblemsSection() {
           </h2>
         </motion.div>
 
-        {/* Scroll-triggered cards */}
-        <div className="max-w-4xl mx-auto space-y-12">
+        {/* Stacking cards */}
+        <div className="max-w-4xl mx-auto">
           {stages.map((stage, index) => (
-            <StageCard key={stage.id} stage={stage} index={index} />
+            <StageCard 
+              key={stage.id} 
+              stage={stage} 
+              index={index} 
+              totalCards={stages.length} 
+            />
           ))}
+          {/* Spacer to allow last card to be scrolled into view */}
+          <div className="h-32" />
         </div>
       </div>
     </section>
