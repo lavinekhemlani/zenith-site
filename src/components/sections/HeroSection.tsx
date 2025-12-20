@@ -34,13 +34,13 @@ export function HeroSection() {
   return (
     <section className="section-padding">
       <div className="container-wide">
-        <div className="grid lg:grid-cols-[1.15fr_0.85fr] gap-12 lg:gap-20 xl:gap-24 items-center">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 xl:gap-24 items-center">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
             <h1 className="heading-xl">
-              <span className="block lg:whitespace-nowrap">Financial infrastructure</span>
-              <span className="block lg:whitespace-nowrap">
+              <span className="block">Financial infrastructure</span>
+              <span className="block">
                 that scales with{" "}
-                <span className="inline-flex h-[1.45em] w-[11ch] overflow-hidden align-baseline pb-[0.12em]">
+                <span className="inline-flex h-[1.3em] w-[10ch] overflow-hidden align-baseline">
                   <AnimatePresence mode="wait">
                     <motion.span
                       key={rotatingWords[wordIndex]}
@@ -48,7 +48,7 @@ export function HeroSection() {
                       animate={{ y: 0 }}
                       exit={{ y: "-100%" }}
                       transition={{ duration: 0.4, ease: "easeInOut" }}
-                      className="inline-block italic-emphasis leading-[1.1]"
+                      className="inline-block italic-emphasis"
                     >
                       {rotatingWords[wordIndex]}
                     </motion.span>
