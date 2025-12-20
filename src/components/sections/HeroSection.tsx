@@ -242,12 +242,12 @@ export function HeroSection() {
 
         {/* Trusted by section - moved below hero */}
         <motion.div
-          className="mt-20 pt-12 border-t border-border"
+          className="mt-12 pt-8 border-t border-border"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.8, duration: 0.6 }}
         >
-          <p className="body-sm text-muted-foreground text-center mb-8">Trusted by 50+ founders at</p>
+          <p className="body-sm text-muted-foreground text-center mb-6">Trusted by 50+ founders at</p>
           
           {/* Logo carousel */}
           <div className="relative overflow-hidden">
