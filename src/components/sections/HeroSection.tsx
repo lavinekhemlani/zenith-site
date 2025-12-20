@@ -1,14 +1,24 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { useState, useEffect } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { ArrowRight } from "lucide-react";
 
+const rotatingWords = ["ambition", "growth", "complexity", "you"];
+
 export function HeroSection() {
   const [email, setEmail] = useState("");
+  const [wordIndex, setWordIndex] = useState(0);
   const { toast } = useToast();
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setWordIndex((prev) => (prev + 1) % rotatingWords.length);
+    }, 2500);
+    return () => clearInterval(interval);
+  }, []);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -31,7 +41,21 @@ export function HeroSection() {
             transition={{ duration: 0.6 }}
           >
             <h1 className="heading-xl">
-              Financial infrastructure that scales with <span className="italic-emphasis">ambition</span>.
+              Financial infrastructure that scales with{" "}
+              <span className="inline-block h-[1.1em] overflow-hidden align-bottom">
+                <AnimatePresence mode="wait">
+                  <motion.span
+                    key={rotatingWords[wordIndex]}
+                    initial={{ y: "100%" }}
+                    animate={{ y: 0 }}
+                    exit={{ y: "-100%" }}
+                    transition={{ duration: 0.4, ease: "easeInOut" }}
+                    className="inline-block italic-emphasis"
+                  >
+                    {rotatingWords[wordIndex]}
+                  </motion.span>
+                </AnimatePresence>
+              </span>.
             </h1>
             <p className="body-lg text-muted-foreground mt-6 max-w-xl">
               Fractional CFO Services without the $300k salary.
