@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
 import { useToast } from "@/hooks/use-toast";
-import { ArrowRight, TrendingUp, Shield, Zap } from "lucide-react";
+import { ArrowRight, Users, Heart, TrendingUp, MessageCircle, Sparkles } from "lucide-react";
 
 const rotatingWords = ["ambition", "growth", "complexity", "you"];
 export function HeroSection() {
@@ -105,117 +105,156 @@ export function HeroSection() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="relative"
           >
-            {/* Stacked glass cards */}
-            <div className="relative">
-              {/* Background card (deepest) */}
-              <motion.div
-                className="absolute top-8 left-8 right-0 bottom-0 bg-muted/30 backdrop-blur-sm border border-border/50 rounded-2xl"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 0.6, y: 0 }}
-                transition={{ delay: 0.4 }}
-              />
-              
-              {/* Middle card */}
-              <motion.div
-                className="absolute top-4 left-4 right-4 bottom-4 bg-muted/50 backdrop-blur-sm border border-border/50 rounded-2xl"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 0.8, y: 0 }}
-                transition={{ delay: 0.3 }}
-              />
-              
-              {/* Main card (front) */}
-              <motion.div
-                className="relative bg-gradient-to-br from-card to-muted/80 border border-border rounded-2xl p-6 shadow-2xl"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.2 }}
-              >
-                {/* Header */}
-                <div className="flex items-center justify-between mb-8">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center">
-                      <TrendingUp className="w-5 h-5 text-primary" />
-                    </div>
-                    <div>
-                      <p className="font-semibold text-foreground">Financial Overview</p>
-                      <p className="text-xs text-muted-foreground">Real-time metrics</p>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-                    <span className="text-xs text-muted-foreground">Live</span>
-                  </div>
-                </div>
-
-                {/* Main metric */}
-                <div className="mb-8">
-                  <p className="text-xs text-muted-foreground uppercase tracking-wider mb-2">Annual Revenue</p>
-                  <div className="flex items-baseline gap-3">
-                    <motion.span
-                      className="text-5xl font-bold text-foreground tracking-tight"
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.5 }}
-                    >
-                      $2.4M
-                    </motion.span>
-                    <motion.span
-                      className="text-lg font-semibold text-green-500"
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      transition={{ delay: 0.6 }}
-                    >
-                      +34%
-                    </motion.span>
-                  </div>
-                </div>
-
-                {/* Mini chart area */}
-                <div className="h-20 mb-6 flex items-end gap-1">
-                  {[35, 42, 38, 52, 48, 58, 62, 55, 68, 72, 78, 85].map((height, i) => (
-                    <motion.div
-                      key={i}
-                      className="flex-1 bg-primary/20 rounded-t relative overflow-hidden"
-                      initial={{ height: 0 }}
-                      animate={{ height: `${height}%` }}
-                      transition={{ delay: 0.6 + i * 0.04, duration: 0.4, ease: "easeOut" }}
-                    >
-                      <motion.div
-                        className="absolute inset-0 bg-gradient-to-t from-primary to-primary/60"
-                        initial={{ y: "100%" }}
-                        animate={{ y: 0 }}
-                        transition={{ delay: 0.8 + i * 0.04, duration: 0.3 }}
-                      />
-                    </motion.div>
-                  ))}
-                </div>
-
-                {/* Bottom metrics */}
-                <div className="grid grid-cols-3 gap-4 pt-4 border-t border-border/50">
-                  {[
-                    { icon: Shield, label: "Runway", value: "18mo" },
-                    { icon: Zap, label: "Burn", value: "$42K" },
-                    { icon: TrendingUp, label: "MRR", value: "$198K" },
-                  ].map((item, i) => (
-                    <motion.div
-                      key={item.label}
-                      className="text-center"
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 1 + i * 0.1 }}
-                    >
-                      <item.icon className="w-4 h-4 text-muted-foreground mx-auto mb-1" />
-                      <p className="text-lg font-bold text-foreground">{item.value}</p>
-                      <p className="text-xs text-muted-foreground">{item.label}</p>
-                    </motion.div>
-                  ))}
-                </div>
-              </motion.div>
+            {/* Colorful background blobs */}
+            <div className="absolute -inset-8 -z-10">
+              <div className="absolute top-0 right-0 w-48 h-48 bg-gradient-to-br from-rose-400/40 to-pink-500/30 rounded-full blur-3xl" />
+              <div className="absolute bottom-0 left-0 w-56 h-56 bg-gradient-to-br from-violet-400/40 to-purple-500/30 rounded-full blur-3xl" />
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-40 h-40 bg-gradient-to-br from-amber-400/30 to-orange-400/20 rounded-full blur-3xl" />
             </div>
 
-            {/* Decorative elements */}
-            <div className="absolute -bottom-6 -right-6 w-32 h-32 bg-primary/10 rounded-full blur-2xl -z-10" />
-            <div className="absolute -top-6 -left-6 w-24 h-24 bg-primary/5 rounded-full blur-xl -z-10" />
+            {/* Main composition */}
+            <div className="relative aspect-square max-w-md mx-auto">
+              {/* Center hub - main avatar group */}
+              <motion.div
+                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20"
+                animate={{ y: [0, -6, 0] }}
+                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+              >
+                <div className="relative">
+                  {/* Stacked team avatars */}
+                  <div className="flex -space-x-4">
+                    {[
+                      { bg: "from-rose-400 to-pink-500", initials: "SK" },
+                      { bg: "from-violet-400 to-purple-500", initials: "JM" },
+                      { bg: "from-emerald-400 to-teal-500", initials: "AL" },
+                      { bg: "from-amber-400 to-orange-500", initials: "TR" },
+                    ].map((person, i) => (
+                      <motion.div
+                        key={i}
+                        className={`w-16 h-16 rounded-full bg-gradient-to-br ${person.bg} border-4 border-background flex items-center justify-center shadow-lg`}
+                        initial={{ scale: 0, x: -20 }}
+                        animate={{ scale: 1, x: 0 }}
+                        transition={{ delay: 0.3 + i * 0.1, type: "spring" }}
+                      >
+                        <span className="text-white font-bold text-sm">{person.initials}</span>
+                      </motion.div>
+                    ))}
+                  </div>
+                  
+                  {/* Partnership indicator */}
+                  <motion.div
+                    className="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-gradient-to-r from-rose-500 via-violet-500 to-amber-500 text-white text-xs font-semibold px-3 py-1 rounded-full shadow-lg"
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.8 }}
+                  >
+                    Your Team + Ours
+                  </motion.div>
+                </div>
+              </motion.div>
+
+              {/* Orbiting elements */}
+              {[
+                { Icon: Heart, color: "from-rose-400 to-pink-500", label: "Passion", rotation: 0 },
+                { Icon: TrendingUp, color: "from-emerald-400 to-teal-500", label: "Growth", rotation: 90 },
+                { Icon: Users, color: "from-violet-400 to-purple-500", label: "Team", rotation: 180 },
+                { Icon: Sparkles, color: "from-amber-400 to-orange-500", label: "Vision", rotation: 270 },
+              ].map((item, i) => (
+                <motion.div
+                  key={i}
+                  className="absolute left-1/2 top-1/2"
+                  style={{
+                    transform: `rotate(${item.rotation}deg) translateY(-120px)`,
+                  }}
+                  animate={{ 
+                    scale: [1, 1.1, 1],
+                  }}
+                  transition={{ 
+                    duration: 3, 
+                    repeat: Infinity, 
+                    delay: i * 0.5,
+                    ease: "easeInOut"
+                  }}
+                >
+                  <div
+                    className="flex flex-col items-center gap-1"
+                    style={{ transform: `rotate(-${item.rotation}deg)` }}
+                  >
+                    <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${item.color} flex items-center justify-center shadow-lg`}>
+                      <item.Icon className="w-6 h-6 text-white" />
+                    </div>
+                    <span className="text-xs font-medium text-muted-foreground">{item.label}</span>
+                  </div>
+                </motion.div>
+              ))}
+
+              {/* Floating metric cards */}
+              <motion.div
+                className="absolute top-0 right-0 bg-card/95 backdrop-blur-sm rounded-2xl p-4 shadow-xl border border-border/50"
+                animate={{ y: [0, -8, 0] }}
+                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                initial={{ opacity: 0, x: 20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+              >
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center">
+                    <TrendingUp className="w-5 h-5 text-white" />
+                  </div>
+                  <div>
+                    <div className="text-xs text-muted-foreground">Avg. Growth</div>
+                    <div className="text-xl font-bold bg-gradient-to-r from-emerald-500 to-teal-500 bg-clip-text text-transparent">+127%</div>
+                  </div>
+                </div>
+              </motion.div>
+
+              <motion.div
+                className="absolute bottom-4 left-0 bg-card/95 backdrop-blur-sm rounded-2xl p-4 shadow-xl border border-border/50"
+                animate={{ y: [0, 8, 0] }}
+                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+              >
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-rose-400 to-pink-500 flex items-center justify-center">
+                    <Heart className="w-5 h-5 text-white" />
+                  </div>
+                  <div>
+                    <div className="text-xs text-muted-foreground">Client Retention</div>
+                    <div className="text-xl font-bold bg-gradient-to-r from-rose-500 to-pink-500 bg-clip-text text-transparent">98%</div>
+                  </div>
+                </div>
+              </motion.div>
+
+              <motion.div
+                className="absolute bottom-0 right-8 bg-card/95 backdrop-blur-sm rounded-2xl p-4 shadow-xl border border-border/50"
+                animate={{ y: [0, -6, 0] }}
+                transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+              >
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-violet-400 to-purple-500 flex items-center justify-center">
+                    <MessageCircle className="w-5 h-5 text-white" />
+                  </div>
+                  <div>
+                    <div className="text-xs text-muted-foreground">Response Time</div>
+                    <div className="text-xl font-bold bg-gradient-to-r from-violet-500 to-purple-500 bg-clip-text text-transparent">&lt;2hrs</div>
+                  </div>
+                </div>
+              </motion.div>
+
+              {/* Connecting lines (subtle) */}
+              <svg className="absolute inset-0 w-full h-full pointer-events-none opacity-30">
+                <defs>
+                  <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#f43f5e" />
+                    <stop offset="50%" stopColor="#8b5cf6" />
+                    <stop offset="100%" stopColor="#f59e0b" />
+                  </linearGradient>
+                </defs>
+                <circle cx="50%" cy="50%" r="120" fill="none" stroke="url(#lineGrad)" strokeWidth="1" strokeDasharray="8,8" />
+              </svg>
+            </div>
           </motion.div>
         </div>
       </div>
