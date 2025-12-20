@@ -47,23 +47,14 @@ export function HeroSection() {
               Financial infrastructure
               <br />
               that scales with{" "}
-              <span className="inline-flex h-[1.3em] w-[10ch] overflow-hidden align-baseline">
+              <span className="inline-flex w-[10ch] align-baseline">
                 <AnimatePresence mode="wait">
                   <motion.span
                     key={rotatingWords[wordIndex]}
-                    initial={{
-                      y: "100%",
-                    }}
-                    animate={{
-                      y: 0,
-                    }}
-                    exit={{
-                      y: "-100%",
-                    }}
-                    transition={{
-                      duration: 0.4,
-                      ease: "easeInOut",
-                    }}
+                    initial={{ opacity: 0, filter: "blur(8px)", scale: 0.95 }}
+                    animate={{ opacity: 1, filter: "blur(0px)", scale: 1 }}
+                    exit={{ opacity: 0, filter: "blur(8px)", scale: 1.05 }}
+                    transition={{ duration: 0.5, ease: "easeOut" }}
                     className="inline-block italic-emphasis"
                   >
                     {rotatingWords[wordIndex]}
