@@ -12,22 +12,26 @@ const comparisonRows = [
   { label: "Full finance team", zenith: true, fullTime: false, bookkeeper: false },
 ];
 
-function CellValue({ value }: { value: boolean | string }) {
+function CellValue({ value, isZenith = false }: { value: boolean | string; isZenith?: boolean }) {
   if (value === true) {
     return (
-      <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-foreground text-background">
-        <Check className="w-3.5 h-3.5" strokeWidth={3} />
+      <span className={`inline-flex items-center justify-center w-7 h-7 rounded-full ${isZenith ? 'bg-foreground text-background' : 'bg-muted text-muted-foreground'}`}>
+        <Check className="w-4 h-4" strokeWidth={3} />
       </span>
     );
   }
   if (value === false) {
     return (
-      <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-muted text-muted-foreground">
-        <X className="w-3.5 h-3.5" strokeWidth={2} />
+      <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-muted/50 text-muted-foreground/50">
+        <X className="w-4 h-4" strokeWidth={2} />
       </span>
     );
   }
-  return <span className="body-sm">{value}</span>;
+  return (
+    <span className={`text-sm font-medium ${isZenith ? 'text-foreground' : 'text-muted-foreground'}`}>
+      {value}
+    </span>
+  );
 }
 
 export function ComparisonSection() {
@@ -73,41 +77,39 @@ export function ComparisonSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="max-w-4xl mx-auto"
+          className="max-w-5xl mx-auto"
         >
-          <div className="rounded-2xl bg-background/80 backdrop-blur-sm border border-border/40 shadow-lg overflow-hidden">
+          <div className="rounded-3xl overflow-hidden border border-border/30 shadow-2xl">
             {/* Table Header */}
-            <div className="grid grid-cols-4 gap-4 p-4 md:p-6 bg-muted/30 border-b border-border/40">
-              <div className="body-sm text-muted-foreground font-medium">Feature</div>
-              <div className="text-center">
-                <span className="inline-block px-3 py-1 rounded-full bg-foreground text-background text-sm font-medium">
-                  Zenith
-                </span>
+            <div className="grid grid-cols-4 bg-foreground text-background">
+              <div className="p-5 md:p-6 font-medium text-sm tracking-wide uppercase opacity-70">Feature</div>
+              <div className="p-5 md:p-6 text-center border-l border-background/10">
+                <span className="inline-block font-serif text-lg italic">Zenith</span>
               </div>
-              <div className="text-center body-sm text-muted-foreground font-medium">Full-Time CFO</div>
-              <div className="text-center body-sm text-muted-foreground font-medium">Bookkeeper</div>
+              <div className="p-5 md:p-6 text-center border-l border-background/10 font-medium text-sm opacity-70">Full-Time CFO</div>
+              <div className="p-5 md:p-6 text-center border-l border-background/10 font-medium text-sm opacity-70">Bookkeeper</div>
             </div>
 
             {/* Table Rows */}
             {comparisonRows.map((row, idx) => (
               <motion.div
                 key={row.label}
-                initial={{ opacity: 0, x: -10 }}
-                whileInView={{ opacity: 1, x: 0 }}
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: 0.15 + idx * 0.05 }}
-                className={`grid grid-cols-4 gap-4 p-4 md:px-6 md:py-4 items-center ${
-                  idx !== comparisonRows.length - 1 ? "border-b border-border/20" : ""
+                className={`grid grid-cols-4 items-center transition-colors hover:bg-muted/30 ${
+                  idx % 2 === 0 ? "bg-background" : "bg-muted/20"
                 }`}
               >
-                <div className="body-sm font-medium">{row.label}</div>
-                <div className="text-center">
-                  <CellValue value={row.zenith} />
+                <div className="p-5 md:p-6 font-medium text-sm">{row.label}</div>
+                <div className="p-5 md:p-6 flex items-center justify-center border-l border-border/20 bg-foreground/[0.02]">
+                  <CellValue value={row.zenith} isZenith />
                 </div>
-                <div className="text-center text-muted-foreground">
+                <div className="p-5 md:p-6 flex items-center justify-center border-l border-border/20">
                   <CellValue value={row.fullTime} />
                 </div>
-                <div className="text-center text-muted-foreground">
+                <div className="p-5 md:p-6 flex items-center justify-center border-l border-border/20">
                   <CellValue value={row.bookkeeper} />
                 </div>
               </motion.div>
