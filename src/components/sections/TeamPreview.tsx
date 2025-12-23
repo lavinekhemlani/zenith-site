@@ -10,10 +10,10 @@ import richardPattle from "@/assets/founders/richard-pattle.jpg";
 import evanMeagher from "@/assets/founders/evan-meagher.jpg";
 
 const teamMembers = [
-  { name: "Richard Pattle", role: "Ex-Vice Chairman Standard Chartered (Strategic Finance)", image: richardPattle, imageStyle: "object-[50%_15%] scale-150" },
-  { name: "Karl Johansson", role: "41+ Years Experience, $200M IPO (M&A)", image: karlJohansson, imageStyle: "object-[50%_25%] scale-110" },
-  { name: "Abi Adeoti", role: "20+ years of success scaling global FP&A functions", image: abiAdeoti, imageStyle: "object-[50%_20%] scale-125" },
-  { name: "Evan Meagher", role: "Former CFO of CoreWeave ($23B IPO)", image: evanMeagher, imageStyle: "object-[50%_20%] scale-125" },
+  { name: "Richard Pattle", role: "Ex-Vice Chairman Standard Chartered (Strategic Finance)", image: richardPattle },
+  { name: "Karl Johansson", role: "41+ Years Experience, $200M IPO (M&A)", image: karlJohansson },
+  { name: "Abi Adeoti", role: "20+ years of success scaling global FP&A functions", image: abiAdeoti },
+  { name: "Evan Meagher", role: "Former CFO of CoreWeave ($23B IPO)", image: evanMeagher },
 ];
 
 export function TeamPreview() {
@@ -57,7 +57,7 @@ export function TeamPreview() {
                   <img 
                     src={member.image} 
                     alt={member.name} 
-                    className={`w-full h-full object-cover ${member.imageStyle || ""}`}
+                    className="w-full h-full object-cover"
                   />
                 ) : (
                   <div className="absolute inset-0 flex items-center justify-center">
