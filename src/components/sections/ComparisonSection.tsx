@@ -84,7 +84,7 @@ export function ComparisonSection() {
             <div className="grid grid-cols-4 bg-foreground text-background">
               <div className="p-5 md:p-6 font-medium text-sm tracking-wide uppercase opacity-70">Feature</div>
               <div className="p-5 md:p-6 text-center border-l border-background/10">
-                <span className="inline-block font-serif text-lg italic">Zenith</span>
+                <span className="inline-block font-serif text-xl tracking-tight">Zenith</span>
               </div>
               <div className="p-5 md:p-6 text-center border-l border-background/10 font-medium text-sm opacity-70">Full-Time CFO</div>
               <div className="p-5 md:p-6 text-center border-l border-background/10 font-medium text-sm opacity-70">Other Fractional CFO</div>
