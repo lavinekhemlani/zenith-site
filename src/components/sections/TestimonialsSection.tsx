@@ -54,7 +54,7 @@ const columns = [
     left: "76%",
     items: [
       { image: rachelKim, author: "Rachel Kim", role: "Founder, Elevate", quote: "Zenith brought enterprise-level financial expertise to our startup. Game-changer for our investor relations.", offsetY: 10 },
-      { image: jamesLiu, author: "James Liu", role: "CEO, NextStep", quote: "Their fractional model gave us exactly what we needed - strategic CFO support without the full-time cost.", offsetY: 190 },
+      { image: jamesLiu, author: "Marisa Peer", role: "Founder, Inner Belief", quote: "Their fractional model gave us exactly what we needed - strategic CFO support without the full-time cost.", offsetY: 190 },
     ],
   },
   // Column 6 (far right)
