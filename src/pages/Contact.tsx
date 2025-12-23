@@ -5,34 +5,30 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Clock, Mail, Calendar } from "lucide-react";
+import { InlineWidget, useCalendlyEventListener } from "react-calendly";
 
 export default function Contact() {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   // Listen for Calendly booking events
-  useEffect(() => {
-    const handleCalendlyEvent = (e: MessageEvent) => {
-      if (e.data.event === 'calendly.event_scheduled') {
-        // Fire Meta Pixel Schedule event
-        if (typeof window !== 'undefined' && (window as any).fbq) {
-          (window as any).fbq('track', 'Schedule');
-        }
-        // Push to GTM dataLayer
-        if (typeof window !== 'undefined' && (window as any).dataLayer) {
-          (window as any).dataLayer.push({
-            event: 'calendly_booking',
-            calendly_event: 'scheduled'
-          });
-        }
+  useCalendlyEventListener({
+    onEventScheduled: () => {
+      // Fire Meta Pixel Schedule event
+      if (typeof window !== 'undefined' && (window as any).fbq) {
+        (window as any).fbq('track', 'Schedule');
       }
-    };
-
-    window.addEventListener('message', handleCalendlyEvent);
-    return () => window.removeEventListener('message', handleCalendlyEvent);
-  }, []);
+      // Push to GTM dataLayer
+      if (typeof window !== 'undefined' && (window as any).dataLayer) {
+        (window as any).dataLayer.push({
+          event: 'calendly_booking',
+          calendly_event: 'scheduled'
+        });
+      }
+    }
+  });
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -207,10 +203,9 @@ export default function Contact() {
               Schedule a 30-minute discovery call at your convenience.
             </p>
             <div className="mt-8">
-              <div 
-                className="calendly-inline-widget" 
-                data-url="https://calendly.com/alan-zenith-grp/30min" 
-                style={{ minWidth: '320px', height: '700px' }}
+              <InlineWidget 
+                url="https://calendly.com/alan-zenith-grp/30min"
+                styles={{ height: '700px', minWidth: '320px' }}
               />
             </div>
           </motion.div>
