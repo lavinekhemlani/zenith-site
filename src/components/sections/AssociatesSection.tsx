@@ -5,6 +5,8 @@ import lazardLogo from "@/assets/logos/lazard.png";
 import morganStanleyLogo from "@/assets/logos/morgan-stanley.png";
 import bnpParibasLogo from "@/assets/logos/bnp-paribas.png";
 import tresvistaLogo from "@/assets/logos/tresvista.png";
+import hsbcLogo from "@/assets/logos/hsbc.png";
+import standardCharteredLogo from "@/assets/logos/standard-chartered.png";
 
 const companies = [
   { name: "Goldman Sachs", logo: goldmanSachsLogo, height: "h-12 md:h-16" },
@@ -13,6 +15,8 @@ const companies = [
   { name: "Morgan Stanley", logo: morganStanleyLogo, height: "h-10 md:h-12" },
   { name: "BNP Paribas", logo: bnpParibasLogo, height: "h-20 md:h-24" },
   { name: "TresVista", logo: tresvistaLogo, height: "h-12 md:h-16" },
+  { name: "HSBC", logo: hsbcLogo, height: "h-10 md:h-12" },
+  { name: "Standard Chartered", logo: standardCharteredLogo, height: "h-12 md:h-16" },
 ];
 
 export function AssociatesSection() {
