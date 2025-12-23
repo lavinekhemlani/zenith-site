@@ -7,12 +7,12 @@ import bnpParibasLogo from "@/assets/logos/bnp-paribas.png";
 import tresvistaLogo from "@/assets/logos/tresvista.png";
 
 const companies = [
-  { name: "Goldman Sachs", logo: goldmanSachsLogo, small: false },
-  { name: "JP Morgan", logo: jpMorganLogo, small: false },
-  { name: "Lazard", logo: lazardLogo, small: true },
-  { name: "Morgan Stanley", logo: morganStanleyLogo, small: false },
-  { name: "BNP Paribas", logo: bnpParibasLogo, small: false },
-  { name: "TresVista", logo: tresvistaLogo, small: false },
+  { name: "Goldman Sachs", logo: goldmanSachsLogo, height: "h-6 md:h-8" },
+  { name: "JP Morgan", logo: jpMorganLogo, height: "h-4 md:h-5" },
+  { name: "Lazard", logo: lazardLogo, height: "h-4 md:h-5" },
+  { name: "Morgan Stanley", logo: morganStanleyLogo, height: "h-4 md:h-5" },
+  { name: "BNP Paribas", logo: bnpParibasLogo, height: "h-8 md:h-10" },
+  { name: "TresVista", logo: tresvistaLogo, height: "h-6 md:h-8" },
 ];
 
 export function AssociatesSection() {
@@ -44,7 +44,7 @@ export function AssociatesSection() {
               <img
                 src={company.logo}
                 alt={company.name}
-                className={`${company.small ? 'h-5 md:h-6' : 'h-8 md:h-10'} w-auto object-contain`}
+                className={`${company.height} w-auto object-contain`}
               />
             </div>
           ))}
