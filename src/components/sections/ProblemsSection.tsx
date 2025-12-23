@@ -45,7 +45,7 @@ function StageCard({ stage, index, totalCards }: { stage: typeof stages[0]; inde
 
   return (
     <div
-      className="sticky h-[460px] md:h-[390px] mb-6"
+      className="md:sticky h-auto md:h-[390px] mb-6"
       style={{ top: `${topOffset}px` }}
     >
       <motion.div
