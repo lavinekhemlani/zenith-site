@@ -36,7 +36,7 @@ function CellValue({ value, isZenith = false }: { value: boolean | string; isZen
 
 export function ComparisonSection() {
   return (
-    <section className="section-padding bg-zenith-light-gray relative overflow-hidden">
+    <section className="section-padding bg-zenith-light-gray relative overflow-hidden z-20">
       {/* Background decorative elements */}
       <div className="absolute inset-0 pointer-events-none">
         <motion.div
