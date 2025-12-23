@@ -7,12 +7,13 @@ import { SectionLabel } from "@/components/ui/section-label";
 import abiAdeoti from "@/assets/founders/abi-adeoti.jpg";
 import karlJohansson from "@/assets/founders/karl-johansson.jpg";
 import richardPattle from "@/assets/founders/richard-pattle.jpg";
+import evanMeagher from "@/assets/founders/evan-meagher.jpg";
 
 const teamMembers = [
   { name: "Richard Pattle", role: "Ex-Vice Chairman Standard Chartered (Strategic Finance)", image: richardPattle },
   { name: "Karl Johansson", role: "41+ Years Experience, $200M IPO (M&A)", image: karlJohansson },
   { name: "Abi Adeoti", role: "20+ years of success scaling global FP&A functions", image: abiAdeoti },
-  { name: "Philip Krichilsky", role: "41+ Years Experience, $200M IPO (M&A)", image: null },
+  { name: "Evan Meagher", role: "Former CFO of CoreWeave ($23B IPO)", image: evanMeagher },
 ];
 
 export function TeamPreview() {
