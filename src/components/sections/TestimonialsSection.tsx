@@ -83,7 +83,7 @@ export function TestimonialsSection() {
   return (
     <section className="py-12 md:py-16 relative overflow-hidden">
       <div className="container-wide">
-        <div className="relative h-[380px] md:h-[420px]">
+        <div className="relative h-[300px] sm:h-[380px] md:h-[420px]">
           
           {/* Faded placeholder rectangles */}
           {placeholderRects.map((rect, idx) => (
@@ -101,64 +101,66 @@ export function TestimonialsSection() {
             />
           ))}
 
-          {/* Testimonial columns */}
-          {columns.map((column, colIdx) => (
-            <div
-              key={colIdx}
-              className="absolute"
-              style={{ left: column.left }}
-            >
-              {column.items.map((item, itemIdx) => (
-                <HoverCard key={item.author} openDelay={100} closeDelay={100}>
-                  <HoverCardTrigger asChild>
-                    <motion.div
-                      initial={{ opacity: 0, scale: 0.85 }}
-                      whileInView={{ opacity: 1, scale: 1 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.5, delay: (colIdx * 0.08) + (itemIdx * 0.05) }}
-                      className="absolute z-10 cursor-pointer group"
-                      style={{ top: `${item.offsetY}px` }}
-                    >
+          {/* Testimonial columns - hidden on mobile, show center text only */}
+          <div className="hidden sm:block">
+            {columns.map((column, colIdx) => (
+              <div
+                key={colIdx}
+                className="absolute"
+                style={{ left: column.left }}
+              >
+                {column.items.map((item, itemIdx) => (
+                  <HoverCard key={item.author} openDelay={100} closeDelay={100}>
+                    <HoverCardTrigger asChild>
                       <motion.div
-                        whileHover={{ scale: 1.05, y: -4 }}
-                        transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                        className="w-20 md:w-28 lg:w-32 h-24 md:h-36 lg:h-40 rounded-xl overflow-hidden border-2 border-border/20 shadow-lg group-hover:shadow-xl group-hover:border-primary/30 transition-all duration-300"
+                        initial={{ opacity: 0, scale: 0.85 }}
+                        whileInView={{ opacity: 1, scale: 1 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.5, delay: (colIdx * 0.08) + (itemIdx * 0.05) }}
+                        className="absolute z-10 cursor-pointer group"
+                        style={{ top: `${item.offsetY}px` }}
                       >
-                        <img 
-                          src={item.image} 
-                          alt={item.author}
-                          className="w-full h-full object-cover object-top"
-                        />
+                        <motion.div
+                          whileHover={{ scale: 1.05, y: -4 }}
+                          transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                          className="w-20 md:w-28 lg:w-32 h-24 md:h-36 lg:h-40 rounded-xl overflow-hidden border-2 border-border/20 shadow-lg group-hover:shadow-xl group-hover:border-primary/30 transition-all duration-300"
+                        >
+                          <img 
+                            src={item.image} 
+                            alt={item.author}
+                            className="w-full h-full object-cover object-top"
+                          />
+                        </motion.div>
                       </motion.div>
-                    </motion.div>
-                  </HoverCardTrigger>
-                  <HoverCardContent 
-                    className="w-80 p-5 bg-card/95 backdrop-blur-sm border-border/50 shadow-2xl"
-                    side="bottom"
-                    sideOffset={8}
-                  >
-                    <div className="space-y-3">
-                      <div className="text-2xl text-muted-foreground/40 font-serif leading-none">"</div>
-                      <p className="body-sm text-foreground/90 leading-relaxed">
-                        {item.quote}
-                      </p>
-                      <div className="pt-2 border-t border-border/50 flex items-center gap-3">
-                        <img 
-                          src={item.image} 
-                          alt={item.author}
-                          className="w-10 h-10 rounded-full object-cover"
-                        />
-                        <div>
-                          <p className="font-medium text-sm">{item.author}</p>
-                          <p className="text-xs text-muted-foreground">{item.role}</p>
+                    </HoverCardTrigger>
+                    <HoverCardContent 
+                      className="w-80 p-5 bg-card/95 backdrop-blur-sm border-border/50 shadow-2xl"
+                      side="bottom"
+                      sideOffset={8}
+                    >
+                      <div className="space-y-3">
+                        <div className="text-2xl text-muted-foreground/40 font-serif leading-none">"</div>
+                        <p className="body-sm text-foreground/90 leading-relaxed">
+                          {item.quote}
+                        </p>
+                        <div className="pt-2 border-t border-border/50 flex items-center gap-3">
+                          <img 
+                            src={item.image} 
+                            alt={item.author}
+                            className="w-10 h-10 rounded-full object-cover"
+                          />
+                          <div>
+                            <p className="font-medium text-sm">{item.author}</p>
+                            <p className="text-xs text-muted-foreground">{item.role}</p>
+                          </div>
                         </div>
                       </div>
-                    </div>
-                  </HoverCardContent>
-                </HoverCard>
-              ))}
-            </div>
-          ))}
+                    </HoverCardContent>
+                  </HoverCard>
+                ))}
+              </div>
+            ))}
+          </div>
 
           {/* Center text */}
           <motion.div
@@ -166,15 +168,15 @@ export function TestimonialsSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="absolute inset-0 z-20 flex items-center justify-center px-4 pointer-events-none"
+            className="absolute inset-0 z-20 flex items-center justify-center px-4 pointer-events-none sm:pointer-events-none"
           >
-            <div className="text-center max-w-lg rounded-3xl bg-background/80 backdrop-blur-sm border border-border/40 shadow-lg px-6 py-7 md:px-10 md:py-9">
+            <div className="text-center max-w-lg rounded-3xl bg-background/80 backdrop-blur-sm border border-border/40 shadow-lg px-5 py-6 sm:px-6 sm:py-7 md:px-10 md:py-9">
               <SectionLabel>Testimonials</SectionLabel>
-              <h2 className="heading-lg">
+              <h2 className="heading-md sm:heading-lg">
                 Trusted by leaders
                 <span className="block text-muted-foreground">from various industries</span>
               </h2>
-              <p className="body-md text-muted-foreground mt-4">
+              <p className="body-sm sm:body-md text-muted-foreground mt-3 sm:mt-4">
                 Learn why founders trust Zenith to transform their financial operations.
               </p>
             </div>

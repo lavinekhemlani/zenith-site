@@ -106,12 +106,12 @@ export function HeroSection() {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="relative"
+            className="relative hidden md:block"
           >
             {/* Financial model + person composition */}
             <div className="relative">
               {/* Main dashboard panel */}
-              <div className="bg-slate-900 rounded-2xl p-3 shadow-2xl overflow-hidden w-[340px]">
+              <div className="bg-slate-900 rounded-2xl p-3 shadow-2xl overflow-hidden w-full max-w-[340px] mx-auto lg:mx-0">
                 {/* Header bar */}
                 <div className="flex items-center gap-2 mb-4">
                   <div className="w-3 h-3 rounded-full bg-rose-500" />

@@ -9,14 +9,14 @@ import hsbcLogo from "@/assets/logos/hsbc.png";
 import standardCharteredLogo from "@/assets/logos/standard-chartered.png";
 
 const companies = [
-  { name: "Goldman Sachs", logo: goldmanSachsLogo, height: "h-12 md:h-16" },
-  { name: "JP Morgan", logo: jpMorganLogo, height: "h-10 md:h-12" },
-  { name: "Lazard", logo: lazardLogo, height: "h-8 md:h-10" },
-  { name: "Morgan Stanley", logo: morganStanleyLogo, height: "h-10 md:h-12" },
-  { name: "BNP Paribas", logo: bnpParibasLogo, height: "h-20 md:h-24" },
-  { name: "TresVista", logo: tresvistaLogo, height: "h-12 md:h-16" },
-  { name: "HSBC", logo: hsbcLogo, height: "h-10 md:h-12" },
-  { name: "Standard Chartered", logo: standardCharteredLogo, height: "h-12 md:h-16" },
+  { name: "Goldman Sachs", logo: goldmanSachsLogo, height: "h-8 sm:h-12 md:h-16" },
+  { name: "JP Morgan", logo: jpMorganLogo, height: "h-6 sm:h-10 md:h-12" },
+  { name: "Lazard", logo: lazardLogo, height: "h-5 sm:h-8 md:h-10" },
+  { name: "Morgan Stanley", logo: morganStanleyLogo, height: "h-6 sm:h-10 md:h-12" },
+  { name: "BNP Paribas", logo: bnpParibasLogo, height: "h-12 sm:h-20 md:h-24" },
+  { name: "TresVista", logo: tresvistaLogo, height: "h-8 sm:h-12 md:h-16" },
+  { name: "HSBC", logo: hsbcLogo, height: "h-6 sm:h-10 md:h-12" },
+  { name: "Standard Chartered", logo: standardCharteredLogo, height: "h-8 sm:h-12 md:h-16" },
 ];
 
 export function AssociatesSection() {
@@ -38,7 +38,7 @@ export function AssociatesSection() {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="flex flex-wrap justify-center items-center gap-8 md:gap-12"
+          className="flex flex-wrap justify-center items-center gap-4 sm:gap-8 md:gap-12"
         >
           {companies.map((company) => (
             <div
