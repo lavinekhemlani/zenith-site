@@ -4,7 +4,7 @@ import { CTASection } from "@/components/sections/CTASection";
 import { ArrowRight, TrendingUp, Users, Target, Zap, Shield } from "lucide-react";
 import lavineCeo from "@/assets/team/lavine-ceo.jpeg";
 import robertEdwards from "@/assets/team/robert-edwards.jpeg";
-import shreyasManchanda from "@/assets/team/shreyas-manchanda.jpg";
+import shreyasManchanda from "@/assets/team/shreyas-manchanda.png";
 import evanMeagher from "@/assets/founders/evan-meagher.jpg";
 import richardPattle from "@/assets/founders/richard-pattle.jpg";
 import mattSinger from "@/assets/board/matt-singer.jpeg";
