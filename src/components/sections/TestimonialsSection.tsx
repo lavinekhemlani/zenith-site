@@ -39,14 +39,14 @@ const columns = [
   {
     left: "22%",
     items: [
-      { image: emilyZhang, author: "Emily Zhang", role: "COO, CloudSync", quote: "Zenith's team became an extension of ours. They helped us navigate complex financial decisions with confidence and clarity.", offsetY: -20 },
+      { image: emilyZhang, author: "Emily Zhang", role: "COO, CloudSync", quote: "Zenith's team became an extension of ours. They helped us navigate complex financial decisions with confidence and clarity.", offsetY: 40 },
     ],
   },
   // Column 4 (right of center)
   {
     left: "68%",
     items: [
-      { image: davidPark, author: "Kevin Cho", role: "CEO, Peeba", quote: "Zenith was instrumental in helping us close our $10M round. Their financial modeling and investor-ready materials gave us the credibility we needed to secure top-tier investors.", offsetY: -30 },
+      { image: davidPark, author: "Kevin Cho", role: "CEO, Peeba", quote: "Zenith was instrumental in helping us close our $10M round. Their financial modeling and investor-ready materials gave us the credibility we needed to secure top-tier investors.", offsetY: 40 },
     ],
   },
   // Column 5
