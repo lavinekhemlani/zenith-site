@@ -79,15 +79,15 @@ export function ComparisonSection() {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="max-w-5xl mx-auto"
         >
-          <div className="rounded-3xl overflow-hidden border border-border/30 shadow-2xl">
+          <div className="rounded-xl md:rounded-3xl overflow-x-auto border border-border/30 shadow-2xl">
             {/* Table Header */}
-            <div className="grid grid-cols-4 bg-foreground text-background items-center">
-              <div className="p-5 md:p-6 font-medium text-sm tracking-wide uppercase opacity-70">Feature</div>
-              <div className="p-5 md:p-6 text-center border-l border-background/10 flex items-center justify-center">
-                <span className="font-serif text-xl tracking-tight">Zenith</span>
+            <div className="grid grid-cols-4 bg-foreground text-background items-center min-w-[600px]">
+              <div className="p-3 md:p-6 font-medium text-xs md:text-sm tracking-wide uppercase opacity-70">Feature</div>
+              <div className="p-3 md:p-6 text-center border-l border-background/10 flex items-center justify-center">
+                <span className="font-serif text-base md:text-xl tracking-tight">Zenith</span>
               </div>
-              <div className="p-5 md:p-6 text-center border-l border-background/10 font-medium text-sm opacity-70 flex items-center justify-center">Full-Time CFO</div>
-              <div className="p-5 md:p-6 text-center border-l border-background/10 font-medium text-sm opacity-70 flex items-center justify-center">Other Fractional CFO</div>
+              <div className="p-3 md:p-6 text-center border-l border-background/10 font-medium text-xs md:text-sm opacity-70 flex items-center justify-center">Full-Time CFO</div>
+              <div className="p-3 md:p-6 text-center border-l border-background/10 font-medium text-xs md:text-sm opacity-70 flex items-center justify-center">Other Fractional</div>
             </div>
 
             {/* Table Rows */}
@@ -98,18 +98,18 @@ export function ComparisonSection() {
                 whileInView={{ opacity: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: 0.15 + idx * 0.05 }}
-                className={`grid grid-cols-4 items-center transition-colors hover:bg-muted/30 ${
+                className={`grid grid-cols-4 items-center transition-colors hover:bg-muted/30 min-w-[600px] ${
                   idx % 2 === 0 ? "bg-background" : "bg-muted/20"
                 }`}
               >
-                <div className="p-5 md:p-6 font-medium text-sm">{row.label}</div>
-                <div className="p-5 md:p-6 flex items-center justify-center border-l border-border/20 bg-foreground/[0.02]">
+                <div className="p-3 md:p-6 font-medium text-xs md:text-sm">{row.label}</div>
+                <div className="p-3 md:p-6 flex items-center justify-center border-l border-border/20 bg-foreground/[0.02]">
                   <CellValue value={row.zenith} isZenith />
                 </div>
-                <div className="p-5 md:p-6 flex items-center justify-center border-l border-border/20">
+                <div className="p-3 md:p-6 flex items-center justify-center border-l border-border/20">
                   <CellValue value={row.fullTime} />
                 </div>
-                <div className="p-5 md:p-6 flex items-center justify-center border-l border-border/20">
+                <div className="p-3 md:p-6 flex items-center justify-center border-l border-border/20">
                   <CellValue value={row.otherFractional} />
                 </div>
               </motion.div>
