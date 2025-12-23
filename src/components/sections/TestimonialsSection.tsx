@@ -17,9 +17,10 @@ import jamesLiu from "@/assets/founders/james-liu.jpg";
 import annaRodriguez from "@/assets/founders/anna-rodriguez.jpg";
 import chrisThompson from "@/assets/founders/chris-thompson.jpg";
 
-// Organized in columns - left side and right side to avoid covering center card
+// Organized in 6 columns - 3 on left, 3 on right with center gap
 const columns = [
-  // Column 1 (far left)
+  // LEFT SIDE (Columns 1-3)
+  // Column 1
   {
     left: "0%",
     items: [
@@ -29,34 +30,43 @@ const columns = [
   },
   // Column 2
   {
-    left: "12%",
+    left: "10%",
     items: [
       { image: sarahChen, author: "Leon Fischer-Brocks", role: "CEO, Bloxley", quote: "The financial clarity Zenith provided helped us make confident decisions about scaling. They understood our industry challenges immediately.", offsetY: 0 },
       { image: michaelTorres, author: "Michael Watford", role: "CEO, TENT", quote: "Zenith was instrumental in helping us close our $2M round. Their financial expertise and investor-ready materials gave us the edge we needed.", offsetY: 180 },
     ],
   },
-  // Column 3 (left edge of center)
+  // Column 3
   {
-    left: "24%",
+    left: "20%",
     items: [
       { image: emilyZhang, author: "Emily Zhang", role: "COO, CloudSync", quote: "Zenith's team became an extension of ours. They helped us navigate complex financial decisions with confidence and clarity.", offsetY: 60 },
       { image: davidPark, author: "Kevin Cho", role: "CEO, Peeba", quote: "Zenith was instrumental in helping us close our $10M round. Their financial modeling and investor-ready materials gave us the credibility we needed to secure top-tier investors.", offsetY: 240 },
     ],
   },
-  // Column 4 (right edge of center)
+  // RIGHT SIDE (Columns 4-6)
+  // Column 4
   {
-    left: "68%",
+    left: "70%",
     items: [
       { image: rachelKim, author: "Rachel Kim", role: "Founder, Elevate", quote: "Zenith brought enterprise-level financial expertise to our startup. Game-changer for our investor relations.", offsetY: 10 },
       { image: jamesLiu, author: "Marisa Peer", role: "Founder, Inner Belief", quote: "Their fractional model gave us exactly what we needed - strategic CFO support without the full-time cost.", offsetY: 190 },
     ],
   },
-  // Column 5 (far right)
+  // Column 5
   {
     left: "80%",
     items: [
       { image: annaRodriguez, author: "Anna Rodriguez", role: "Founder, Catalyst", quote: "Zenith helped us prepare for due diligence like pros. Our acquisition went smoothly thanks to their preparation.", offsetY: 60 },
       { image: chrisThompson, author: "Chris Thompson", role: "CEO, Horizon", quote: "From cash flow management to investor updates, Zenith handles it all with precision and professionalism.", offsetY: 240 },
+    ],
+  },
+  // Column 6
+  {
+    left: "90%",
+    items: [
+      { image: sarahChen, author: "Sarah Chen", role: "CEO, TechFlow", quote: "Zenith transformed our financial operations. Their strategic insights helped us achieve 40% growth.", offsetY: 30 },
+      { image: michaelTorres, author: "David Kim", role: "Founder, Pulse", quote: "Professional, responsive, and deeply knowledgeable. Zenith exceeded all our expectations.", offsetY: 210 },
     ],
   },
 ];
