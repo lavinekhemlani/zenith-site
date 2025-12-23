@@ -6,6 +6,7 @@ import lavineCeo from "@/assets/team/lavine-ceo.jpeg";
 import robertEdwards from "@/assets/team/robert-edwards.jpeg";
 import evanMeagher from "@/assets/founders/evan-meagher.jpg";
 import richardPattle from "@/assets/founders/richard-pattle.jpg";
+import mattSinger from "@/assets/board/matt-singer.jpeg";
 
 const values = [
   {
@@ -59,7 +60,7 @@ const board = [
   { name: "Nikhil Arora", role: "Board Member" },
   { name: "Manuel San Miguel", role: "Board Member" },
   { name: "Richard Pattle", role: "Board Member", image: richardPattle },
-  { name: "Matt Singer", role: "Board Member" },
+  { name: "Matt Singer", role: "Board Member", image: mattSinger },
 ];
 
 export default function About() {
