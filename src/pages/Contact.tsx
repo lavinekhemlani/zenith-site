@@ -19,6 +19,11 @@ export default function Contact() {
     // Simulate form submission
     await new Promise(resolve => setTimeout(resolve, 1000));
     
+    // Fire Meta Pixel Lead event
+    if (typeof window !== 'undefined' && (window as any).fbq) {
+      (window as any).fbq('track', 'Lead');
+    }
+    
     toast({
       title: "Message sent!",
       description: "We'll get back to you within 24 hours.",
