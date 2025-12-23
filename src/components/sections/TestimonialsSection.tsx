@@ -46,7 +46,7 @@ const columns = [
   {
     left: "68%",
     items: [
-      { image: davidPark, author: "Kevin Cho", role: "CEO, Momentum", quote: "The ROI on working with Zenith was immediate. They identified savings we never knew existed and optimized our burn rate.", offsetY: 50 },
+      { image: davidPark, author: "Kevin Cho", role: "CEO, Peeba", quote: "Zenith was instrumental in helping us close our $10M round. Their financial modeling and investor-ready materials gave us the credibility we needed to secure top-tier investors.", offsetY: 50 },
     ],
   },
   // Column 5
