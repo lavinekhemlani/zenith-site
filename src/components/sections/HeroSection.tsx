@@ -81,7 +81,7 @@ export function HeroSection() {
               </span>
             </h1>
             <p className="body-lg text-muted-foreground mt-6 max-w-2xl text-lg">
-              From cash flow clarity to exit maximization - we remove the anxiety
+              From seed round to 9-figure exits - without anxiety
             </p>
 
             {/* Email CTA */}
@@ -137,9 +137,7 @@ export function HeroSection() {
                     >
                       <p className="text-[10px] text-slate-400">{metric.label}</p>
                       <p className="text-sm font-bold text-white">{metric.value}</p>
-                      {metric.change && (
-                        <p className="text-[10px] text-emerald-400">{metric.change}</p>
-                      )}
+                      {metric.change && <p className="text-[10px] text-emerald-400">{metric.change}</p>}
                     </motion.div>
                   ))}
                 </div>
@@ -210,7 +208,9 @@ export function HeroSection() {
                     >
                       <span className="text-slate-400">{row.metric}</span>
                       {row.values.map((val, j) => (
-                        <span key={j} className="text-right font-medium">{val}</span>
+                        <span key={j} className="text-right font-medium">
+                          {val}
+                        </span>
                       ))}
                     </motion.div>
                   ))}
@@ -235,7 +235,6 @@ export function HeroSection() {
                   <div className="absolute inset-0 bg-gradient-to-r from-background/60 via-transparent to-transparent rounded-2xl" />
                 </div>
               </motion.div>
-
             </div>
           </motion.div>
         </div>
@@ -248,12 +247,12 @@ export function HeroSection() {
           transition={{ delay: 0.8, duration: 0.6 }}
         >
           <p className="body-sm text-muted-foreground text-center mb-6">Trusted by 50+ founders at</p>
-          
+
           {/* Logo carousel */}
           <div className="relative overflow-hidden">
             <div className="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-background to-transparent z-10" />
             <div className="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-background to-transparent z-10" />
-            
+
             <motion.div
               ref={scrollRef}
               className="flex gap-12 items-center"

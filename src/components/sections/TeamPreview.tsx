@@ -27,7 +27,8 @@ export function TeamPreview() {
             Your finance team. <span className="italic-emphasis">Their lessons.</span>
           </h2>
           <p className="body-lg text-muted-foreground mt-4 max-w-3xl mx-auto">
-            CFOs who've built what you're building, in your industry, at your stage, matched to you in days, not months.
+            CFOs who've built what you're building, in your industry, at your stage, matched to you in hours, not
+            months.
           </p>
           <div className="mt-8">
             <Button variant="zenith" asChild>
@@ -55,7 +56,10 @@ export function TeamPreview() {
                 </div>
                 <div className="absolute inset-0 flex items-center justify-center">
                   <span className="font-serif text-6xl text-muted-foreground/30">
-                    {member.name.split(' ').map(n => n[0]).join('')}
+                    {member.name
+                      .split(" ")
+                      .map((n) => n[0])
+                      .join("")}
                   </span>
                 </div>
               </div>
