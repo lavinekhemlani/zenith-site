@@ -110,7 +110,7 @@ function StageCard({ stage, index, totalCards }: { stage: typeof stages[0]; inde
 
 export function ProblemsSection() {
   return (
-    <section className="section-padding bg-muted/30">
+    <section className="section-padding bg-muted/30 relative z-10">
       <div className="container-wide">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -135,10 +135,10 @@ export function ProblemsSection() {
               totalCards={stages.length} 
             />
           ))}
-          {/* Spacer to allow last card to be scrolled into view */}
-          <div className="h-32" />
         </div>
       </div>
+      {/* Bottom cover to hide sticky cards when scrolling past */}
+      <div className="absolute bottom-0 left-0 right-0 h-1 bg-muted/30" />
     </section>
   );
 }
