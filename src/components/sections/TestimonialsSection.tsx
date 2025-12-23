@@ -24,7 +24,7 @@ const columns = [
     left: "0%",
     items: [
       { image: brandonWeaver, author: "Brandon Weaver", role: "Founder, Navigate", quote: "Zenith showed us exactly which expenses to cut without hurting the business. Their fractional CFO model gave us enterprise-level financial strategy at a fraction of the cost.", offsetY: 40 },
-      { image: leonFischer, author: "Leon Fischer-Brocks", role: "Co-Founder, Bloxley", quote: "Zenith helped us build professional forecasts that impressed investors and structured our cap table properly. Got our seed round done faster than expected.", offsetY: 200 },
+      { image: leonFischer, author: "Sidhant Gupta", role: "Founder, ClearBot", quote: "Zenith helped us build professional forecasts that impressed investors and structured our cap table properly. Got our seed round done faster than expected.", offsetY: 200 },
     ],
   },
   // Column 2
