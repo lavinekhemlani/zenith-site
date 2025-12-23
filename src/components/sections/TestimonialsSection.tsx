@@ -32,7 +32,7 @@ const columns = [
     left: "12%",
     items: [
       { image: sarahChen, author: "Leon Fischer-Brocks", role: "CEO, Bloxley", quote: "The financial clarity Zenith provided helped us make confident decisions about scaling. They understood our industry challenges immediately.", offsetY: 0 },
-      { image: michaelTorres, author: "Michael Torres", role: "Founder, DataPulse", quote: "Working with Zenith transformed how we approach financial planning. Their strategic insights were invaluable during our Series A.", offsetY: 180 },
+      { image: michaelTorres, author: "Michael Watford", role: "CEO, TENT", quote: "Zenith was instrumental in helping us close our $2M round. Their financial expertise and investor-ready materials gave us the edge we needed.", offsetY: 180 },
     ],
   },
   // Column 3 (left of center)
