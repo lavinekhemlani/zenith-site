@@ -8,6 +8,7 @@ import shreyasManchanda from "@/assets/team/shreyas-manchanda.png";
 import mayankMihir from "@/assets/team/mayank-mihir.jpeg";
 import samarthSrivastava from "@/assets/team/samarth-srivastava.jpeg";
 import kirthigaDhinakaran from "@/assets/team/kirthiga-dhinakaran.jpeg";
+import anirudhKumar from "@/assets/team/anirudh-kumar.jpeg";
 import evanMeagher from "@/assets/founders/evan-meagher.jpg";
 import richardPattle from "@/assets/founders/richard-pattle.jpg";
 import mattSinger from "@/assets/board/matt-singer.jpeg";
@@ -54,7 +55,7 @@ const stats = [
 const team = [
   { name: "Lavine Hemlani", role: "Chief Executive Officer", image: lavineCeo },
   { name: "Robert Edwards", role: "Managing Director", image: robertEdwards },
-  { name: "Anirudh Kumar", role: "Chief Technology Officer" },
+  { name: "Anirudh Kumar", role: "Chief Technology Officer", image: anirudhKumar },
   { name: "Shreyas Manchanda", role: "Chief Growth Officer", image: shreyasManchanda },
   { name: "Mayank Mihir", role: "Head of Operations", image: mayankMihir },
   { name: "Kirthiga Dhinakaran", role: "Head of Finance", image: kirthigaDhinakaran },
