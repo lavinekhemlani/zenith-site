@@ -3,7 +3,7 @@ import { Check, X } from "lucide-react";
 import { SectionLabel } from "@/components/ui/section-label";
 
 const comparisonRows = [
-  { label: "Monthly cost", zenith: "$2.5K–10K/mo", fullTime: "$200K+/year", otherFractional: "$3K–15K/mo" },
+  { label: "Monthly cost", zenith: "$2.5K–10K/mo", fullTime: "$300K+/year", otherFractional: "$5K–15K/mo" },
   { label: "Blended hourly rate", zenith: "$50–100/hr", fullTime: "$250–1,000/hr", otherFractional: "$250–1,000/hr" },
   { label: "Full finance team", zenith: true, fullTime: false, otherFractional: false },
   { label: "Time to start", zenith: "24 hours", fullTime: "3–6 months", otherFractional: "2–4 weeks" },
@@ -15,7 +15,9 @@ const comparisonRows = [
 function CellValue({ value, isZenith = false }: { value: boolean | string; isZenith?: boolean }) {
   if (value === true) {
     return (
-      <span className={`inline-flex items-center justify-center w-7 h-7 rounded-full ${isZenith ? 'bg-foreground text-background' : 'bg-muted text-muted-foreground'}`}>
+      <span
+        className={`inline-flex items-center justify-center w-7 h-7 rounded-full ${isZenith ? "bg-foreground text-background" : "bg-muted text-muted-foreground"}`}
+      >
         <Check className="w-4 h-4" strokeWidth={3} />
       </span>
     );
@@ -28,9 +30,7 @@ function CellValue({ value, isZenith = false }: { value: boolean | string; isZen
     );
   }
   return (
-    <span className={`text-sm font-medium ${isZenith ? 'text-foreground' : 'text-muted-foreground'}`}>
-      {value}
-    </span>
+    <span className={`text-sm font-medium ${isZenith ? "text-foreground" : "text-muted-foreground"}`}>{value}</span>
   );
 }
 
@@ -82,12 +82,18 @@ export function ComparisonSection() {
           <div className="rounded-xl md:rounded-3xl overflow-x-auto border border-border/30 shadow-2xl">
             {/* Table Header */}
             <div className="grid grid-cols-4 bg-foreground text-background items-center min-w-[600px]">
-              <div className="p-3 md:p-6 font-medium text-xs md:text-sm tracking-wide uppercase opacity-70">Feature</div>
+              <div className="p-3 md:p-6 font-medium text-xs md:text-sm tracking-wide uppercase opacity-70">
+                Feature
+              </div>
               <div className="p-3 md:p-6 text-center border-l border-background/10 flex items-center justify-center">
                 <span className="font-serif text-base md:text-xl tracking-tight">Zenith</span>
               </div>
-              <div className="p-3 md:p-6 text-center border-l border-background/10 font-medium text-xs md:text-sm opacity-70 flex items-center justify-center">Full-Time CFO</div>
-              <div className="p-3 md:p-6 text-center border-l border-background/10 font-medium text-xs md:text-sm opacity-70 flex items-center justify-center">Other Fractional</div>
+              <div className="p-3 md:p-6 text-center border-l border-background/10 font-medium text-xs md:text-sm opacity-70 flex items-center justify-center">
+                Full-Time CFO
+              </div>
+              <div className="p-3 md:p-6 text-center border-l border-background/10 font-medium text-xs md:text-sm opacity-70 flex items-center justify-center">
+                Other Fractional
+              </div>
             </div>
 
             {/* Table Rows */}
