@@ -1,12 +1,18 @@
 import { motion } from "framer-motion";
+import goldmanSachsLogo from "@/assets/logos/goldman-sachs.png";
+import jpMorganLogo from "@/assets/logos/jp-morgan.png";
+import lazardLogo from "@/assets/logos/lazard.png";
+import morganStanleyLogo from "@/assets/logos/morgan-stanley.png";
+import bnpParibasLogo from "@/assets/logos/bnp-paribas.png";
+import tresvistaLogo from "@/assets/logos/tresvista.png";
 
 const companies = [
-  { name: "Goldman Sachs", logo: "https://upload.wikimedia.org/wikipedia/commons/6/61/Goldman_Sachs.svg" },
-  { name: "JP Morgan", logo: "https://upload.wikimedia.org/wikipedia/commons/a/af/J.P._Morgan_Logo_2008_1.svg" },
-  { name: "Lazard", logo: "https://upload.wikimedia.org/wikipedia/commons/9/9f/Lazard_logo.svg" },
-  { name: "Morgan Stanley", logo: "https://upload.wikimedia.org/wikipedia/commons/3/34/Morgan_Stanley_Logo_1.svg" },
-  { name: "BNP Paribas", logo: "https://upload.wikimedia.org/wikipedia/en/b/b4/BNP_Paribas_Logo.svg" },
-  { name: "TresVista", logo: "https://www.tresvista.com/wp-content/uploads/2023/02/TresVista-Logo-1.svg" },
+  { name: "Goldman Sachs", logo: goldmanSachsLogo },
+  { name: "JP Morgan", logo: jpMorganLogo },
+  { name: "Lazard", logo: lazardLogo },
+  { name: "Morgan Stanley", logo: morganStanleyLogo },
+  { name: "BNP Paribas", logo: bnpParibasLogo },
+  { name: "TresVista", logo: tresvistaLogo },
 ];
 
 export function AssociatesSection() {
