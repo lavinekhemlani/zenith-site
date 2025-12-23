@@ -3,13 +3,13 @@ import { Check, X } from "lucide-react";
 import { SectionLabel } from "@/components/ui/section-label";
 
 const comparisonRows = [
-  { label: "Monthly cost", zenith: "$2,500/mo", fullTime: "$200K+/year", bookkeeper: "$3K–8K/mo" },
-  { label: "Time to start", zenith: "24 hours", fullTime: "3–6 months", bookkeeper: "2–4 weeks" },
-  { label: "Strategic guidance", zenith: true, fullTime: true, bookkeeper: false },
-  { label: "Fundraising support", zenith: true, fullTime: "Limited", bookkeeper: false },
-  { label: "M&A preparation", zenith: true, fullTime: "Limited", bookkeeper: false },
-  { label: "AI-powered tools", zenith: true, fullTime: false, bookkeeper: false },
-  { label: "Full finance team", zenith: true, fullTime: false, bookkeeper: false },
+  { label: "Monthly cost", zenith: "$2.5K–10K/mo", fullTime: "$200K+/year", otherFractional: "$3K–15K/mo" },
+  { label: "Blended hourly rate", zenith: "$50–100/hr", fullTime: "$250–1,000/hr", otherFractional: "$250–1,000/hr" },
+  { label: "Full finance team", zenith: true, fullTime: false, otherFractional: false },
+  { label: "Time to start", zenith: "24 hours", fullTime: "3–6 months", otherFractional: "2–4 weeks" },
+  { label: "Strategic guidance", zenith: true, fullTime: true, otherFractional: "Limited" },
+  { label: "Fundraising support", zenith: true, fullTime: "Limited", otherFractional: false },
+  { label: "M&A preparation", zenith: true, fullTime: "Limited", otherFractional: false },
 ];
 
 function CellValue({ value, isZenith = false }: { value: boolean | string; isZenith?: boolean }) {
@@ -87,7 +87,7 @@ export function ComparisonSection() {
                 <span className="inline-block font-serif text-lg italic">Zenith</span>
               </div>
               <div className="p-5 md:p-6 text-center border-l border-background/10 font-medium text-sm opacity-70">Full-Time CFO</div>
-              <div className="p-5 md:p-6 text-center border-l border-background/10 font-medium text-sm opacity-70">Bookkeeper</div>
+              <div className="p-5 md:p-6 text-center border-l border-background/10 font-medium text-sm opacity-70">Other Fractional CFO</div>
             </div>
 
             {/* Table Rows */}
@@ -110,7 +110,7 @@ export function ComparisonSection() {
                   <CellValue value={row.fullTime} />
                 </div>
                 <div className="p-5 md:p-6 flex items-center justify-center border-l border-border/20">
-                  <CellValue value={row.bookkeeper} />
+                  <CellValue value={row.otherFractional} />
                 </div>
               </motion.div>
             ))}
