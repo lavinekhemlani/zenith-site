@@ -13,6 +13,7 @@ import richardPattle from "@/assets/founders/richard-pattle.jpg";
 import mattSinger from "@/assets/board/matt-singer.jpeg";
 import nikhilArora from "@/assets/board/nikhil-arora.jpeg";
 import jimmyKu from "@/assets/board/jimmy-ku.jpeg";
+import manuelSanMiguel from "@/assets/board/manuel-san-miguel.jpeg";
 
 const values = [
   {
@@ -64,7 +65,7 @@ const board = [
   { name: "Evan Meagher", role: "Board Member", image: evanMeagher },
   { name: "Jimmy Ku", role: "Board Member", image: jimmyKu },
   { name: "Nikhil Arora", role: "Board Member", image: nikhilArora },
-  { name: "Manuel San Miguel", role: "Board Member" },
+  { name: "Manuel San Miguel", role: "Board Member", image: manuelSanMiguel },
   { name: "Richard Pattle", role: "Board Member", image: richardPattle },
   { name: "Matt Singer", role: "Board Member", image: mattSinger },
 ];
