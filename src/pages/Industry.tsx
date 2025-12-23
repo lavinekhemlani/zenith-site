@@ -16,13 +16,18 @@ import {
   TrendingUp,
   Target,
   Clock,
-  CheckCircle2
+  CheckCircle2,
+  HeartPulse,
+  Landmark,
+  Building2,
+  Leaf
 } from "lucide-react";
 import { useState, useEffect } from "react";
 
 const industries = [
   {
     name: "SaaS & Technology",
+    shortName: "SaaS",
     icon: BarChart3,
     description: "From seed to Series C and beyond — we help SaaS founders translate recurring revenue into investor-ready metrics.",
     challenges: ["ARR/MRR forecasting", "Churn & retention analysis", "Unit economics optimization", "CAC/LTV modeling"],
@@ -32,6 +37,7 @@ const industries = [
   },
   {
     name: "E-commerce & DTC",
+    shortName: "E-commerce",
     icon: ShoppingCart,
     description: "Helping direct-to-consumer brands navigate inventory, margins, and profitable scaling strategies.",
     challenges: ["Inventory management", "CAC optimization", "Margin analysis", "Channel profitability"],
@@ -41,6 +47,7 @@ const industries = [
   },
   {
     name: "Professional Services",
+    shortName: "Services",
     icon: Briefcase,
     description: "Transform billable hours into predictable revenue with financial systems built for service businesses.",
     challenges: ["Utilization tracking", "Revenue recognition", "Cash flow management", "Pricing optimization"],
@@ -50,12 +57,53 @@ const industries = [
   },
   {
     name: "Consumer Products & CPG",
+    shortName: "CPG",
     icon: Package,
     description: "Navigate the complexity of physical products — from COGS to retail distribution and everything in between.",
     challenges: ["COGS optimization", "Working capital", "Retail margins", "Supply chain finance"],
     stats: { raised: "$115M+", clients: "10+", exits: "2" },
     color: "from-rose-500/20 to-pink-500/10",
     accentColor: "text-rose-600",
+  },
+  {
+    name: "Healthcare & Life Sciences",
+    shortName: "Healthcare",
+    icon: HeartPulse,
+    description: "Navigate complex regulatory requirements and reimbursement models with precision financial planning.",
+    challenges: ["Regulatory compliance", "Reimbursement modeling", "R&D capitalization", "Clinical trial budgeting"],
+    stats: { raised: "$95M+", clients: "8+", exits: "2" },
+    color: "from-red-500/20 to-rose-500/10",
+    accentColor: "text-red-600",
+  },
+  {
+    name: "Fintech & Financial Services",
+    shortName: "Fintech",
+    icon: Landmark,
+    description: "Build investor confidence with robust financial infrastructure for disruptive financial products.",
+    challenges: ["Compliance reporting", "Risk modeling", "Treasury management", "Unit economics at scale"],
+    stats: { raised: "$145M+", clients: "11+", exits: "3" },
+    color: "from-violet-500/20 to-purple-500/10",
+    accentColor: "text-violet-600",
+  },
+  {
+    name: "Real Estate & PropTech",
+    shortName: "Real Estate",
+    icon: Building2,
+    description: "From property portfolios to proptech platforms — financial clarity for real estate ventures.",
+    challenges: ["Portfolio valuation", "Cash flow projections", "Debt structuring", "Asset performance"],
+    stats: { raised: "$110M+", clients: "9+", exits: "2" },
+    color: "from-cyan-500/20 to-sky-500/10",
+    accentColor: "text-cyan-600",
+  },
+  {
+    name: "CleanTech & Sustainability",
+    shortName: "CleanTech",
+    icon: Leaf,
+    description: "Help climate-focused ventures secure funding and scale impact with compelling financial narratives.",
+    challenges: ["Impact metrics", "Grant accounting", "Carbon credit valuation", "Long-term projections"],
+    stats: { raised: "$75M+", clients: "7+", exits: "1" },
+    color: "from-green-500/20 to-emerald-500/10",
+    accentColor: "text-green-600",
   },
 ];
 
@@ -106,16 +154,15 @@ const processSteps = [
   },
 ];
 
-const rotatingIndustries = ["SaaS", "E-commerce", "Services", "CPG"];
-
 export default function Industry() {
   const [activeIndustry, setActiveIndustry] = useState(0);
-  const [wordIndex, setWordIndex] = useState(0);
+  const [heroIndex, setHeroIndex] = useState(0);
 
+  // Sync rotating words with hero cards
   useEffect(() => {
     const interval = setInterval(() => {
-      setWordIndex((prev) => (prev + 1) % rotatingIndustries.length);
-    }, 2500);
+      setHeroIndex((prev) => (prev + 1) % industries.length);
+    }, 3000);
     return () => clearInterval(interval);
   }, []);
 
@@ -135,17 +182,17 @@ export default function Industry() {
               </span>
               <h1 className="heading-xl">
                 Financial Strategy for{" "}
-                <span className="inline-flex w-[7ch] align-baseline">
+                <span className="inline-flex min-w-[8ch] align-baseline">
                   <AnimatePresence mode="wait">
                     <motion.span
-                      key={rotatingIndustries[wordIndex]}
+                      key={industries[heroIndex].shortName}
                       initial={{ opacity: 0, filter: "blur(8px)", y: 10 }}
                       animate={{ opacity: 1, filter: "blur(0px)", y: 0 }}
                       exit={{ opacity: 0, filter: "blur(8px)", y: -10 }}
                       transition={{ duration: 0.4, ease: "easeOut" }}
                       className="inline-block italic-emphasis"
                     >
-                      {rotatingIndustries[wordIndex]}
+                      {industries[heroIndex].shortName}
                     </motion.span>
                   </AnimatePresence>
                 </span>
@@ -172,9 +219,9 @@ export default function Industry() {
               {/* Quick Stats */}
               <div className="grid grid-cols-3 gap-6 mt-12 pt-8 border-t border-border">
                 {[
-                  { value: "4+", label: "Industries Served" },
-                  { value: "$500M+", label: "Capital Raised" },
-                  { value: "50+", label: "Founders Helped" },
+                  { value: "8+", label: "Industries Served" },
+                  { value: "$900M+", label: "Capital Raised" },
+                  { value: "90+", label: "Founders Helped" },
                 ].map((stat, index) => (
                   <motion.div
                     key={stat.label}
@@ -189,68 +236,100 @@ export default function Industry() {
               </div>
             </motion.div>
 
-            {/* Interactive Industry Cards Preview */}
+            {/* Interactive Industry Cards Preview - Synced with rotating words */}
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.7, delay: 0.2 }}
               className="relative"
             >
-              <div className="relative">
+              <div className="relative h-[420px]">
                 {/* Background decoration */}
                 <div className="absolute -inset-8 bg-gradient-to-br from-muted/50 to-transparent rounded-3xl blur-3xl" />
                 
-                {/* Stacked cards effect */}
-                <div className="relative">
-                  {industries.slice(0, 3).map((industry, index) => (
-                    <motion.div
-                      key={industry.name}
-                      className={`absolute inset-0 bg-card border border-border rounded-2xl shadow-lg ${
-                        index === 0 ? "relative" : ""
-                      }`}
-                      style={{
-                        transform: `translateY(${index * 12}px) scale(${1 - index * 0.03})`,
-                        zIndex: 3 - index,
-                        opacity: 1 - index * 0.15,
-                      }}
-                    >
-                      {index === 0 && (
-                        <div className="p-8">
-                          <div className={`w-14 h-14 rounded-xl bg-gradient-to-br ${industry.color} flex items-center justify-center mb-6`}>
-                            <industry.icon className={`w-7 h-7 ${industry.accentColor}`} />
-                          </div>
-                          <h3 className="heading-sm mb-3">{industry.name}</h3>
-                          <p className="body-sm text-muted-foreground mb-6">{industry.description}</p>
-                          
-                          <div className="flex flex-wrap gap-2 mb-6">
-                            {industry.challenges.slice(0, 3).map((challenge) => (
-                              <span 
-                                key={challenge}
-                                className="px-3 py-1.5 bg-muted rounded-full text-xs font-medium"
-                              >
-                                {challenge}
-                              </span>
-                            ))}
-                          </div>
+                {/* Animated stacked cards - synced with heroIndex */}
+                <div className="relative h-full">
+                  <AnimatePresence mode="wait">
+                    {/* Show current industry card with stack effect */}
+                    {[0, 1, 2].map((offset) => {
+                      const industryIndex = (heroIndex + offset) % industries.length;
+                      const industry = industries[industryIndex];
+                      const Icon = industry.icon;
+                      
+                      return (
+                        <motion.div
+                          key={`${heroIndex}-${offset}`}
+                          initial={{ opacity: 0, y: 30, scale: 0.95 }}
+                          animate={{ 
+                            opacity: offset === 0 ? 1 : 1 - offset * 0.2,
+                            y: offset * 16,
+                            scale: 1 - offset * 0.04,
+                          }}
+                          exit={{ opacity: 0, y: -30, scale: 0.95 }}
+                          transition={{ 
+                            duration: 0.5, 
+                            ease: "easeOut",
+                            delay: offset * 0.05
+                          }}
+                          className="absolute inset-0 bg-card border border-border rounded-2xl shadow-lg overflow-hidden"
+                          style={{
+                            zIndex: 10 - offset,
+                          }}
+                        >
+                          {offset === 0 && (
+                            <div className="p-8 h-full flex flex-col">
+                              <div className={`w-14 h-14 rounded-xl bg-gradient-to-br ${industry.color} flex items-center justify-center mb-6 shrink-0`}>
+                                <Icon className={`w-7 h-7 ${industry.accentColor}`} />
+                              </div>
+                              <h3 className="heading-sm mb-3">{industry.name}</h3>
+                              <p className="body-sm text-muted-foreground mb-6 line-clamp-2">{industry.description}</p>
+                              
+                              <div className="flex flex-wrap gap-2 mb-6">
+                                {industry.challenges.slice(0, 3).map((challenge) => (
+                                  <span 
+                                    key={challenge}
+                                    className="px-3 py-1.5 bg-muted rounded-full text-xs font-medium"
+                                  >
+                                    {challenge}
+                                  </span>
+                                ))}
+                              </div>
 
-                          <div className="grid grid-cols-3 gap-4 pt-6 border-t border-border">
-                            <div>
-                              <div className="font-serif text-xl font-medium">{industry.stats.raised}</div>
-                              <div className="text-xs text-muted-foreground">Raised</div>
+                              <div className="grid grid-cols-3 gap-4 pt-6 border-t border-border mt-auto">
+                                <div>
+                                  <div className="font-serif text-xl font-medium">{industry.stats.raised}</div>
+                                  <div className="text-xs text-muted-foreground">Raised</div>
+                                </div>
+                                <div>
+                                  <div className="font-serif text-xl font-medium">{industry.stats.clients}</div>
+                                  <div className="text-xs text-muted-foreground">Clients</div>
+                                </div>
+                                <div>
+                                  <div className="font-serif text-xl font-medium">{industry.stats.exits}</div>
+                                  <div className="text-xs text-muted-foreground">Exits</div>
+                                </div>
+                              </div>
                             </div>
-                            <div>
-                              <div className="font-serif text-xl font-medium">{industry.stats.clients}</div>
-                              <div className="text-xs text-muted-foreground">Clients</div>
-                            </div>
-                            <div>
-                              <div className="font-serif text-xl font-medium">{industry.stats.exits}</div>
-                              <div className="text-xs text-muted-foreground">Exits</div>
-                            </div>
-                          </div>
-                        </div>
-                      )}
-                    </motion.div>
-                  ))}
+                          )}
+                        </motion.div>
+                      );
+                    })}
+                  </AnimatePresence>
+                  
+                  {/* Industry indicator dots */}
+                  <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 flex gap-2">
+                    {industries.map((_, index) => (
+                      <button
+                        key={index}
+                        onClick={() => setHeroIndex(index)}
+                        className={`w-2 h-2 rounded-full transition-all duration-300 ${
+                          index === heroIndex 
+                            ? "bg-foreground w-6" 
+                            : "bg-foreground/20 hover:bg-foreground/40"
+                        }`}
+                      />
+                    ))}
+                  </div>
                 </div>
               </div>
             </motion.div>
@@ -270,7 +349,7 @@ export default function Industry() {
           >
             <h2 className="heading-lg text-background">Industries We Serve</h2>
             <p className="body-lg text-background/60 mt-4 max-w-2xl mx-auto">
-              Deep expertise across four core sectors, with specialized financial 
+              Deep expertise across eight core sectors, with specialized financial 
               strategies for each unique business model.
             </p>
           </motion.div>
