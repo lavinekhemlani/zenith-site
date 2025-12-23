@@ -3,6 +3,8 @@ import { motion } from "framer-motion";
 import { CTASection } from "@/components/sections/CTASection";
 import { ArrowRight, TrendingUp, Users, Target, Zap, Shield } from "lucide-react";
 import lavineCeo from "@/assets/team/lavine-ceo.jpeg";
+import evanMeagher from "@/assets/founders/evan-meagher.jpg";
+import richardPattle from "@/assets/founders/richard-pattle.jpg";
 
 const values = [
   {
@@ -51,11 +53,11 @@ const team = [
 ];
 
 const board = [
-  { name: "Evan Meagher", role: "Board Member" },
+  { name: "Evan Meagher", role: "Board Member", image: evanMeagher },
   { name: "Jimmy Ku", role: "Board Member" },
   { name: "Nikhil Arora", role: "Board Member" },
   { name: "Manuel San Miguel", role: "Board Member" },
-  { name: "Richard Pattle", role: "Board Member" },
+  { name: "Richard Pattle", role: "Board Member", image: richardPattle },
   { name: "Matt Singer", role: "Board Member" },
 ];
 
@@ -319,13 +321,23 @@ export default function About() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: index * 0.05 }}
               >
-                <div className="aspect-square bg-background rounded-xl flex items-center justify-center mb-4 border border-border/50">
-                  <span className="font-serif text-2xl text-muted-foreground/50">
-                    {member.name
-                      .split(" ")
-                      .map((n) => n[0])
-                      .join("")}
-                  </span>
+                <div className="aspect-square bg-background rounded-xl overflow-hidden mb-4 border border-border/50">
+                  {member.image ? (
+                    <img
+                      src={member.image}
+                      alt={member.name}
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center">
+                      <span className="font-serif text-2xl text-muted-foreground/50">
+                        {member.name
+                          .split(" ")
+                          .map((n) => n[0])
+                          .join("")}
+                      </span>
+                    </div>
+                  )}
                 </div>
                 <h3 className="font-medium body-sm">{member.name}</h3>
                 <p className="text-xs text-muted-foreground">{member.role}</p>
