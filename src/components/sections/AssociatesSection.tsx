@@ -13,15 +13,15 @@ export function AssociatesSection() {
   return (
     <section className="py-12 md:py-16 border-t border-border/50">
       <div className="container max-w-5xl mx-auto px-6">
-        <motion.p
+        <motion.h3
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="body-sm text-muted-foreground text-center mb-8"
+          className="heading-sm text-center mb-8"
         >
           Our associates come from leading institutions
-        </motion.p>
+        </motion.h3>
 
         <motion.div
           initial={{ opacity: 0 }}
