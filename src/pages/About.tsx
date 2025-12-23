@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { CTASection } from "@/components/sections/CTASection";
 import { ArrowRight, TrendingUp, Users, Target, Zap, Shield } from "lucide-react";
 import lavineCeo from "@/assets/team/lavine-ceo.jpeg";
+import robertEdwards from "@/assets/team/robert-edwards.jpeg";
 import evanMeagher from "@/assets/founders/evan-meagher.jpg";
 import richardPattle from "@/assets/founders/richard-pattle.jpg";
 
@@ -44,7 +45,7 @@ const stats = [
 
 const team = [
   { name: "Lavine Hemlani", role: "Chief Executive Officer", image: lavineCeo },
-  { name: "Robert Edwards", role: "Managing Director" },
+  { name: "Robert Edwards", role: "Managing Director", image: robertEdwards },
   { name: "Anirudh Kumar", role: "Chief Technology Officer" },
   { name: "Shreyas Manchanda", role: "Chief Growth Officer" },
   { name: "Mayank Mihir", role: "Head of Operations" },
