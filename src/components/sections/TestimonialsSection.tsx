@@ -6,7 +6,7 @@ import {
 } from "@/components/ui/hover-card";
 import { SectionLabel } from "@/components/ui/section-label";
 
-import abiAdeoti from "@/assets/founders/abi-adeoti.jpg";
+import brandonWeaver from "@/assets/founders/brandon-weaver.jpg";
 import leonFischer from "@/assets/founders/leon-fischer.jpg";
 import sarahChen from "@/assets/founders/sarah-chen.jpg";
 import michaelTorres from "@/assets/founders/michael-torres.jpg";
@@ -24,7 +24,7 @@ const columns = [
   {
     left: "0%",
     items: [
-      { image: abiAdeoti, author: "Abi Adeoti", role: "20+ years scaling global FP&A", quote: "Zenith showed us exactly which expenses to cut without hurting the business. Their fractional CFO model gave us enterprise-level financial strategy at a fraction of the cost.", offsetY: 40 },
+      { image: brandonWeaver, author: "Brandon Weaver", role: "Founder, Navigate", quote: "Zenith showed us exactly which expenses to cut without hurting the business. Their fractional CFO model gave us enterprise-level financial strategy at a fraction of the cost.", offsetY: 40 },
       { image: leonFischer, author: "Sidhant Gupta", role: "Founder, ClearBot", quote: "Zenith helped us build professional forecasts that impressed investors and structured our cap table properly. Got our seed round done faster than expected.", offsetY: 200 },
     ],
   },

@@ -4,11 +4,13 @@ import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { SectionLabel } from "@/components/ui/section-label";
 
+import abiAdeoti from "@/assets/founders/abi-adeoti.jpg";
+
 const teamMembers = [
-  { name: "Richard Pattle", role: "Ex-Vice Chairman Standard Chartered (Strategic Finance)" },
-  { name: "Karl Johansson", role: "41+ Years Experience, $200M IPO (M&A)" },
-  { name: "Abi Adeoti", role: "41+ Years Experience, $200M IPO (M&A)" },
-  { name: "Philip Krichilsky", role: "41+ Years Experience, $200M IPO (M&A)" },
+  { name: "Richard Pattle", role: "Ex-Vice Chairman Standard Chartered (Strategic Finance)", image: null },
+  { name: "Karl Johansson", role: "41+ Years Experience, $200M IPO (M&A)", image: null },
+  { name: "Abi Adeoti", role: "20+ years of success scaling global FP&A functions", image: abiAdeoti },
+  { name: "Philip Krichilsky", role: "41+ Years Experience, $200M IPO (M&A)", image: null },
 ];
 
 export function TeamPreview() {
@@ -48,19 +50,27 @@ export function TeamPreview() {
               className="group relative"
             >
               <div className="aspect-[3/4] bg-muted rounded-sm overflow-hidden relative">
+                {member.image ? (
+                  <img 
+                    src={member.image} 
+                    alt={member.name} 
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <span className="font-serif text-6xl text-muted-foreground/30">
+                      {member.name
+                        .split(" ")
+                        .map((n) => n[0])
+                        .join("")}
+                    </span>
+                  </div>
+                )}
                 <div className="absolute inset-0 bg-gradient-to-t from-foreground/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 <div className="absolute top-4 right-4">
                   <div className="w-8 h-8 rounded-full bg-background flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                     <ArrowUpRight className="w-4 h-4" />
                   </div>
-                </div>
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <span className="font-serif text-6xl text-muted-foreground/30">
-                    {member.name
-                      .split(" ")
-                      .map((n) => n[0])
-                      .join("")}
-                  </span>
                 </div>
               </div>
               <div className="mt-4">
