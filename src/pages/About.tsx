@@ -8,7 +8,8 @@ const values = [
   {
     icon: Users,
     title: "Founder First",
-    description: "Your goals drive everything. We build financial strategies that help you raise capital, extend runway, and make confident decisions.",
+    description:
+      "Your goals drive everything. We build financial strategies that help you raise capital, extend runway, and make confident decisions.",
   },
   {
     icon: Target,
@@ -34,8 +35,8 @@ const values = [
 
 const stats = [
   { value: "$500M+", label: "Capital Raised for Clients" },
-  { value: "200+", label: "Founders Served" },
-  { value: "50+", label: "Successful Exits" },
+  { value: "50+", label: "Founders Served" },
+  { value: "5+", label: "Successful Exits" },
   { value: "15+", label: "Industries Covered" },
 ];
 
@@ -65,11 +66,7 @@ export default function About() {
       <section className="section-padding bg-gradient-to-br from-background via-background to-muted/30 overflow-hidden">
         <div className="container-wide">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7 }}
-            >
+            <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
               <span className="inline-block px-4 py-1.5 bg-primary/10 text-primary rounded-full text-sm font-medium mb-6">
                 Meet Zenith
               </span>
@@ -78,11 +75,10 @@ export default function About() {
                 <span className="text-primary">Founders Deserve</span>
               </h1>
               <p className="body-lg text-muted-foreground mt-6 max-w-xl">
-                We've closed the deals. Raised the rounds. Navigated the exits. 
-                Now we're here to help you do the same — with battle-tested 
-                financial strategy built for startups that move fast.
+                We've closed the deals. Raised the rounds. Navigated the exits. Now we're here to help you do the same —
+                with battle-tested financial strategy built for startups that move fast.
               </p>
-              
+
               {/* Stats Row */}
               <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-10">
                 {stats.map((stat, index) => (
@@ -109,17 +105,17 @@ export default function About() {
               <div className="relative">
                 {/* Background decoration */}
                 <div className="absolute -inset-4 bg-gradient-to-br from-primary/20 to-transparent rounded-2xl blur-2xl" />
-                
+
                 {/* Main image */}
                 <div className="relative aspect-[4/5] rounded-xl overflow-hidden shadow-2xl">
-                  <img 
-                    src={lavineCeo} 
-                    alt="Lavine Hemlani, CEO of Zenith" 
+                  <img
+                    src={lavineCeo}
+                    alt="Lavine Hemlani, CEO of Zenith"
                     className="w-full h-full object-cover object-top"
                   />
                   {/* Gradient overlay */}
                   <div className="absolute inset-0 bg-gradient-to-t from-foreground/60 via-transparent to-transparent" />
-                  
+
                   {/* Caption */}
                   <div className="absolute bottom-0 left-0 right-0 p-6">
                     <h3 className="text-white font-serif text-2xl">Lavine Hemlani</h3>
@@ -146,7 +142,7 @@ export default function About() {
               A Letter From Our Founder
             </span>
           </motion.div>
-          
+
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -155,24 +151,22 @@ export default function About() {
             className="space-y-6 text-center"
           >
             <p className="heading-sm font-serif leading-relaxed">
-              "I watched too many brilliant founders lose deals they should have won — 
-              not because of bad products, but because of messy financials."
+              "I watched too many brilliant founders lose deals they should have won — not because of bad products, but
+              because of messy financials."
             </p>
-            
+
             <p className="body-md text-background/70 max-w-2xl mx-auto">
-              That frustrated me. These were founders building incredible companies, 
-              solving real problems. But when it came time to raise, they'd scramble 
-              to put together models, projections, and data rooms that didn't reflect 
-              the quality of what they'd built.
+              That frustrated me. These were founders building incredible companies, solving real problems. But when it
+              came time to raise, they'd scramble to put together models, projections, and data rooms that didn't
+              reflect the quality of what they'd built.
             </p>
-            
+
             <p className="body-md text-background/70 max-w-2xl mx-auto">
-              So I built Zenith. A team of operators who've sat in your seat — negotiating 
-              term sheets, managing burn, preparing for due diligence. We're not here to 
-              give you generic templates. We're here to build the financial foundation 
-              that helps you win.
+              So I built Zenith. A team of operators who've sat in your seat — negotiating term sheets, managing burn,
+              preparing for due diligence. We're not here to give you generic templates. We're here to build the
+              financial foundation that helps you win.
             </p>
-            
+
             <div className="pt-6">
               <p className="font-serif italic text-xl">Lavine Hemlani</p>
               <p className="text-background/50 text-sm mt-1">Founder & CEO</p>
@@ -230,11 +224,10 @@ export default function About() {
           >
             <h2 className="heading-lg mb-8">Our Mission</h2>
             <p className="heading-md text-muted-foreground leading-relaxed">
-              To give every ambitious founder access to the same financial 
-              firepower that helped unicorns become unicorns — 
-              <span className="text-foreground font-medium"> without the enterprise price tag</span>.
+              To give every ambitious founder access to the same financial firepower that helped unicorns become
+              unicorns —<span className="text-foreground font-medium"> without the enterprise price tag</span>.
             </p>
-            
+
             <motion.div
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
@@ -277,15 +270,18 @@ export default function About() {
               >
                 <div className="aspect-square bg-muted rounded-xl overflow-hidden mb-4 relative">
                   {member.image ? (
-                    <img 
-                      src={member.image} 
+                    <img
+                      src={member.image}
                       alt={member.name}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-muted to-muted-foreground/10">
                       <span className="font-serif text-4xl text-muted-foreground/40">
-                        {member.name.split(' ').map(n => n[0]).join('')}
+                        {member.name
+                          .split(" ")
+                          .map((n) => n[0])
+                          .join("")}
                       </span>
                     </div>
                   )}
@@ -325,7 +321,10 @@ export default function About() {
               >
                 <div className="aspect-square bg-background rounded-xl flex items-center justify-center mb-4 border border-border/50">
                   <span className="font-serif text-2xl text-muted-foreground/50">
-                    {member.name.split(' ').map(n => n[0]).join('')}
+                    {member.name
+                      .split(" ")
+                      .map((n) => n[0])
+                      .join("")}
                   </span>
                 </div>
                 <h3 className="font-medium body-sm">{member.name}</h3>
