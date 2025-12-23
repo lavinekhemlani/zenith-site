@@ -179,16 +179,12 @@ export default function Contact() {
             <p className="body-md text-muted-foreground mt-4">
               Schedule a 30-minute discovery call at your convenience.
             </p>
-            <div className="mt-8 zenith-card bg-background aspect-video flex items-center justify-center">
-              <div className="text-center">
-                <Calendar className="w-12 h-12 mx-auto text-muted-foreground mb-4" />
-                <p className="body-md text-muted-foreground">
-                  Calendar booking integration
-                </p>
-                <p className="body-sm text-muted-foreground mt-2">
-                  Connect Calendly or Cal.com to enable direct booking
-                </p>
-              </div>
+            <div className="mt-8">
+              <div 
+                className="calendly-inline-widget" 
+                data-url="https://calendly.com/alan-zenith-grp/30min" 
+                style={{ minWidth: '320px', height: '700px' }}
+              />
             </div>
           </motion.div>
         </div>
