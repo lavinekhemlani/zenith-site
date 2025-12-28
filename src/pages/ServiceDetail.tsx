@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Link, useParams, Navigate } from "react-router-dom";
 import { CTASection } from "@/components/sections/CTASection";
-import { ArrowRight, ArrowLeft, CheckCircle2 } from "lucide-react";
+import { ArrowRight, ArrowLeft } from "lucide-react";
 import { services } from "@/data/services";
 import { Helmet } from "react-helmet-async";
 
@@ -44,22 +44,23 @@ export default function ServiceDetail() {
             </Link>
           </motion.div>
 
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          <div className="grid lg:grid-cols-12 gap-12 lg:gap-16">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7 }}
+              className="lg:col-span-7"
             >
-              {/* Icon */}
-              <div className={`w-16 h-16 rounded-xl bg-gradient-to-br ${service.color} flex items-center justify-center mb-6`}>
-                <service.icon className="w-8 h-8 text-white" />
+              <div className="flex items-center gap-3 mb-6">
+                <span className={`w-3 h-3 rounded-full bg-gradient-to-r ${service.color}`} />
+                <span className="text-sm text-muted-foreground font-medium">0{currentIndex + 1} / 0{services.length}</span>
               </div>
 
-              <span className="inline-block px-4 py-1.5 bg-primary/10 text-primary rounded-full text-sm font-medium mb-4">
+              <h1 className="heading-xl mb-4">{service.title}</h1>
+              <p className="text-xl text-muted-foreground font-light italic mb-6">
                 {service.tagline}
-              </span>
-              <h1 className="heading-xl">{service.title}</h1>
-              <p className="body-lg text-muted-foreground mt-6 max-w-xl">
+              </p>
+              <p className="body-lg text-muted-foreground max-w-2xl">
                 {service.longDescription}
               </p>
 
@@ -78,37 +79,36 @@ export default function ServiceDetail() {
               </div>
             </motion.div>
 
-            {/* Stats */}
+            {/* Stats Panel */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
+              initial={{ opacity: 0, x: 30 }}
+              animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.7, delay: 0.2 }}
-              className="relative"
+              className="lg:col-span-5"
             >
-              <div className="absolute -inset-8 bg-gradient-to-br from-primary/10 via-transparent to-primary/5 rounded-3xl blur-2xl" />
-              
-              <div className="relative grid grid-cols-1 gap-4">
-                {service.stats.map((stat, index) => (
-                  <motion.div
-                    key={stat.label}
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.5, delay: 0.3 + index * 0.1 }}
-                    className="bg-card border border-border rounded-xl p-6 flex items-center gap-6"
-                  >
-                    <div className={`text-4xl font-serif font-medium bg-gradient-to-r ${service.color} bg-clip-text text-transparent`}>
-                      {stat.value}
-                    </div>
-                    <div className="text-muted-foreground">{stat.label}</div>
-                  </motion.div>
-                ))}
+              <div className="bg-foreground text-background rounded-2xl p-8 lg:p-10">
+                <div className="text-sm text-background/60 mb-6 uppercase tracking-wide">Key Metrics</div>
+                <div className="space-y-6">
+                  {service.stats.map((stat, index) => (
+                    <motion.div
+                      key={stat.label}
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.4, delay: 0.4 + index * 0.1 }}
+                      className="flex items-baseline justify-between border-b border-background/10 pb-4 last:border-0"
+                    >
+                      <span className="text-background/70">{stat.label}</span>
+                      <span className="text-3xl font-serif">{stat.value}</span>
+                    </motion.div>
+                  ))}
+                </div>
               </div>
             </motion.div>
           </div>
         </div>
       </section>
 
-      {/* What's Included */}
+      {/* Deliverables */}
       <section className="section-padding bg-muted/30">
         <div className="container-wide">
           <motion.div
@@ -116,29 +116,36 @@ export default function ServiceDetail() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="text-center mb-16"
+            className="mb-12"
           >
-            <h2 className="heading-lg">What's Included</h2>
-            <p className="body-lg text-muted-foreground mt-4 max-w-2xl mx-auto">
-              Everything you need to transform your financial operations.
+            <h2 className="heading-lg mb-4">What You'll Get</h2>
+            <p className="body-lg text-muted-foreground max-w-2xl">
+              Comprehensive deliverables tailored to your needs and stage.
             </p>
           </motion.div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {service.features.map((feature, index) => (
+            {service.deliverables.map((deliverable, index) => (
               <motion.div
-                key={feature}
+                key={deliverable.title}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="bg-card border border-border rounded-xl p-6 flex items-start gap-4"
+                transition={{ duration: 0.5, delay: index * 0.05 }}
+                className="bg-card border border-border rounded-xl p-6 hover:border-primary/30 hover:shadow-sm transition-all duration-300 group"
               >
-                <div className={`w-10 h-10 rounded-lg bg-gradient-to-br ${service.color} flex items-center justify-center flex-shrink-0`}>
-                  <CheckCircle2 className="w-5 h-5 text-white" />
-                </div>
-                <div>
-                  <h3 className="font-medium text-lg">{feature}</h3>
+                <div className="flex items-start gap-4">
+                  <div className={`w-10 h-10 rounded-lg bg-gradient-to-br ${service.color} flex items-center justify-center flex-shrink-0 opacity-80 group-hover:opacity-100 transition-opacity`}>
+                    <span className="text-white font-medium text-sm">{String(index + 1).padStart(2, '0')}</span>
+                  </div>
+                  <div>
+                    <h3 className="font-medium text-lg mb-2 group-hover:text-primary transition-colors">
+                      {deliverable.title}
+                    </h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed">
+                      {deliverable.description}
+                    </p>
+                  </div>
                 </div>
               </motion.div>
             ))}
@@ -149,40 +156,42 @@ export default function ServiceDetail() {
       {/* Benefits */}
       <section className="section-padding">
         <div className="container-wide">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-16"
-          >
-            <h2 className="heading-lg">The Benefits</h2>
-            <p className="body-lg text-muted-foreground mt-4 max-w-2xl mx-auto">
-              How {service.title} transforms your business.
-            </p>
-          </motion.div>
+          <div className="grid lg:grid-cols-12 gap-12 items-start">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="lg:col-span-4"
+            >
+              <div className="lg:sticky lg:top-32">
+                <h2 className="heading-lg mb-4">Why It Matters</h2>
+                <p className="body-lg text-muted-foreground">
+                  The tangible impact of working with us on {service.title.toLowerCase()}.
+                </p>
+              </div>
+            </motion.div>
 
-          <div className="grid lg:grid-cols-3 gap-8">
-            {service.benefits.map((benefit, index) => (
-              <motion.div
-                key={benefit.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="relative"
-              >
-                <div className="bg-gradient-to-br from-card to-muted/50 border border-border rounded-2xl p-8 h-full">
-                  {/* Number indicator */}
-                  <div className={`w-12 h-12 rounded-full bg-gradient-to-br ${service.color} flex items-center justify-center mb-6`}>
-                    <span className="text-white font-bold">{index + 1}</span>
+            <div className="lg:col-span-8 space-y-8">
+              {service.benefits.map((benefit, index) => (
+                <motion.div
+                  key={benefit.title}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6, delay: index * 0.1 }}
+                  className="flex gap-6 pb-8 border-b border-border last:border-0"
+                >
+                  <div className="text-4xl font-serif text-muted-foreground/30">
+                    {String(index + 1).padStart(2, '0')}
                   </div>
-                  
-                  <h3 className="heading-sm mb-4">{benefit.title}</h3>
-                  <p className="body-md text-muted-foreground">{benefit.description}</p>
-                </div>
-              </motion.div>
-            ))}
+                  <div>
+                    <h3 className="heading-sm mb-3">{benefit.title}</h3>
+                    <p className="body-md text-muted-foreground">{benefit.description}</p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -212,7 +221,7 @@ export default function ServiceDetail() {
         </div>
       </section>
 
-      {/* Other Services */}
+      {/* Other Services Navigation */}
       <section className="section-padding">
         <div className="container-wide">
           <motion.div
@@ -233,18 +242,16 @@ export default function ServiceDetail() {
               transition={{ duration: 0.5 }}
             >
               <Link to={`/services/${prevService.id}`} className="block group">
-                <div className="bg-card border border-border rounded-xl p-6 hover:border-primary/50 hover:shadow-lg transition-all duration-300">
+                <div className="border border-border rounded-xl p-6 hover:border-primary/50 hover:bg-muted/30 transition-all duration-300">
                   <div className="flex items-center gap-4">
-                    <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${prevService.color} flex items-center justify-center`}>
-                      <prevService.icon className="w-6 h-6 text-white" />
-                    </div>
+                    <ArrowLeft className="w-5 h-5 text-muted-foreground group-hover:text-primary group-hover:-translate-x-1 transition-all" />
                     <div className="flex-1">
-                      <p className="text-sm text-muted-foreground">Previous</p>
+                      <p className="text-sm text-muted-foreground mb-1">Previous Service</p>
                       <h3 className="font-medium text-lg group-hover:text-primary transition-colors">
                         {prevService.title}
                       </h3>
                     </div>
-                    <ArrowLeft className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
+                    <span className={`w-3 h-3 rounded-full bg-gradient-to-r ${prevService.color}`} />
                   </div>
                 </div>
               </Link>
@@ -257,18 +264,16 @@ export default function ServiceDetail() {
               transition={{ duration: 0.5 }}
             >
               <Link to={`/services/${nextService.id}`} className="block group">
-                <div className="bg-card border border-border rounded-xl p-6 hover:border-primary/50 hover:shadow-lg transition-all duration-300">
+                <div className="border border-border rounded-xl p-6 hover:border-primary/50 hover:bg-muted/30 transition-all duration-300">
                   <div className="flex items-center gap-4">
-                    <ArrowRight className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
+                    <span className={`w-3 h-3 rounded-full bg-gradient-to-r ${nextService.color}`} />
                     <div className="flex-1 text-right">
-                      <p className="text-sm text-muted-foreground">Next</p>
+                      <p className="text-sm text-muted-foreground mb-1">Next Service</p>
                       <h3 className="font-medium text-lg group-hover:text-primary transition-colors">
                         {nextService.title}
                       </h3>
                     </div>
-                    <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${nextService.color} flex items-center justify-center`}>
-                      <nextService.icon className="w-6 h-6 text-white" />
-                    </div>
+                    <ArrowRight className="w-5 h-5 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all" />
                   </div>
                 </div>
               </Link>

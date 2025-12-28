@@ -1,5 +1,3 @@
-import { TrendingUp, Users, BarChart3, Calculator, Briefcase, DollarSign } from "lucide-react";
-
 export const services = [
   {
     id: "strategic-cfo",
@@ -7,14 +5,32 @@ export const services = [
     tagline: "High-level financial leadership",
     description: "Provides high-level financial leadership to guide business strategy and decision-making.",
     longDescription: "Your Strategic CFO becomes an extension of your leadership team, providing the financial expertise you need without the full-time cost. We help you make better decisions, faster — with data-driven insights that align your finances with your growth ambitions.",
-    icon: TrendingUp,
     color: "from-blue-500 to-indigo-600",
-    features: [
-      "Financial strategy development",
-      "Board presentation support",
-      "KPI tracking & analysis",
-      "Strategic planning sessions",
-      "Executive decision support",
+    deliverables: [
+      {
+        title: "Monthly Financial Review",
+        description: "Comprehensive analysis of P&L, balance sheet, and cash flow with actionable insights and trend analysis."
+      },
+      {
+        title: "Board Deck Preparation",
+        description: "Investor-ready presentations with financial narratives, KPI dashboards, and forward-looking projections."
+      },
+      {
+        title: "Strategic Planning Sessions",
+        description: "Quarterly deep-dives into financial strategy, scenario planning, and resource allocation decisions."
+      },
+      {
+        title: "KPI Dashboard & Tracking",
+        description: "Custom-built metrics dashboard tracking revenue, burn, runway, unit economics, and growth indicators."
+      },
+      {
+        title: "Executive Decision Support",
+        description: "On-demand financial analysis for major business decisions — pricing, hiring, expansion, partnerships."
+      },
+      {
+        title: "Financial Policy Development",
+        description: "Establish governance frameworks for expenses, approvals, budgeting, and financial controls."
+      }
     ],
     benefits: [
       {
@@ -42,14 +58,32 @@ export const services = [
     tagline: "Build trust with stakeholders",
     description: "Manage communications with investors and stakeholders, ensuring transparency and trust.",
     longDescription: "First impressions matter in fundraising. We prepare you to look, sound, and feel like a company that's ready for the next stage — whether you're raising your seed or preparing for an exit.",
-    icon: Users,
     color: "from-emerald-500 to-teal-600",
-    features: [
-      "Investor deck creation",
-      "Data room preparation",
-      "Due diligence support",
-      "Investor update templates",
-      "Cap table management",
+    deliverables: [
+      {
+        title: "Investor Deck Creation",
+        description: "Compelling pitch decks with financial narratives, market sizing, traction metrics, and growth projections."
+      },
+      {
+        title: "Virtual Data Room Setup",
+        description: "Organized, professional data room with all documents investors expect — financials, contracts, cap table, legal."
+      },
+      {
+        title: "Due Diligence Support",
+        description: "End-to-end support through DD process — answering questions, preparing materials, managing timelines."
+      },
+      {
+        title: "Monthly Investor Updates",
+        description: "Templated investor updates that keep stakeholders engaged with metrics, milestones, and asks."
+      },
+      {
+        title: "Cap Table Management",
+        description: "Clean, accurate cap table maintenance with scenario modeling for future rounds and exits."
+      },
+      {
+        title: "Investor CRM & Pipeline",
+        description: "Track investor conversations, follow-ups, and relationship management through your fundraise."
+      }
     ],
     benefits: [
       {
@@ -77,14 +111,32 @@ export const services = [
     tagline: "Data-driven growth insights",
     description: "Turn complex financial data into actionable insights, helping leaders make smarter decisions.",
     longDescription: "Growth without visibility is just gambling. We build the financial infrastructure that helps you understand exactly what's driving performance — and where to double down.",
-    icon: BarChart3,
     color: "from-violet-500 to-purple-600",
-    features: [
-      "Revenue forecasting",
-      "Unit economics analysis",
-      "Scenario modeling",
-      "Cohort analysis",
-      "Growth benchmarking",
+    deliverables: [
+      {
+        title: "Revenue Forecasting Model",
+        description: "Bottom-up and top-down revenue models with multiple scenarios, sensitivity analysis, and driver assumptions."
+      },
+      {
+        title: "Unit Economics Deep Dive",
+        description: "Complete LTV/CAC analysis by channel, cohort, and segment — with payback period optimization."
+      },
+      {
+        title: "Cohort Analysis & Retention",
+        description: "Track customer behavior over time — retention curves, expansion revenue, and churn patterns."
+      },
+      {
+        title: "Scenario Planning Suite",
+        description: "Multiple growth scenarios (base, upside, downside) with cash implications and hiring plans."
+      },
+      {
+        title: "Competitive Benchmarking",
+        description: "Compare your metrics against industry standards and top performers at your stage."
+      },
+      {
+        title: "Growth Metric Dashboard",
+        description: "Real-time dashboard tracking MRR, ARR, growth rate, NDR, and other key SaaS/growth metrics."
+      }
     ],
     benefits: [
       {
@@ -112,14 +164,32 @@ export const services = [
     tagline: "Optimize your tax strategy",
     description: "Optimize tax strategy, compliance, and liability to improve financial efficiency.",
     longDescription: "Stop leaving money on the table. Our tax strategists work alongside your accountants to identify every opportunity — from R&D credits to optimal entity structures.",
-    icon: Calculator,
     color: "from-amber-500 to-orange-600",
-    features: [
-      "Tax optimization strategies",
-      "R&D tax credits",
-      "Entity structuring",
-      "Multi-state compliance",
-      "Year-end tax planning",
+    deliverables: [
+      {
+        title: "Tax Strategy Review",
+        description: "Comprehensive review of current tax position with opportunities for optimization and savings."
+      },
+      {
+        title: "R&D Tax Credit Analysis",
+        description: "Identify qualifying R&D activities, calculate potential credits, and prepare documentation for claims."
+      },
+      {
+        title: "Entity Structure Optimization",
+        description: "Review and recommend optimal corporate structure for tax efficiency as you scale and expand."
+      },
+      {
+        title: "Multi-State Compliance",
+        description: "Navigate nexus requirements, state registrations, and multi-jurisdiction tax obligations."
+      },
+      {
+        title: "Year-End Tax Planning",
+        description: "Proactive year-end strategies to minimize tax liability and optimize timing of income/deductions."
+      },
+      {
+        title: "International Tax Planning",
+        description: "Structure for international operations, transfer pricing, and cross-border tax efficiency."
+      }
     ],
     benefits: [
       {
@@ -147,14 +217,32 @@ export const services = [
     tagline: "Navigate deals with confidence",
     description: "Expert guidance through mergers, acquisitions, and exit planning processes.",
     longDescription: "Whether you're acquiring, being acquired, or preparing for an exit — we've been there. Our team has closed over $200M in transactions and knows exactly what buyers and sellers need.",
-    icon: Briefcase,
     color: "from-rose-500 to-pink-600",
-    features: [
-      "Valuation analysis",
-      "Deal structuring",
-      "Post-merger integration",
-      "Exit planning",
-      "Buyer/seller negotiations",
+    deliverables: [
+      {
+        title: "Valuation Analysis",
+        description: "Multiple valuation methodologies — DCF, comparable companies, precedent transactions — with supporting documentation."
+      },
+      {
+        title: "Sell-Side Preparation",
+        description: "Complete exit readiness — CIM development, management presentation, financial clean-up, and process timeline."
+      },
+      {
+        title: "Buy-Side Due Diligence",
+        description: "Financial, operational, and commercial due diligence on acquisition targets with risk assessment."
+      },
+      {
+        title: "Deal Structuring",
+        description: "Optimize deal terms — earnouts, escrows, reps & warranties, working capital adjustments."
+      },
+      {
+        title: "Integration Planning",
+        description: "Post-merger integration roadmap covering finance, systems, people, and operations."
+      },
+      {
+        title: "Negotiation Support",
+        description: "Advisory support through negotiations — financial modeling, term analysis, and strategy."
+      }
     ],
     benefits: [
       {
@@ -182,14 +270,32 @@ export const services = [
     tagline: "Real-time cash visibility",
     description: "Real-time visibility into your cash position and runway to make confident decisions.",
     longDescription: "Cash is oxygen. We build the systems that give you complete visibility into where your money goes — and how long it'll last. No more surprises, just confidence.",
-    icon: DollarSign,
     color: "from-cyan-500 to-blue-600",
-    features: [
-      "13-week cash forecasting",
-      "Burn rate analysis",
-      "Runway optimization",
-      "Working capital management",
-      "Cash flow automation",
+    deliverables: [
+      {
+        title: "13-Week Cash Forecast",
+        description: "Rolling weekly cash forecast with receipts, disbursements, and ending cash projections."
+      },
+      {
+        title: "Burn Rate Analysis",
+        description: "Detailed breakdown of cash burn by category with trend analysis and optimization opportunities."
+      },
+      {
+        title: "Runway Scenarios",
+        description: "Multiple runway projections based on different growth and spending scenarios."
+      },
+      {
+        title: "Working Capital Optimization",
+        description: "Improve cash conversion cycle — optimize receivables, payables, and inventory management."
+      },
+      {
+        title: "Cash Flow Automation",
+        description: "Automated cash tracking and reconciliation integrated with your accounting system."
+      },
+      {
+        title: "Treasury Management",
+        description: "Cash positioning strategy, banking relationships, and short-term investment recommendations."
+      }
     ],
     benefits: [
       {
