@@ -249,14 +249,14 @@ export default function Services() {
           </motion.div>
 
           {/* Services List - Alternating Layout */}
-          <div className="space-y-24">
+          <div className="space-y-32">
             {services.map((service, index) => (
               <motion.div
                 key={service.id}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
                 viewport={{ once: true, margin: "-100px" }}
-                transition={{ duration: 0.7 }}
+                transition={{ duration: 0.5 }}
                 className={`grid lg:grid-cols-12 gap-8 lg:gap-12 items-start ${
                   index % 2 === 1 ? "lg:flex-row-reverse" : ""
                 }`}
@@ -264,34 +264,81 @@ export default function Services() {
                 {/* Service Header */}
                 <div className={`lg:col-span-4 ${index % 2 === 1 ? "lg:col-start-9" : ""}`}>
                   <div className="lg:sticky lg:top-32">
-                    <div className={`inline-flex items-center gap-2 text-sm font-medium mb-4`}>
-                      <span className={`w-3 h-3 rounded-full bg-gradient-to-r ${service.color}`} />
+                    <motion.div 
+                      className="inline-flex items-center gap-2 text-sm font-medium mb-4"
+                      initial={{ opacity: 0, x: -20 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.5, delay: 0.1 }}
+                    >
+                      <motion.span 
+                        className={`w-3 h-3 rounded-full bg-gradient-to-r ${service.color}`}
+                        initial={{ scale: 0 }}
+                        whileInView={{ scale: 1 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.4, delay: 0.2, type: "spring", stiffness: 200 }}
+                      />
                       <span className="text-muted-foreground">0{index + 1}</span>
-                    </div>
-                    <h3 className="heading-md mb-3">{service.title}</h3>
-                    <p className="body-md text-muted-foreground mb-6">
+                    </motion.div>
+                    
+                    <motion.h3 
+                      className="heading-md mb-3"
+                      initial={{ opacity: 0, y: 20 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.5, delay: 0.15 }}
+                    >
+                      {service.title}
+                    </motion.h3>
+                    
+                    <motion.p 
+                      className="body-md text-muted-foreground mb-6"
+                      initial={{ opacity: 0, y: 20 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.5, delay: 0.2 }}
+                    >
                       {service.longDescription}
-                    </p>
+                    </motion.p>
                     
                     {/* Stats */}
-                    <div className="flex flex-wrap gap-6 mb-6 py-6 border-y border-border">
-                      {service.stats.map((stat) => (
-                        <div key={stat.label}>
+                    <motion.div 
+                      className="flex flex-wrap gap-6 mb-6 py-6 border-y border-border"
+                      initial={{ opacity: 0, scaleX: 0.8 }}
+                      whileInView={{ opacity: 1, scaleX: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.5, delay: 0.25 }}
+                    >
+                      {service.stats.map((stat, statIndex) => (
+                        <motion.div 
+                          key={stat.label}
+                          initial={{ opacity: 0, y: 15 }}
+                          whileInView={{ opacity: 1, y: 0 }}
+                          viewport={{ once: true }}
+                          transition={{ duration: 0.4, delay: 0.3 + statIndex * 0.1 }}
+                        >
                           <div className={`text-2xl font-serif font-medium bg-gradient-to-r ${service.color} bg-clip-text text-transparent`}>
                             {stat.value}
                           </div>
                           <div className="text-sm text-muted-foreground">{stat.label}</div>
-                        </div>
+                        </motion.div>
                       ))}
-                    </div>
+                    </motion.div>
 
-                    <Link 
-                      to={`/services/${service.id}`}
-                      className="inline-flex items-center gap-2 text-primary font-medium hover:gap-3 transition-all group"
+                    <motion.div
+                      initial={{ opacity: 0, x: -10 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.4, delay: 0.4 }}
                     >
-                      Learn more about {service.title}
-                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                    </Link>
+                      <Link 
+                        to={`/services/${service.id}`}
+                        className="inline-flex items-center gap-2 text-primary font-medium hover:gap-3 transition-all group"
+                      >
+                        Learn more about {service.title}
+                        <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                      </Link>
+                    </motion.div>
                   </div>
                 </div>
 
@@ -301,15 +348,25 @@ export default function Services() {
                     {service.deliverables.map((deliverable, i) => (
                       <motion.div
                         key={deliverable.title}
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
+                        initial={{ opacity: 0, y: 30, scale: 0.95 }}
+                        whileInView={{ opacity: 1, y: 0, scale: 1 }}
                         viewport={{ once: true }}
-                        transition={{ duration: 0.4, delay: i * 0.05 }}
+                        transition={{ 
+                          duration: 0.5, 
+                          delay: 0.1 + i * 0.08,
+                          ease: [0.25, 0.1, 0.25, 1]
+                        }}
+                        whileHover={{ 
+                          y: -4, 
+                          transition: { duration: 0.2 } 
+                        }}
                         className="group p-5 rounded-lg bg-muted/30 hover:bg-muted/60 border border-transparent hover:border-border transition-all duration-300"
                       >
-                        <h4 className="font-medium mb-2 group-hover:text-primary transition-colors">
+                        <motion.h4 
+                          className="font-medium mb-2 group-hover:text-primary transition-colors"
+                        >
                           {deliverable.title}
-                        </h4>
+                        </motion.h4>
                         <p className="text-sm text-muted-foreground leading-relaxed">
                           {deliverable.description}
                         </p>
