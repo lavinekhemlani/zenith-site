@@ -8,14 +8,12 @@ import {
   Shield, 
   Users, 
   LineChart, 
-  Zap, 
   BarChart3, 
   ShoppingCart, 
   Briefcase, 
   Package,
   TrendingUp,
   Target,
-  Clock,
   CheckCircle2,
   HeartPulse,
   Landmark,
@@ -23,6 +21,10 @@ import {
   Leaf
 } from "lucide-react";
 import { useState, useEffect } from "react";
+
+// Image imports
+import industryHeroImg from "@/assets/industries/industry-hero.jpg";
+import teamStrategyImg from "@/assets/industries/team-strategy.jpg";
 
 const industries = [
   {
@@ -158,7 +160,6 @@ export default function Industry() {
   const [activeIndustry, setActiveIndustry] = useState(0);
   const [heroIndex, setHeroIndex] = useState(0);
 
-  // Sync rotating words with hero cards
   useEffect(() => {
     const interval = setInterval(() => {
       setHeroIndex((prev) => (prev + 1) % industries.length);
@@ -168,169 +169,252 @@ export default function Industry() {
 
   return (
     <Layout>
-      {/* Hero Section */}
-      <section className="section-padding overflow-hidden">
-        <div className="container-wide">
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7 }}
-            >
-              <span className="inline-block px-4 py-1.5 bg-primary/10 text-foreground rounded-full text-sm font-medium mb-6">
-                Industry Expertise
-              </span>
-              <h1 className="heading-xl">
-                Financial Strategy for{" "}
-                <span className="inline-flex min-w-[8ch] align-baseline">
-                  <AnimatePresence mode="wait">
-                    <motion.span
-                      key={industries[heroIndex].shortName}
-                      initial={{ opacity: 0, filter: "blur(8px)", y: 10 }}
-                      animate={{ opacity: 1, filter: "blur(0px)", y: 0 }}
-                      exit={{ opacity: 0, filter: "blur(8px)", y: -10 }}
-                      transition={{ duration: 0.4, ease: "easeOut" }}
-                      className="inline-block italic-emphasis"
-                    >
-                      {industries[heroIndex].shortName}
-                    </motion.span>
-                  </AnimatePresence>
+      {/* Hero Section with Image */}
+      <section className="relative overflow-hidden">
+        {/* Background Image */}
+        <div className="absolute inset-0 z-0">
+          <img 
+            src={industryHeroImg} 
+            alt="" 
+            className="w-full h-full object-cover opacity-30"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/95 to-background/80" />
+        </div>
+
+        <div className="section-padding relative z-10">
+          <div className="container-wide">
+            <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7 }}
+              >
+                <span className="inline-block px-4 py-1.5 bg-primary/10 text-foreground rounded-full text-sm font-medium mb-6">
+                  Industry Expertise
                 </span>
-              </h1>
-              <p className="body-lg text-muted-foreground mt-6 max-w-xl">
-                Every industry has unique financial dynamics. We bring specialized expertise 
-                that translates directly into better decisions, faster fundraises, and stronger exits.
-              </p>
+                <h1 className="heading-xl">
+                  Financial Strategy for{" "}
+                  <span className="inline-flex min-w-[8ch] align-baseline">
+                    <AnimatePresence mode="wait">
+                      <motion.span
+                        key={industries[heroIndex].shortName}
+                        initial={{ opacity: 0, filter: "blur(8px)", y: 10 }}
+                        animate={{ opacity: 1, filter: "blur(0px)", y: 0 }}
+                        exit={{ opacity: 0, filter: "blur(8px)", y: -10 }}
+                        transition={{ duration: 0.4, ease: "easeOut" }}
+                        className="inline-block italic-emphasis"
+                      >
+                        {industries[heroIndex].shortName}
+                      </motion.span>
+                    </AnimatePresence>
+                  </span>
+                </h1>
+                <p className="body-lg text-muted-foreground mt-6 max-w-xl">
+                  Every industry has unique financial dynamics. We bring specialized expertise 
+                  that translates directly into better decisions, faster fundraises, and stronger exits.
+                </p>
 
-              <div className="mt-8 flex flex-wrap gap-4">
-                <Button variant="zenith" size="lg" asChild>
-                  <Link to="/contact">
-                    Book a Consultation
-                    <ArrowRight className="ml-2 w-4 h-4" />
-                  </Link>
-                </Button>
-                <Button variant="outline" size="lg" asChild>
-                  <Link to="/services">
-                    View Services
-                  </Link>
-                </Button>
-              </div>
+                <div className="mt-8 flex flex-wrap gap-4">
+                  <Button variant="zenith" size="lg" asChild>
+                    <Link to="/contact">
+                      Book a Consultation
+                      <ArrowRight className="ml-2 w-4 h-4" />
+                    </Link>
+                  </Button>
+                  <Button variant="outline" size="lg" asChild>
+                    <Link to="/services">
+                      View Services
+                    </Link>
+                  </Button>
+                </div>
 
-              {/* Quick Stats */}
-              <div className="grid grid-cols-3 gap-6 mt-12 pt-8 border-t border-border">
-                {[
-                  { value: "8+", label: "Industries Served" },
-                  { value: "$900M+", label: "Capital Raised" },
-                  { value: "90+", label: "Founders Helped" },
-                ].map((stat, index) => (
-                  <motion.div
-                    key={stat.label}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: 0.4 + index * 0.1 }}
-                  >
-                    <div className="heading-md text-foreground">{stat.value}</div>
-                    <div className="body-sm text-muted-foreground mt-1">{stat.label}</div>
-                  </motion.div>
-                ))}
-              </div>
-            </motion.div>
+                {/* Quick Stats */}
+                <div className="grid grid-cols-3 gap-6 mt-12 pt-8 border-t border-border">
+                  {[
+                    { value: "8+", label: "Industries Served" },
+                    { value: "$900M+", label: "Capital Raised" },
+                    { value: "90+", label: "Founders Helped" },
+                  ].map((stat, index) => (
+                    <motion.div
+                      key={stat.label}
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.5, delay: 0.4 + index * 0.1 }}
+                    >
+                      <div className="heading-md text-foreground">{stat.value}</div>
+                      <div className="body-sm text-muted-foreground mt-1">{stat.label}</div>
+                    </motion.div>
+                  ))}
+                </div>
+              </motion.div>
 
-            {/* Interactive Industry Cards Preview - Synced with rotating words */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.7, delay: 0.2 }}
-              className="relative"
-            >
-              <div className="relative h-[420px]">
-                {/* Background decoration */}
-                <div className="absolute -inset-8 bg-gradient-to-br from-muted/50 to-transparent rounded-3xl blur-3xl" />
-                
-                {/* Animated stacked cards - synced with heroIndex */}
-                <div className="relative h-full">
-                  <AnimatePresence mode="wait">
-                    {/* Show current industry card with stack effect */}
-                    {[0, 1, 2].map((offset) => {
-                      const industryIndex = (heroIndex + offset) % industries.length;
-                      const industry = industries[industryIndex];
-                      const Icon = industry.icon;
-                      
-                      return (
-                        <motion.div
-                          key={`${heroIndex}-${offset}`}
-                          initial={{ opacity: 0, y: 30, scale: 0.95 }}
-                          animate={{ 
-                            opacity: offset === 0 ? 1 : 1 - offset * 0.2,
-                            y: offset * 16,
-                            scale: 1 - offset * 0.04,
-                          }}
-                          exit={{ opacity: 0, y: -30, scale: 0.95 }}
-                          transition={{ 
-                            duration: 0.5, 
-                            ease: "easeOut",
-                            delay: offset * 0.05
-                          }}
-                          className="absolute inset-0 bg-card border border-border rounded-2xl shadow-lg overflow-hidden"
-                          style={{
-                            zIndex: 10 - offset,
-                          }}
-                        >
-                          {offset === 0 && (
-                            <div className="p-8 h-full flex flex-col">
-                              <div className={`w-14 h-14 rounded-xl bg-gradient-to-br ${industry.color} flex items-center justify-center mb-6 shrink-0`}>
-                                <Icon className={`w-7 h-7 ${industry.accentColor}`} />
-                              </div>
-                              <h3 className="heading-sm mb-3">{industry.name}</h3>
-                              <p className="body-sm text-muted-foreground mb-6 line-clamp-2">{industry.description}</p>
-                              
-                              <div className="flex flex-wrap gap-2 mb-6">
-                                {industry.challenges.slice(0, 3).map((challenge) => (
-                                  <span 
-                                    key={challenge}
-                                    className="px-3 py-1.5 bg-muted rounded-full text-xs font-medium"
-                                  >
-                                    {challenge}
-                                  </span>
-                                ))}
-                              </div>
-
-                              <div className="grid grid-cols-3 gap-4 pt-6 border-t border-border mt-auto">
-                                <div>
-                                  <div className="font-serif text-xl font-medium">{industry.stats.raised}</div>
-                                  <div className="text-xs text-muted-foreground">Raised</div>
-                                </div>
-                                <div>
-                                  <div className="font-serif text-xl font-medium">{industry.stats.clients}</div>
-                                  <div className="text-xs text-muted-foreground">Clients</div>
-                                </div>
-                                <div>
-                                  <div className="font-serif text-xl font-medium">{industry.stats.exits}</div>
-                                  <div className="text-xs text-muted-foreground">Exits</div>
-                                </div>
-                              </div>
-                            </div>
-                          )}
-                        </motion.div>
-                      );
-                    })}
-                  </AnimatePresence>
+              {/* Interactive Industry Cards Preview */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.7, delay: 0.2 }}
+                className="relative"
+              >
+                <div className="relative h-[420px]">
+                  <div className="absolute -inset-8 bg-gradient-to-br from-muted/50 to-transparent rounded-3xl blur-3xl" />
                   
-                  {/* Industry indicator dots */}
-                  <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 flex gap-2">
-                    {industries.map((_, index) => (
-                      <button
-                        key={index}
-                        onClick={() => setHeroIndex(index)}
-                        className={`w-2 h-2 rounded-full transition-all duration-300 ${
-                          index === heroIndex 
-                            ? "bg-foreground w-6" 
-                            : "bg-foreground/20 hover:bg-foreground/40"
-                        }`}
-                      />
-                    ))}
+                  <div className="relative h-full">
+                    <AnimatePresence mode="wait">
+                      {[0, 1, 2].map((offset) => {
+                        const industryIndex = (heroIndex + offset) % industries.length;
+                        const industry = industries[industryIndex];
+                        const Icon = industry.icon;
+                        
+                        return (
+                          <motion.div
+                            key={`${heroIndex}-${offset}`}
+                            initial={{ opacity: 0, y: 30, scale: 0.95 }}
+                            animate={{ 
+                              opacity: offset === 0 ? 1 : 1 - offset * 0.2,
+                              y: offset * 16,
+                              scale: 1 - offset * 0.04,
+                            }}
+                            exit={{ opacity: 0, y: -30, scale: 0.95 }}
+                            transition={{ 
+                              duration: 0.5, 
+                              ease: "easeOut",
+                              delay: offset * 0.05
+                            }}
+                            className="absolute inset-0 bg-card border border-border rounded-2xl shadow-lg overflow-hidden"
+                            style={{
+                              zIndex: 10 - offset,
+                            }}
+                          >
+                            {offset === 0 && (
+                              <div className="p-8 h-full flex flex-col">
+                                <div className={`w-14 h-14 rounded-xl bg-gradient-to-br ${industry.color} flex items-center justify-center mb-6 shrink-0`}>
+                                  <Icon className={`w-7 h-7 ${industry.accentColor}`} />
+                                </div>
+                                <h3 className="heading-sm mb-3">{industry.name}</h3>
+                                <p className="body-sm text-muted-foreground mb-6 line-clamp-2">{industry.description}</p>
+                                
+                                <div className="flex flex-wrap gap-2 mb-6">
+                                  {industry.challenges.slice(0, 3).map((challenge) => (
+                                    <span 
+                                      key={challenge}
+                                      className="px-3 py-1.5 bg-muted rounded-full text-xs font-medium"
+                                    >
+                                      {challenge}
+                                    </span>
+                                  ))}
+                                </div>
+
+                                <div className="grid grid-cols-3 gap-4 pt-6 border-t border-border mt-auto">
+                                  <div>
+                                    <div className="font-serif text-xl font-medium">{industry.stats.raised}</div>
+                                    <div className="text-xs text-muted-foreground">Raised</div>
+                                  </div>
+                                  <div>
+                                    <div className="font-serif text-xl font-medium">{industry.stats.clients}</div>
+                                    <div className="text-xs text-muted-foreground">Clients</div>
+                                  </div>
+                                  <div>
+                                    <div className="font-serif text-xl font-medium">{industry.stats.exits}</div>
+                                    <div className="text-xs text-muted-foreground">Exits</div>
+                                  </div>
+                                </div>
+                              </div>
+                            )}
+                          </motion.div>
+                        );
+                      })}
+                    </AnimatePresence>
+                    
+                    {/* Industry indicator dots */}
+                    <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 flex gap-2">
+                      {industries.map((_, index) => (
+                        <button
+                          key={index}
+                          onClick={() => setHeroIndex(index)}
+                          className={`w-2 h-2 rounded-full transition-all duration-300 ${
+                            index === heroIndex 
+                              ? "bg-foreground w-6" 
+                              : "bg-foreground/20 hover:bg-foreground/40"
+                          }`}
+                        />
+                      ))}
+                    </div>
                   </div>
                 </div>
+              </motion.div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Team Strategy Image Section */}
+      <section className="section-padding bg-muted/30">
+        <div className="container-wide">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="relative"
+            >
+              <div className="relative rounded-2xl overflow-hidden">
+                <img 
+                  src={teamStrategyImg} 
+                  alt="Zenith team strategy session" 
+                  className="w-full aspect-square object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-foreground/20 to-transparent" />
+              </div>
+              {/* Floating stats card */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: 0.3 }}
+                className="absolute -bottom-6 -right-6 bg-card border border-border rounded-xl p-6 shadow-lg"
+              >
+                <div className="heading-md">$900M+</div>
+                <div className="text-sm text-muted-foreground">Total Capital Raised</div>
+              </motion.div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+            >
+              <span className="inline-block px-4 py-1.5 bg-primary/10 text-foreground rounded-full text-sm font-medium mb-6">
+                Our Approach
+              </span>
+              <h2 className="heading-lg mb-6">
+                Deep expertise. <span className="italic-emphasis">Real results.</span>
+              </h2>
+              <p className="body-lg text-muted-foreground mb-8">
+                We don't just understand finance — we understand <em>your</em> industry. Our team brings 
+                decades of combined experience across sectors, giving you insights that generic 
+                CFO services simply can't match.
+              </p>
+              <div className="space-y-4">
+                {[
+                  "Industry-specific benchmarking and KPIs",
+                  "Sector-tailored financial models",
+                  "Network of industry-focused investors",
+                  "Deep understanding of your business model"
+                ].map((item, i) => (
+                  <motion.div
+                    key={item}
+                    initial={{ opacity: 0, x: 20 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.4, delay: i * 0.1 }}
+                    className="flex items-center gap-3"
+                  >
+                    <CheckCircle2 className="w-5 h-5 text-foreground" />
+                    <span>{item}</span>
+                  </motion.div>
+                ))}
               </div>
             </motion.div>
           </div>
