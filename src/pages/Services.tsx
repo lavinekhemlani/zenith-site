@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { CTASection } from "@/components/sections/CTASection";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Star } from "lucide-react";
 import { services } from "@/data/services";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -96,122 +96,86 @@ export default function Services() {
               </div>
             </motion.div>
 
-            {/* Premium Dashboard Visual */}
+            {/* Premium Visual - Testimonial Focus */}
             <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="relative hidden lg:block"
+              initial={{ opacity: 0, x: 40 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8, delay: 0.3 }}
+              className="relative hidden lg:flex flex-col gap-5"
             >
-              {/* Glow effect behind */}
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-transparent to-primary/10 blur-3xl -z-10" />
-              
-              {/* Main container with glass effect */}
-              <div className="relative rounded-3xl bg-gradient-to-br from-foreground via-foreground to-foreground/95 p-1 shadow-2xl">
-                <div className="rounded-[22px] bg-gradient-to-br from-foreground to-foreground/98 p-6 overflow-hidden">
-                  
-                  {/* Header bar */}
-                  <div className="flex items-center justify-between mb-6">
-                    <div className="flex items-center gap-2">
-                      <div className="w-3 h-3 rounded-full bg-primary" />
-                      <span className="text-background/90 text-sm font-medium">Zenith Dashboard</span>
-                    </div>
-                    <div className="flex gap-1.5">
-                      <div className="w-2.5 h-2.5 rounded-full bg-background/20" />
-                      <div className="w-2.5 h-2.5 rounded-full bg-background/20" />
-                      <div className="w-2.5 h-2.5 rounded-full bg-background/20" />
-                    </div>
-                  </div>
-
-                  {/* Main stats row */}
-                  <div className="grid grid-cols-3 gap-3 mb-5">
-                    <motion.div 
-                      className="col-span-2 rounded-xl bg-gradient-to-br from-primary to-primary/80 p-5"
-                      whileHover={{ scale: 1.02 }}
-                    >
-                      <div className="text-primary-foreground/70 text-xs uppercase tracking-wider mb-1">Total Raised</div>
-                      <div className="text-primary-foreground text-3xl font-bold font-serif">$500M+</div>
-                      <div className="flex items-center gap-2 mt-3">
-                        <div className="h-1 flex-1 bg-primary-foreground/20 rounded-full overflow-hidden">
-                          <motion.div 
-                            className="h-full bg-primary-foreground rounded-full"
-                            initial={{ width: 0 }}
-                            animate={{ width: "85%" }}
-                            transition={{ delay: 0.8, duration: 1 }}
-                          />
-                        </div>
-                        <span className="text-primary-foreground text-xs">85%</span>
-                      </div>
-                    </motion.div>
-                    
-                    <div className="space-y-3">
-                      <div className="rounded-xl bg-background/10 p-4">
-                        <div className="text-background/50 text-xs mb-1">Founders</div>
-                        <div className="text-background text-xl font-bold">50+</div>
-                      </div>
-                      <div className="rounded-xl bg-background/10 p-4">
-                        <div className="text-background/50 text-xs mb-1">Exits</div>
-                        <div className="text-background text-xl font-bold">5+</div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Services grid */}
-                  <div className="grid grid-cols-4 gap-2">
-                    {services.slice(0, 4).map((service, i) => (
-                      <motion.div
-                        key={service.id}
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.6 + i * 0.1 }}
-                        className="rounded-lg bg-background/5 hover:bg-background/10 transition-colors p-3 group cursor-pointer"
-                      >
-                        <motion.div 
-                          className={`w-2.5 h-2.5 rounded-full bg-gradient-to-r ${service.color} mb-2`}
-                          animate={{ scale: [1, 1.3, 1] }}
-                          transition={{ duration: 2, repeat: Infinity, delay: i * 0.2 }}
-                        />
-                        <div className="text-background text-xs font-medium leading-tight">{service.title}</div>
-                      </motion.div>
+              {/* Main Testimonial Card */}
+              <motion.div 
+                className="relative rounded-2xl bg-gradient-to-br from-primary via-primary to-primary/90 p-8 text-primary-foreground overflow-hidden"
+                whileHover={{ scale: 1.01 }}
+                transition={{ duration: 0.3 }}
+              >
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(255,255,255,0.12),transparent_50%)]" />
+                <div className="absolute -right-16 -bottom-16 w-48 h-48 bg-white/5 rounded-full blur-2xl" />
+                
+                <div className="relative z-10">
+                  <div className="flex items-center gap-1 mb-4">
+                    {[...Array(5)].map((_, i) => (
+                      <Star key={i} className="w-4 h-4 fill-primary-foreground text-primary-foreground" />
                     ))}
                   </div>
-
-                  {/* Bottom row */}
-                  <div className="flex items-center justify-between mt-5 pt-4 border-t border-background/10">
-                    <div className="flex items-center gap-2">
-                      <div className="flex -space-x-2">
-                        {[0, 1, 2].map((i) => (
-                          <div key={i} className="w-6 h-6 rounded-full bg-gradient-to-br from-background/30 to-background/10 border-2 border-foreground" />
-                        ))}
-                      </div>
-                      <span className="text-background/60 text-xs">+47 founders</span>
+                  
+                  <blockquote className="text-lg font-serif leading-relaxed mb-6">
+                    "Zenith helped us close our Series A in 6 weeks. Their financial models and investor prep were exceptional."
+                  </blockquote>
+                  
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <div className="font-medium">Sarah Chen</div>
+                      <div className="text-primary-foreground/70 text-sm">CEO, CloudSync</div>
                     </div>
-                    <motion.div 
-                      className="px-3 py-1.5 rounded-full bg-primary text-primary-foreground text-xs font-medium"
-                      animate={{ scale: [1, 1.05, 1] }}
-                      transition={{ duration: 2, repeat: Infinity }}
-                    >
-                      {services.length} Services
-                    </motion.div>
+                    <div className="text-right">
+                      <div className="text-2xl font-bold">$8M</div>
+                      <div className="text-primary-foreground/70 text-xs">Series A</div>
+                    </div>
                   </div>
                 </div>
+              </motion.div>
+
+              {/* Stats Row */}
+              <div className="grid grid-cols-3 gap-4">
+                {[
+                  { value: "$500M+", label: "Raised" },
+                  { value: "50+", label: "Founders" },
+                  { value: "85%", label: "Success" },
+                ].map((stat, i) => (
+                  <motion.div
+                    key={stat.label}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.5 + i * 0.1 }}
+                    className="rounded-xl bg-foreground text-background p-4 text-center"
+                  >
+                    <div className="text-xl font-bold font-serif">{stat.value}</div>
+                    <div className="text-xs text-background/60">{stat.label}</div>
+                  </motion.div>
+                ))}
               </div>
 
-              {/* Floating accent elements */}
-              <motion.div
-                animate={{ y: [0, -8, 0], rotate: [0, 3, 0] }}
-                transition={{ duration: 4, repeat: Infinity }}
-                className="absolute -top-4 -right-4 px-4 py-2 rounded-full bg-primary text-primary-foreground text-sm font-medium shadow-xl shadow-primary/30"
+              {/* Service Pills */}
+              <motion.div 
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.8 }}
+                className="flex flex-wrap gap-2"
               >
-                Live Dashboard
-              </motion.div>
-              
-              <motion.div
-                animate={{ y: [0, 6, 0] }}
-                transition={{ duration: 5, repeat: Infinity, delay: 1 }}
-                className="absolute -bottom-3 -left-3 px-3 py-1.5 rounded-lg bg-card border border-border text-xs font-medium shadow-lg"
-              >
-                Updated in real-time
+                {services.slice(0, 4).map((service, i) => (
+                  <motion.div
+                    key={service.id}
+                    whileHover={{ scale: 1.05 }}
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-muted border border-border text-sm"
+                  >
+                    <span className={`w-2 h-2 rounded-full bg-gradient-to-r ${service.color}`} />
+                    {service.title}
+                  </motion.div>
+                ))}
+                <div className="inline-flex items-center px-4 py-2 rounded-full bg-muted/50 text-muted-foreground text-sm">
+                  +{services.length - 4} more
+                </div>
               </motion.div>
             </motion.div>
           </div>
