@@ -179,7 +179,7 @@ export default function Services() {
                       animate={{ opacity: 1 }}
                       transition={{ delay: 1.4 }}
                     >
-                      + 2 more services
+                      + {services.length - 4} more services
                     </motion.div>
                   </div>
                 </motion.div>
