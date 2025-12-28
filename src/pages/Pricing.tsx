@@ -24,7 +24,8 @@ const plans = [
     features: [
       "Monthly financial close (P&L, Balance Sheet, Cash Flow)",
       "Midas Dashboard access with real-time insights",
-      "Monthly review call (30 min)",
+      "Bi-weekly strategy calls",
+      "Industry-specific CFO match",
       "Bookkeeping cleanup (if needed)",
       "Basic KPI tracking and reporting",
       "Email support (24hr response)",
@@ -42,11 +43,10 @@ const plans = [
       "Everything in Essentials, plus:",
       "13-week cash flow forecasting",
       "Quarterly board reports & deck preparation",
-      "Industry-specific CFO match",
       "Fundraising support (data room, investor deck, due diligence)",
       "M&A support (buy-side or sell-side)",
       "Slack channel access",
-      "Bi-weekly strategy calls",
+      "Weekly strategy calls",
     ],
     popular: true,
     cta: "Get Started",
@@ -56,7 +56,7 @@ const plans = [
     price: "$10,000",
     period: "/month",
     tagline: "For scaling companies",
-    description: "Full CFO function for companies ready to scale.",
+    description: "Full finance function for companies ready to scale.",
     features: [
       "Everything in Growth, plus:",
       "Budget vs actuals tracking & variance analysis",
@@ -85,7 +85,7 @@ const addOns = [
   },
   { 
     name: "M&A due diligence support", 
-    price: "$10,000+",
+    price: "$5,000-$10,000",
     description: "Buy-side or sell-side financial due diligence and deal support."
   },
   { 
