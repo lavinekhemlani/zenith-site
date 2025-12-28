@@ -96,89 +96,123 @@ export default function Services() {
               </div>
             </motion.div>
 
-            {/* Animated Visual - Bento Grid */}
+            {/* Premium Dashboard Visual */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.7, delay: 0.2 }}
+              initial={{ opacity: 0, y: 40 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
               className="relative hidden lg:block"
             >
-              <div className="grid grid-cols-2 gap-4">
-                {/* Large Feature Card */}
-                <motion.div 
-                  className="col-span-2 relative overflow-hidden rounded-2xl bg-gradient-to-br from-primary via-primary to-primary/80 p-8 text-primary-foreground"
-                  whileHover={{ scale: 1.02 }}
-                  transition={{ duration: 0.3 }}
-                >
-                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.15),transparent_50%)]" />
-                  <div className="absolute -right-8 -bottom-8 w-40 h-40 bg-white/10 rounded-full blur-2xl" />
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.4 }}
-                    className="relative z-10"
-                  >
-                    <span className="text-sm font-medium text-primary-foreground/80 uppercase tracking-wider">Featured</span>
-                    <h3 className="text-2xl font-serif font-semibold mt-2 mb-3">Capital Raising</h3>
-                    <p className="text-primary-foreground/80 text-sm max-w-xs">End-to-end fundraising support from pitch deck to term sheet negotiation.</p>
-                    <div className="flex items-center gap-4 mt-6">
-                      <div className="text-center">
-                        <div className="text-2xl font-bold">$500M+</div>
-                        <div className="text-xs text-primary-foreground/70">Raised</div>
-                      </div>
-                      <div className="w-px h-10 bg-primary-foreground/20" />
-                      <div className="text-center">
-                        <div className="text-2xl font-bold">85%</div>
-                        <div className="text-xs text-primary-foreground/70">Success Rate</div>
-                      </div>
+              {/* Glow effect behind */}
+              <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-transparent to-primary/10 blur-3xl -z-10" />
+              
+              {/* Main container with glass effect */}
+              <div className="relative rounded-3xl bg-gradient-to-br from-foreground via-foreground to-foreground/95 p-1 shadow-2xl">
+                <div className="rounded-[22px] bg-gradient-to-br from-foreground to-foreground/98 p-6 overflow-hidden">
+                  
+                  {/* Header bar */}
+                  <div className="flex items-center justify-between mb-6">
+                    <div className="flex items-center gap-2">
+                      <div className="w-3 h-3 rounded-full bg-primary" />
+                      <span className="text-background/90 text-sm font-medium">Zenith Dashboard</span>
                     </div>
-                  </motion.div>
-                </motion.div>
+                    <div className="flex gap-1.5">
+                      <div className="w-2.5 h-2.5 rounded-full bg-background/20" />
+                      <div className="w-2.5 h-2.5 rounded-full bg-background/20" />
+                      <div className="w-2.5 h-2.5 rounded-full bg-background/20" />
+                    </div>
+                  </div>
 
-                {/* Service Cards */}
-                {services.slice(1, 5).map((service, i) => (
-                  <motion.div
-                    key={service.id}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.5 + i * 0.1 }}
-                    whileHover={{ scale: 1.03, y: -4 }}
-                    className="relative overflow-hidden rounded-xl bg-card border border-border p-5 group cursor-pointer"
-                  >
-                    <div className={`absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br ${service.color}`} style={{ opacity: 0.05 }} />
+                  {/* Main stats row */}
+                  <div className="grid grid-cols-3 gap-3 mb-5">
                     <motion.div 
-                      className={`w-3 h-3 rounded-full bg-gradient-to-r ${service.color} mb-4`}
-                      animate={{ scale: [1, 1.2, 1] }}
-                      transition={{ duration: 2, repeat: Infinity, delay: i * 0.3 }}
-                    />
-                    <h4 className="font-medium text-sm mb-1 group-hover:text-primary transition-colors">{service.title}</h4>
-                    <p className="text-xs text-muted-foreground line-clamp-2">{service.description}</p>
-                  </motion.div>
-                ))}
+                      className="col-span-2 rounded-xl bg-gradient-to-br from-primary to-primary/80 p-5"
+                      whileHover={{ scale: 1.02 }}
+                    >
+                      <div className="text-primary-foreground/70 text-xs uppercase tracking-wider mb-1">Total Raised</div>
+                      <div className="text-primary-foreground text-3xl font-bold font-serif">$500M+</div>
+                      <div className="flex items-center gap-2 mt-3">
+                        <div className="h-1 flex-1 bg-primary-foreground/20 rounded-full overflow-hidden">
+                          <motion.div 
+                            className="h-full bg-primary-foreground rounded-full"
+                            initial={{ width: 0 }}
+                            animate={{ width: "85%" }}
+                            transition={{ delay: 0.8, duration: 1 }}
+                          />
+                        </div>
+                        <span className="text-primary-foreground text-xs">85%</span>
+                      </div>
+                    </motion.div>
+                    
+                    <div className="space-y-3">
+                      <div className="rounded-xl bg-background/10 p-4">
+                        <div className="text-background/50 text-xs mb-1">Founders</div>
+                        <div className="text-background text-xl font-bold">50+</div>
+                      </div>
+                      <div className="rounded-xl bg-background/10 p-4">
+                        <div className="text-background/50 text-xs mb-1">Exits</div>
+                        <div className="text-background text-xl font-bold">5+</div>
+                      </div>
+                    </div>
+                  </div>
 
-                {/* Stats Bar */}
-                <motion.div 
-                  className="col-span-2 flex items-center justify-between rounded-xl bg-foreground text-background p-4"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.9 }}
-                >
-                  <div className="flex items-center gap-3">
-                    <div className="w-2 h-2 bg-primary rounded-full animate-pulse" />
-                    <span className="text-sm font-medium">Trusted by 50+ founders</span>
+                  {/* Services grid */}
+                  <div className="grid grid-cols-4 gap-2">
+                    {services.slice(0, 4).map((service, i) => (
+                      <motion.div
+                        key={service.id}
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.6 + i * 0.1 }}
+                        className="rounded-lg bg-background/5 hover:bg-background/10 transition-colors p-3 group cursor-pointer"
+                      >
+                        <motion.div 
+                          className={`w-2.5 h-2.5 rounded-full bg-gradient-to-r ${service.color} mb-2`}
+                          animate={{ scale: [1, 1.3, 1] }}
+                          transition={{ duration: 2, repeat: Infinity, delay: i * 0.2 }}
+                        />
+                        <div className="text-background text-xs font-medium leading-tight">{service.title}</div>
+                      </motion.div>
+                    ))}
                   </div>
-                  <div className="flex items-center gap-6">
-                    <div className="text-center">
-                      <div className="text-lg font-bold">{services.length}</div>
-                      <div className="text-xs text-background/60">Services</div>
+
+                  {/* Bottom row */}
+                  <div className="flex items-center justify-between mt-5 pt-4 border-t border-background/10">
+                    <div className="flex items-center gap-2">
+                      <div className="flex -space-x-2">
+                        {[0, 1, 2].map((i) => (
+                          <div key={i} className="w-6 h-6 rounded-full bg-gradient-to-br from-background/30 to-background/10 border-2 border-foreground" />
+                        ))}
+                      </div>
+                      <span className="text-background/60 text-xs">+47 founders</span>
                     </div>
-                    <div className="text-center">
-                      <div className="text-lg font-bold">5+</div>
-                      <div className="text-xs text-background/60">Exits</div>
-                    </div>
+                    <motion.div 
+                      className="px-3 py-1.5 rounded-full bg-primary text-primary-foreground text-xs font-medium"
+                      animate={{ scale: [1, 1.05, 1] }}
+                      transition={{ duration: 2, repeat: Infinity }}
+                    >
+                      {services.length} Services
+                    </motion.div>
                   </div>
-                </motion.div>
+                </div>
               </div>
+
+              {/* Floating accent elements */}
+              <motion.div
+                animate={{ y: [0, -8, 0], rotate: [0, 3, 0] }}
+                transition={{ duration: 4, repeat: Infinity }}
+                className="absolute -top-4 -right-4 px-4 py-2 rounded-full bg-primary text-primary-foreground text-sm font-medium shadow-xl shadow-primary/30"
+              >
+                Live Dashboard
+              </motion.div>
+              
+              <motion.div
+                animate={{ y: [0, 6, 0] }}
+                transition={{ duration: 5, repeat: Infinity, delay: 1 }}
+                className="absolute -bottom-3 -left-3 px-3 py-1.5 rounded-lg bg-card border border-border text-xs font-medium shadow-lg"
+              >
+                Updated in real-time
+              </motion.div>
             </motion.div>
           </div>
         </div>
