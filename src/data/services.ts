@@ -317,6 +317,112 @@ export const services = [
       { value: "24/7", label: "Cash visibility" },
     ],
   },
+  {
+    id: "capital-raising",
+    title: "Capital Raising",
+    tagline: "Fundraise with confidence",
+    description: "End-to-end support for your fundraising journey — from strategy to close.",
+    longDescription: "Raising capital is a full-time job. We've helped founders raise over $500M across seed to Series C rounds. From building your financial story to managing the process, we're with you every step.",
+    color: "from-green-500 to-emerald-600",
+    deliverables: [
+      {
+        title: "Fundraising Strategy",
+        description: "Define your raise timeline, target amount, investor profile, and positioning strategy for maximum success."
+      },
+      {
+        title: "Financial Model Development",
+        description: "Investor-grade financial models with revenue projections, unit economics, and scenario analysis that withstand scrutiny."
+      },
+      {
+        title: "Pitch Deck & Materials",
+        description: "Compelling narrative deck, one-pagers, and supporting materials that tell your financial story clearly."
+      },
+      {
+        title: "Investor Targeting & Outreach",
+        description: "Curated investor lists based on stage, sector, and thesis fit — plus warm intro strategies."
+      },
+      {
+        title: "Process Management",
+        description: "Run a tight fundraising process — scheduling, follow-ups, term sheet negotiation, and timeline management."
+      },
+      {
+        title: "Term Sheet Analysis",
+        description: "Detailed analysis of term sheets, valuation implications, dilution modeling, and negotiation support."
+      }
+    ],
+    benefits: [
+      {
+        title: "Faster Closes",
+        description: "Well-prepared companies close faster. We get you investor-ready before you start."
+      },
+      {
+        title: "Better Terms",
+        description: "Strong financials and preparation lead to stronger negotiating positions."
+      },
+      {
+        title: "Process Discipline",
+        description: "A structured process creates urgency and competition among investors."
+      }
+    ],
+    stats: [
+      { value: "$500M+", label: "Raised for clients" },
+      { value: "85%", label: "Success rate" },
+      { value: "60 days", label: "Average time to close" },
+    ],
+  },
+  {
+    id: "turnaround-restructuring",
+    title: "Turnaround & Restructuring",
+    tagline: "Navigate challenging times",
+    description: "Strategic support for distressed businesses — from cost optimization to restructuring.",
+    longDescription: "When the path forward isn't clear, you need experienced hands. We've helped companies navigate downturns, optimize costs, and make tough decisions with clarity and confidence.",
+    color: "from-slate-500 to-zinc-600",
+    deliverables: [
+      {
+        title: "Financial Health Assessment",
+        description: "Comprehensive diagnostic of your financial position — cash, liabilities, burn, and viability analysis."
+      },
+      {
+        title: "Cost Optimization Review",
+        description: "Line-by-line expense analysis with prioritized recommendations for immediate and sustainable savings."
+      },
+      {
+        title: "Cash Conservation Plan",
+        description: "Emergency cash management playbook — extending payables, accelerating receivables, and cutting non-essentials."
+      },
+      {
+        title: "Workforce Planning",
+        description: "Data-driven headcount analysis, reduction planning, and severance modeling when difficult decisions are needed."
+      },
+      {
+        title: "Stakeholder Communication",
+        description: "Develop messaging and communication plans for investors, employees, creditors, and customers."
+      },
+      {
+        title: "Liquidation Planning",
+        description: "When wind-down is the right path, we help with orderly liquidation, asset disposition, and creditor management."
+      }
+    ],
+    benefits: [
+      {
+        title: "Clear-Eyed Assessment",
+        description: "Get an honest, data-driven view of your situation without the emotion."
+      },
+      {
+        title: "Rapid Action",
+        description: "Move quickly with a prioritized action plan and experienced execution support."
+      },
+      {
+        title: "Dignified Outcomes",
+        description: "Whether pivoting or winding down, we help you handle it professionally."
+      }
+    ],
+    stats: [
+      { value: "40%", label: "Average cost reduction" },
+      { value: "12+", label: "Turnarounds completed" },
+      { value: "6mo", label: "Runway extension avg" },
+    ],
+  },
 ];
 
 export type Service = typeof services[number];
