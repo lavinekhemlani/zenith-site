@@ -96,7 +96,7 @@ export default function Services() {
               </div>
             </motion.div>
 
-            {/* Abstract Visual */}
+            {/* Animated Visual */}
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -104,37 +104,122 @@ export default function Services() {
               className="relative hidden lg:block"
             >
               <div className="relative aspect-square">
-                {/* Layered abstract shapes */}
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-primary/10 rounded-full transform translate-x-8 translate-y-8" />
-                <div className="absolute inset-8 bg-gradient-to-tr from-muted to-background border border-border rounded-3xl transform -rotate-3" />
-                <div className="absolute inset-12 bg-card border border-border rounded-2xl p-8 flex flex-col justify-between">
-                  <div>
-                    <div className="text-sm text-muted-foreground mb-2">Your Finance Team</div>
-                    <div className="heading-md">Everything handled.</div>
-                  </div>
-                  <div className="space-y-3">
-                    {services.slice(0, 4).map((service, i) => (
-                      <div 
-                        key={service.id}
-                        className="flex items-center gap-3 text-sm"
-                        style={{ opacity: 1 - i * 0.15 }}
-                      >
-                        <span className={`w-2 h-2 rounded-full bg-gradient-to-r ${service.color}`} />
-                        <span className="text-muted-foreground">{service.title}</span>
-                      </div>
-                    ))}
-                    <div className="text-sm text-muted-foreground/60">+ 2 more services</div>
-                  </div>
-                </div>
-                
-                {/* Floating badge */}
+                {/* Animated orbiting rings */}
                 <motion.div
-                  animate={{ y: [0, -8, 0] }}
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
+                  className="absolute inset-0"
+                >
+                  <div className="absolute inset-4 border border-primary/20 rounded-full" />
+                  <div className="absolute top-4 left-1/2 -translate-x-1/2 w-3 h-3 bg-primary rounded-full shadow-lg shadow-primary/50" />
+                </motion.div>
+                
+                <motion.div
+                  animate={{ rotate: -360 }}
+                  transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
+                  className="absolute inset-8"
+                >
+                  <div className="absolute inset-0 border border-dashed border-muted-foreground/20 rounded-full" />
+                  <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-2 h-2 bg-muted-foreground rounded-full" />
+                </motion.div>
+
+                <motion.div
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
+                  className="absolute inset-16"
+                >
+                  <div className="absolute inset-0 border border-primary/10 rounded-full" />
+                  <div className="absolute right-0 top-1/2 -translate-y-1/2 w-2.5 h-2.5 bg-primary/60 rounded-full" />
+                </motion.div>
+
+                {/* Center Card */}
+                <motion.div 
+                  className="absolute inset-24 bg-card border border-border rounded-2xl p-6 flex flex-col justify-between shadow-2xl"
+                  animate={{ y: [0, -6, 0] }}
+                  transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+                >
+                  <div>
+                    <motion.div 
+                      className="text-xs text-muted-foreground mb-1"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{ delay: 0.5 }}
+                    >
+                      Your Finance Team
+                    </motion.div>
+                    <motion.div 
+                      className="text-lg font-serif font-medium"
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.6 }}
+                    >
+                      Everything handled.
+                    </motion.div>
+                  </div>
+                  <div className="space-y-2">
+                    {services.slice(0, 4).map((service, i) => (
+                      <motion.div 
+                        key={service.id}
+                        className="flex items-center gap-2 text-xs"
+                        initial={{ opacity: 0, x: -10 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: 0.8 + i * 0.1 }}
+                      >
+                        <motion.span 
+                          className={`w-2 h-2 rounded-full bg-gradient-to-r ${service.color}`}
+                          animate={{ scale: [1, 1.3, 1] }}
+                          transition={{ duration: 2, repeat: Infinity, delay: i * 0.3 }}
+                        />
+                        <span className="text-muted-foreground">{service.title}</span>
+                      </motion.div>
+                    ))}
+                    <motion.div 
+                      className="text-xs text-muted-foreground/50 pt-1"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{ delay: 1.4 }}
+                    >
+                      + 2 more services
+                    </motion.div>
+                  </div>
+                </motion.div>
+                
+                {/* Floating elements */}
+                <motion.div
+                  animate={{ y: [0, -12, 0], rotate: [0, 5, 0] }}
                   transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                  className="absolute -top-2 right-4 bg-foreground text-background px-4 py-2 rounded-full text-sm font-medium shadow-lg"
+                  className="absolute -top-2 right-8 bg-foreground text-background px-4 py-2 rounded-full text-sm font-medium shadow-xl"
                 >
                   Trusted by 50+ founders
                 </motion.div>
+
+                <motion.div
+                  animate={{ y: [0, 8, 0], x: [0, -4, 0] }}
+                  transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+                  className="absolute bottom-12 -left-4 bg-primary/10 backdrop-blur-sm border border-primary/20 px-3 py-1.5 rounded-lg text-xs font-medium text-primary"
+                >
+                  $500M+ raised
+                </motion.div>
+
+                <motion.div
+                  animate={{ y: [0, -8, 0], x: [0, 4, 0] }}
+                  transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 2 }}
+                  className="absolute top-20 -right-6 bg-muted border border-border px-3 py-1.5 rounded-lg text-xs font-medium"
+                >
+                  5+ exits
+                </motion.div>
+
+                {/* Decorative dots */}
+                <motion.div
+                  animate={{ opacity: [0.3, 0.8, 0.3] }}
+                  transition={{ duration: 3, repeat: Infinity }}
+                  className="absolute top-1/4 left-0 w-1.5 h-1.5 bg-primary/40 rounded-full"
+                />
+                <motion.div
+                  animate={{ opacity: [0.5, 1, 0.5] }}
+                  transition={{ duration: 4, repeat: Infinity, delay: 1 }}
+                  className="absolute bottom-1/3 right-0 w-2 h-2 bg-muted-foreground/30 rounded-full"
+                />
               </div>
             </motion.div>
           </div>
