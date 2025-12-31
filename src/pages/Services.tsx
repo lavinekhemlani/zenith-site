@@ -10,6 +10,16 @@ import { supabase } from "@/integrations/supabase/client";
 import { format } from "date-fns";
 import { Helmet } from "react-helmet-async";
 
+// Service founder images
+import founder1 from "@/assets/services/founder-1.jpg";
+import founder2 from "@/assets/services/founder-2.jpg";
+import founder3 from "@/assets/services/founder-3.jpg";
+import founder4 from "@/assets/services/founder-4.jpg";
+import founder5 from "@/assets/services/founder-5.jpg";
+import founder6 from "@/assets/services/founder-6.jpg";
+
+const founderImages = [founder1, founder2, founder3, founder4, founder5, founder6];
+
 interface BlogPost {
   id: string;
   title: string;
@@ -120,17 +130,17 @@ export default function Services() {
                   </div>
                   
                   <blockquote className="text-lg font-serif leading-relaxed mb-6">
-                    "Zenith helped us close our Series A in 6 weeks. Their financial models and investor prep were exceptional."
+                    "Zenith helped us close our $10M Series A with Sequoia. Their financial models and investor prep were world-class."
                   </blockquote>
                   
                   <div className="flex items-center justify-between">
                     <div>
-                      <div className="font-medium">Sarah Chen</div>
-                      <div className="text-primary-foreground/70 text-sm">CEO, CloudSync</div>
+                      <div className="font-medium">Kevin Cho</div>
+                      <div className="text-primary-foreground/70 text-sm">CEO, Peeba</div>
                     </div>
                     <div className="text-right">
-                      <div className="text-2xl font-bold">$8M</div>
-                      <div className="text-primary-foreground/70 text-xs">Series A</div>
+                      <div className="text-2xl font-bold">$10M</div>
+                      <div className="text-primary-foreground/70 text-xs">Series A • Sequoia</div>
                     </div>
                   </div>
                 </div>
@@ -204,16 +214,6 @@ export default function Services() {
           {/* Services Cards Grid */}
           <div className="space-y-8">
             {services.map((service, index) => {
-              // Map services to founder images
-              const founderImages = [
-                "/src/assets/founders/sarah-chen.jpg",
-                "/src/assets/founders/david-park.jpg", 
-                "/src/assets/founders/emily-zhang.jpg",
-                "/src/assets/founders/michael-torres.jpg",
-                "/src/assets/founders/rachel-kim.jpg",
-                "/src/assets/founders/james-liu.jpg",
-              ];
-              
               return (
                 <motion.div
                   key={service.id}
