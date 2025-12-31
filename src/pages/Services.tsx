@@ -182,156 +182,160 @@ export default function Services() {
         </div>
       </section>
 
-      {/* Services - Editorial Layout */}
-      <section className="section-padding">
+      {/* Services - Card Layout with Parallax */}
+      <section className="section-padding overflow-hidden">
         <div className="container-wide">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="mb-16"
+            className="mb-16 text-center"
           >
             <span className="inline-block px-4 py-1.5 bg-primary/10 text-primary rounded-full text-sm font-medium mb-4">
               What We Offer
             </span>
-            <div className="grid lg:grid-cols-2 gap-4 lg:gap-16 items-end">
-              <h2 className="heading-lg">Everything Your Finance Team Should Handle</h2>
-              <p className="body-lg text-muted-foreground">
-                Comprehensive financial services designed specifically for high-growth startups. 
-                Each service tailored to your stage and needs.
-              </p>
-            </div>
+            <h2 className="heading-lg max-w-3xl mx-auto">Everything Your Finance Team Should Handle</h2>
+            <p className="body-lg text-muted-foreground mt-4 max-w-2xl mx-auto">
+              Comprehensive financial services designed specifically for high-growth startups.
+            </p>
           </motion.div>
 
-          {/* Services List - Alternating Layout */}
-          <div className="space-y-32">
-            {services.map((service, index) => (
-              <motion.div
-                key={service.id}
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true, margin: "-100px" }}
-                transition={{ duration: 0.5 }}
-                className={`grid lg:grid-cols-12 gap-8 lg:gap-12 items-start ${
-                  index % 2 === 1 ? "lg:flex-row-reverse" : ""
-                }`}
-              >
-                {/* Service Header */}
-                <div className={`lg:col-span-4 ${index % 2 === 1 ? "lg:col-start-9" : ""}`}>
-                  <div className="lg:sticky lg:top-32">
-                    <motion.div 
-                      className="inline-flex items-center gap-2 text-sm font-medium mb-4"
-                      initial={{ opacity: 0, x: -20 }}
-                      whileInView={{ opacity: 1, x: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.5, delay: 0.1 }}
-                    >
-                      <motion.span 
-                        className={`w-3 h-3 rounded-full bg-gradient-to-r ${service.color}`}
-                        initial={{ scale: 0 }}
-                        whileInView={{ scale: 1 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.4, delay: 0.2, type: "spring", stiffness: 200 }}
-                      />
-                      <span className="text-muted-foreground">0{index + 1}</span>
-                    </motion.div>
-                    
-                    <motion.h3 
-                      className="heading-md mb-3"
-                      initial={{ opacity: 0, y: 20 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.5, delay: 0.15 }}
-                    >
-                      {service.title}
-                    </motion.h3>
-                    
-                    <motion.p 
-                      className="body-md text-muted-foreground mb-6"
-                      initial={{ opacity: 0, y: 20 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.5, delay: 0.2 }}
-                    >
-                      {service.longDescription}
-                    </motion.p>
-                    
-                    {/* Stats */}
-                    <motion.div 
-                      className="flex flex-wrap gap-6 mb-6 py-6 border-y border-border"
-                      initial={{ opacity: 0, scaleX: 0.8 }}
-                      whileInView={{ opacity: 1, scaleX: 1 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.5, delay: 0.25 }}
-                    >
-                      {service.stats.map((stat, statIndex) => (
-                        <motion.div 
-                          key={stat.label}
-                          initial={{ opacity: 0, y: 15 }}
+          {/* Services Cards Grid */}
+          <div className="space-y-8">
+            {services.map((service, index) => {
+              // Map services to founder images
+              const founderImages = [
+                "/src/assets/founders/sarah-chen.jpg",
+                "/src/assets/founders/david-park.jpg", 
+                "/src/assets/founders/emily-zhang.jpg",
+                "/src/assets/founders/michael-torres.jpg",
+                "/src/assets/founders/rachel-kim.jpg",
+                "/src/assets/founders/james-liu.jpg",
+              ];
+              
+              return (
+                <motion.div
+                  key={service.id}
+                  initial={{ opacity: 0, y: 60 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-50px" }}
+                  transition={{ duration: 0.6, delay: index * 0.1 }}
+                  className="relative"
+                >
+                  <motion.div
+                    className={`relative rounded-2xl bg-gradient-to-br ${
+                      index % 2 === 0 
+                        ? "from-muted/50 via-muted/30 to-background" 
+                        : "from-primary/5 via-primary/[0.02] to-background"
+                    } border border-border overflow-hidden`}
+                    whileHover={{ scale: 1.01 }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    <div className="grid lg:grid-cols-12 gap-0">
+                      {/* Content Side */}
+                      <div className={`lg:col-span-7 p-8 lg:p-12 ${index % 2 === 1 ? "lg:order-2" : ""}`}>
+                        <motion.div
+                          initial={{ opacity: 0, x: index % 2 === 0 ? -30 : 30 }}
+                          whileInView={{ opacity: 1, x: 0 }}
+                          viewport={{ once: true }}
+                          transition={{ duration: 0.5, delay: 0.2 }}
+                        >
+                          <div className="flex items-center gap-3 mb-4">
+                            <span className={`w-3 h-3 rounded-full bg-gradient-to-r ${service.color}`} />
+                            <span className="text-sm font-medium text-muted-foreground">0{index + 1}</span>
+                          </div>
+                          
+                          <h3 className="heading-md mb-4">{service.title}</h3>
+                          <p className="body-md text-muted-foreground mb-6 leading-relaxed">
+                            {service.longDescription}
+                          </p>
+
+                          {/* Stats */}
+                          <div className="flex flex-wrap gap-8 mb-8 py-6 border-y border-border">
+                            {service.stats.map((stat) => (
+                              <div key={stat.label}>
+                                <div className={`text-2xl font-serif font-medium bg-gradient-to-r ${service.color} bg-clip-text text-transparent`}>
+                                  {stat.value}
+                                </div>
+                                <div className="text-sm text-muted-foreground">{stat.label}</div>
+                              </div>
+                            ))}
+                          </div>
+
+                          {/* Key Deliverables */}
+                          <div className="grid sm:grid-cols-2 gap-3 mb-8">
+                            {service.deliverables.slice(0, 4).map((deliverable) => (
+                              <div 
+                                key={deliverable.title}
+                                className="flex items-start gap-2 text-sm"
+                              >
+                                <span className={`mt-1.5 w-1.5 h-1.5 rounded-full bg-gradient-to-r ${service.color} shrink-0`} />
+                                <span className="text-muted-foreground">{deliverable.title}</span>
+                              </div>
+                            ))}
+                          </div>
+
+                          <Link 
+                            to={`/services/${service.id}`}
+                            className="inline-flex items-center gap-2 text-primary font-medium hover:gap-3 transition-all group"
+                          >
+                            Explore {service.title}
+                            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                          </Link>
+                        </motion.div>
+                      </div>
+
+                      {/* Image Side with Parallax */}
+                      <div className={`lg:col-span-5 relative min-h-[300px] lg:min-h-[500px] ${index % 2 === 1 ? "lg:order-1" : ""}`}>
+                        <motion.div
+                          className="absolute inset-0 overflow-hidden"
+                          initial={{ scale: 1.1 }}
+                          whileInView={{ scale: 1 }}
+                          viewport={{ once: true }}
+                          transition={{ duration: 1.2, ease: "easeOut" }}
+                        >
+                          {/* Gradient Overlay */}
+                          <div className={`absolute inset-0 z-10 ${
+                            index % 2 === 0 
+                              ? "bg-gradient-to-r from-muted/80 via-transparent to-transparent lg:from-muted/50" 
+                              : "bg-gradient-to-l from-primary/5 via-transparent to-transparent lg:from-primary/[0.02]"
+                          }`} />
+                          
+                          {/* Founder Image with Parallax */}
+                          <motion.img
+                            src={founderImages[index % founderImages.length]}
+                            alt={`Happy founder using ${service.title}`}
+                            className="w-full h-full object-cover"
+                            style={{ originY: 0.5 }}
+                            initial={{ y: 30, scale: 1.15 }}
+                            whileInView={{ y: 0, scale: 1.05 }}
+                            viewport={{ once: true, margin: "-100px" }}
+                            transition={{ duration: 0.8, ease: "easeOut" }}
+                          />
+                        </motion.div>
+
+                        {/* Floating Stats Badge */}
+                        <motion.div
+                          className={`absolute z-20 ${
+                            index % 2 === 0 ? "bottom-6 right-6" : "bottom-6 left-6"
+                          } bg-background/95 backdrop-blur-sm rounded-xl p-4 border border-border shadow-lg`}
+                          initial={{ opacity: 0, y: 20 }}
                           whileInView={{ opacity: 1, y: 0 }}
                           viewport={{ once: true }}
-                          transition={{ duration: 0.4, delay: 0.3 + statIndex * 0.1 }}
+                          transition={{ duration: 0.5, delay: 0.4 }}
                         >
-                          <div className={`text-2xl font-serif font-medium bg-gradient-to-r ${service.color} bg-clip-text text-transparent`}>
-                            {stat.value}
+                          <div className={`text-xl font-serif font-bold bg-gradient-to-r ${service.color} bg-clip-text text-transparent`}>
+                            {service.stats[0]?.value}
                           </div>
-                          <div className="text-sm text-muted-foreground">{stat.label}</div>
+                          <div className="text-xs text-muted-foreground">{service.stats[0]?.label}</div>
                         </motion.div>
-                      ))}
-                    </motion.div>
-
-                    <motion.div
-                      initial={{ opacity: 0, x: -10 }}
-                      whileInView={{ opacity: 1, x: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.4, delay: 0.4 }}
-                    >
-                      <Link 
-                        to={`/services/${service.id}`}
-                        className="inline-flex items-center gap-2 text-primary font-medium hover:gap-3 transition-all group"
-                      >
-                        Learn more about {service.title}
-                        <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                      </Link>
-                    </motion.div>
-                  </div>
-                </div>
-
-                {/* Deliverables Grid */}
-                <div className={`lg:col-span-8 ${index % 2 === 1 ? "lg:col-start-1 lg:row-start-1" : ""}`}>
-                  <div className="grid sm:grid-cols-2 gap-4">
-                    {service.deliverables.map((deliverable, i) => (
-                      <motion.div
-                        key={deliverable.title}
-                        initial={{ opacity: 0, y: 30, scale: 0.95 }}
-                        whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                        viewport={{ once: true }}
-                        transition={{ 
-                          duration: 0.5, 
-                          delay: 0.1 + i * 0.08,
-                          ease: [0.25, 0.1, 0.25, 1]
-                        }}
-                        whileHover={{ 
-                          y: -4, 
-                          transition: { duration: 0.2 } 
-                        }}
-                        className="group p-5 rounded-lg bg-muted/30 hover:bg-muted/60 border border-transparent hover:border-border transition-all duration-300"
-                      >
-                        <motion.h4 
-                          className="font-medium mb-2 group-hover:text-primary transition-colors"
-                        >
-                          {deliverable.title}
-                        </motion.h4>
-                        <p className="text-sm text-muted-foreground leading-relaxed">
-                          {deliverable.description}
-                        </p>
-                      </motion.div>
-                    ))}
-                  </div>
-                </div>
-              </motion.div>
-            ))}
+                      </div>
+                    </div>
+                  </motion.div>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </section>
