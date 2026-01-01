@@ -372,78 +372,21 @@ export default function Industry() {
               transition={{ duration: 0.6 }}
               className="relative"
             >
-              {/* Structured photo collage grid */}
-              <div className="grid grid-cols-3 gap-3 md:gap-4">
-                {/* Top row - 3 images */}
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: 0 }}
-                  className="aspect-square rounded-2xl overflow-hidden shadow-lg border-2 border-border/50 hover:scale-105 transition-transform duration-300"
-                >
-                  <img src={approachImages[0].src} alt="Team member" className="w-full h-full object-cover" />
-                </motion.div>
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: 0.1 }}
-                  className="aspect-square rounded-2xl overflow-hidden shadow-lg border-2 border-border/50 hover:scale-105 transition-transform duration-300 mt-6"
-                >
-                  <img src={approachImages[1].src} alt="Team member" className="w-full h-full object-cover" />
-                </motion.div>
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: 0.2 }}
-                  className="aspect-square rounded-2xl overflow-hidden shadow-lg border-2 border-border/50 hover:scale-105 transition-transform duration-300"
-                >
-                  <img src={approachImages[2].src} alt="Team member" className="w-full h-full object-cover" />
-                </motion.div>
-                
-                {/* Bottom row - 3 images with stats card overlay */}
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: 0.15 }}
-                  className="aspect-square rounded-2xl overflow-hidden shadow-lg border-2 border-border/50 hover:scale-105 transition-transform duration-300 -mt-4"
-                >
-                  <img src={approachImages[3].src} alt="Team member" className="w-full h-full object-cover" />
-                </motion.div>
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: 0.25 }}
-                  className="aspect-square rounded-2xl overflow-hidden shadow-lg border-2 border-border/50 hover:scale-105 transition-transform duration-300 mt-2"
-                >
-                  <img src={approachImages[4].src} alt="Team member" className="w-full h-full object-cover" />
-                </motion.div>
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: 0.3 }}
-                  className="aspect-square rounded-2xl overflow-hidden shadow-lg border-2 border-border/50 hover:scale-105 transition-transform duration-300 -mt-4"
-                >
-                  <img src={approachImages[5].src} alt="Team member" className="w-full h-full object-cover" />
-                </motion.div>
+              {/* Simple inline grid */}
+              <div className="grid grid-cols-3 gap-4">
+                {approachImages.map((img, index) => (
+                  <motion.div
+                    key={index}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.5, delay: index * 0.1 }}
+                    className="aspect-square rounded-xl overflow-hidden shadow-lg hover:scale-105 transition-transform duration-300"
+                  >
+                    <img src={img.src} alt="Team member" className="w-full h-full object-cover" />
+                  </motion.div>
+                ))}
               </div>
-              
-              {/* Floating stats card in center */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: 0.4 }}
-                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-card/95 backdrop-blur-sm border border-border rounded-xl px-6 py-4 shadow-xl z-10"
-              >
-                <div className="heading-md text-center">$900M+</div>
-                <div className="text-sm text-muted-foreground text-center">Total Capital Raised</div>
-              </motion.div>
             </motion.div>
 
             <motion.div
