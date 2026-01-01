@@ -32,12 +32,12 @@ import approach5 from "@/assets/industries/approach-5.jpeg";
 import approach6 from "@/assets/industries/approach-6.jpeg";
 
 const approachImages = [
-  { src: approach1, delay: 0, position: "top-0 left-8", size: "w-24 h-24 md:w-28 md:h-28 lg:w-32 lg:h-32" },
-  { src: approach2, delay: 0.1, position: "top-12 right-4", size: "w-28 h-28 md:w-32 md:h-32 lg:w-40 lg:h-40" },
-  { src: approach3, delay: 0.2, position: "top-1/3 left-0", size: "w-20 h-20 md:w-24 md:h-24 lg:w-28 lg:h-28" },
-  { src: approach4, delay: 0.15, position: "bottom-20 right-12", size: "w-24 h-24 md:w-28 md:h-28 lg:w-32 lg:h-32" },
-  { src: approach5, delay: 0.25, position: "bottom-4 left-16", size: "w-28 h-28 md:w-32 md:h-32 lg:w-36 lg:h-36" },
-  { src: approach6, delay: 0.3, position: "bottom-0 right-0", size: "w-22 h-22 md:w-26 md:h-26 lg:w-30 lg:h-30" },
+  { src: approach1, delay: 0 },
+  { src: approach2, delay: 0.1 },
+  { src: approach3, delay: 0.2 },
+  { src: approach4, delay: 0.15 },
+  { src: approach5, delay: 0.25 },
+  { src: approach6, delay: 0.3 },
 ];
 
 const industries = [
@@ -370,34 +370,76 @@ export default function Industry() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              className="relative h-[400px] lg:h-[500px]"
+              className="relative"
             >
-              {/* Floating headshot images */}
-              {approachImages.map((img, index) => (
+              {/* Structured photo collage grid */}
+              <div className="grid grid-cols-3 gap-3 md:gap-4">
+                {/* Top row - 3 images */}
                 <motion.div
-                  key={index}
-                  initial={{ opacity: 0, scale: 0.8, y: 20 }}
-                  whileInView={{ opacity: 1, scale: 1, y: 0 }}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: img.delay }}
-                  className={`absolute ${img.position} ${img.size}`}
+                  transition={{ duration: 0.5, delay: 0 }}
+                  className="aspect-square rounded-2xl overflow-hidden shadow-lg border-2 border-border/50 hover:scale-105 transition-transform duration-300"
                 >
-                  <div className="relative w-full h-full rounded-2xl overflow-hidden shadow-xl border-4 border-background hover:scale-110 transition-transform duration-300">
-                    <img 
-                      src={img.src} 
-                      alt={`Team member ${index + 1}`}
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
+                  <img src={approachImages[0].src} alt="Team member" className="w-full h-full object-cover" />
                 </motion.div>
-              ))}
-              {/* Floating stats card */}
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: 0.1 }}
+                  className="aspect-square rounded-2xl overflow-hidden shadow-lg border-2 border-border/50 hover:scale-105 transition-transform duration-300 mt-6"
+                >
+                  <img src={approachImages[1].src} alt="Team member" className="w-full h-full object-cover" />
+                </motion.div>
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: 0.2 }}
+                  className="aspect-square rounded-2xl overflow-hidden shadow-lg border-2 border-border/50 hover:scale-105 transition-transform duration-300"
+                >
+                  <img src={approachImages[2].src} alt="Team member" className="w-full h-full object-cover" />
+                </motion.div>
+                
+                {/* Bottom row - 3 images with stats card overlay */}
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: 0.15 }}
+                  className="aspect-square rounded-2xl overflow-hidden shadow-lg border-2 border-border/50 hover:scale-105 transition-transform duration-300 -mt-4"
+                >
+                  <img src={approachImages[3].src} alt="Team member" className="w-full h-full object-cover" />
+                </motion.div>
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: 0.25 }}
+                  className="aspect-square rounded-2xl overflow-hidden shadow-lg border-2 border-border/50 hover:scale-105 transition-transform duration-300 mt-2"
+                >
+                  <img src={approachImages[4].src} alt="Team member" className="w-full h-full object-cover" />
+                </motion.div>
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: 0.3 }}
+                  className="aspect-square rounded-2xl overflow-hidden shadow-lg border-2 border-border/50 hover:scale-105 transition-transform duration-300 -mt-4"
+                >
+                  <img src={approachImages[5].src} alt="Team member" className="w-full h-full object-cover" />
+                </motion.div>
+              </div>
+              
+              {/* Floating stats card in center */}
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, scale: 0.9 }}
+                whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: 0.4 }}
-                className="absolute bottom-1/2 left-1/2 -translate-x-1/2 translate-y-1/2 bg-card border border-border rounded-xl p-6 shadow-lg z-10"
+                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-card/95 backdrop-blur-sm border border-border rounded-xl px-6 py-4 shadow-xl z-10"
               >
                 <div className="heading-md text-center">$900M+</div>
                 <div className="text-sm text-muted-foreground text-center">Total Capital Raised</div>
