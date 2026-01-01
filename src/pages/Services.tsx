@@ -17,8 +17,10 @@ import founder3 from "@/assets/services/founder-3.jpg";
 import founder4 from "@/assets/services/founder-4.jpg";
 import founder5 from "@/assets/services/founder-5.jpg";
 import founder6 from "@/assets/services/founder-6.jpg";
+import founder7 from "@/assets/services/founder-7.jpg";
+import founder8 from "@/assets/services/founder-8.jpg";
 
-const founderImages = [founder1, founder2, founder3, founder4, founder5, founder6];
+const founderImages = [founder1, founder2, founder3, founder4, founder5, founder6, founder7, founder8];
 
 interface BlogPost {
   id: string;
