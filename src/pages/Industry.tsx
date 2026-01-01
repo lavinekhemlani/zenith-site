@@ -24,7 +24,21 @@ import { useState, useEffect } from "react";
 
 // Image imports
 import industryHeroImg from "@/assets/industries/industry-hero.jpg";
-import teamStrategyImg from "@/assets/industries/team-strategy.jpg";
+import approach1 from "@/assets/industries/approach-1.jpeg";
+import approach2 from "@/assets/industries/approach-2.jpg";
+import approach3 from "@/assets/industries/approach-3.jpeg";
+import approach4 from "@/assets/industries/approach-4.jpeg";
+import approach5 from "@/assets/industries/approach-5.jpeg";
+import approach6 from "@/assets/industries/approach-6.jpeg";
+
+const approachImages = [
+  { src: approach1, delay: 0, position: "top-0 left-0" },
+  { src: approach2, delay: 0.1, position: "top-8 left-1/3" },
+  { src: approach3, delay: 0.2, position: "top-0 right-0" },
+  { src: approach4, delay: 0.15, position: "bottom-8 left-4" },
+  { src: approach5, delay: 0.25, position: "bottom-0 left-1/3" },
+  { src: approach6, delay: 0.3, position: "bottom-4 right-0" },
+];
 
 const industries = [
   {
@@ -356,26 +370,37 @@ export default function Industry() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              className="relative"
+              className="relative h-[400px] lg:h-[500px]"
             >
-              <div className="relative rounded-2xl overflow-hidden shadow-xl">
-                <img 
-                  src={teamStrategyImg} 
-                  alt="Zenith team strategy session" 
-                  className="w-full aspect-[16/10] object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-foreground/30 via-transparent to-transparent" />
-              </div>
+              {/* Floating headshot images */}
+              {approachImages.map((img, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, scale: 0.8, y: 20 }}
+                  whileInView={{ opacity: 1, scale: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: img.delay }}
+                  className={`absolute ${img.position} w-28 h-28 md:w-32 md:h-32 lg:w-36 lg:h-36`}
+                >
+                  <div className="relative w-full h-full rounded-2xl overflow-hidden shadow-xl border-4 border-background hover:scale-110 transition-transform duration-300">
+                    <img 
+                      src={img.src} 
+                      alt={`Team member ${index + 1}`}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                </motion.div>
+              ))}
               {/* Floating stats card */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: 0.3 }}
-                className="absolute -bottom-6 -right-6 bg-card border border-border rounded-xl p-6 shadow-lg"
+                transition={{ duration: 0.6, delay: 0.4 }}
+                className="absolute bottom-1/2 left-1/2 -translate-x-1/2 translate-y-1/2 bg-card border border-border rounded-xl p-6 shadow-lg z-10"
               >
-                <div className="heading-md">$900M+</div>
-                <div className="text-sm text-muted-foreground">Total Capital Raised</div>
+                <div className="heading-md text-center">$900M+</div>
+                <div className="text-sm text-muted-foreground text-center">Total Capital Raised</div>
               </motion.div>
             </motion.div>
 
