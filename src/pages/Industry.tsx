@@ -358,13 +358,13 @@ export default function Industry() {
               transition={{ duration: 0.6 }}
               className="relative"
             >
-              <div className="relative rounded-2xl overflow-hidden">
+              <div className="relative rounded-2xl overflow-hidden shadow-xl">
                 <img 
                   src={teamStrategyImg} 
                   alt="Zenith team strategy session" 
-                  className="w-full aspect-square object-cover"
+                  className="w-full aspect-[16/10] object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-foreground/20 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-foreground/30 via-transparent to-transparent" />
               </div>
               {/* Floating stats card */}
               <motion.div
