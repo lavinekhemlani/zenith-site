@@ -32,12 +32,12 @@ import approach5 from "@/assets/industries/approach-5.jpeg";
 import approach6 from "@/assets/industries/approach-6.jpeg";
 
 const approachImages = [
-  { src: approach1, delay: 0, position: "top-0 left-0" },
-  { src: approach2, delay: 0.1, position: "top-8 left-1/3" },
-  { src: approach3, delay: 0.2, position: "top-0 right-0" },
-  { src: approach4, delay: 0.15, position: "bottom-8 left-4" },
-  { src: approach5, delay: 0.25, position: "bottom-0 left-1/3" },
-  { src: approach6, delay: 0.3, position: "bottom-4 right-0" },
+  { src: approach1, delay: 0, position: "top-0 left-8", size: "w-24 h-24 md:w-28 md:h-28 lg:w-32 lg:h-32" },
+  { src: approach2, delay: 0.1, position: "top-12 right-4", size: "w-28 h-28 md:w-32 md:h-32 lg:w-40 lg:h-40" },
+  { src: approach3, delay: 0.2, position: "top-1/3 left-0", size: "w-20 h-20 md:w-24 md:h-24 lg:w-28 lg:h-28" },
+  { src: approach4, delay: 0.15, position: "bottom-20 right-12", size: "w-24 h-24 md:w-28 md:h-28 lg:w-32 lg:h-32" },
+  { src: approach5, delay: 0.25, position: "bottom-4 left-16", size: "w-28 h-28 md:w-32 md:h-32 lg:w-36 lg:h-36" },
+  { src: approach6, delay: 0.3, position: "bottom-0 right-0", size: "w-22 h-22 md:w-26 md:h-26 lg:w-30 lg:h-30" },
 ];
 
 const industries = [
@@ -380,7 +380,7 @@ export default function Industry() {
                   whileInView={{ opacity: 1, scale: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: img.delay }}
-                  className={`absolute ${img.position} w-28 h-28 md:w-32 md:h-32 lg:w-36 lg:h-36`}
+                  className={`absolute ${img.position} ${img.size}`}
                 >
                   <div className="relative w-full h-full rounded-2xl overflow-hidden shadow-xl border-4 border-background hover:scale-110 transition-transform duration-300">
                     <img 
