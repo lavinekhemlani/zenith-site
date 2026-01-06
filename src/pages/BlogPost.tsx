@@ -177,7 +177,7 @@ export default function BlogPost() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.3 }}
-              className="prose prose-lg max-w-none prose-headings:font-serif prose-headings:font-normal prose-p:text-muted-foreground prose-p:leading-relaxed prose-a:text-primary prose-a:no-underline hover:prose-a:underline prose-strong:text-foreground prose-blockquote:border-primary prose-blockquote:text-muted-foreground prose-blockquote:font-serif prose-blockquote:italic"
+              className="prose prose-lg max-w-none prose-headings:font-serif prose-headings:font-normal prose-headings:mt-10 prose-headings:mb-4 prose-h2:text-2xl md:prose-h2:text-3xl prose-p:text-muted-foreground prose-p:leading-relaxed prose-p:mb-6 prose-a:text-primary prose-a:no-underline hover:prose-a:underline prose-strong:text-foreground prose-blockquote:border-primary prose-blockquote:text-muted-foreground prose-blockquote:font-serif prose-blockquote:italic prose-blockquote:my-8 prose-ul:my-6 prose-li:my-2"
               dangerouslySetInnerHTML={{ __html: formatContent(post.content) }}
             />
           </div>
