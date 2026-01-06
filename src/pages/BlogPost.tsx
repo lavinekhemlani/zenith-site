@@ -7,7 +7,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { format } from "date-fns";
 import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
 import { Helmet } from "react-helmet-async";
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
+import { marked } from "marked";
 
 interface BlogPost {
   id: string;
@@ -177,8 +178,8 @@ export default function BlogPost() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.3 }}
-              className="prose prose-lg max-w-none prose-headings:font-serif prose-headings:font-normal prose-headings:mt-12 prose-headings:mb-5 prose-h2:text-2xl md:prose-h2:text-3xl prose-h3:text-xl md:prose-h3:text-2xl prose-h3:font-medium prose-p:text-muted-foreground prose-p:leading-relaxed prose-p:mb-6 prose-a:text-primary prose-a:no-underline hover:prose-a:underline prose-strong:text-foreground prose-blockquote:border-primary prose-blockquote:text-muted-foreground prose-blockquote:font-serif prose-blockquote:italic prose-blockquote:my-8 prose-ul:my-6 prose-li:my-2"
-              dangerouslySetInnerHTML={{ __html: formatContent(post.content) }}
+              className="prose prose-lg max-w-none prose-headings:font-serif prose-headings:font-normal prose-headings:mt-12 prose-headings:mb-5 prose-h2:text-2xl md:prose-h2:text-3xl prose-h3:text-xl md:prose-h3:text-2xl prose-h3:font-medium prose-p:text-muted-foreground prose-p:leading-relaxed prose-p:mb-6 prose-a:text-primary prose-a:no-underline hover:prose-a:underline prose-strong:text-foreground prose-blockquote:border-primary prose-blockquote:text-muted-foreground prose-blockquote:font-serif prose-blockquote:italic prose-blockquote:my-8 prose-ul:my-6 prose-ol:my-6 prose-li:my-2"
+              dangerouslySetInnerHTML={{ __html: marked.parse(post.content, { breaks: true }) as string }}
             />
           </div>
         </section>
@@ -212,35 +213,4 @@ export default function BlogPost() {
       </article>
     </Layout>
   );
-}
-
-function formatContent(content: string): string {
-  // Convert line breaks to paragraphs
-  const paragraphs = content.split(/\n\n+/);
-  
-  return paragraphs
-    .map((p) => {
-      // Check if it's a heading (starts with ###, ##, or #)
-      if (p.startsWith("### ")) {
-        return `<h3>${p.slice(4)}</h3>`;
-      }
-      if (p.startsWith("## ")) {
-        return `<h2>${p.slice(3)}</h2>`;
-      }
-      if (p.startsWith("# ")) {
-        return `<h1>${p.slice(2)}</h1>`;
-      }
-      // Check if it's a blockquote
-      if (p.startsWith("> ")) {
-        return `<blockquote>${p.slice(2)}</blockquote>`;
-      }
-      // Check if it's a list
-      if (p.startsWith("- ") || p.startsWith("* ")) {
-        const items = p.split(/\n/).map((item) => `<li>${item.slice(2)}</li>`).join("");
-        return `<ul>${items}</ul>`;
-      }
-      // Regular paragraph
-      return `<p>${p}</p>`;
-    })
-    .join("");
 }
