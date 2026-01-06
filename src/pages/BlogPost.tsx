@@ -92,7 +92,7 @@ export default function BlogPost() {
 
       <article>
         {/* Header */}
-        <section className="section-padding pb-8">
+        <section className="pt-24 md:pt-32 pb-8">
           <div className="container-narrow">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -171,7 +171,7 @@ export default function BlogPost() {
         )}
 
         {/* Content */}
-        <section className="section-padding pt-4">
+        <section className="py-12 md:py-16">
           <div className="container-narrow">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -184,7 +184,7 @@ export default function BlogPost() {
         </section>
 
         {/* CTA */}
-        <section className="section-padding bg-muted/30">
+        <section className="py-12 md:py-16 bg-muted/30">
           <div className="container-narrow">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
