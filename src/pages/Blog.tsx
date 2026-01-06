@@ -44,7 +44,7 @@ export default function Blog() {
       </Helmet>
 
       {/* Hero Section */}
-      <section className="section-padding bg-gradient-to-br from-background via-background to-muted/30">
+      <section className="pt-24 pb-16 md:pt-32 md:pb-20 bg-gradient-to-br from-background via-background to-muted/30">
         <div className="container-wide">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -52,13 +52,13 @@ export default function Blog() {
             transition={{ duration: 0.7 }}
             className="text-center max-w-3xl mx-auto"
           >
-            <span className="inline-block px-4 py-1.5 bg-primary/10 text-primary rounded-full text-sm font-medium mb-6">
+            <span className="inline-block px-4 py-1.5 bg-primary/10 text-primary rounded-full text-sm font-medium mb-4">
               Insights
             </span>
             <h1 className="heading-xl">
               Financial Wisdom for <span className="text-primary">Ambitious Founders</span>
             </h1>
-            <p className="body-lg text-muted-foreground mt-6">
+            <p className="body-lg text-muted-foreground mt-4">
               Practical insights on fundraising, financial modeling, and startup finance from operators who've been in your seat.
             </p>
           </motion.div>
@@ -66,7 +66,7 @@ export default function Blog() {
       </section>
 
       {/* Blog Posts Grid */}
-      <section className="section-padding">
+      <section className="py-16 md:py-24">
         <div className="container-wide">
           {isLoading ? (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -163,7 +163,7 @@ export default function Blog() {
       </section>
 
       {/* CTA Section */}
-      <section className="section-padding bg-foreground text-background">
+      <section className="py-16 md:py-20 bg-foreground text-background">
         <div className="container-narrow text-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -171,8 +171,8 @@ export default function Blog() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <h2 className="heading-lg mb-6">Ready to Level Up Your Financials?</h2>
-            <p className="body-lg text-background/70 mb-8 max-w-xl mx-auto">
+            <h2 className="heading-lg mb-4">Ready to Level Up Your Financials?</h2>
+            <p className="body-lg text-background/70 mb-6 max-w-xl mx-auto">
               Get personalized financial strategy from our team of operators.
             </p>
             <Link
