@@ -289,6 +289,25 @@ export default function Admin() {
     });
   };
 
+  const insertMarkdown = (prefix: string, suffix: string) => {
+    const textarea = document.getElementById("content") as HTMLTextAreaElement;
+    if (!textarea) return;
+    
+    const start = textarea.selectionStart;
+    const end = textarea.selectionEnd;
+    const selectedText = formData.content.substring(start, end);
+    const newText = formData.content.substring(0, start) + prefix + selectedText + suffix + formData.content.substring(end);
+    
+    setFormData({ ...formData, content: newText });
+    
+    // Restore cursor position after the inserted text
+    setTimeout(() => {
+      textarea.focus();
+      const newCursorPos = start + prefix.length + selectedText.length + suffix.length;
+      textarea.setSelectionRange(newCursorPos, newCursorPos);
+    }, 0);
+  };
+
   if (!isAuthenticated) {
     return (
       <Layout>
@@ -410,6 +429,73 @@ export default function Admin() {
 
                     <div className="space-y-2">
                       <Label htmlFor="content">Content</Label>
+                      <div className="flex gap-1 p-1 bg-muted rounded-t-md border border-b-0">
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="sm"
+                          className="h-8 px-2 text-xs font-bold"
+                          onClick={() => insertMarkdown("**", "**")}
+                        >
+                          B
+                        </Button>
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="sm"
+                          className="h-8 px-2 text-xs italic"
+                          onClick={() => insertMarkdown("*", "*")}
+                        >
+                          I
+                        </Button>
+                        <div className="w-px bg-border mx-1" />
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="sm"
+                          className="h-8 px-2 text-xs"
+                          onClick={() => insertMarkdown("## ", "")}
+                        >
+                          H2
+                        </Button>
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="sm"
+                          className="h-8 px-2 text-xs"
+                          onClick={() => insertMarkdown("### ", "")}
+                        >
+                          H3
+                        </Button>
+                        <div className="w-px bg-border mx-1" />
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="sm"
+                          className="h-8 px-2 text-xs"
+                          onClick={() => insertMarkdown("- ", "")}
+                        >
+                          • List
+                        </Button>
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="sm"
+                          className="h-8 px-2 text-xs"
+                          onClick={() => insertMarkdown("1. ", "")}
+                        >
+                          1. List
+                        </Button>
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="sm"
+                          className="h-8 px-2 text-xs"
+                          onClick={() => insertMarkdown("> ", "")}
+                        >
+                          Quote
+                        </Button>
+                      </div>
                       <Textarea
                         id="content"
                         value={formData.content}
@@ -417,11 +503,8 @@ export default function Admin() {
                         placeholder="Write your blog post content here..."
                         rows={12}
                         required
-                        className="font-mono text-sm"
+                        className="font-mono text-sm rounded-t-none"
                       />
-                      <p className="text-xs text-muted-foreground">
-                        Supports Markdown: **bold**, *italic*, ## headings, - bullets, 1. numbered lists
-                      </p>
                     </div>
 
                     <div className="space-y-2">
