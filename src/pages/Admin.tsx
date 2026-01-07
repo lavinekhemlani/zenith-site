@@ -414,13 +414,13 @@ export default function Admin() {
                         id="content"
                         value={formData.content}
                         onChange={(e) => setFormData({ ...formData, content: e.target.value })}
-                        placeholder="Write your blog post content here. Use ## for headings, > for quotes, and - for lists."
+                        placeholder="Write your blog post content here..."
                         rows={12}
                         required
                         className="font-mono text-sm"
                       />
                       <p className="text-xs text-muted-foreground">
-                        Formatting: Use ## for headings, &gt; for blockquotes, - for bullet lists
+                        Supports Markdown: **bold**, *italic*, ## headings, - bullets, 1. numbered lists
                       </p>
                     </div>
 
