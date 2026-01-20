@@ -29,7 +29,7 @@ const handler = async (req: Request): Promise<Response> => {
     // Send notification email to sales team
     const emailResponse = await resend.emails.send({
       from: "Zenith Contact Form <onboarding@resend.dev>",
-      to: ["sales@zenith-grp.co"],
+      to: ["shreyas@zenith-grp.co"],
       subject: `New Contact Form Submission from ${firstName} ${lastName}`,
       html: `
         <h2>New Contact Form Submission</h2>
