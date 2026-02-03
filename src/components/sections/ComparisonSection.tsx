@@ -3,7 +3,7 @@ import { Check, X } from "lucide-react";
 import { SectionLabel } from "@/components/ui/section-label";
 
 const comparisonRows = [
-  { label: "Monthly cost", zenith: "$2.5K–10K/mo", fullTime: "$300K+/year", otherFractional: "$5K–15K/mo" },
+  { label: "Monthly cost", zenith: "$5K–10K/mo", fullTime: "$300K+/year", otherFractional: "$5K–15K/mo" },
   { label: "Blended hourly rate", zenith: "$50–100/hr", fullTime: "$250–1,000/hr", otherFractional: "$250–1,000/hr" },
   { label: "Full finance team", zenith: true, fullTime: false, otherFractional: false },
   { label: "Time to start", zenith: "24 hours", fullTime: "3–6 months", otherFractional: "2–4 weeks" },

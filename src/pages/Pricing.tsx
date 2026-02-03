@@ -16,45 +16,24 @@ import workspaceHeroImg from "@/assets/pricing/workspace-hero.jpg";
 
 const plans = [
   {
-    name: "Essentials",
-    price: "$2,500",
-    period: "/month",
-    tagline: "For early-stage startups",
-    description: "Get your financial foundation right from the start.",
-    features: [
-      "Monthly financial close (P&L, Balance Sheet, Cash Flow)",
-      "Midas Dashboard access with real-time insights",
-      "Bi-weekly strategy calls with your CFO",
-      "Industry-specific CFO match",
-      "Bookkeeping cleanup & ongoing maintenance",
-      "KPI tracking dashboard (MRR, CAC, LTV, Burn)",
-      "Basic financial model & projections",
-      "Vendor & expense management support",
-      "Bank reconciliation & accounts payable",
-      "Email support (24hr response)",
-      "Quarterly business reviews",
-    ],
-    popular: false,
-    cta: "Start with Essentials",
-  },
-  {
     name: "Growth",
     price: "$5,000",
     period: "/month",
-    tagline: "Most popular for Series A-B",
+    tagline: "For early to mid-stage startups",
     description: "Scale with confidence and investor-ready financials.",
     features: [
-      "Everything in Essentials, plus:",
+      "Monthly financial close (P&L, Balance Sheet, Cash Flow)",
+      "Midas Dashboard access with real-time insights",
+      "Weekly strategy calls with your CFO",
+      "Industry-specific CFO match",
       "Dedicated Associate support (10hrs/week)",
       "13-week rolling cash flow forecast",
       "Quarterly board reports & deck preparation",
-      "Full fundraising support (data room, deck, due diligence)",
-      "M&A support (buy-side or sell-side)",
+      "KPI tracking dashboard (MRR, CAC, LTV, Burn)",
       "Budget vs actuals tracking",
       "Revenue recognition & deferred revenue",
       "Multi-entity consolidation",
       "Slack channel access for quick questions",
-      "Weekly strategy calls with CFO",
       "Cap table management assistance",
       "Investor update templates & support",
     ],
@@ -81,34 +60,31 @@ const plans = [
       "Treasury management & cash optimization",
       "Audit preparation & support",
       "SOC 2 / compliance financial support",
-      "M&A deal support & negotiations",
       "Exit planning & preparation",
     ],
     popular: false,
     cta: "Go Strategic",
   },
-];
-
-const addOns = [
-  { 
-    name: "One-time bookkeeping cleanup", 
-    price: "$1,500-$5,000",
-    description: "Clean up messy books and establish proper accounting practices."
-  },
-  { 
-    name: "Fundraising support package", 
-    price: "$5,000-$15,000",
-    description: "Complete data room, financial model, and investor deck preparation."
-  },
-  { 
-    name: "M&A due diligence support", 
-    price: "$5,000-$10,000",
-    description: "Buy-side or sell-side financial due diligence and deal support."
-  },
-  { 
-    name: "409A Valuation", 
-    price: "$2,500",
-    description: "IRS-compliant 409A valuations for stock option pricing."
+  {
+    name: "Custom",
+    price: "Custom",
+    period: "",
+    tagline: "Project-based & specialized",
+    description: "Tailored solutions for specific needs and milestones.",
+    features: [
+      "One-time bookkeeping cleanup",
+      "Fundraising support (data room, deck, due diligence)",
+      "M&A due diligence support (buy-side or sell-side)",
+      "409A Valuation",
+      "Audit preparation & support",
+      "Pre-IPO financial readiness",
+      "Custom financial model development",
+      "Board meeting preparation",
+      "Investor relations projects",
+      "Carve-out & spin-off support",
+    ],
+    popular: false,
+    cta: "Contact Us",
   },
 ];
 
@@ -136,7 +112,7 @@ const benefits = [
 ];
 
 const comparisons = [
-  { feature: "Monthly cost", zenith: "$2.5K-$10K", fullTime: "$25K-$50K", other: "$3K-$15K" },
+  { feature: "Monthly cost", zenith: "$5K-$10K", fullTime: "$25K-$50K", other: "$3K-$15K" },
   { feature: "Industry expertise", zenith: true, fullTime: "Varies", other: "Rarely" },
   { feature: "Fundraising support", zenith: true, fullTime: "Sometimes", other: "Extra cost" },
   { feature: "Investor network", zenith: true, fullTime: false, other: false },
@@ -479,43 +455,6 @@ export default function Pricing() {
                   <div className="font-medium">{testimonial.author}</div>
                   <div className="text-sm text-muted-foreground">{testimonial.role}</div>
                 </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Add-ons */}
-      <section className="section-padding bg-muted/30">
-        <div className="container-narrow">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-12"
-          >
-            <h2 className="heading-lg">Additional Services</h2>
-            <p className="body-md text-muted-foreground mt-4">
-              One-time services to complement your monthly package.
-            </p>
-          </motion.div>
-
-          <div className="grid md:grid-cols-2 gap-6">
-            {addOns.map((addon, index) => (
-              <motion.div
-                key={addon.name}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="bg-card border border-border rounded-xl p-6 hover:border-foreground/30 transition-all duration-300"
-              >
-                <div className="flex justify-between items-start mb-3">
-                  <h3 className="font-medium">{addon.name}</h3>
-                  <span className="font-serif text-lg">{addon.price}</span>
-                </div>
-                <p className="body-sm text-muted-foreground">{addon.description}</p>
               </motion.div>
             ))}
           </div>
