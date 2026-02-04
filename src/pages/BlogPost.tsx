@@ -7,7 +7,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { format } from "date-fns";
 import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
 import { Helmet } from "react-helmet-async";
-import { useEffect, useMemo } from "react";
+import { useEffect } from "react";
 import { marked } from "marked";
 
 interface BlogPost {
@@ -58,12 +58,12 @@ export default function BlogPost() {
   if (isLoading) {
     return (
       <Layout>
-        <section className="section-padding">
-          <div className="container-narrow">
-            <Skeleton className="h-8 w-32 mb-8" />
-            <Skeleton className="h-12 w-3/4 mb-4" />
-            <Skeleton className="h-6 w-1/2 mb-8" />
-            <Skeleton className="aspect-[16/9] w-full rounded-xl mb-8" />
+        <section className="pt-24 md:pt-32 pb-16">
+          <div className="max-w-2xl mx-auto px-6">
+            <Skeleton className="h-5 w-32 mb-6" />
+            <Skeleton className="h-10 w-full mb-3" />
+            <Skeleton className="h-10 w-3/4 mb-8" />
+            <Skeleton className="h-5 w-48 mb-12" />
             <div className="space-y-4">
               <Skeleton className="h-4 w-full" />
               <Skeleton className="h-4 w-full" />
@@ -91,125 +91,184 @@ export default function BlogPost() {
         {post.featured_image && <meta property="og:image" content={post.featured_image} />}
       </Helmet>
 
-      <article>
-        {/* Header */}
-        <section className="pt-24 md:pt-32 pb-8">
-          <div className="container-narrow">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
+      <article className="pt-24 md:pt-32 pb-16">
+        <div className="max-w-2xl mx-auto px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            {/* Back Link */}
+            <Link
+              to="/blog"
+              className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-8"
             >
-              {/* Back Link */}
-              <Link
-                to="/blog"
-                className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors mb-8"
-              >
-                <ArrowLeft className="w-4 h-4" />
-                Back to Blog
-              </Link>
+              <ArrowLeft className="w-4 h-4" />
+              All posts
+            </Link>
 
-              {/* Meta */}
-              <div className="flex items-center gap-4 text-muted-foreground body-sm mb-6">
-                <span>{format(new Date(post.published_at || post.created_at), "MMMM d, yyyy")}</span>
-                <span className="w-1 h-1 rounded-full bg-muted-foreground" />
-                <span className="flex items-center gap-1">
-                  <Clock className="w-3.5 h-3.5" />
-                  {readTime} min read
-                </span>
-              </div>
-
-              {/* Title */}
-              <h1 className="heading-xl mb-6">{post.title}</h1>
-
-              {/* Description */}
-              <p className="body-lg text-muted-foreground mb-8">{post.description}</p>
-
-              {/* Author */}
-              <div className="flex items-center gap-4">
-                {post.author_image ? (
-                  <img
-                    src={post.author_image}
-                    alt={post.author_name}
-                    className="w-12 h-12 rounded-full object-cover"
-                  />
-                ) : (
-                  <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
-                    <span className="text-sm font-medium text-primary">
-                      {post.author_name.split(" ").map((n) => n[0]).join("")}
-                    </span>
-                  </div>
-                )}
-                <div>
-                  <p className="font-medium">{post.author_name}</p>
-                  {post.author_role && (
-                    <p className="text-sm text-muted-foreground">{post.author_role}</p>
-                  )}
-                </div>
-              </div>
-            </motion.div>
-          </div>
-        </section>
-
-        {/* Featured Image */}
-        {post.featured_image && (
-          <section className="pb-12">
-            <div className="container-wide">
-              <motion.div
-                initial={{ opacity: 0, scale: 0.98 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.6, delay: 0.2 }}
-                className="aspect-[21/9] rounded-xl overflow-hidden"
-              >
-                <img
-                  src={post.featured_image}
-                  alt={post.title}
-                  className="w-full h-full object-cover"
-                />
-              </motion.div>
+            {/* Meta row */}
+            <div className="flex items-center gap-3 text-sm text-muted-foreground mb-6">
+              <span>{format(new Date(post.published_at || post.created_at), "MMMM d, yyyy")}</span>
+              <span className="text-muted-foreground/40">·</span>
+              <span className="flex items-center gap-1">
+                <Clock className="w-3.5 h-3.5" />
+                {readTime} min read
+              </span>
             </div>
-          </section>
-        )}
 
-        {/* Content */}
-        <section className="py-12 md:py-16">
-          <div className="container-narrow">
+            {/* Title */}
+            <h1 className="font-serif text-3xl md:text-4xl lg:text-[2.75rem] font-normal leading-tight tracking-tight mb-6">
+              {post.title}
+            </h1>
+
+            {/* Description/Subtitle */}
+            <p className="text-lg md:text-xl text-muted-foreground leading-relaxed mb-8">
+              {post.description}
+            </p>
+
+            {/* Author card */}
+            <div className="flex items-center gap-4 pb-8 mb-8 border-b border-border">
+              {post.author_image ? (
+                <img
+                  src={post.author_image}
+                  alt={post.author_name}
+                  className="w-12 h-12 rounded-full object-cover"
+                />
+              ) : (
+                <div className="w-12 h-12 rounded-full bg-muted flex items-center justify-center">
+                  <span className="text-sm font-medium text-muted-foreground">
+                    {post.author_name.split(" ").map((n) => n[0]).join("")}
+                  </span>
+                </div>
+              )}
+              <div>
+                <p className="font-medium">{post.author_name}</p>
+                {post.author_role && (
+                  <p className="text-sm text-muted-foreground">{post.author_role}</p>
+                )}
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Featured Image */}
+          {post.featured_image && (
+            <motion.div
+              initial={{ opacity: 0, scale: 0.98 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              className="mb-10 -mx-6 md:mx-0"
+            >
+              <img
+                src={post.featured_image}
+                alt={post.title}
+                className="w-full rounded-none md:rounded-xl object-cover aspect-[16/9]"
+              />
+            </motion.div>
+          )}
+
+          {/* Content - Newsletter style prose */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="prose prose-lg max-w-none 
+              prose-headings:font-serif 
+              prose-headings:font-normal 
+              prose-headings:tracking-tight
+              prose-h2:text-2xl 
+              prose-h2:md:text-3xl 
+              prose-h2:mt-12 
+              prose-h2:mb-4
+              prose-h3:text-xl 
+              prose-h3:md:text-2xl 
+              prose-h3:mt-10 
+              prose-h3:mb-4
+              prose-p:text-muted-foreground 
+              prose-p:leading-[1.8] 
+              prose-p:mb-6
+              prose-a:text-primary 
+              prose-a:underline 
+              prose-a:underline-offset-4
+              prose-a:decoration-primary/40
+              hover:prose-a:decoration-primary
+              prose-strong:text-foreground 
+              prose-strong:font-semibold
+              prose-blockquote:border-l-2
+              prose-blockquote:border-primary
+              prose-blockquote:pl-6
+              prose-blockquote:py-1
+              prose-blockquote:text-muted-foreground 
+              prose-blockquote:font-normal
+              prose-blockquote:not-italic
+              prose-blockquote:my-8
+              prose-ul:my-6 
+              prose-ul:pl-0
+              prose-ul:list-none
+              prose-ol:my-6 
+              prose-ol:pl-6
+              prose-li:my-3
+              prose-li:pl-0
+              prose-li:text-muted-foreground
+              prose-li:leading-relaxed
+              prose-code:bg-muted
+              prose-code:px-1.5
+              prose-code:py-0.5
+              prose-code:rounded
+              prose-code:text-sm
+              prose-code:font-normal
+              prose-code:before:content-none
+              prose-code:after:content-none
+              prose-pre:bg-muted
+              prose-pre:rounded-lg
+              prose-pre:p-4
+              prose-img:rounded-lg
+              prose-img:my-8
+              prose-hr:border-border
+              prose-hr:my-12
+            "
+            dangerouslySetInnerHTML={{ __html: marked.parse(post.content, { breaks: true }) as string }}
+          />
+
+          {/* Bottom divider */}
+          <div className="border-t border-border mt-12 pt-12">
+            {/* CTA Card */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-              className="prose prose-lg max-w-none prose-headings:font-serif prose-headings:font-normal prose-headings:mt-12 prose-headings:mb-5 prose-h2:text-2xl md:prose-h2:text-3xl prose-h3:text-xl md:prose-h3:text-2xl prose-h3:font-medium prose-p:text-muted-foreground prose-p:leading-relaxed prose-p:mb-6 prose-a:text-primary prose-a:no-underline hover:prose-a:underline prose-strong:text-foreground prose-blockquote:border-primary prose-blockquote:text-muted-foreground prose-blockquote:font-serif prose-blockquote:italic prose-blockquote:my-8 prose-ul:my-6 prose-ol:my-6 prose-li:my-2"
-              dangerouslySetInnerHTML={{ __html: marked.parse(post.content, { breaks: true }) as string }}
-            />
-          </div>
-        </section>
-
-        {/* CTA */}
-        <section className="py-12 md:py-16 bg-muted/30">
-          <div className="container-narrow">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="flex flex-col md:flex-row items-center justify-between gap-6 p-8 bg-foreground text-background rounded-xl"
+              transition={{ duration: 0.5 }}
+              className="bg-muted/50 rounded-xl p-6 md:p-8"
             >
-              <div>
-                <h3 className="heading-sm mb-2">Need help with your financials?</h3>
-                <p className="body-md text-background/70">
-                  Let&apos;s build your financial foundation together.
-                </p>
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                  <h3 className="font-serif text-xl font-normal mb-1">Need help with your financials?</h3>
+                  <p className="text-muted-foreground text-sm">
+                    Let's build your financial foundation together.
+                  </p>
+                </div>
+                <Link
+                  to="/contact"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-foreground text-background rounded-lg font-medium text-sm hover:bg-foreground/90 transition-colors whitespace-nowrap"
+                >
+                  Book a Call
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
               </div>
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-background text-foreground rounded-sm font-medium hover:bg-background/90 transition-colors whitespace-nowrap"
-              >
-                Book a Call
-                <ArrowRight className="w-4 h-4" />
-              </Link>
             </motion.div>
+
+            {/* Back to blog */}
+            <div className="mt-8 text-center">
+              <Link
+                to="/blog"
+                className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
+              >
+                <ArrowLeft className="w-4 h-4" />
+                Back to all posts
+              </Link>
+            </div>
           </div>
-        </section>
+        </div>
       </article>
     </Layout>
   );

@@ -43,82 +43,75 @@ export default function Blog() {
         <meta name="description" content="Expert financial insights, startup advice, and fundraising strategies from the Zenith team. Learn from operators who've been in the trenches." />
       </Helmet>
 
-      {/* Hero Section */}
-      <section className="pt-24 pb-16 md:pt-32 md:pb-20 bg-gradient-to-br from-background via-background to-muted/30">
-        <div className="container-wide">
+      {/* Hero Section - Luma style: centered, minimal */}
+      <section className="pt-24 pb-12 md:pt-32 md:pb-16">
+        <div className="max-w-2xl mx-auto px-6">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-            className="text-center max-w-3xl mx-auto"
+            transition={{ duration: 0.5 }}
+            className="text-center"
           >
-            <span className="inline-block px-4 py-1.5 bg-primary/10 text-primary rounded-full text-sm font-medium mb-4">
+            <h1 className="font-serif text-4xl md:text-5xl font-normal tracking-tight mb-4">
               Insights
-            </span>
-            <h1 className="heading-xl">
-              Financial Wisdom for <span className="text-primary">Ambitious Founders</span>
             </h1>
-            <p className="body-lg text-muted-foreground mt-4">
-              Practical insights on fundraising, financial modeling, and startup finance from operators who've been in your seat.
+            <p className="text-lg text-muted-foreground leading-relaxed">
+              Practical advice on fundraising, financial modeling, and startup finance from operators who've been in your seat.
             </p>
           </motion.div>
         </div>
       </section>
 
-      {/* Blog Posts Grid */}
-      <section className="py-16 md:py-24">
-        <div className="container-wide">
+      {/* Divider */}
+      <div className="max-w-2xl mx-auto px-6">
+        <div className="border-b border-border" />
+      </div>
+
+      {/* Blog Posts - Single column, newsletter style */}
+      <section className="py-12 md:py-16">
+        <div className="max-w-2xl mx-auto px-6">
           {isLoading ? (
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {[1, 2, 3, 4, 5, 6].map((i) => (
+            <div className="space-y-12">
+              {[1, 2, 3].map((i) => (
                 <div key={i} className="space-y-4">
-                  <Skeleton className="aspect-[16/10] w-full rounded-xl" />
-                  <Skeleton className="h-6 w-3/4" />
+                  <Skeleton className="h-5 w-24" />
+                  <Skeleton className="h-8 w-3/4" />
                   <Skeleton className="h-4 w-full" />
                   <Skeleton className="h-4 w-2/3" />
                 </div>
               ))}
             </div>
           ) : posts && posts.length > 0 ? (
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="space-y-0">
               {posts.map((post, index) => (
                 <motion.article
                   key={post.id}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 0, y: 15 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: index * 0.1 }}
-                  className="group"
+                  transition={{ duration: 0.4, delay: index * 0.08 }}
                 >
-                  <Link to={`/blog/${post.slug}`} className="block">
-                    {/* Featured Image */}
-                    <div className="aspect-[16/10] rounded-xl overflow-hidden mb-5 bg-muted">
-                      {post.featured_image ? (
-                        <img
-                          src={post.featured_image}
-                          alt={post.title}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                        />
-                      ) : (
-                        <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-muted to-muted-foreground/10">
-                          <span className="font-serif text-4xl text-muted-foreground/30">Z</span>
-                        </div>
-                      )}
-                    </div>
+                  <Link 
+                    to={`/blog/${post.slug}`} 
+                    className="block py-8 border-b border-border group hover:bg-muted/30 -mx-6 px-6 transition-colors"
+                  >
+                    {/* Date */}
+                    <p className="text-sm text-muted-foreground mb-3">
+                      {format(new Date(post.published_at || post.created_at), "MMMM d, yyyy")}
+                    </p>
 
-                    {/* Content */}
-                    <div className="space-y-3">
-                      <p className="body-sm text-muted-foreground">
-                        {format(new Date(post.published_at || post.created_at), "MMMM d, yyyy")}
-                      </p>
-                      <h2 className="heading-sm group-hover:text-primary transition-colors">
-                        {post.title}
-                      </h2>
-                      <p className="body-md text-muted-foreground line-clamp-2">
-                        {post.description}
-                      </p>
+                    {/* Title */}
+                    <h2 className="font-serif text-xl md:text-2xl font-normal mb-3 group-hover:text-primary transition-colors leading-snug">
+                      {post.title}
+                    </h2>
 
-                      {/* Author */}
-                      <div className="flex items-center gap-3 pt-2">
+                    {/* Description */}
+                    <p className="text-muted-foreground leading-relaxed mb-4 line-clamp-2">
+                      {post.description}
+                    </p>
+
+                    {/* Author row */}
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-3">
                         {post.author_image ? (
                           <img
                             src={post.author_image}
@@ -126,19 +119,19 @@ export default function Blog() {
                             className="w-8 h-8 rounded-full object-cover"
                           />
                         ) : (
-                          <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
-                            <span className="text-xs font-medium text-primary">
+                          <div className="w-8 h-8 rounded-full bg-muted flex items-center justify-center">
+                            <span className="text-xs font-medium text-muted-foreground">
                               {post.author_name.split(" ").map((n) => n[0]).join("")}
                             </span>
                           </div>
                         )}
-                        <div>
-                          <p className="text-sm font-medium">{post.author_name}</p>
-                          {post.author_role && (
-                            <p className="text-xs text-muted-foreground">{post.author_role}</p>
-                          )}
-                        </div>
+                        <span className="text-sm text-muted-foreground">{post.author_name}</span>
                       </div>
+
+                      {/* Read arrow */}
+                      <span className="text-sm text-muted-foreground group-hover:text-primary transition-colors flex items-center gap-1">
+                        Read <ArrowRight className="w-3.5 h-3.5" />
+                      </span>
                     </div>
                   </Link>
                 </motion.article>
@@ -150,34 +143,33 @@ export default function Blog() {
               animate={{ opacity: 1, y: 0 }}
               className="text-center py-16"
             >
-              <div className="w-16 h-16 rounded-full bg-muted flex items-center justify-center mx-auto mb-6">
-                <span className="font-serif text-2xl text-muted-foreground">Z</span>
-              </div>
-              <h3 className="heading-sm mb-2">No posts yet</h3>
-              <p className="body-md text-muted-foreground">
-                Check back soon for insights and updates from the Zenith team.
+              <p className="text-muted-foreground">
+                No posts yet. Check back soon for insights from the Zenith team.
               </p>
             </motion.div>
           )}
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-16 md:py-20 bg-foreground text-background">
-        <div className="container-narrow text-center">
+      {/* CTA Section - Minimal newsletter style */}
+      <section className="py-12 md:py-16">
+        <div className="max-w-2xl mx-auto px-6">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.5 }}
+            className="bg-foreground text-background rounded-xl p-8 md:p-10 text-center"
           >
-            <h2 className="heading-lg mb-4">Ready to Level Up Your Financials?</h2>
-            <p className="body-lg text-background/70 mb-6 max-w-xl mx-auto">
+            <h2 className="font-serif text-2xl md:text-3xl font-normal mb-3">
+              Ready to level up your financials?
+            </h2>
+            <p className="text-background/70 mb-6 max-w-md mx-auto">
               Get personalized financial strategy from our team of operators.
             </p>
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 px-8 py-4 bg-background text-foreground rounded-sm font-medium hover:bg-background/90 transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-background text-foreground rounded-lg font-medium hover:bg-background/90 transition-colors"
             >
               Book a Consultation
               <ArrowRight className="w-4 h-4" />
