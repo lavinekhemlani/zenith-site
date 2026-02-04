@@ -1,19 +1,16 @@
 import { useState, useEffect } from "react";
-import { Layout } from "@/components/Layout";
 import { motion } from "framer-motion";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Label } from "@/components/ui/label";
-import { Switch } from "@/components/ui/switch";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useToast } from "@/hooks/use-toast";
-import { Plus, Pencil, Trash2, Eye, EyeOff, Lock, LogOut } from "lucide-react";
-import { format } from "date-fns";
+import { Plus, Lock, LogOut, FileText } from "lucide-react";
+import { Label } from "@/components/ui/label";
+import { PostsList } from "@/components/admin/PostsList";
+import { PostEditor } from "@/components/admin/PostEditor";
 
 // Team members for author selection
 const authors = [
@@ -50,8 +47,8 @@ export default function Admin() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [password, setPassword] = useState("");
   const [authError, setAuthError] = useState("");
-  const [isEditing, setIsEditing] = useState<string | null>(null);
-  const [showForm, setShowForm] = useState(false);
+  const [selectedPost, setSelectedPost] = useState<BlogPost | null>(null);
+  const [isCreating, setIsCreating] = useState(false);
   const [formData, setFormData] = useState({
     title: "",
     description: "",
@@ -97,7 +94,7 @@ export default function Admin() {
       const { data, error } = await supabase
         .from("blog_posts")
         .select("*")
-        .order("created_at", { ascending: false });
+        .order("updated_at", { ascending: false });
 
       if (error) throw error;
       return data as BlogPost[];
@@ -162,7 +159,7 @@ export default function Admin() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["admin-blog-posts"] });
       resetForm();
-      toast({ title: "Post created successfully" });
+      toast({ title: "Post created" });
     },
     onError: (error) => {
       toast({ title: "Error creating post", description: error.message, variant: "destructive" });
@@ -191,6 +188,7 @@ export default function Admin() {
         author_name: data.author_name,
         author_role: selectedAuthor?.role || null,
         published: data.published,
+        updated_at: new Date().toISOString(),
       };
 
       // Set published_at if publishing for the first time
@@ -206,10 +204,10 @@ export default function Admin() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["admin-blog-posts"] });
       resetForm();
-      toast({ title: "Post updated successfully" });
+      toast({ title: "Post saved" });
     },
     onError: (error) => {
-      toast({ title: "Error updating post", description: error.message, variant: "destructive" });
+      toast({ title: "Error saving post", description: error.message, variant: "destructive" });
     },
   });
 
@@ -220,7 +218,10 @@ export default function Admin() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["admin-blog-posts"] });
-      toast({ title: "Post deleted successfully" });
+      if (selectedPost) {
+        resetForm();
+      }
+      toast({ title: "Post deleted" });
     },
     onError: (error) => {
       toast({ title: "Error deleting post", description: error.message, variant: "destructive" });
@@ -253,11 +254,13 @@ export default function Admin() {
       published: false,
     });
     setImageFile(null);
-    setIsEditing(null);
-    setShowForm(false);
+    setSelectedPost(null);
+    setIsCreating(false);
   };
 
-  const handleEdit = (post: BlogPost) => {
+  const handleSelectPost = (post: BlogPost) => {
+    setSelectedPost(post);
+    setIsCreating(false);
     setFormData({
       title: post.title,
       description: post.description,
@@ -267,369 +270,140 @@ export default function Admin() {
       author_role: post.author_role || "",
       published: post.published,
     });
-    setIsEditing(post.id);
-    setShowForm(true);
+    setImageFile(null);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (isEditing) {
-      updatePost.mutate({ id: isEditing, data: formData });
+  const handleNewPost = () => {
+    resetForm();
+    setIsCreating(true);
+  };
+
+  const handleSubmit = () => {
+    if (selectedPost) {
+      updatePost.mutate({ id: selectedPost.id, data: formData });
     } else {
       createPost.mutate(formData);
     }
   };
 
-  const handleAuthorChange = (authorName: string) => {
-    const selectedAuthor = authors.find((a) => a.name === authorName);
-    setFormData({
-      ...formData,
-      author_name: authorName,
-      author_role: selectedAuthor?.role || "",
-    });
+  const handleFormChange = (data: Partial<typeof formData>) => {
+    setFormData((prev) => ({ ...prev, ...data }));
   };
 
-  const insertMarkdown = (prefix: string, suffix: string) => {
-    const textarea = document.getElementById("content") as HTMLTextAreaElement;
-    if (!textarea) return;
-    
-    const start = textarea.selectionStart;
-    const end = textarea.selectionEnd;
-    const selectedText = formData.content.substring(start, end);
-    const newText = formData.content.substring(0, start) + prefix + selectedText + suffix + formData.content.substring(end);
-    
-    setFormData({ ...formData, content: newText });
-    
-    // Restore cursor position after the inserted text
-    setTimeout(() => {
-      textarea.focus();
-      const newCursorPos = start + prefix.length + selectedText.length + suffix.length;
-      textarea.setSelectionRange(newCursorPos, newCursorPos);
-    }, 0);
-  };
-
+  // Login screen
   if (!isAuthenticated) {
     return (
-      <Layout>
-        <section className="section-padding min-h-[60vh] flex items-center justify-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="w-full max-w-md"
-          >
-            <Card>
-              <CardHeader className="text-center">
-                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
-                  <Lock className="w-6 h-6 text-primary" />
+      <div className="min-h-screen bg-background flex items-center justify-center p-6">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="w-full max-w-sm"
+        >
+          <Card className="border-border">
+            <CardHeader className="text-center pb-4">
+              <div className="w-12 h-12 rounded-full bg-muted flex items-center justify-center mx-auto mb-4">
+                <Lock className="w-5 h-5 text-muted-foreground" />
+              </div>
+              <CardTitle className="text-xl font-serif font-normal">Admin Access</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <form onSubmit={handleLogin} className="space-y-4">
+                <div>
+                  <Label htmlFor="password" className="sr-only">Password</Label>
+                  <Input
+                    id="password"
+                    type="password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="Enter password"
+                    className="text-center"
+                  />
+                  {authError && <p className="text-destructive text-sm mt-2 text-center">{authError}</p>}
                 </div>
-                <CardTitle className="heading-md">Admin Access</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <form onSubmit={handleLogin} className="space-y-4">
-                  <div>
-                    <Label htmlFor="password">Password</Label>
-                    <Input
-                      id="password"
-                      type="password"
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                      placeholder="Enter admin password"
-                    />
-                    {authError && <p className="text-destructive text-sm mt-1">{authError}</p>}
-                  </div>
-                  <Button type="submit" className="w-full">
-                    Access Admin
-                  </Button>
-                </form>
-              </CardContent>
-            </Card>
-          </motion.div>
-        </section>
-      </Layout>
+                <Button type="submit" className="w-full">
+                  Continue
+                </Button>
+              </form>
+            </CardContent>
+          </Card>
+        </motion.div>
+      </div>
     );
   }
 
+  const showEditor = selectedPost || isCreating;
+
   return (
-    <Layout>
-      <section className="section-padding">
-        <div className="container-wide">
-          {/* Header */}
-          <div className="flex items-center justify-between mb-8">
-            <div>
-              <h1 className="heading-lg">Blog Admin</h1>
-              <p className="body-md text-muted-foreground mt-2">Manage your blog posts</p>
-            </div>
-            <div className="flex items-center gap-4">
-              <Button variant="outline" onClick={handleLogout}>
-                <LogOut className="w-4 h-4 mr-2" />
-                Logout
-              </Button>
-              {!showForm && (
-                <Button onClick={() => setShowForm(true)}>
-                  <Plus className="w-4 h-4 mr-2" />
-                  New Post
-                </Button>
-              )}
+    <div className="h-screen flex bg-background">
+      {/* Sidebar */}
+      <div className="w-72 border-r border-border flex flex-col bg-background">
+        {/* Sidebar header */}
+        <div className="p-4 border-b border-border flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <FileText className="w-4 h-4 text-muted-foreground" />
+            <span className="font-medium text-sm">Posts</span>
+          </div>
+          <div className="flex items-center gap-1">
+            <Button variant="ghost" size="icon" className="h-8 w-8" onClick={handleLogout}>
+              <LogOut className="w-4 h-4" />
+            </Button>
+          </div>
+        </div>
+
+        {/* New post button */}
+        <div className="p-3 border-b border-border">
+          <Button 
+            onClick={handleNewPost} 
+            className="w-full justify-start gap-2" 
+            size="sm"
+            variant={isCreating ? "secondary" : "outline"}
+          >
+            <Plus className="w-4 h-4" />
+            New Post
+          </Button>
+        </div>
+
+        {/* Posts list */}
+        {isLoading ? (
+          <div className="p-4 space-y-3">
+            <Skeleton className="h-16 w-full" />
+            <Skeleton className="h-16 w-full" />
+            <Skeleton className="h-16 w-full" />
+          </div>
+        ) : (
+          <PostsList
+            posts={posts || []}
+            selectedId={selectedPost?.id || null}
+            onSelect={handleSelectPost}
+            onTogglePublish={(id, published) => togglePublish.mutate({ id, published })}
+            onDelete={(id) => deletePost.mutate(id)}
+          />
+        )}
+      </div>
+
+      {/* Main content */}
+      <div className="flex-1 flex flex-col overflow-hidden">
+        {showEditor ? (
+          <PostEditor
+            formData={formData}
+            onChange={handleFormChange}
+            onSubmit={handleSubmit}
+            onCancel={resetForm}
+            authors={authors}
+            isEditing={!!selectedPost}
+            isSaving={createPost.isPending || updatePost.isPending || uploading}
+            imageFile={imageFile}
+            onImageChange={setImageFile}
+          />
+        ) : (
+          <div className="flex-1 flex items-center justify-center">
+            <div className="text-center">
+              <FileText className="w-12 h-12 text-muted-foreground/30 mx-auto mb-4" />
+              <p className="text-muted-foreground">Select a post or create a new one</p>
             </div>
           </div>
-
-          {/* Form */}
-          {showForm && (
-            <motion.div
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="mb-8"
-            >
-              <Card>
-                <CardHeader>
-                  <CardTitle>{isEditing ? "Edit Post" : "Create New Post"}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <form onSubmit={handleSubmit} className="space-y-6">
-                    <div className="grid md:grid-cols-2 gap-6">
-                      <div className="space-y-2">
-                        <Label htmlFor="title">Title</Label>
-                        <Input
-                          id="title"
-                          value={formData.title}
-                          onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                          placeholder="Enter post title"
-                          required
-                        />
-                      </div>
-
-                      <div className="space-y-2">
-                        <Label htmlFor="author">Author</Label>
-                        <Select value={formData.author_name} onValueChange={handleAuthorChange}>
-                          <SelectTrigger>
-                            <SelectValue placeholder="Select author" />
-                          </SelectTrigger>
-                          <SelectContent>
-                            {authors.map((author) => (
-                              <SelectItem key={author.name} value={author.name}>
-                                {author.name} - {author.role}
-                              </SelectItem>
-                            ))}
-                          </SelectContent>
-                        </Select>
-                      </div>
-                    </div>
-
-                    <div className="space-y-2">
-                      <Label htmlFor="description">Description</Label>
-                      <Textarea
-                        id="description"
-                        value={formData.description}
-                        onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                        placeholder="Brief description for the post preview"
-                        rows={2}
-                        required
-                      />
-                    </div>
-
-                    <div className="space-y-2">
-                      <Label htmlFor="content">Content</Label>
-                      <div className="flex gap-1 p-1 bg-muted rounded-t-md border border-b-0">
-                        <Button
-                          type="button"
-                          variant="ghost"
-                          size="sm"
-                          className="h-8 px-2 text-xs font-bold"
-                          onClick={() => insertMarkdown("**", "**")}
-                        >
-                          B
-                        </Button>
-                        <Button
-                          type="button"
-                          variant="ghost"
-                          size="sm"
-                          className="h-8 px-2 text-xs italic"
-                          onClick={() => insertMarkdown("*", "*")}
-                        >
-                          I
-                        </Button>
-                        <div className="w-px bg-border mx-1" />
-                        <Button
-                          type="button"
-                          variant="ghost"
-                          size="sm"
-                          className="h-8 px-2 text-xs"
-                          onClick={() => insertMarkdown("## ", "")}
-                        >
-                          H2
-                        </Button>
-                        <Button
-                          type="button"
-                          variant="ghost"
-                          size="sm"
-                          className="h-8 px-2 text-xs"
-                          onClick={() => insertMarkdown("### ", "")}
-                        >
-                          H3
-                        </Button>
-                        <div className="w-px bg-border mx-1" />
-                        <Button
-                          type="button"
-                          variant="ghost"
-                          size="sm"
-                          className="h-8 px-2 text-xs"
-                          onClick={() => insertMarkdown("- ", "")}
-                        >
-                          • List
-                        </Button>
-                        <Button
-                          type="button"
-                          variant="ghost"
-                          size="sm"
-                          className="h-8 px-2 text-xs"
-                          onClick={() => insertMarkdown("1. ", "")}
-                        >
-                          1. List
-                        </Button>
-                        <Button
-                          type="button"
-                          variant="ghost"
-                          size="sm"
-                          className="h-8 px-2 text-xs"
-                          onClick={() => insertMarkdown("> ", "")}
-                        >
-                          Quote
-                        </Button>
-                      </div>
-                      <Textarea
-                        id="content"
-                        value={formData.content}
-                        onChange={(e) => setFormData({ ...formData, content: e.target.value })}
-                        placeholder="Write your blog post content here..."
-                        rows={12}
-                        required
-                        className="font-mono text-sm rounded-t-none"
-                      />
-                    </div>
-
-                    <div className="space-y-2">
-                      <Label htmlFor="image">Featured Image</Label>
-                      <div className="flex gap-4">
-                        <Input
-                          id="image"
-                          type="file"
-                          accept="image/*"
-                          onChange={(e) => setImageFile(e.target.files?.[0] || null)}
-                          className="flex-1"
-                        />
-                        <Input
-                          placeholder="Or paste image URL"
-                          value={formData.featured_image}
-                          onChange={(e) => setFormData({ ...formData, featured_image: e.target.value })}
-                          className="flex-1"
-                        />
-                      </div>
-                      {(formData.featured_image || imageFile) && (
-                        <div className="mt-2 aspect-video max-w-xs rounded-lg overflow-hidden bg-muted">
-                          <img
-                            src={imageFile ? URL.createObjectURL(imageFile) : formData.featured_image}
-                            alt="Preview"
-                            className="w-full h-full object-cover"
-                          />
-                        </div>
-                      )}
-                    </div>
-
-                    <div className="flex items-center gap-2">
-                      <Switch
-                        id="published"
-                        checked={formData.published}
-                        onCheckedChange={(checked) => setFormData({ ...formData, published: checked })}
-                      />
-                      <Label htmlFor="published">Publish immediately</Label>
-                    </div>
-
-                    <div className="flex gap-4">
-                      <Button type="submit" disabled={createPost.isPending || updatePost.isPending || uploading}>
-                        {uploading ? "Uploading..." : isEditing ? "Update Post" : "Create Post"}
-                      </Button>
-                      <Button type="button" variant="outline" onClick={resetForm}>
-                        Cancel
-                      </Button>
-                    </div>
-                  </form>
-                </CardContent>
-              </Card>
-            </motion.div>
-          )}
-
-          {/* Posts List */}
-          {isLoading ? (
-            <div className="space-y-4">
-              {[1, 2, 3].map((i) => (
-                <Skeleton key={i} className="h-24 w-full" />
-              ))}
-            </div>
-          ) : posts && posts.length > 0 ? (
-            <div className="space-y-4">
-              {posts.map((post) => (
-                <motion.div
-                  key={post.id}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  className="border border-border rounded-lg p-6 flex items-center justify-between gap-6"
-                >
-                  <div className="flex items-center gap-6 flex-1 min-w-0">
-                    {post.featured_image && (
-                      <img
-                        src={post.featured_image}
-                        alt={post.title}
-                        className="w-20 h-14 rounded-md object-cover flex-shrink-0"
-                      />
-                    )}
-                    <div className="min-w-0">
-                      <h3 className="font-medium truncate">{post.title}</h3>
-                      <p className="text-sm text-muted-foreground truncate">{post.description}</p>
-                      <div className="flex items-center gap-4 mt-1 text-xs text-muted-foreground">
-                        <span>{post.author_name}</span>
-                        <span>{format(new Date(post.created_at), "MMM d, yyyy")}</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-2 flex-shrink-0">
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      onClick={() => togglePublish.mutate({ id: post.id, published: !post.published })}
-                      title={post.published ? "Unpublish" : "Publish"}
-                    >
-                      {post.published ? (
-                        <Eye className="w-4 h-4 text-green-600" />
-                      ) : (
-                        <EyeOff className="w-4 h-4 text-muted-foreground" />
-                      )}
-                    </Button>
-                    <Button variant="ghost" size="icon" onClick={() => handleEdit(post)}>
-                      <Pencil className="w-4 h-4" />
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      onClick={() => {
-                        if (confirm("Are you sure you want to delete this post?")) {
-                          deletePost.mutate(post.id);
-                        }
-                      }}
-                    >
-                      <Trash2 className="w-4 h-4 text-destructive" />
-                    </Button>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          ) : (
-            <div className="text-center py-16 border border-dashed border-border rounded-lg">
-              <p className="text-muted-foreground">No blog posts yet. Create your first post!</p>
-            </div>
-          )}
-        </div>
-      </section>
-    </Layout>
+        )}
+      </div>
+    </div>
   );
 }
