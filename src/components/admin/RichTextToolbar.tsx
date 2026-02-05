@@ -2,8 +2,6 @@
  import {
    Bold,
    Italic,
-   Heading2,
-   Heading3,
    List,
    ListOrdered,
    Quote,
@@ -12,6 +10,7 @@
    Minus,
    Undo,
    Redo,
+   Type,
  } from "lucide-react";
  import { Button } from "@/components/ui/button";
  import { Separator } from "@/components/ui/separator";
@@ -28,10 +27,24 @@
    PopoverTrigger,
  } from "@/components/ui/popover";
  import { Input } from "@/components/ui/input";
+ import {
+   DropdownMenu,
+   DropdownMenuContent,
+   DropdownMenuItem,
+   DropdownMenuTrigger,
+ } from "@/components/ui/dropdown-menu";
  
  interface RichTextToolbarProps {
    editor: Editor;
  }
+ 
+ const fontSizes = [
+   { label: "Small", value: "14px" },
+   { label: "Normal", value: "16px" },
+   { label: "Medium", value: "18px" },
+   { label: "Large", value: "22px" },
+   { label: "X-Large", value: "28px" },
+ ];
  
  export function RichTextToolbar({ editor }: RichTextToolbarProps) {
    const [linkUrl, setLinkUrl] = useState("");
@@ -59,6 +72,17 @@
        setImageOpen(false);
      }
    };
+ 
+   const setFontSize = (size: string) => {
+     (editor.chain().focus() as any).setFontSize(size).run();
+   };
+ 
+   const getCurrentFontSize = () => {
+     const attrs = editor.getAttributes("textStyle");
+     return attrs?.fontSize || "16px";
+   };
+ 
+   const currentSize = fontSizes.find((s) => s.value === getCurrentFontSize());
  
    return (
      <TooltipProvider delayDuration={300}>
@@ -102,6 +126,42 @@
  
          <Separator orientation="vertical" className="h-5 mx-1" />
  
+         {/* Font Size Dropdown */}
+         <DropdownMenu>
+           <Tooltip>
+             <TooltipTrigger asChild>
+               <DropdownMenuTrigger asChild>
+                 <Button
+                   type="button"
+                   variant="ghost"
+                   size="sm"
+                   className="h-8 px-2 gap-1 text-xs font-normal"
+                 >
+                   <Type className="w-4 h-4" />
+                   <span className="hidden sm:inline">{currentSize?.label || "Normal"}</span>
+                 </Button>
+               </DropdownMenuTrigger>
+             </TooltipTrigger>
+             <TooltipContent side="bottom" className="text-xs">
+               Font Size
+             </TooltipContent>
+           </Tooltip>
+           <DropdownMenuContent align="start">
+             {fontSizes.map((size) => (
+               <DropdownMenuItem
+                 key={size.value}
+                 onClick={() => setFontSize(size.value)}
+                 className="flex items-center justify-between"
+               >
+                 <span style={{ fontSize: size.value }}>{size.label}</span>
+                 <span className="text-muted-foreground text-xs ml-4">{size.value}</span>
+               </DropdownMenuItem>
+             ))}
+           </DropdownMenuContent>
+         </DropdownMenu>
+ 
+         <Separator orientation="vertical" className="h-5 mx-1" />
+ 
          {/* Text formatting */}
          <Tooltip>
            <TooltipTrigger asChild>
@@ -134,51 +194,6 @@
            </TooltipTrigger>
            <TooltipContent side="bottom" className="text-xs">
              Italic <span className="text-muted-foreground ml-1">⌘I</span>
-           </TooltipContent>
-         </Tooltip>
- 
-         <Separator orientation="vertical" className="h-5 mx-1" />
- 
-         {/* Headings */}
-         <Tooltip>
-           <TooltipTrigger asChild>
-             <Button
-               type="button"
-               variant={
-                 editor.isActive("heading", { level: 2 }) ? "secondary" : "ghost"
-               }
-               size="icon"
-               className="h-8 w-8"
-               onClick={() =>
-                 editor.chain().focus().toggleHeading({ level: 2 }).run()
-               }
-             >
-               <Heading2 className="w-4 h-4" />
-             </Button>
-           </TooltipTrigger>
-           <TooltipContent side="bottom" className="text-xs">
-             Heading 2
-           </TooltipContent>
-         </Tooltip>
- 
-         <Tooltip>
-           <TooltipTrigger asChild>
-             <Button
-               type="button"
-               variant={
-                 editor.isActive("heading", { level: 3 }) ? "secondary" : "ghost"
-               }
-               size="icon"
-               className="h-8 w-8"
-               onClick={() =>
-                 editor.chain().focus().toggleHeading({ level: 3 }).run()
-               }
-             >
-               <Heading3 className="w-4 h-4" />
-             </Button>
-           </TooltipTrigger>
-           <TooltipContent side="bottom" className="text-xs">
-             Heading 3
            </TooltipContent>
          </Tooltip>
  
