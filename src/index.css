@@ -225,14 +225,6 @@
      height: 0;
    }
  
-   .tiptap h2 {
-     @apply text-2xl font-serif font-normal mt-8 mb-4;
-   }
- 
-   .tiptap h3 {
-     @apply text-xl font-serif font-normal mt-6 mb-3;
-   }
- 
    .tiptap p {
      @apply mb-4 leading-relaxed;
    }
