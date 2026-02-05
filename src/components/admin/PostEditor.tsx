@@ -1,11 +1,10 @@
-import { useRef, useEffect } from "react";
+ import { useRef } from "react";
 import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { EditorToolbar } from "./EditorToolbar";
+ import { RichTextEditor } from "./RichTextEditor";
 import { ImagePlus, X, Loader2 } from "lucide-react";
 
 interface Author {
@@ -47,8 +46,7 @@ export function PostEditor({
   onImageChange,
 }: PostEditorProps) {
   const contentRef = useRef<HTMLTextAreaElement>(null);
-
-  const handleAuthorChange = (name: string) => {
+   const handleAuthorChange = (name: string) => {
     const author = authors.find((a) => a.name === name);
     onChange({
       author_name: name,
@@ -56,30 +54,7 @@ export function PostEditor({
     });
   };
 
-  const insertMarkdown = (prefix: string, suffix: string) => {
-    const textarea = contentRef.current;
-    if (!textarea) return;
-
-    const start = textarea.selectionStart;
-    const end = textarea.selectionEnd;
-    const selected = formData.content.substring(start, end);
-    const newContent =
-      formData.content.substring(0, start) +
-      prefix +
-      selected +
-      suffix +
-      formData.content.substring(end);
-
-    onChange({ content: newContent });
-
-    setTimeout(() => {
-      textarea.focus();
-      const newPos = start + prefix.length + selected.length + suffix.length;
-      textarea.setSelectionRange(newPos, newPos);
-    }, 0);
-  };
-
-  const imagePreview = imageFile ? URL.createObjectURL(imageFile) : formData.featured_image;
+   const imagePreview = imageFile ? URL.createObjectURL(imageFile) : formData.featured_image;
 
   return (
     <div className="flex flex-col h-full">
@@ -186,23 +161,10 @@ export function PostEditor({
           </div>
 
           {/* Content Editor */}
-          <div className="rounded-lg border border-border overflow-hidden">
-            <EditorToolbar onInsert={insertMarkdown} />
-            <Textarea
-              ref={contentRef}
-              value={formData.content}
-              onChange={(e) => onChange({ content: e.target.value })}
-              placeholder="Write your post content here...
-
-Use Markdown for formatting:
-• **bold** and *italic* text
-• ## Headings and ### Subheadings  
-• - Bullet points
-• > Blockquotes
-• [links](url)"
-              className="min-h-[400px] border-none rounded-none font-mono text-sm resize-none focus-visible:ring-0"
-            />
-          </div>
+           <RichTextEditor
+             content={formData.content}
+             onChange={(content) => onChange({ content })}
+           />
         </div>
       </div>
     </div>
