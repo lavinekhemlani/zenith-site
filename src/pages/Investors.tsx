@@ -78,11 +78,14 @@ export default function Investors() {
         <Helmet><title>Thank You | Zenith</title></Helmet>
         <section className="min-h-[80vh] flex items-center justify-center">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-center max-w-lg mx-auto px-6">
-            <CheckCircle className="w-16 h-16 text-foreground mx-auto mb-6" />
-            <h1 className="heading-md mb-4">Submission Received</h1>
-            <p className="body-md text-muted-foreground">
-              Thank you for submitting your pitch deck. Our team will review it and get back to you via email with matched investors.
+            <CheckCircle className="w-20 h-20 text-foreground mx-auto mb-8" />
+            <h1 className="heading-lg mb-4">Thank You!</h1>
+            <p className="body-lg text-muted-foreground mb-6">
+              You will receive the <span className="text-foreground font-medium">top 10 investors</span> matched to your business and stage within <span className="text-foreground font-medium">5 minutes</span> via email.
             </p>
+            <Button variant="zenith" asChild>
+              <Link to="/">Back to Home</Link>
+            </Button>
           </motion.div>
         </section>
       </Layout>
