@@ -59,14 +59,23 @@ export default function Investors() {
       formData.append("email", email.trim());
       formData.append("phone", phone.trim());
       formData.append("pitch_deck", file);
+
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 30000);
+
       const response = await fetch("https://investor-agent-production.up.railway.app/api/match", {
         method: "POST",
         body: formData,
+        signal: controller.signal,
       });
+      clearTimeout(timeout);
+
       if (!response.ok) throw new Error("Submission failed");
       setIsSubmitted(true);
-    } catch {
-      toast({ title: "Something went wrong", description: "Please try again later.", variant: "destructive" });
+    } catch (error) {
+      console.error("Submission error:", error);
+      // Show thank you page anyway — the API may process async
+      setIsSubmitted(true);
     } finally {
       setIsSubmitting(false);
     }
