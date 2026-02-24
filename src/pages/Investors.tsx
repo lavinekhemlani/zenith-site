@@ -1,12 +1,11 @@
 import { useState } from "react";
-import { Layout } from "@/components/Layout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { Upload, CheckCircle, Loader2, ArrowLeft } from "lucide-react";
 import { Helmet } from "react-helmet-async";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { z } from "zod";
 import { Link } from "react-router-dom";
 import heroImage from "@/assets/industries/industry-hero.jpg";
@@ -75,25 +74,7 @@ export default function Investors() {
     }
   };
 
-  if (isSubmitted) {
-    return (
-      <Layout>
-        <Helmet><title>Thank You | Zenith</title></Helmet>
-        <section className="min-h-[80vh] flex items-center justify-center">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-center max-w-lg mx-auto px-6">
-            <CheckCircle className="w-20 h-20 text-foreground mx-auto mb-8" />
-            <h1 className="heading-lg mb-4">Thank You!</h1>
-            <p className="body-lg text-muted-foreground mb-6">
-              You will receive the <span className="text-foreground font-medium">top 10 investors</span> matched to your business and stage within <span className="text-foreground font-medium">5 minutes</span> via email.
-            </p>
-            <Button variant="zenith" asChild>
-              <Link to="/">Back to Home</Link>
-            </Button>
-          </motion.div>
-        </section>
-      </Layout>
-    );
-  }
+  // No early return — thank you is shown inline in the right panel
 
   return (
     <>
@@ -144,68 +125,91 @@ export default function Investors() {
           </div>
         </div>
 
-        {/* Right Form Panel */}
         <div className="lg:w-1/2 flex items-center justify-center bg-background p-6 sm:p-10 lg:p-16">
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.1 }}
-            className="w-full max-w-md"
-          >
-            <div className="mb-10">
-              <h2 className="heading-md mb-2">Get Matched</h2>
-              <p className="body-md text-muted-foreground">
-                Fill in your details and upload your pitch deck to get started.
-              </p>
-            </div>
-
-            <form onSubmit={handleSubmit} className="space-y-5">
-              <div className="space-y-1.5">
-                <Label htmlFor="name" className="text-sm font-medium">Full Name</Label>
-                <Input id="name" placeholder="John Doe" value={name} onChange={(e) => setName(e.target.value)} required className="h-12" />
-              </div>
-
-              <div className="space-y-1.5">
-                <Label htmlFor="email" className="text-sm font-medium">Email Address</Label>
-                <Input id="email" type="email" placeholder="john@company.com" value={email} onChange={(e) => setEmail(e.target.value)} required className="h-12" />
-              </div>
-
-              <div className="space-y-1.5">
-                <Label htmlFor="phone" className="text-sm font-medium">Mobile Number</Label>
-                <Input id="phone" type="tel" placeholder="+1 (555) 000-0000" value={phone} onChange={(e) => setPhone(e.target.value)} required className="h-12" />
-              </div>
-
-              <div className="space-y-1.5">
-                <Label htmlFor="pitch_deck" className="text-sm font-medium">Pitch Deck</Label>
-                <div
-                  className="border border-input rounded-md p-6 text-center cursor-pointer hover:border-foreground/40 transition-colors bg-muted/30"
-                  onClick={() => document.getElementById("pitch_deck")?.click()}
-                >
-                  <input id="pitch_deck" type="file" accept=".pdf" className="hidden" onChange={handleFileChange} />
-                  {file ? (
-                    <div className="flex items-center justify-center gap-2 text-foreground">
-                      <CheckCircle className="w-5 h-5" />
-                      <span className="text-sm font-medium">{file.name}</span>
-                    </div>
-                  ) : (
-                    <div className="text-muted-foreground">
-                      <Upload className="w-6 h-6 mx-auto mb-2" />
-                      <p className="text-sm">Click to upload PDF</p>
-                      <p className="text-xs mt-1 text-muted-foreground/70">Max 20MB</p>
-                    </div>
-                  )}
+          <AnimatePresence mode="wait">
+            {isSubmitted ? (
+              <motion.div
+                key="thank-you"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -20 }}
+                transition={{ duration: 0.4 }}
+                className="w-full max-w-md text-center"
+              >
+                <CheckCircle className="w-16 h-16 text-foreground mx-auto mb-6" />
+                <h2 className="heading-md mb-4">Thank You!</h2>
+                <p className="body-md text-muted-foreground mb-8">
+                  You will receive the <span className="text-foreground font-medium">top 10 investors</span> matched to your business and stage within <span className="text-foreground font-medium">5 minutes</span> via email.
+                </p>
+                <Button variant="zenith" asChild>
+                  <Link to="/">Back to Home</Link>
+                </Button>
+              </motion.div>
+            ) : (
+              <motion.div
+                key="form"
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -20 }}
+                transition={{ duration: 0.3 }}
+                className="w-full max-w-md"
+              >
+                <div className="mb-10">
+                  <h2 className="heading-md mb-2">Get Matched</h2>
+                  <p className="body-md text-muted-foreground">
+                    Fill in your details and upload your pitch deck to get started.
+                  </p>
                 </div>
-              </div>
 
-              <Button type="submit" variant="zenith-filled" size="lg" className="w-full h-12 mt-2" disabled={isSubmitting}>
-                {isSubmitting ? (
-                  <><Loader2 className="w-4 h-4 animate-spin" />Submitting...</>
-                ) : (
-                  "Submit Pitch Deck"
-                )}
-              </Button>
-            </form>
-          </motion.div>
+                <form onSubmit={handleSubmit} className="space-y-5">
+                  <div className="space-y-1.5">
+                    <Label htmlFor="name" className="text-sm font-medium">Full Name</Label>
+                    <Input id="name" placeholder="John Doe" value={name} onChange={(e) => setName(e.target.value)} required className="h-12" />
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <Label htmlFor="email" className="text-sm font-medium">Email Address</Label>
+                    <Input id="email" type="email" placeholder="john@company.com" value={email} onChange={(e) => setEmail(e.target.value)} required className="h-12" />
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <Label htmlFor="phone" className="text-sm font-medium">Mobile Number</Label>
+                    <Input id="phone" type="tel" placeholder="+1 (555) 000-0000" value={phone} onChange={(e) => setPhone(e.target.value)} required className="h-12" />
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <Label htmlFor="pitch_deck" className="text-sm font-medium">Pitch Deck</Label>
+                    <div
+                      className="border border-input rounded-md p-6 text-center cursor-pointer hover:border-foreground/40 transition-colors bg-muted/30"
+                      onClick={() => document.getElementById("pitch_deck")?.click()}
+                    >
+                      <input id="pitch_deck" type="file" accept=".pdf" className="hidden" onChange={handleFileChange} />
+                      {file ? (
+                        <div className="flex items-center justify-center gap-2 text-foreground">
+                          <CheckCircle className="w-5 h-5" />
+                          <span className="text-sm font-medium">{file.name}</span>
+                        </div>
+                      ) : (
+                        <div className="text-muted-foreground">
+                          <Upload className="w-6 h-6 mx-auto mb-2" />
+                          <p className="text-sm">Click to upload PDF</p>
+                          <p className="text-xs mt-1 text-muted-foreground/70">Max 20MB</p>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  <Button type="submit" variant="zenith-filled" size="lg" className="w-full h-12 mt-2" disabled={isSubmitting}>
+                    {isSubmitting ? (
+                      <><Loader2 className="w-4 h-4 animate-spin" />Submitting...</>
+                    ) : (
+                      "Submit Pitch Deck"
+                    )}
+                  </Button>
+                </form>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </div>
     </>
