@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -8,7 +8,8 @@ import { Helmet } from "react-helmet-async";
 import { motion, AnimatePresence } from "framer-motion";
 import { z } from "zod";
 import { Link } from "react-router-dom";
-import heroImage from "@/assets/industries/industry-hero.jpg";
+import heroFundraise from "@/assets/investors/hero-fundraise.jpg";
+import heroExit from "@/assets/investors/hero-exit.jpg";
 
 type FlowType = "fundraising" | "exit" | null;
 type Step = "select" | "form" | "thanks";
@@ -33,6 +34,29 @@ export default function Investors() {
   const [phone, setPhone] = useState("");
   const [file, setFile] = useState<File | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [activeSlide, setActiveSlide] = useState(0);
+
+  const slides = [
+    {
+      image: heroFundraise,
+      alt: "Modern skyscraper at golden hour",
+      heading: <>Find the Right <span className="italic">Investors.</span><br />Raise Smarter.</>,
+      sub: "Upload your pitch deck and our AI-powered platform will match you with the most relevant investors from our curated network.",
+    },
+    {
+      image: heroExit,
+      alt: "Business professionals closing a deal",
+      heading: <>Find the Right <span className="italic">Buyer.</span><br />Exit Stronger.</>,
+      sub: "Get matched with strategic acquirers and M&A partners aligned to your business, sector, and growth stage.",
+    },
+  ];
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % 2);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, []);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const selected = e.target.files?.[0];
@@ -98,12 +122,20 @@ export default function Investors() {
       <div className="min-h-screen flex flex-col lg:flex-row">
         {/* Left Hero Panel */}
         <div className="relative lg:w-1/2 min-h-[40vh] lg:min-h-screen flex flex-col justify-between overflow-hidden">
-          <img
-            src={heroImage}
-            alt="Abstract architecture"
-            className="absolute inset-0 w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/40 to-foreground/20" />
+          {/* Carousel images */}
+          <AnimatePresence mode="wait">
+            <motion.img
+              key={activeSlide}
+              src={slides[activeSlide].image}
+              alt={slides[activeSlide].alt}
+              initial={{ opacity: 0, scale: 1.05 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 1.2, ease: "easeInOut" }}
+              className="absolute inset-0 w-full h-full object-cover"
+            />
+          </AnimatePresence>
+          <div className="absolute inset-0 bg-gradient-to-t from-foreground/85 via-foreground/40 to-foreground/10" />
 
           <div className="relative z-10 p-8 flex items-center justify-between">
             <Link to="/" className="font-serif text-2xl font-medium tracking-tight text-white">
@@ -119,21 +151,45 @@ export default function Investors() {
           </div>
 
           <div className="relative z-10 p-8 lg:p-12 pb-12 lg:pb-16">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-            >
-              <h1 className="text-3xl md:text-4xl lg:text-5xl font-serif font-normal leading-tight text-white mb-4">
-                Find the Right{" "}
-                <span className="italic">Investors.</span>
-                <br />
-                Raise Smarter.
-              </h1>
-              <p className="text-white/70 text-base md:text-lg max-w-md leading-relaxed">
-                Upload your pitch deck and our AI-powered platform will match you with the most relevant investors from our curated network.
-              </p>
-            </motion.div>
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-serif font-normal leading-tight text-white mb-4">
+              <AnimatePresence mode="wait">
+                <motion.span
+                  key={activeSlide}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -12 }}
+                  transition={{ duration: 0.5 }}
+                  className="block"
+                >
+                  {slides[activeSlide].heading}
+                </motion.span>
+              </AnimatePresence>
+            </h1>
+            <AnimatePresence mode="wait">
+              <motion.p
+                key={activeSlide}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.4, delay: 0.1 }}
+                className="text-white/70 text-base md:text-lg max-w-md leading-relaxed"
+              >
+                {slides[activeSlide].sub}
+              </motion.p>
+            </AnimatePresence>
+
+            {/* Slide indicators */}
+            <div className="flex gap-2 mt-6">
+              {slides.map((_, i) => (
+                <button
+                  key={i}
+                  onClick={() => setActiveSlide(i)}
+                  className={`h-[3px] rounded-full transition-all duration-500 ${
+                    i === activeSlide ? "w-8 bg-white" : "w-4 bg-white/30"
+                  }`}
+                />
+              ))}
+            </div>
           </div>
         </div>
 
