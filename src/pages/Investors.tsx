@@ -3,12 +3,20 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
-import { Upload, CheckCircle, Loader2, ArrowLeft } from "lucide-react";
+import { Upload, CheckCircle, Loader2, ArrowLeft, TrendingUp, Handshake } from "lucide-react";
 import { Helmet } from "react-helmet-async";
 import { motion, AnimatePresence } from "framer-motion";
 import { z } from "zod";
 import { Link } from "react-router-dom";
 import heroImage from "@/assets/industries/industry-hero.jpg";
+
+type FlowType = "fundraising" | "exit" | null;
+type Step = "select" | "form" | "thanks";
+
+const ENDPOINTS: Record<Exclude<FlowType, null>, string> = {
+  fundraising: "https://investor-agent-production.up.railway.app/api/match",
+  exit: "https://investor-agent-production.up.railway.app/api/ma-match",
+};
 
 const investorSchema = z.object({
   name: z.string().trim().min(1, "Name is required").max(100),
@@ -18,12 +26,13 @@ const investorSchema = z.object({
 
 export default function Investors() {
   const { toast } = useToast();
+  const [step, setStep] = useState<Step>("select");
+  const [flowType, setFlowType] = useState<FlowType>(null);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [file, setFile] = useState<File | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSubmitted, setIsSubmitted] = useState(false);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const selected = e.target.files?.[0];
@@ -60,21 +69,24 @@ export default function Investors() {
       formData.append("pitch_deck", file);
 
       // Fire and forget — API processes in background
-      fetch("https://investor-agent-production.up.railway.app/api/match", {
+      fetch(ENDPOINTS[flowType!], {
         method: "POST",
         body: formData,
       }).catch((err) => console.error("Background submission error:", err));
 
-      setIsSubmitted(true);
+      setStep("thanks");
     } catch (error) {
       console.error("Submission error:", error);
-      setIsSubmitted(true);
+      setStep("thanks");
     } finally {
       setIsSubmitting(false);
     }
   };
 
-  // No early return — thank you is shown inline in the right panel
+  const handleFlowSelect = (type: FlowType) => {
+    setFlowType(type);
+    setStep("form");
+  };
 
   return (
     <>
@@ -127,7 +139,67 @@ export default function Investors() {
 
         <div className="lg:w-1/2 flex items-center justify-center bg-background p-6 sm:p-10 lg:p-16">
           <AnimatePresence mode="wait">
-            {isSubmitted ? (
+            {step === "select" && (
+              <motion.div
+                key="select"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -20 }}
+                transition={{ duration: 0.4 }}
+                className="w-full max-w-md"
+              >
+                <div className="mb-10">
+                  <h2 className="heading-md mb-2">What are you looking for?</h2>
+                  <p className="body-md text-muted-foreground">
+                    Select your objective and we'll match you with the right partners.
+                  </p>
+                </div>
+
+                <div className="space-y-4">
+                  <motion.button
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                    onClick={() => handleFlowSelect("fundraising")}
+                    className="w-full group relative overflow-hidden rounded-md border border-border bg-card p-6 text-left transition-all duration-300 hover:border-foreground/40 hover:shadow-lg"
+                  >
+                    <div className="flex items-start gap-4">
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-foreground text-background">
+                        <TrendingUp className="h-6 w-6" />
+                      </div>
+                      <div>
+                        <h3 className="text-lg font-semibold font-serif mb-1">Fundraising</h3>
+                        <p className="text-sm text-muted-foreground leading-relaxed">
+                          Get matched with investors aligned to your stage, sector, and geography.
+                        </p>
+                      </div>
+                    </div>
+                    <div className="absolute bottom-0 left-0 h-[2px] w-0 bg-foreground transition-all duration-300 group-hover:w-full" />
+                  </motion.button>
+
+                  <motion.button
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                    onClick={() => handleFlowSelect("exit")}
+                    className="w-full group relative overflow-hidden rounded-md border border-border bg-card p-6 text-left transition-all duration-300 hover:border-foreground/40 hover:shadow-lg"
+                  >
+                    <div className="flex items-start gap-4">
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-foreground text-background">
+                        <Handshake className="h-6 w-6" />
+                      </div>
+                      <div>
+                        <h3 className="text-lg font-semibold font-serif mb-1">Exit / M&A</h3>
+                        <p className="text-sm text-muted-foreground leading-relaxed">
+                          Find strategic acquirers and M&A partners for your next chapter.
+                        </p>
+                      </div>
+                    </div>
+                    <div className="absolute bottom-0 left-0 h-[2px] w-0 bg-foreground transition-all duration-300 group-hover:w-full" />
+                  </motion.button>
+                </div>
+              </motion.div>
+            )}
+
+            {step === "thanks" && (
               <motion.div
                 key="thank-you"
                 initial={{ opacity: 0, y: 20 }}
@@ -139,13 +211,15 @@ export default function Investors() {
                 <CheckCircle className="w-16 h-16 text-foreground mx-auto mb-6" />
                 <h2 className="heading-md mb-4">Thank You!</h2>
                 <p className="body-md text-muted-foreground mb-8">
-                  You will receive the <span className="text-foreground font-medium">top 10 investors</span> matched to your business and stage within <span className="text-foreground font-medium">5 minutes</span> via email.
+                  You will receive the <span className="text-foreground font-medium">top 10 {flowType === "exit" ? "acquirers" : "investors"}</span> matched to your business and stage within <span className="text-foreground font-medium">5 minutes</span> via email.
                 </p>
                 <Button variant="zenith" asChild>
                   <Link to="/">Back to Home</Link>
                 </Button>
               </motion.div>
-            ) : (
+            )}
+
+            {step === "form" && (
               <motion.div
                 key="form"
                 initial={{ opacity: 0, x: 20 }}
@@ -155,7 +229,16 @@ export default function Investors() {
                 className="w-full max-w-md"
               >
                 <div className="mb-10">
-                  <h2 className="heading-md mb-2">Get Matched</h2>
+                  <button
+                    onClick={() => { setStep("select"); setFlowType(null); }}
+                    className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors mb-4"
+                  >
+                    <ArrowLeft className="w-3.5 h-3.5" />
+                    Back
+                  </button>
+                  <h2 className="heading-md mb-2">
+                    {flowType === "exit" ? "Find Acquirers" : "Get Matched"}
+                  </h2>
                   <p className="body-md text-muted-foreground">
                     Fill in your details and upload your pitch deck to get started.
                   </p>
