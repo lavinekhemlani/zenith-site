@@ -142,59 +142,69 @@ export default function Investors() {
             {step === "select" && (
               <motion.div
                 key="select"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
                 exit={{ opacity: 0, y: -20 }}
-                transition={{ duration: 0.4 }}
-                className="w-full max-w-md"
+                transition={{ duration: 0.5 }}
+                className="w-full max-w-lg flex flex-col items-center"
               >
-                <div className="mb-10">
-                  <h2 className="heading-md mb-2">What are you looking for?</h2>
-                  <p className="body-md text-muted-foreground">
-                    Select your objective and we'll match you with the right partners.
-                  </p>
-                </div>
+                <motion.p
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.2 }}
+                  className="text-sm uppercase tracking-[0.2em] text-muted-foreground mb-6"
+                >
+                  Choose your path
+                </motion.p>
+                <motion.h2
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.3 }}
+                  className="heading-md text-center mb-12"
+                >
+                  What's your <span className="italic font-serif">objective</span>?
+                </motion.h2>
 
-                <div className="space-y-4">
-                  <motion.button
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                    onClick={() => handleFlowSelect("fundraising")}
-                    className="w-full group relative overflow-hidden rounded-md border border-border bg-card p-6 text-left transition-all duration-300 hover:border-foreground/40 hover:shadow-lg"
-                  >
-                    <div className="flex items-start gap-4">
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-foreground text-background">
-                        <TrendingUp className="h-6 w-6" />
+                <div className="w-full grid grid-cols-2 gap-5">
+                  {[
+                    {
+                      type: "fundraising" as const,
+                      icon: TrendingUp,
+                      title: "Fundraise",
+                      subtitle: "Raise capital",
+                      desc: "Match with investors aligned to your stage & sector",
+                    },
+                    {
+                      type: "exit" as const,
+                      icon: Handshake,
+                      title: "Exit",
+                      subtitle: "M&A advisory",
+                      desc: "Find strategic acquirers for your next chapter",
+                    },
+                  ].map((option, i) => (
+                    <motion.button
+                      key={option.type}
+                      initial={{ opacity: 0, y: 30 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.4 + i * 0.15, duration: 0.5 }}
+                      whileHover={{ y: -6, transition: { duration: 0.25 } }}
+                      whileTap={{ scale: 0.97 }}
+                      onClick={() => handleFlowSelect(option.type)}
+                      className="group relative flex flex-col items-center text-center rounded-md border border-border bg-card p-8 pb-10 transition-all duration-300 hover:border-foreground/30 hover:shadow-[0_20px_60px_-15px_hsl(var(--foreground)/0.12)]"
+                    >
+                      <div className="relative mb-6">
+                        <div className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-foreground/10 transition-all duration-300 group-hover:border-foreground group-hover:bg-foreground group-hover:text-background">
+                          <option.icon className="h-7 w-7 transition-transform duration-300 group-hover:scale-110" />
+                        </div>
                       </div>
-                      <div>
-                        <h3 className="text-lg font-semibold font-serif mb-1">Fundraising</h3>
-                        <p className="text-sm text-muted-foreground leading-relaxed">
-                          Get matched with investors aligned to your stage, sector, and geography.
-                        </p>
-                      </div>
-                    </div>
-                    <div className="absolute bottom-0 left-0 h-[2px] w-0 bg-foreground transition-all duration-300 group-hover:w-full" />
-                  </motion.button>
-
-                  <motion.button
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                    onClick={() => handleFlowSelect("exit")}
-                    className="w-full group relative overflow-hidden rounded-md border border-border bg-card p-6 text-left transition-all duration-300 hover:border-foreground/40 hover:shadow-lg"
-                  >
-                    <div className="flex items-start gap-4">
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-foreground text-background">
-                        <Handshake className="h-6 w-6" />
-                      </div>
-                      <div>
-                        <h3 className="text-lg font-semibold font-serif mb-1">Exit / M&A</h3>
-                        <p className="text-sm text-muted-foreground leading-relaxed">
-                          Find strategic acquirers and M&A partners for your next chapter.
-                        </p>
-                      </div>
-                    </div>
-                    <div className="absolute bottom-0 left-0 h-[2px] w-0 bg-foreground transition-all duration-300 group-hover:w-full" />
-                  </motion.button>
+                      <span className="text-xs uppercase tracking-[0.15em] text-muted-foreground mb-2">{option.subtitle}</span>
+                      <h3 className="text-2xl font-serif font-medium mb-3">{option.title}</h3>
+                      <p className="text-sm text-muted-foreground leading-relaxed max-w-[200px]">
+                        {option.desc}
+                      </p>
+                      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 h-[2px] w-0 bg-foreground transition-all duration-500 group-hover:w-3/4" />
+                    </motion.button>
+                  ))}
                 </div>
               </motion.div>
             )}
