@@ -529,9 +529,7 @@ const Scale = () => {
           </motion.div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 text-center">
             {[
-              { stat: "$10M+", label: "Advisory engagements across healthcare & clinic verticals" },
-              { stat: "50+", label: "Clinics supported across the US, Middle East & Asia" },
-              { stat: "20%+", label: "Average margin improvement within the first 90 days" },
+              { stat: "50+", label: "Practices supported across the US, Middle East & Asia" },
               { stat: "3 HQs", label: "Operating across New York, Dubai & Hong Kong" },
             ].map((item, i) => (
               <motion.div
