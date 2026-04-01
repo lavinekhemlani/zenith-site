@@ -61,7 +61,7 @@ const scalePoints = [
   "Patient acquisition campaigns — paid, organic, referral systems",
   "Local SEO and reputation management",
   "Retention and reactivation programs for your existing patient base",
-  "Multi-location expansion playbook — whether you're opening a second clinic or acquiring one",
+  "Multi-location expansion playbook — whether you're opening a second practice or acquiring one",
 ];
 
 const exitPoints = [
