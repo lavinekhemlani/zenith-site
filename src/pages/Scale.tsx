@@ -31,6 +31,7 @@ import physioImg from "@/assets/scale-physio.jpg";
 import wellnessImg from "@/assets/scale-wellness.jpg";
 import dashboardImg from "@/assets/scale-dashboard.jpg";
 import heroImg from "@/assets/scale-hero.jpg";
+import heroClinic from "@/assets/scale-hero-clinic.jpg";
 
 const fadeUp = {
   initial: { opacity: 0, y: 24 },
