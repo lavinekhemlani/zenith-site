@@ -8,6 +8,7 @@ const navigation = [
   { name: "About us", href: "/about" },
   { name: "Industry", href: "/industry" },
   { name: "Services", href: "/services" },
+  { name: "Scale", href: "/scale" },
   { name: "Pricing", href: "/pricing" },
   { name: "Blog", href: "/blog" },
   { name: "Contact us", href: "/contact" },
