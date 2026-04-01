@@ -479,21 +479,23 @@ const Scale = () => {
 
       {/* ─── TESTIMONIAL ─── */}
       <section className="py-14 md:py-20 border-t border-border">
-        <div className="container-narrow">
-          <motion.div {...fadeUp} className="relative bg-card border border-border/50 rounded-2xl p-8 md:p-12 flex flex-col md:flex-row gap-8 items-center">
-            <img
-              src={seanImg}
-              alt="Sean Connoty"
-              className="w-24 h-24 md:w-32 md:h-32 rounded-full object-cover object-top border-2 border-border/30 shrink-0"
-            />
-            <div>
-              <div className="text-4xl text-muted-foreground/20 font-serif leading-none mb-3">"</div>
-              <p className="text-lg md:text-xl text-foreground/90 leading-relaxed">
+        <div className="container-wide">
+          <motion.div {...fadeUp} className="grid md:grid-cols-[280px_1fr] lg:grid-cols-[320px_1fr] gap-0 rounded-2xl overflow-hidden border border-border/50 bg-card shadow-lg">
+            <div className="relative h-64 md:h-auto">
+              <img
+                src={seanImg}
+                alt="Sean Connoty"
+                className="w-full h-full object-cover object-top"
+              />
+            </div>
+            <div className="p-8 md:p-12 lg:p-16 flex flex-col justify-center">
+              <div className="text-6xl text-muted-foreground/15 font-serif leading-none mb-4">"</div>
+              <p className="text-xl md:text-2xl lg:text-[1.65rem] text-foreground/90 leading-relaxed font-light">
                 Zenith helped us streamline our clinic operations and build a financial model that gave us the confidence to expand. Their team felt like an extension of ours from day one.
               </p>
-              <div className="mt-6">
-                <p className="font-medium">Sean Connoty</p>
-                <p className="text-sm text-muted-foreground">CEO, HealthStay</p>
+              <div className="mt-8 pt-6 border-t border-border/40">
+                <p className="font-medium text-lg">Sean Connoty</p>
+                <p className="text-sm text-muted-foreground mt-0.5">CEO, HealthStay</p>
               </div>
             </div>
           </motion.div>
