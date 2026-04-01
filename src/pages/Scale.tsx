@@ -508,7 +508,7 @@ const Scale = () => {
             <motion.div {...fadeUp}>
               <SectionLabel>Who This Is For</SectionLabel>
               <h2 className="heading-lg mt-4">
-                Built for clinic owners who are serious about what comes next.
+                Built for practice owners who are serious about what comes next.
               </h2>
             </motion.div>
             <motion.div {...fadeUp} transition={{ duration: 0.5, delay: 0.1 }}>
