@@ -144,8 +144,8 @@ const phases = [
 const steps = [
   {
     num: 1,
-    title: "Strategy Call (Free)",
-    desc: "We run through your numbers, operations, and goals. You walk away with a clear picture of what your clinic is worth today — and what it could be worth.",
+    title: "Discovery Call",
+    desc: "We run through your numbers, operations, and goals. You walk away with a clear picture of where your practice stands today — and what it could be worth.",
   },
   {
     num: 2,
