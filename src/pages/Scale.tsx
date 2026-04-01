@@ -1,4 +1,5 @@
 import { Layout } from "@/components/Layout";
+import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
@@ -591,6 +592,9 @@ const Scale = () => {
           </Accordion>
         </div>
       </section>
+
+      {/* ─── TESTIMONIALS ─── */}
+      <TestimonialsSection />
 
       {/* ─── CLOSING CTA ─── */}
       <section className="py-14 md:py-20 bg-foreground">
