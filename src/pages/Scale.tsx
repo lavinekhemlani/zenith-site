@@ -74,7 +74,7 @@ const exitPoints = [
 
 const icpPoints = [
   "Single-location owners doing $500K–$5M who want to professionalize operations and grow",
-  "Multi-location operators looking to tighten the portfolio and prep for a platform exit",
+  "Multi-location operators looking to tighten the portfolio and prep for an exit",
   "Clinicians ready to step back from day-to-day but want to maximize value before they do",
   "Owners getting acquisition offers who don't know if the number is right — or if they should be the ones acquiring instead",
 ];
