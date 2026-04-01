@@ -235,7 +235,7 @@ const Scale = () => {
               </p>
               <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight leading-[1.08]">
                 Your clinic is worth more than you think.{" "}
-                <span className="italic-emphasis" style={{ color: 'hsl(80, 70%, 35%)' }}>We'll prove it.</span>
+                <span className="italic-emphasis text-foreground/60">We'll prove it.</span>
               </h1>
               <p className="text-muted-foreground mt-6 max-w-xl text-lg leading-relaxed">
                 We help clinic owners tighten operations with AI, grow revenue, and
@@ -385,16 +385,23 @@ const Scale = () => {
               return (
                 <motion.div
                   key={phase.num}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: idx * 0.1 }}
-                  className="border border-border rounded-xl p-8 md:p-10 bg-background hover:shadow-lg transition-shadow duration-300"
+                  initial={{ opacity: 0, x: idx % 2 === 0 ? -60 : 60, rotateY: idx % 2 === 0 ? -3 : 3 }}
+                  whileInView={{ opacity: 1, x: 0, rotateY: 0 }}
+                  viewport={{ once: true, margin: "-80px" }}
+                  transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
+                  whileHover={{ y: -4, transition: { duration: 0.25 } }}
+                  className="border border-border rounded-xl p-8 md:p-10 bg-background shadow-sm hover:shadow-xl transition-shadow duration-300"
                 >
                   <div className="flex items-center gap-4 mb-6">
-                    <div className="w-14 h-14 rounded-full bg-foreground text-background flex items-center justify-center shrink-0">
+                    <motion.div
+                      initial={{ scale: 0 }}
+                      whileInView={{ scale: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.4, delay: 0.3 + idx * 0.1, type: "spring", stiffness: 200 }}
+                      className="w-14 h-14 rounded-full bg-foreground text-background flex items-center justify-center shrink-0"
+                    >
                       <Icon className="w-7 h-7" />
-                    </div>
+                    </motion.div>
                     <div>
                       <p className="body-sm uppercase tracking-[0.15em] text-muted-foreground">
                         {phase.label}
