@@ -222,9 +222,9 @@ const Scale = () => {
       </Helmet>
 
       {/* ─── HERO ─── */}
-      <section className="pt-20 pb-20 md:pt-24 md:pb-28">
+      <section className="pt-10 pb-14 md:pt-14 md:pb-20">
         <div className="container-wide">
-          <div className="grid lg:grid-cols-2 gap-16 lg:gap-20 items-center">
+          <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -265,9 +265,9 @@ const Scale = () => {
       </section>
 
       {/* ─── PROBLEM ─── */}
-      <section className="py-20 md:py-28 border-t border-border">
+      <section className="py-14 md:py-20 border-t border-border">
         <div className="container-wide">
-          <div className="grid lg:grid-cols-2 gap-16 lg:gap-20 items-center">
+          <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
             <motion.div {...fadeUp}>
               <SectionLabel>The Problem</SectionLabel>
               <h2 className="heading-lg mt-4">
@@ -318,9 +318,9 @@ const Scale = () => {
       </section>
 
       {/* ─── WHO WE SERVE ─── */}
-      <section className="py-20 md:py-28 bg-muted/30 border-t border-border">
+      <section className="py-14 md:py-20 bg-muted/30 border-t border-border">
         <div className="container-wide">
-          <motion.div {...fadeUp} className="text-center mb-16">
+          <motion.div {...fadeUp} className="text-center mb-10">
             <SectionLabel>Who We Serve</SectionLabel>
             <h2 className="heading-lg mt-4">
               We work across <span className="italic-emphasis">every clinic vertical.</span>
@@ -369,9 +369,9 @@ const Scale = () => {
       </section>
 
       {/* ─── THE FRAMEWORK ─── */}
-      <section className="py-20 md:py-28 border-t border-border">
+      <section className="py-14 md:py-20 border-t border-border">
         <div className="container-wide">
-          <motion.div {...fadeUp} className="text-center mb-16">
+          <motion.div {...fadeUp} className="text-center mb-10">
             <SectionLabel>The Framework</SectionLabel>
             <h2 className="heading-lg mt-4">
               Three phases. One outcome:{" "}
@@ -379,7 +379,7 @@ const Scale = () => {
             </h2>
           </motion.div>
 
-          <div className="space-y-8 max-w-4xl mx-auto">
+          <div className="space-y-5 max-w-4xl mx-auto">
             {phases.map((phase, idx) => {
               const Icon = phase.icon;
               return (
@@ -435,9 +435,9 @@ const Scale = () => {
       </section>
 
       {/* ─── DIFFERENTIATOR ─── */}
-      <section className="py-20 md:py-28 bg-muted/30 border-t border-border">
+      <section className="py-14 md:py-20 bg-muted/30 border-t border-border">
         <div className="container-wide">
-          <div className="grid lg:grid-cols-2 gap-16 lg:gap-20 items-center">
+          <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
             <motion.div {...fadeUp}>
               <SectionLabel>Why Us</SectionLabel>
               <h2 className="heading-lg mt-4">Why us vs. everyone else?</h2>
@@ -477,9 +477,9 @@ const Scale = () => {
       </section>
 
       {/* ─── WHO THIS IS FOR ─── */}
-      <section className="py-20 md:py-28 border-t border-border">
+      <section className="py-14 md:py-20 border-t border-border">
         <div className="container-wide">
-          <div className="grid lg:grid-cols-2 gap-16 lg:gap-20 items-start">
+          <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-start">
             <motion.div {...fadeUp}>
               <SectionLabel>Who This Is For</SectionLabel>
               <h2 className="heading-lg mt-4">
@@ -494,9 +494,9 @@ const Scale = () => {
       </section>
 
       {/* ─── SOCIAL PROOF ─── */}
-      <section className="py-20 md:py-28 bg-foreground text-background">
+      <section className="py-14 md:py-20 bg-foreground text-background">
         <div className="container-wide">
-          <motion.div {...fadeUp} className="text-center mb-16">
+          <motion.div {...fadeUp} className="text-center mb-10">
             <SectionLabel>Track Record</SectionLabel>
             <h2 className="heading-lg mt-4 text-background">
               We've done this before.
@@ -528,16 +528,16 @@ const Scale = () => {
       </section>
 
       {/* ─── HOW IT WORKS ─── */}
-      <section className="py-20 md:py-28 border-t border-border">
+      <section className="py-14 md:py-20 border-t border-border">
         <div className="container-wide">
-          <motion.div {...fadeUp} className="text-center mb-16">
+          <motion.div {...fadeUp} className="text-center mb-10">
             <SectionLabel>How It Works</SectionLabel>
             <h2 className="heading-lg mt-4">
               Start with a free strategy call.
             </h2>
           </motion.div>
 
-          <div className="grid md:grid-cols-3 gap-10 max-w-4xl mx-auto">
+          <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
             {steps.map((step, i) => (
               <motion.div
                 key={step.num}
@@ -558,7 +558,7 @@ const Scale = () => {
             ))}
           </div>
 
-          <motion.div {...fadeUp} className="text-center mt-14">
+          <motion.div {...fadeUp} className="text-center mt-10">
             <Button variant="zenith-cta" size="xl" asChild className="group">
               <Link to="/contact">
                 Book Your Free Strategy Call
@@ -570,9 +570,9 @@ const Scale = () => {
       </section>
 
       {/* ─── FAQ ─── */}
-      <section className="py-20 md:py-28 bg-muted/30 border-t border-border">
+      <section className="py-14 md:py-20 bg-muted/30 border-t border-border">
         <div className="container-narrow">
-          <motion.div {...fadeUp} className="text-center mb-14">
+          <motion.div {...fadeUp} className="text-center mb-10">
             <SectionLabel>FAQ</SectionLabel>
             <h2 className="heading-lg mt-4">Common questions.</h2>
           </motion.div>
@@ -593,7 +593,7 @@ const Scale = () => {
       </section>
 
       {/* ─── CLOSING CTA ─── */}
-      <section className="py-20 md:py-28 bg-foreground">
+      <section className="py-14 md:py-20 bg-foreground">
         <div className="container-narrow text-center">
           <motion.div {...fadeUp}>
             <h2 className="font-serif text-3xl md:text-5xl font-medium tracking-tight leading-[1.1] text-background">
