@@ -204,8 +204,8 @@ function HeroGraphic() {
         transition={{ delay: 0.9, duration: 0.5 }}
         className="absolute -top-6 -right-6 bg-foreground text-background px-6 py-4 rounded-xl shadow-2xl"
       >
-        <p className="font-serif text-3xl font-medium text-zenith-lime">5–7x</p>
-        <p className="text-xs text-background/60">exit multiples achieved</p>
+        <p className="font-serif text-3xl font-medium text-zenith-lime">Exit-ready</p>
+        <p className="text-xs text-background/60">positioning for premium multiples</p>
       </motion.div>
     </div>
   );
