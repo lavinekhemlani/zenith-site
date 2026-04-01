@@ -324,10 +324,10 @@ const Scale = () => {
           <motion.div {...fadeUp} className="text-center mb-10">
             <SectionLabel>Who We Serve</SectionLabel>
             <h2 className="heading-lg mt-4">
-              We work across <span className="italic-emphasis">every clinic vertical.</span>
+              We work across <span className="italic-emphasis">every practice vertical.</span>
             </h2>
             <p className="body-md text-muted-foreground mt-4 max-w-2xl mx-auto">
-              From solo practices to multi-location groups — if you're a clinic owner doing $500K–$5M, we've helped someone just like you.
+              From solo practices to multi-location groups — if you're a practice owner doing $500K–$5M, we've helped someone just like you.
             </p>
           </motion.div>
 
