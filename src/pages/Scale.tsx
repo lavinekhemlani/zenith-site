@@ -222,7 +222,7 @@ const Scale = () => {
       </Helmet>
 
       {/* ─── HERO ─── */}
-      <section className="pt-32 pb-20 md:pt-40 md:pb-28">
+      <section className="pt-20 pb-20 md:pt-24 md:pb-28">
         <div className="container-wide">
           <div className="grid lg:grid-cols-2 gap-16 lg:gap-20 items-center">
             <motion.div
