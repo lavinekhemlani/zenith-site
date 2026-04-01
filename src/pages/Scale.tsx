@@ -476,7 +476,29 @@ const Scale = () => {
         </div>
       </section>
 
-      {/* ─── WHO THIS IS FOR ─── */}
+      {/* ─── TESTIMONIAL ─── */}
+      <section className="py-14 md:py-20 border-t border-border">
+        <div className="container-narrow">
+          <motion.div {...fadeUp} className="relative bg-card border border-border/50 rounded-2xl p-8 md:p-12 flex flex-col md:flex-row gap-8 items-center">
+            <img
+              src={seanImg}
+              alt="Sean Connoty"
+              className="w-24 h-24 md:w-32 md:h-32 rounded-full object-cover object-top border-2 border-border/30 shrink-0"
+            />
+            <div>
+              <div className="text-4xl text-muted-foreground/20 font-serif leading-none mb-3">"</div>
+              <p className="text-lg md:text-xl text-foreground/90 leading-relaxed">
+                Zenith helped us streamline our clinic operations and build a financial model that gave us the confidence to expand. Their team felt like an extension of ours from day one.
+              </p>
+              <div className="mt-6">
+                <p className="font-medium">Sean Connoty</p>
+                <p className="text-sm text-muted-foreground">CEO, HealthStay</p>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
       <section className="py-14 md:py-20 border-t border-border">
         <div className="container-wide">
           <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-start">
