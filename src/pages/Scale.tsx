@@ -43,9 +43,9 @@ const fadeUp = {
 
 const clinicVerticals = [
   { name: "Dental", icon: Stethoscope, image: heroImg, desc: "Solo practices to multi-location DSOs" },
-  { name: "MedSpa & Aesthetics", icon: Sparkles, image: medspaImg, desc: "Botox, filler, laser, IV therapy clinics" },
+  { name: "MedSpa & Aesthetics", icon: Sparkles, image: medspaImg, desc: "Botox, filler, laser, IV therapy practices" },
   { name: "Dermatology", icon: Scissors, image: dermImg, desc: "Medical & cosmetic derm practices" },
-  { name: "Physical Therapy", icon: Activity, image: physioImg, desc: "Rehab, sports medicine, chiro clinics" },
+  { name: "Physical Therapy", icon: Activity, image: physioImg, desc: "Rehab, sports medicine, chiro practices" },
   { name: "Wellness & Integrative", icon: Heart, image: wellnessImg, desc: "Functional medicine, naturopathic, holistic" },
   { name: "Veterinary", icon: PawPrint, image: vetImg, desc: "General practice, specialty, emergency" },
 ];
