@@ -621,7 +621,7 @@ const Scale = () => {
         <div className="container-narrow text-center">
           <motion.div {...fadeUp}>
             <h2 className="font-serif text-3xl md:text-5xl font-medium tracking-tight leading-[1.1] text-background">
-              Your clinic is already generating value.{" "}
+              Your practice is already generating value.{" "}
               <span className="italic-emphasis text-zenith-lime">Let's make sure you capture it.</span>
             </h2>
             <div className="mt-10">
