@@ -43,9 +43,9 @@ const fadeUp = {
 
 const clinicVerticals = [
   { name: "Dental", icon: Stethoscope, image: heroImg, desc: "Solo practices to multi-location DSOs" },
-  { name: "MedSpa & Aesthetics", icon: Sparkles, image: medspaImg, desc: "Botox, filler, laser, IV therapy clinics" },
+  { name: "MedSpa & Aesthetics", icon: Sparkles, image: medspaImg, desc: "Botox, filler, laser, IV therapy practices" },
   { name: "Dermatology", icon: Scissors, image: dermImg, desc: "Medical & cosmetic derm practices" },
-  { name: "Physical Therapy", icon: Activity, image: physioImg, desc: "Rehab, sports medicine, chiro clinics" },
+  { name: "Physical Therapy", icon: Activity, image: physioImg, desc: "Rehab, sports medicine, chiro practices" },
   { name: "Wellness & Integrative", icon: Heart, image: wellnessImg, desc: "Functional medicine, naturopathic, holistic" },
   { name: "Veterinary", icon: PawPrint, image: vetImg, desc: "General practice, specialty, emergency" },
 ];
@@ -61,20 +61,20 @@ const scalePoints = [
   "Patient acquisition campaigns — paid, organic, referral systems",
   "Local SEO and reputation management",
   "Retention and reactivation programs for your existing patient base",
-  "Multi-location expansion playbook — whether you're opening a second clinic or acquiring one",
+  "Multi-location expansion playbook — whether you're opening a second practice or acquiring one",
 ];
 
 const exitPoints = [
   "Exit readiness assessment — what a buyer will see vs. what they should see",
-  "EBITDA optimization to move you from a 3x to a 5–7x multiple",
+  "EBITDA optimization to improve your exit multiple",
   "Confidential Information Memorandum (CIM) prep",
   "Buyer/PE introductions through our network",
   "Deal structuring and negotiation support",
 ];
 
 const icpPoints = [
-  "Single-location owners doing $500K–$5M who want to professionalize operations and grow",
-  "Multi-location operators looking to tighten the portfolio and prep for a platform exit",
+  "Single-location owners doing $500K–$5M who want to professionalise operations and grow",
+  "Multi-location operators looking to tighten the portfolio and prep for an exit",
   "Clinicians ready to step back from day-to-day but want to maximize value before they do",
   "Owners getting acquisition offers who don't know if the number is right — or if they should be the ones acquiring instead",
 ];
@@ -97,7 +97,7 @@ const faqs = [
     a: "Engagements are structured as a monthly retainer with optional success-based fees on transactions (exits, acquisitions). We scope everything after the initial strategy call.",
   },
   {
-    q: "Do you work with clinics outside the US?",
+    q: "Do you work with practices outside the US?",
     a: "Yes. We operate across the US, Middle East, and Asia with teams in New York, Dubai, and Hong Kong.",
   },
 ];
@@ -113,7 +113,7 @@ const phases = [
       "We embed with your team and deploy AI tools that cut overhead, automate the stuff burning your staff out, and give you real-time visibility into your numbers.",
     points: buildPoints,
     outcome:
-      "The goal: your clinic runs tighter, throws off more cash, and doesn't fall apart when you take a week off.",
+      "The goal: your practice runs tighter, throws off more cash, and doesn't fall apart when you take a week off.",
   },
   {
     num: 2,
@@ -144,8 +144,8 @@ const phases = [
 const steps = [
   {
     num: 1,
-    title: "Strategy Call (Free)",
-    desc: "We run through your numbers, operations, and goals. You walk away with a clear picture of what your clinic is worth today — and what it could be worth.",
+    title: "Discovery Call",
+    desc: "We run through your numbers, operations, and goals. You walk away with a clear picture of where your practice stands today — and what it could be worth.",
   },
   {
     num: 2,
@@ -195,7 +195,7 @@ function HeroGraphic() {
         transition={{ delay: 0.7, duration: 0.5 }}
         className="absolute -bottom-6 -left-6 bg-foreground text-background px-6 py-4 rounded-xl shadow-2xl"
       >
-        <p className="font-serif text-3xl font-medium text-zenith-lime">20%+</p>
+        <p className="font-serif text-3xl font-medium text-zenith-lime">Margin+</p>
         <p className="text-xs text-background/60">avg margin improvement</p>
       </motion.div>
       <motion.div
@@ -204,8 +204,8 @@ function HeroGraphic() {
         transition={{ delay: 0.9, duration: 0.5 }}
         className="absolute -top-6 -right-6 bg-foreground text-background px-6 py-4 rounded-xl shadow-2xl"
       >
-        <p className="font-serif text-3xl font-medium text-zenith-lime">5–7x</p>
-        <p className="text-xs text-background/60">exit multiples achieved</p>
+        <p className="font-serif text-3xl font-medium text-zenith-lime">Exit-ready</p>
+        <p className="text-xs text-background/60">positioning for premium multiples</p>
       </motion.div>
     </div>
   );
@@ -218,7 +218,7 @@ const Scale = () => {
         <title>Build. Scale. Exit. | Zenith Strategic Consulting</title>
         <meta
           name="description"
-          content="We help clinic owners tighten operations with AI, grow revenue, and exit at multiples they didn't think were possible."
+          content="We help practice owners tighten operations with AI, grow revenue, and exit at multiples they didn't think were possible."
         />
       </Helmet>
 
@@ -235,18 +235,18 @@ const Scale = () => {
                 Build · Scale · Exit
               </p>
               <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight leading-[1.08]">
-                Your clinic is worth more than you think.{" "}
+                Your practice is worth more than you think.{" "}
                 <span className="italic-emphasis text-foreground/60">We'll prove it.</span>
               </h1>
               <p className="text-muted-foreground mt-6 max-w-xl text-lg leading-relaxed">
-                We help clinic owners tighten operations with AI, grow revenue, and
+                We help practice owners tighten operations with AI, grow revenue, and
                 exit at multiples they didn't think were possible — or acquire more
-                clinics along the way.
+                practices along the way.
               </p>
               <div className="mt-10">
                 <Button variant="zenith-cta" size="xl" asChild className="group">
                   <Link to="/contact">
-                    Book a Free Strategy Call
+                    Book a Discovery Call
                     <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
                   </Link>
                 </Button>
@@ -272,7 +272,7 @@ const Scale = () => {
             <motion.div {...fadeUp}>
               <SectionLabel>The Problem</SectionLabel>
               <h2 className="heading-lg mt-4">
-                You didn't start a clinic to stare at spreadsheets.
+                You didn't start a practice to stare at spreadsheets.
               </h2>
               <p className="body-md text-muted-foreground mt-6 mb-6">
                 You're a great clinician. But somewhere between managing payroll,
@@ -324,10 +324,10 @@ const Scale = () => {
           <motion.div {...fadeUp} className="text-center mb-10">
             <SectionLabel>Who We Serve</SectionLabel>
             <h2 className="heading-lg mt-4">
-              We work across <span className="italic-emphasis">every clinic vertical.</span>
+              We work across <span className="italic-emphasis">every practice vertical.</span>
             </h2>
             <p className="body-md text-muted-foreground mt-4 max-w-2xl mx-auto">
-              From solo practices to multi-location groups — if you're a clinic owner doing $500K–$5M, we've helped someone just like you.
+              From solo practices to multi-location groups — if you're a practice owner doing $500K–$5M, we've helped someone just like you.
             </p>
           </motion.div>
 
@@ -491,7 +491,7 @@ const Scale = () => {
             <div className="p-8 md:p-12 lg:p-16 flex flex-col justify-center">
               <div className="text-6xl text-muted-foreground/15 font-serif leading-none mb-4">"</div>
               <p className="text-xl md:text-2xl lg:text-[1.65rem] text-foreground/90 leading-relaxed font-light">
-                Zenith restructured our entire P&L, automated half our admin with AI, and positioned us for an acquisition we didn't even know was possible. We went from burning out running one clinic to confidently scaling into three — with a clear exit strategy on the table.
+                Zenith were hands-on with figuring out our pricing model and unit economics. They didn't just hand us a spreadsheet — they sat with us, pressure-tested the numbers, and helped us land on a structure we actually felt confident scaling with.
               </p>
               <div className="mt-8 pt-6 border-t border-border/40">
                 <p className="font-medium text-lg">Sean Connoty</p>
@@ -508,7 +508,7 @@ const Scale = () => {
             <motion.div {...fadeUp}>
               <SectionLabel>Who This Is For</SectionLabel>
               <h2 className="heading-lg mt-4">
-                Built for clinic owners who are serious about what comes next.
+                Built for practice owners who are serious about what comes next.
               </h2>
             </motion.div>
             <motion.div {...fadeUp} transition={{ duration: 0.5, delay: 0.1 }}>
@@ -529,9 +529,7 @@ const Scale = () => {
           </motion.div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 text-center">
             {[
-              { stat: "$10M+", label: "Advisory engagements across healthcare & clinic verticals" },
-              { stat: "50+", label: "Clinics supported across the US, Middle East & Asia" },
-              { stat: "20%+", label: "Average margin improvement within the first 90 days" },
+              { stat: "50+", label: "Practices supported across the US, Middle East & Asia" },
               { stat: "3 HQs", label: "Operating across New York, Dubai & Hong Kong" },
             ].map((item, i) => (
               <motion.div
@@ -558,7 +556,7 @@ const Scale = () => {
           <motion.div {...fadeUp} className="text-center mb-10">
             <SectionLabel>How It Works</SectionLabel>
             <h2 className="heading-lg mt-4">
-              Start with a free strategy call.
+              Start with a discovery call.
             </h2>
           </motion.div>
 
@@ -586,7 +584,7 @@ const Scale = () => {
           <motion.div {...fadeUp} className="text-center mt-10">
             <Button variant="zenith-cta" size="xl" asChild className="group">
               <Link to="/contact">
-                Book Your Free Strategy Call
+                Book a Discovery Call
                 <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
               </Link>
             </Button>
@@ -623,13 +621,13 @@ const Scale = () => {
         <div className="container-narrow text-center">
           <motion.div {...fadeUp}>
             <h2 className="font-serif text-3xl md:text-5xl font-medium tracking-tight leading-[1.1] text-background">
-              Your clinic is already generating value.{" "}
+              Your practice is already generating value.{" "}
               <span className="italic-emphasis text-zenith-lime">Let's make sure you capture it.</span>
             </h2>
             <div className="mt-10">
               <Button variant="zenith-cta" size="xl" asChild className="group">
                 <Link to="/contact">
-                  Book a Free Strategy Call
+                  Book a Discovery Call
                   <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
                 </Link>
               </Button>
