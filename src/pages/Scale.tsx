@@ -593,7 +593,7 @@ const Scale = () => {
       </section>
 
       {/* ─── CLOSING CTA ─── */}
-      <section className="py-20 md:py-28 bg-foreground">
+      <section className="py-14 md:py-20 bg-foreground">
         <div className="container-narrow text-center">
           <motion.div {...fadeUp}>
             <h2 className="font-serif text-3xl md:text-5xl font-medium tracking-tight leading-[1.1] text-background">
