@@ -537,7 +537,7 @@ const Scale = () => {
             </h2>
           </motion.div>
 
-          <div className="grid md:grid-cols-3 gap-10 max-w-4xl mx-auto">
+          <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
             {steps.map((step, i) => (
               <motion.div
                 key={step.num}
