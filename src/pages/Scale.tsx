@@ -222,9 +222,9 @@ const Scale = () => {
       </Helmet>
 
       {/* ─── HERO ─── */}
-      <section className="pt-20 pb-20 md:pt-24 md:pb-28">
+      <section className="pt-10 pb-14 md:pt-14 md:pb-20">
         <div className="container-wide">
-          <div className="grid lg:grid-cols-2 gap-16 lg:gap-20 items-center">
+          <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
