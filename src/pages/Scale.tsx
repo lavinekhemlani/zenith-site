@@ -272,7 +272,7 @@ const Scale = () => {
             <motion.div {...fadeUp}>
               <SectionLabel>The Problem</SectionLabel>
               <h2 className="heading-lg mt-4">
-                You didn't start a clinic to stare at spreadsheets.
+                You didn't start a practice to stare at spreadsheets.
               </h2>
               <p className="body-md text-muted-foreground mt-6 mb-6">
                 You're a great clinician. But somewhere between managing payroll,
