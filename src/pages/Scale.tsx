@@ -379,7 +379,7 @@ const Scale = () => {
             </h2>
           </motion.div>
 
-          <div className="space-y-8 max-w-4xl mx-auto">
+          <div className="space-y-5 max-w-4xl mx-auto">
             {phases.map((phase, idx) => {
               const Icon = phase.icon;
               return (
