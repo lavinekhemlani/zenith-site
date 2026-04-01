@@ -10,10 +10,12 @@ import {
   Wrench,
   TrendingUp,
   DoorOpen,
-  Phone,
-  Map,
-  Play,
-  ChevronDown,
+  Stethoscope,
+  Sparkles,
+  Scissors,
+  Activity,
+  Heart,
+  PawPrint,
 } from "lucide-react";
 import {
   Accordion,
@@ -22,12 +24,29 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 
+import heroImg from "@/assets/scale-hero.jpg";
+import medspaImg from "@/assets/scale-medspa.jpg";
+import vetImg from "@/assets/scale-vet.jpg";
+import dermImg from "@/assets/scale-derm.jpg";
+import physioImg from "@/assets/scale-physio.jpg";
+import wellnessImg from "@/assets/scale-wellness.jpg";
+import dashboardImg from "@/assets/scale-dashboard.jpg";
+
 const fadeUp = {
   initial: { opacity: 0, y: 24 },
   whileInView: { opacity: 1, y: 0 },
   viewport: { once: true },
   transition: { duration: 0.5 },
 };
+
+const clinicVerticals = [
+  { name: "Dental", icon: Stethoscope, image: heroImg, desc: "Solo practices to multi-location DSOs" },
+  { name: "MedSpa & Aesthetics", icon: Sparkles, image: medspaImg, desc: "Botox, filler, laser, IV therapy clinics" },
+  { name: "Dermatology", icon: Scissors, image: dermImg, desc: "Medical & cosmetic derm practices" },
+  { name: "Physical Therapy", icon: Activity, image: physioImg, desc: "Rehab, sports medicine, chiro clinics" },
+  { name: "Wellness & Integrative", icon: Heart, image: wellnessImg, desc: "Functional medicine, naturopathic, holistic" },
+  { name: "Veterinary", icon: PawPrint, image: vetImg, desc: "General practice, specialty, emergency" },
+];
 
 const buildPoints = [
   "AI-powered scheduling, billing, and patient follow-up automation",
@@ -163,15 +182,25 @@ const Scale = () => {
       </Helmet>
 
       {/* ─── HERO ─── */}
-      <section className="section-padding bg-foreground text-background">
-        <div className="container-narrow text-center">
+      <section className="relative min-h-[90vh] flex items-center overflow-hidden">
+        <div className="absolute inset-0">
+          <img
+            src={heroImg}
+            alt="Modern clinic interior"
+            className="w-full h-full object-cover"
+            width={1920}
+            height={1080}
+          />
+          <div className="absolute inset-0 bg-foreground/75" />
+        </div>
+        <div className="relative z-10 container-narrow text-center py-24">
           <motion.div {...fadeUp}>
             <p className="body-sm uppercase tracking-[0.2em] text-background/50 mb-6">
               Build · Scale · Exit
             </p>
-            <h1 className="font-serif text-4xl md:text-6xl lg:text-7xl font-medium tracking-tight leading-[1.08]">
+            <h1 className="font-serif text-4xl md:text-6xl lg:text-7xl font-medium tracking-tight leading-[1.08] text-background">
               Your clinic is worth more than you think.{" "}
-              <span className="italic-emphasis">We'll prove it.</span>
+              <span className="italic-emphasis text-zenith-lime">We'll prove it.</span>
             </h1>
             <p className="body-lg text-background/60 mt-8 max-w-2xl mx-auto text-lg md:text-xl">
               We help clinic owners tighten operations with AI, grow revenue, and
@@ -193,15 +222,13 @@ const Scale = () => {
       {/* ─── PROBLEM ─── */}
       <section className="section-padding">
         <div className="container-wide">
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-start">
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
             <motion.div {...fadeUp}>
               <SectionLabel>The Problem</SectionLabel>
               <h2 className="heading-lg mt-4">
                 You didn't start a clinic to stare at spreadsheets.
               </h2>
-            </motion.div>
-            <motion.div {...fadeUp} transition={{ duration: 0.5, delay: 0.1 }}>
-              <p className="body-md text-muted-foreground mb-6">
+              <p className="body-md text-muted-foreground mt-6 mb-6">
                 You're a great clinician. But somewhere between managing payroll,
                 chasing no-shows, and figuring out why last month's margins dipped
                 — you stopped practicing and started just operating.
@@ -226,12 +253,83 @@ const Scale = () => {
                 real exit.
               </p>
             </motion.div>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="relative"
+            >
+              <img
+                src={dashboardImg}
+                alt="Team reviewing clinic analytics dashboards"
+                className="rounded-sm w-full shadow-2xl"
+                loading="lazy"
+                width={1200}
+                height={800}
+              />
+              <div className="absolute -bottom-4 -right-4 bg-foreground text-background px-6 py-4 rounded-sm">
+                <p className="font-serif text-2xl font-medium text-zenith-lime">20%+</p>
+                <p className="text-xs text-background/60">avg margin improvement</p>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* ─── WHO WE SERVE ─── */}
+      <section className="section-padding bg-muted/30 border-t border-border">
+        <div className="container-wide">
+          <motion.div {...fadeUp} className="text-center mb-16">
+            <SectionLabel>Who We Serve</SectionLabel>
+            <h2 className="heading-lg mt-4">
+              We work across <span className="italic-emphasis">every clinic vertical.</span>
+            </h2>
+            <p className="body-md text-muted-foreground mt-4 max-w-2xl mx-auto">
+              From solo practices to multi-location groups — if you're a clinic owner doing $500K–$5M, we've helped someone just like you.
+            </p>
+          </motion.div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {clinicVerticals.map((vertical, i) => {
+              const Icon = vertical.icon;
+              return (
+                <motion.div
+                  key={vertical.name}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: i * 0.08 }}
+                  className="group relative overflow-hidden rounded-sm border border-border bg-background"
+                >
+                  <div className="aspect-[4/3] overflow-hidden">
+                    <img
+                      src={vertical.image}
+                      alt={vertical.name}
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      loading="lazy"
+                      width={800}
+                      height={600}
+                    />
+                  </div>
+                  <div className="p-6">
+                    <div className="flex items-center gap-3 mb-2">
+                      <div className="w-9 h-9 rounded-full bg-foreground text-background flex items-center justify-center">
+                        <Icon className="w-4 h-4" />
+                      </div>
+                      <h3 className="font-serif text-lg font-medium">{vertical.name}</h3>
+                    </div>
+                    <p className="body-sm text-muted-foreground">{vertical.desc}</p>
+                  </div>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </section>
 
       {/* ─── THE FRAMEWORK ─── */}
-      <section className="section-padding bg-muted/30 border-t border-border">
+      <section className="section-padding border-t border-border">
         <div className="container-wide">
           <motion.div {...fadeUp} className="text-center mb-16">
             <SectionLabel>The Framework</SectionLabel>
@@ -251,11 +349,11 @@ const Scale = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: idx * 0.1 }}
-                  className="border border-border rounded-sm p-8 md:p-10 bg-background"
+                  className="border border-border rounded-sm p-8 md:p-10 bg-background hover:shadow-lg transition-shadow duration-300"
                 >
                   <div className="flex items-center gap-4 mb-6">
-                    <div className="w-12 h-12 rounded-full bg-foreground text-background flex items-center justify-center">
-                      <Icon className="w-6 h-6" />
+                    <div className="w-14 h-14 rounded-full bg-foreground text-background flex items-center justify-center">
+                      <Icon className="w-7 h-7" />
                     </div>
                     <div>
                       <p className="body-sm uppercase tracking-[0.15em] text-muted-foreground">
@@ -290,17 +388,15 @@ const Scale = () => {
       </section>
 
       {/* ─── DIFFERENTIATOR ─── */}
-      <section className="section-padding border-t border-border">
+      <section className="section-padding bg-muted/30 border-t border-border">
         <div className="container-wide">
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-start">
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
             <motion.div {...fadeUp}>
               <SectionLabel>Why Us</SectionLabel>
               <h2 className="heading-lg mt-4">
                 Why us vs. everyone else?
               </h2>
-            </motion.div>
-            <motion.div {...fadeUp} transition={{ duration: 0.5, delay: 0.1 }}>
-              <p className="body-md text-muted-foreground mb-6">
+              <p className="body-md text-muted-foreground mt-6 mb-6">
                 Most advisory firms do one thing. Your accountant does the books.
                 Your marketing agency runs ads. Your broker tries to sell your
                 practice. None of them talk to each other.
@@ -316,12 +412,27 @@ const Scale = () => {
                 with you and does the work.
               </p>
             </motion.div>
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+            >
+              <img
+                src={medspaImg}
+                alt="Premium clinic reception"
+                className="rounded-sm w-full shadow-xl"
+                loading="lazy"
+                width={800}
+                height={600}
+              />
+            </motion.div>
           </div>
         </div>
       </section>
 
       {/* ─── WHO THIS IS FOR ─── */}
-      <section className="section-padding bg-muted border-t border-border">
+      <section className="section-padding border-t border-border">
         <div className="container-wide">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-start">
             <motion.div {...fadeUp}>
@@ -332,10 +443,6 @@ const Scale = () => {
             </motion.div>
             <motion.div {...fadeUp} transition={{ duration: 0.5, delay: 0.1 }}>
               <BulletList items={icpPoints} />
-              <p className="body-sm text-muted-foreground mt-8 pt-6 border-t border-border">
-                Dental, medspa, aesthetics, physical therapy, dermatology,
-                wellness, veterinary — we work across clinic verticals.
-              </p>
             </motion.div>
           </div>
         </div>
@@ -395,7 +502,7 @@ const Scale = () => {
                 transition={{ duration: 0.4, delay: i * 0.12 }}
                 className="text-center"
               >
-                <div className="w-12 h-12 rounded-full bg-foreground text-background flex items-center justify-center font-serif text-lg font-semibold mx-auto mb-5">
+                <div className="w-14 h-14 rounded-full bg-foreground text-background flex items-center justify-center font-serif text-xl font-semibold mx-auto mb-5">
                   {step.num}
                 </div>
                 <h3 className="font-serif text-lg font-medium mb-3">
@@ -441,12 +548,23 @@ const Scale = () => {
       </section>
 
       {/* ─── CLOSING CTA ─── */}
-      <section className="section-padding bg-foreground text-background">
-        <div className="container-narrow text-center">
+      <section className="relative section-padding overflow-hidden">
+        <div className="absolute inset-0">
+          <img
+            src={wellnessImg}
+            alt="Premium wellness clinic"
+            className="w-full h-full object-cover"
+            loading="lazy"
+            width={800}
+            height={600}
+          />
+          <div className="absolute inset-0 bg-foreground/80" />
+        </div>
+        <div className="relative z-10 container-narrow text-center">
           <motion.div {...fadeUp}>
-            <h2 className="font-serif text-3xl md:text-5xl font-medium tracking-tight leading-[1.1]">
+            <h2 className="font-serif text-3xl md:text-5xl font-medium tracking-tight leading-[1.1] text-background">
               Your clinic is already generating value.{" "}
-              <span className="italic-emphasis">Let's make sure you capture it.</span>
+              <span className="italic-emphasis text-zenith-lime">Let's make sure you capture it.</span>
             </h2>
             <div className="mt-10">
               <Button variant="zenith-cta" size="xl" asChild>
