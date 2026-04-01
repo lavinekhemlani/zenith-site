@@ -173,77 +173,39 @@ function BulletList({ items }: { items: string[] }) {
 
 function HeroGraphic() {
   return (
-    <div className="relative w-full h-full min-h-[400px] lg:min-h-[520px]">
-      {/* Grid of floating metric cards */}
+    <div className="relative">
       <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
+        initial={{ opacity: 0, scale: 0.95 }}
+        animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.7, delay: 0.2 }}
-        className="absolute top-0 right-0 w-[280px] bg-foreground text-background rounded-xl p-6 shadow-2xl"
       >
-        <p className="text-xs uppercase tracking-widest text-background/50 mb-3">Revenue Growth</p>
-        <p className="font-serif text-4xl font-medium text-zenith-lime">+34%</p>
-        <p className="text-sm text-background/60 mt-1">YoY increase</p>
-        <div className="flex gap-1 mt-4 h-12 items-end">
-          {[35, 42, 38, 55, 48, 62, 58, 72, 68, 85, 78, 92].map((h, i) => (
-            <motion.div
-              key={i}
-              initial={{ height: 0 }}
-              animate={{ height: `${h}%` }}
-              transition={{ duration: 0.4, delay: 0.8 + i * 0.05 }}
-              className="flex-1 bg-zenith-lime/80 rounded-sm"
-            />
-          ))}
-        </div>
+        <img
+          src={heroClinic}
+          alt="Modern premium clinic interior"
+          className="w-full rounded-2xl shadow-2xl"
+          width={1024}
+          height={1024}
+        />
       </motion.div>
-
+      {/* Floating stat overlay */}
       <motion.div
-        initial={{ opacity: 0, y: 30 }}
+        initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, delay: 0.4 }}
-        className="absolute top-[180px] left-0 w-[240px] bg-foreground text-background rounded-xl p-6 shadow-2xl"
+        transition={{ delay: 0.7, duration: 0.5 }}
+        className="absolute -bottom-6 -left-6 bg-foreground text-background px-6 py-4 rounded-xl shadow-2xl"
       >
-        <p className="text-xs uppercase tracking-widest text-background/50 mb-3">Exit Multiple</p>
-        <p className="font-serif text-4xl font-medium text-zenith-lime">5–7x</p>
-        <p className="text-sm text-background/60 mt-1">EBITDA achieved</p>
+        <p className="font-serif text-3xl font-medium text-zenith-lime">20%+</p>
+        <p className="text-xs text-background/60">avg margin improvement</p>
       </motion.div>
-
       <motion.div
-        initial={{ opacity: 0, y: 30 }}
+        initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, delay: 0.6 }}
-        className="absolute top-[300px] right-[20px] w-[250px] bg-foreground text-background rounded-xl p-6 shadow-2xl"
+        transition={{ delay: 0.9, duration: 0.5 }}
+        className="absolute -top-6 -right-6 bg-foreground text-background px-6 py-4 rounded-xl shadow-2xl"
       >
-        <p className="text-xs uppercase tracking-widest text-background/50 mb-3">Margin Improvement</p>
-        <div className="flex items-baseline gap-2">
-          <p className="font-serif text-4xl font-medium text-zenith-lime">20%+</p>
-          <span className="text-xs text-background/40">in 90 days</span>
-        </div>
-        <div className="mt-4 w-full bg-background/10 rounded-full h-2">
-          <motion.div
-            initial={{ width: 0 }}
-            animate={{ width: "72%" }}
-            transition={{ duration: 1, delay: 1.2 }}
-            className="h-2 bg-zenith-lime rounded-full"
-          />
-        </div>
+        <p className="font-serif text-3xl font-medium text-zenith-lime">5–7x</p>
+        <p className="text-xs text-background/60">exit multiples achieved</p>
       </motion.div>
-
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, delay: 0.5 }}
-        className="absolute top-[130px] left-[60px] w-[200px] border border-foreground/10 bg-background rounded-xl p-5 shadow-lg"
-      >
-        <p className="text-xs uppercase tracking-widest text-muted-foreground mb-2">Clinics Supported</p>
-        <p className="font-serif text-3xl font-medium">50+</p>
-        <p className="text-xs text-muted-foreground mt-1">US, Middle East & Asia</p>
-      </motion.div>
-
-      {/* Decorative elements */}
-      <div className="absolute top-[60px] left-[180px] w-20 h-20 border border-zenith-lime/20 rounded-full" />
-      <div className="absolute bottom-[40px] right-[140px] w-12 h-12 border border-foreground/10 rounded-full" />
-      <div className="absolute bottom-[20px] left-[100px] w-3 h-3 bg-zenith-lime/40 rounded-full" />
     </div>
   );
 }
