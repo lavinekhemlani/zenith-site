@@ -24,7 +24,6 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 
-import heroDashboard from "@/assets/scale-hero-dashboard.jpg";
 import medspaImg from "@/assets/scale-medspa.jpg";
 import vetImg from "@/assets/scale-vet.jpg";
 import dermImg from "@/assets/scale-derm.jpg";
@@ -93,7 +92,7 @@ const faqs = [
   },
   {
     q: "What does it cost?",
-    a: "Engagements are structured as a monthly retainer with optional success-based fees on transactions (exits, acquisitions). We scope everything after the initial valuation call.",
+    a: "Engagements are structured as a monthly retainer with optional success-based fees on transactions (exits, acquisitions). We scope everything after the initial strategy call.",
   },
   {
     q: "Do you work with clinics outside the US?",
@@ -143,7 +142,7 @@ const phases = [
 const steps = [
   {
     num: 1,
-    title: "Valuation Call (Free)",
+    title: "Strategy Call (Free)",
     desc: "We run through your numbers, operations, and goals. You walk away with a clear picture of what your clinic is worth today — and what it could be worth.",
   },
   {
@@ -171,11 +170,84 @@ function BulletList({ items }: { items: string[] }) {
   );
 }
 
-const Scale = () => {
-  const handleValuationClick = () => {
-    window.open("/contact", "_self");
-  };
+function HeroGraphic() {
+  return (
+    <div className="relative w-full h-full min-h-[400px] lg:min-h-[520px]">
+      {/* Grid of floating metric cards */}
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, delay: 0.2 }}
+        className="absolute top-0 right-0 w-[280px] bg-foreground text-background rounded-xl p-6 shadow-2xl"
+      >
+        <p className="text-xs uppercase tracking-widest text-background/50 mb-3">Revenue Growth</p>
+        <p className="font-serif text-4xl font-medium text-zenith-lime">+34%</p>
+        <p className="text-sm text-background/60 mt-1">YoY increase</p>
+        <div className="flex gap-1 mt-4 h-12 items-end">
+          {[35, 42, 38, 55, 48, 62, 58, 72, 68, 85, 78, 92].map((h, i) => (
+            <motion.div
+              key={i}
+              initial={{ height: 0 }}
+              animate={{ height: `${h}%` }}
+              transition={{ duration: 0.4, delay: 0.8 + i * 0.05 }}
+              className="flex-1 bg-zenith-lime/80 rounded-sm"
+            />
+          ))}
+        </div>
+      </motion.div>
 
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, delay: 0.4 }}
+        className="absolute top-[180px] left-0 w-[240px] bg-foreground text-background rounded-xl p-6 shadow-2xl"
+      >
+        <p className="text-xs uppercase tracking-widest text-background/50 mb-3">Exit Multiple</p>
+        <p className="font-serif text-4xl font-medium text-zenith-lime">5–7x</p>
+        <p className="text-sm text-background/60 mt-1">EBITDA achieved</p>
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, delay: 0.6 }}
+        className="absolute top-[300px] right-[20px] w-[250px] bg-foreground text-background rounded-xl p-6 shadow-2xl"
+      >
+        <p className="text-xs uppercase tracking-widest text-background/50 mb-3">Margin Improvement</p>
+        <div className="flex items-baseline gap-2">
+          <p className="font-serif text-4xl font-medium text-zenith-lime">20%+</p>
+          <span className="text-xs text-background/40">in 90 days</span>
+        </div>
+        <div className="mt-4 w-full bg-background/10 rounded-full h-2">
+          <motion.div
+            initial={{ width: 0 }}
+            animate={{ width: "72%" }}
+            transition={{ duration: 1, delay: 1.2 }}
+            className="h-2 bg-zenith-lime rounded-full"
+          />
+        </div>
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, delay: 0.5 }}
+        className="absolute top-[130px] left-[60px] w-[200px] border border-foreground/10 bg-background rounded-xl p-5 shadow-lg"
+      >
+        <p className="text-xs uppercase tracking-widest text-muted-foreground mb-2">Clinics Supported</p>
+        <p className="font-serif text-3xl font-medium">50+</p>
+        <p className="text-xs text-muted-foreground mt-1">US, Middle East & Asia</p>
+      </motion.div>
+
+      {/* Decorative elements */}
+      <div className="absolute top-[60px] left-[180px] w-20 h-20 border border-zenith-lime/20 rounded-full" />
+      <div className="absolute bottom-[40px] right-[140px] w-12 h-12 border border-foreground/10 rounded-full" />
+      <div className="absolute bottom-[20px] left-[100px] w-3 h-3 bg-zenith-lime/40 rounded-full" />
+    </div>
+  );
+}
+
+const Scale = () => {
   return (
     <Layout>
       <Helmet>
@@ -187,9 +259,9 @@ const Scale = () => {
       </Helmet>
 
       {/* ─── HERO ─── */}
-      <section className="section-padding py-20 md:py-28 lg:py-32">
+      <section className="pt-32 pb-20 md:pt-40 md:pb-28">
         <div className="container-wide">
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          <div className="grid lg:grid-cols-2 gap-16 lg:gap-20 items-center">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -202,68 +274,37 @@ const Scale = () => {
                 Your clinic is worth more than you think.{" "}
                 <span className="italic-emphasis text-zenith-lime">We'll prove it.</span>
               </h1>
-              <p className="body-lg text-muted-foreground mt-6 max-w-xl text-lg">
+              <p className="text-muted-foreground mt-6 max-w-xl text-lg leading-relaxed">
                 We help clinic owners tighten operations with AI, grow revenue, and
                 exit at multiples they didn't think were possible — or acquire more
                 clinics along the way.
               </p>
-              <div className="mt-8">
-                <Button
-                  variant="zenith-cta"
-                  size="xl"
-                  onClick={handleValuationClick}
-                  className="group"
-                >
-                  Get a Free Practice Valuation
-                  <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
+              <div className="mt-10">
+                <Button variant="zenith-cta" size="xl" asChild className="group">
+                  <Link to="/contact">
+                    Book a Free Strategy Call
+                    <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
+                  </Link>
                 </Button>
               </div>
             </motion.div>
 
-            {/* Right side — dashboard graphic */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="relative"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.4 }}
+              className="hidden lg:block"
             >
-              <div className="relative">
-                <img
-                  src={heroDashboard}
-                  alt="Clinic analytics dashboard"
-                  className="w-full rounded-xl shadow-2xl"
-                  width={1024}
-                  height={1024}
-                />
-                {/* Floating stat cards */}
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.6, duration: 0.5 }}
-                  className="absolute -bottom-4 -left-4 bg-foreground text-background px-5 py-3 rounded-lg shadow-xl"
-                >
-                  <p className="font-serif text-2xl font-medium text-zenith-lime">20%+</p>
-                  <p className="text-xs text-background/60">avg margin improvement</p>
-                </motion.div>
-                <motion.div
-                  initial={{ opacity: 0, y: -20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.8, duration: 0.5 }}
-                  className="absolute -top-4 -right-4 bg-foreground text-background px-5 py-3 rounded-lg shadow-xl"
-                >
-                  <p className="font-serif text-2xl font-medium text-zenith-lime">5–7x</p>
-                  <p className="text-xs text-background/60">exit multiples achieved</p>
-                </motion.div>
-              </div>
+              <HeroGraphic />
             </motion.div>
           </div>
         </div>
       </section>
 
       {/* ─── PROBLEM ─── */}
-      <section className="py-20 md:py-24 border-t border-border">
+      <section className="py-20 md:py-28 border-t border-border">
         <div className="container-wide">
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+          <div className="grid lg:grid-cols-2 gap-16 lg:gap-20 items-center">
             <motion.div {...fadeUp}>
               <SectionLabel>The Problem</SectionLabel>
               <h2 className="heading-lg mt-4">
@@ -275,7 +316,7 @@ const Scale = () => {
                 — you stopped practicing and started just operating.
               </p>
               <p className="body-md text-muted-foreground mb-4">Meanwhile:</p>
-              <ul className="space-y-3 mb-6">
+              <ul className="space-y-3 mb-8">
                 {[
                   "Your overhead keeps creeping up",
                   "You're turning away patients because ops can't keep up",
@@ -299,7 +340,6 @@ const Scale = () => {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              className="relative"
             >
               <img
                 src={dashboardImg}
@@ -315,9 +355,9 @@ const Scale = () => {
       </section>
 
       {/* ─── WHO WE SERVE ─── */}
-      <section className="py-20 md:py-24 bg-muted/30 border-t border-border">
+      <section className="py-20 md:py-28 bg-muted/30 border-t border-border">
         <div className="container-wide">
-          <motion.div {...fadeUp} className="text-center mb-14">
+          <motion.div {...fadeUp} className="text-center mb-16">
             <SectionLabel>Who We Serve</SectionLabel>
             <h2 className="heading-lg mt-4">
               We work across <span className="italic-emphasis">every clinic vertical.</span>
@@ -366,9 +406,9 @@ const Scale = () => {
       </section>
 
       {/* ─── THE FRAMEWORK ─── */}
-      <section className="py-20 md:py-24 border-t border-border">
+      <section className="py-20 md:py-28 border-t border-border">
         <div className="container-wide">
-          <motion.div {...fadeUp} className="text-center mb-14">
+          <motion.div {...fadeUp} className="text-center mb-16">
             <SectionLabel>The Framework</SectionLabel>
             <h2 className="heading-lg mt-4">
               Three phases. One outcome:{" "}
@@ -376,7 +416,7 @@ const Scale = () => {
             </h2>
           </motion.div>
 
-          <div className="space-y-10 max-w-4xl mx-auto">
+          <div className="space-y-8 max-w-4xl mx-auto">
             {phases.map((phase, idx) => {
               const Icon = phase.icon;
               return (
@@ -386,7 +426,7 @@ const Scale = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: idx * 0.1 }}
-                  className="border border-border rounded-lg p-8 md:p-10 bg-background hover:shadow-lg transition-shadow duration-300"
+                  className="border border-border rounded-xl p-8 md:p-10 bg-background hover:shadow-lg transition-shadow duration-300"
                 >
                   <div className="flex items-center gap-4 mb-6">
                     <div className="w-14 h-14 rounded-full bg-foreground text-background flex items-center justify-center shrink-0">
@@ -425,9 +465,9 @@ const Scale = () => {
       </section>
 
       {/* ─── DIFFERENTIATOR ─── */}
-      <section className="py-20 md:py-24 bg-muted/30 border-t border-border">
+      <section className="py-20 md:py-28 bg-muted/30 border-t border-border">
         <div className="container-wide">
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+          <div className="grid lg:grid-cols-2 gap-16 lg:gap-20 items-center">
             <motion.div {...fadeUp}>
               <SectionLabel>Why Us</SectionLabel>
               <h2 className="heading-lg mt-4">Why us vs. everyone else?</h2>
@@ -467,9 +507,9 @@ const Scale = () => {
       </section>
 
       {/* ─── WHO THIS IS FOR ─── */}
-      <section className="py-20 md:py-24 border-t border-border">
+      <section className="py-20 md:py-28 border-t border-border">
         <div className="container-wide">
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-start">
+          <div className="grid lg:grid-cols-2 gap-16 lg:gap-20 items-start">
             <motion.div {...fadeUp}>
               <SectionLabel>Who This Is For</SectionLabel>
               <h2 className="heading-lg mt-4">
@@ -484,9 +524,9 @@ const Scale = () => {
       </section>
 
       {/* ─── SOCIAL PROOF ─── */}
-      <section className="py-20 md:py-24 bg-foreground text-background">
+      <section className="py-20 md:py-28 bg-foreground text-background">
         <div className="container-wide">
-          <motion.div {...fadeUp} className="text-center mb-14">
+          <motion.div {...fadeUp} className="text-center mb-16">
             <SectionLabel>Track Record</SectionLabel>
             <h2 className="heading-lg mt-4 text-background">
               We've done this before.
@@ -505,7 +545,7 @@ const Scale = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: i * 0.1 }}
-                className="border border-background/15 rounded-lg p-8"
+                className="border border-background/15 rounded-xl p-8"
               >
                 <p className="font-serif text-3xl md:text-4xl font-medium text-zenith-lime">
                   {item.stat}
@@ -518,16 +558,16 @@ const Scale = () => {
       </section>
 
       {/* ─── HOW IT WORKS ─── */}
-      <section className="py-20 md:py-24 border-t border-border">
+      <section className="py-20 md:py-28 border-t border-border">
         <div className="container-wide">
-          <motion.div {...fadeUp} className="text-center mb-14">
+          <motion.div {...fadeUp} className="text-center mb-16">
             <SectionLabel>How It Works</SectionLabel>
             <h2 className="heading-lg mt-4">
-              Start with a free practice valuation.
+              Start with a free strategy call.
             </h2>
           </motion.div>
 
-          <div className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+          <div className="grid md:grid-cols-3 gap-10 max-w-4xl mx-auto">
             {steps.map((step, i) => (
               <motion.div
                 key={step.num}
@@ -548,24 +588,21 @@ const Scale = () => {
             ))}
           </div>
 
-          <motion.div {...fadeUp} className="text-center mt-12">
-            <Button
-              variant="zenith-cta"
-              size="xl"
-              onClick={handleValuationClick}
-              className="group"
-            >
-              Book Your Free Valuation
-              <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
+          <motion.div {...fadeUp} className="text-center mt-14">
+            <Button variant="zenith-cta" size="xl" asChild className="group">
+              <Link to="/contact">
+                Book Your Free Strategy Call
+                <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
+              </Link>
             </Button>
           </motion.div>
         </div>
       </section>
 
       {/* ─── FAQ ─── */}
-      <section className="py-20 md:py-24 bg-muted/30 border-t border-border">
+      <section className="py-20 md:py-28 bg-muted/30 border-t border-border">
         <div className="container-narrow">
-          <motion.div {...fadeUp} className="text-center mb-12">
+          <motion.div {...fadeUp} className="text-center mb-14">
             <SectionLabel>FAQ</SectionLabel>
             <h2 className="heading-lg mt-4">Common questions.</h2>
           </motion.div>
@@ -594,14 +631,11 @@ const Scale = () => {
               <span className="italic-emphasis text-zenith-lime">Let's make sure you capture it.</span>
             </h2>
             <div className="mt-10">
-              <Button
-                variant="zenith-cta"
-                size="xl"
-                onClick={handleValuationClick}
-                className="group"
-              >
-                Get Your Free Practice Valuation
-                <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
+              <Button variant="zenith-cta" size="xl" asChild className="group">
+                <Link to="/contact">
+                  Book a Free Strategy Call
+                  <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
+                </Link>
               </Button>
             </div>
           </motion.div>
