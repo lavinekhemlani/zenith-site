@@ -97,7 +97,7 @@ const faqs = [
     a: "Engagements are structured as a monthly retainer with optional success-based fees on transactions (exits, acquisitions). We scope everything after the initial strategy call.",
   },
   {
-    q: "Do you work with clinics outside the US?",
+    q: "Do you work with practices outside the US?",
     a: "Yes. We operate across the US, Middle East, and Asia with teams in New York, Dubai, and Hong Kong.",
   },
 ];
