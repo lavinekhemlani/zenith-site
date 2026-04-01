@@ -435,9 +435,9 @@ const Scale = () => {
       </section>
 
       {/* ─── DIFFERENTIATOR ─── */}
-      <section className="py-20 md:py-28 bg-muted/30 border-t border-border">
+      <section className="py-14 md:py-20 bg-muted/30 border-t border-border">
         <div className="container-wide">
-          <div className="grid lg:grid-cols-2 gap-16 lg:gap-20 items-center">
+          <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
             <motion.div {...fadeUp}>
               <SectionLabel>Why Us</SectionLabel>
               <h2 className="heading-lg mt-4">Why us vs. everyone else?</h2>
