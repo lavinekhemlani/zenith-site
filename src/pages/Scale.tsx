@@ -593,8 +593,24 @@ const Scale = () => {
         </div>
       </section>
 
-      {/* ─── TESTIMONIALS ─── */}
-      <TestimonialsSection />
+      {/* ─── TESTIMONIAL ─── */}
+      <section className="py-14 md:py-20">
+        <div className="container-narrow">
+          <motion.div {...fadeUp} className="relative bg-card border border-border/50 rounded-2xl p-8 md:p-12">
+            <div className="text-4xl text-muted-foreground/20 font-serif leading-none mb-4">"</div>
+            <p className="text-lg md:text-xl text-foreground/90 leading-relaxed max-w-2xl">
+              Zenith helped us streamline our clinic operations and build a financial model that gave us the confidence to expand. Their team felt like an extension of ours from day one.
+            </p>
+            <div className="mt-8 flex items-center gap-4">
+              <div className="w-12 h-12 rounded-full bg-muted flex items-center justify-center text-lg font-medium">S</div>
+              <div>
+                <p className="font-medium">Sean Connoty</p>
+                <p className="text-sm text-muted-foreground">CEO, HealthStay</p>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
 
       {/* ─── CLOSING CTA ─── */}
       <section className="py-14 md:py-20 bg-foreground">
