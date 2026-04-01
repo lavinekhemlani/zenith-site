@@ -7,6 +7,7 @@ import {
 } from "@/components/ui/hover-card";
 import { SectionLabel } from "@/components/ui/section-label";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import seanConnoty from "@/assets/founders/sean-connoty.avif";
 
 import brandonWeaver from "@/assets/founders/brandon-weaver.jpg";
 import leonFischer from "@/assets/founders/leon-fischer.jpg";
@@ -27,6 +28,7 @@ const allTestimonials = [
   { image: rachelKim, author: "Rachel Kim", role: "Founder, Elevate", quote: "Zenith brought enterprise-level financial expertise to our startup. Game-changer for our investor relations." },
   { image: michaelTorres, author: "Michael Watford", role: "CEO, TENT", quote: "Zenith was instrumental in helping us close our $2M round. Their financial expertise and investor-ready materials gave us the edge we needed." },
   { image: davidPark, author: "Kevin Cho", role: "CEO, Peeba", quote: "Zenith was instrumental in helping us close our $10M round. Their financial modeling and investor-ready materials gave us the credibility we needed to secure top-tier investors." },
+  { image: seanConnoty, author: "Sean Connoty", role: "CEO, HealthStay", quote: "Zenith helped us streamline our financial operations during a critical growth phase. Their strategic guidance gave us the confidence to make bigger moves." },
 ];
 
 // Organized in 6 columns - 3 on left, 3 on right with center gap
@@ -62,7 +64,7 @@ const columns = [
     left: "70%",
     items: [
       { image: rachelKim, author: "Rachel Kim", role: "Founder, Elevate", quote: "Zenith brought enterprise-level financial expertise to our startup. Game-changer for our investor relations.", offsetY: 10 },
-      { image: jamesLiu, author: "Marisa Peer", role: "Founder, Inner Belief", quote: "Their fractional model gave us exactly what we needed - strategic CFO support without the full-time cost.", offsetY: 190 },
+      { image: seanConnoty, author: "Sean Connoty", role: "CEO, HealthStay", quote: "Zenith helped us streamline our financial operations during a critical growth phase. Their strategic guidance gave us the confidence to make bigger moves.", offsetY: 190 },
     ],
   },
   // Column 5
