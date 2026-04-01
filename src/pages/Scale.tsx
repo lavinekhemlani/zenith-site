@@ -113,7 +113,7 @@ const phases = [
       "We embed with your team and deploy AI tools that cut overhead, automate the stuff burning your staff out, and give you real-time visibility into your numbers.",
     points: buildPoints,
     outcome:
-      "The goal: your clinic runs tighter, throws off more cash, and doesn't fall apart when you take a week off.",
+      "The goal: your practice runs tighter, throws off more cash, and doesn't fall apart when you take a week off.",
   },
   {
     num: 2,
