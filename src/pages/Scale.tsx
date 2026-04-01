@@ -494,9 +494,9 @@ const Scale = () => {
       </section>
 
       {/* ─── SOCIAL PROOF ─── */}
-      <section className="py-20 md:py-28 bg-foreground text-background">
+      <section className="py-14 md:py-20 bg-foreground text-background">
         <div className="container-wide">
-          <motion.div {...fadeUp} className="text-center mb-16">
+          <motion.div {...fadeUp} className="text-center mb-10">
             <SectionLabel>Track Record</SectionLabel>
             <h2 className="heading-lg mt-4 text-background">
               We've done this before.
