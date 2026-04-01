@@ -369,9 +369,9 @@ const Scale = () => {
       </section>
 
       {/* ─── THE FRAMEWORK ─── */}
-      <section className="py-20 md:py-28 border-t border-border">
+      <section className="py-14 md:py-20 border-t border-border">
         <div className="container-wide">
-          <motion.div {...fadeUp} className="text-center mb-16">
+          <motion.div {...fadeUp} className="text-center mb-10">
             <SectionLabel>The Framework</SectionLabel>
             <h2 className="heading-lg mt-4">
               Three phases. One outcome:{" "}
