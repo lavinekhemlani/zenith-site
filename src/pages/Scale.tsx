@@ -222,7 +222,7 @@ const Scale = () => {
       </Helmet>
 
       {/* ─── HERO ─── */}
-      <section className="pt-32 pb-20 md:pt-40 md:pb-28">
+      <section className="pt-20 pb-20 md:pt-24 md:pb-28">
         <div className="container-wide">
           <div className="grid lg:grid-cols-2 gap-16 lg:gap-20 items-center">
             <motion.div
@@ -235,7 +235,7 @@ const Scale = () => {
               </p>
               <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight leading-[1.08]">
                 Your clinic is worth more than you think.{" "}
-                <span className="italic-emphasis text-zenith-lime">We'll prove it.</span>
+                <span className="italic-emphasis" style={{ color: 'hsl(80, 70%, 35%)' }}>We'll prove it.</span>
               </h1>
               <p className="text-muted-foreground mt-6 max-w-xl text-lg leading-relaxed">
                 We help clinic owners tighten operations with AI, grow revenue, and
