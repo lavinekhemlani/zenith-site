@@ -556,7 +556,7 @@ const Scale = () => {
           <motion.div {...fadeUp} className="text-center mb-10">
             <SectionLabel>How It Works</SectionLabel>
             <h2 className="heading-lg mt-4">
-              Start with a free strategy call.
+              Start with a discovery call.
             </h2>
           </motion.div>
 
