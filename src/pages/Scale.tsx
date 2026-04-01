@@ -570,9 +570,9 @@ const Scale = () => {
       </section>
 
       {/* ─── FAQ ─── */}
-      <section className="py-20 md:py-28 bg-muted/30 border-t border-border">
+      <section className="py-14 md:py-20 bg-muted/30 border-t border-border">
         <div className="container-narrow">
-          <motion.div {...fadeUp} className="text-center mb-14">
+          <motion.div {...fadeUp} className="text-center mb-10">
             <SectionLabel>FAQ</SectionLabel>
             <h2 className="heading-lg mt-4">Common questions.</h2>
           </motion.div>
