@@ -318,9 +318,9 @@ const Scale = () => {
       </section>
 
       {/* ─── WHO WE SERVE ─── */}
-      <section className="py-20 md:py-28 bg-muted/30 border-t border-border">
+      <section className="py-14 md:py-20 bg-muted/30 border-t border-border">
         <div className="container-wide">
-          <motion.div {...fadeUp} className="text-center mb-16">
+          <motion.div {...fadeUp} className="text-center mb-10">
             <SectionLabel>Who We Serve</SectionLabel>
             <h2 className="heading-lg mt-4">
               We work across <span className="italic-emphasis">every clinic vertical.</span>
