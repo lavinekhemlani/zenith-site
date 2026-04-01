@@ -558,7 +558,7 @@ const Scale = () => {
             ))}
           </div>
 
-          <motion.div {...fadeUp} className="text-center mt-14">
+          <motion.div {...fadeUp} className="text-center mt-10">
             <Button variant="zenith-cta" size="xl" asChild className="group">
               <Link to="/contact">
                 Book Your Free Strategy Call
