@@ -66,7 +66,7 @@ const scalePoints = [
 
 const exitPoints = [
   "Exit readiness assessment — what a buyer will see vs. what they should see",
-  "EBITDA optimization to move you from a 3x to a 5–7x multiple",
+  "EBITDA optimization to improve your exit multiple",
   "Confidential Information Memorandum (CIM) prep",
   "Buyer/PE introductions through our network",
   "Deal structuring and negotiation support",
