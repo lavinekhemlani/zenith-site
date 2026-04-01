@@ -218,7 +218,7 @@ const Scale = () => {
         <title>Build. Scale. Exit. | Zenith Strategic Consulting</title>
         <meta
           name="description"
-          content="We help clinic owners tighten operations with AI, grow revenue, and exit at multiples they didn't think were possible."
+          content="We help practice owners tighten operations with AI, grow revenue, and exit at multiples they didn't think were possible."
         />
       </Helmet>
 
