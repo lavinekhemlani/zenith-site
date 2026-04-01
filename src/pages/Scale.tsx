@@ -195,7 +195,7 @@ function HeroGraphic() {
         transition={{ delay: 0.7, duration: 0.5 }}
         className="absolute -bottom-6 -left-6 bg-foreground text-background px-6 py-4 rounded-xl shadow-2xl"
       >
-        <p className="font-serif text-3xl font-medium text-zenith-lime">20%+</p>
+        <p className="font-serif text-3xl font-medium text-zenith-lime">Margin+</p>
         <p className="text-xs text-background/60">avg margin improvement</p>
       </motion.div>
       <motion.div
