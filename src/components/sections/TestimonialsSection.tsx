@@ -7,6 +7,7 @@ import {
 } from "@/components/ui/hover-card";
 import { SectionLabel } from "@/components/ui/section-label";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import seanConnoty from "@/assets/founders/sean-connoty.avif";
 
 import brandonWeaver from "@/assets/founders/brandon-weaver.jpg";
 import leonFischer from "@/assets/founders/leon-fischer.jpg";
