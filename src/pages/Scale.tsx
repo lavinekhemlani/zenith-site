@@ -477,9 +477,9 @@ const Scale = () => {
       </section>
 
       {/* ─── WHO THIS IS FOR ─── */}
-      <section className="py-20 md:py-28 border-t border-border">
+      <section className="py-14 md:py-20 border-t border-border">
         <div className="container-wide">
-          <div className="grid lg:grid-cols-2 gap-16 lg:gap-20 items-start">
+          <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-start">
             <motion.div {...fadeUp}>
               <SectionLabel>Who This Is For</SectionLabel>
               <h2 className="heading-lg mt-4">
