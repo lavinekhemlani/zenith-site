@@ -235,18 +235,18 @@ const Scale = () => {
                 Build · Scale · Exit
               </p>
               <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight leading-[1.08]">
-                Your clinic is worth more than you think.{" "}
+                Your practice is worth more than you think.{" "}
                 <span className="italic-emphasis text-foreground/60">We'll prove it.</span>
               </h1>
               <p className="text-muted-foreground mt-6 max-w-xl text-lg leading-relaxed">
-                We help clinic owners tighten operations with AI, grow revenue, and
+                We help practice owners tighten operations with AI, grow revenue, and
                 exit at multiples they didn't think were possible — or acquire more
-                clinics along the way.
+                practices along the way.
               </p>
               <div className="mt-10">
                 <Button variant="zenith-cta" size="xl" asChild className="group">
                   <Link to="/contact">
-                    Book a Free Strategy Call
+                    Book a Discovery Call
                     <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
                   </Link>
                 </Button>
