@@ -32,6 +32,7 @@ import wellnessImg from "@/assets/scale-wellness.jpg";
 import dashboardImg from "@/assets/scale-dashboard.jpg";
 import heroImg from "@/assets/scale-hero.jpg";
 import heroClinic from "@/assets/scale-hero-clinic.jpg";
+import seanImg from "@/assets/sean-connoty.avif";
 
 const fadeUp = {
   initial: { opacity: 0, y: 24 },
@@ -476,7 +477,29 @@ const Scale = () => {
         </div>
       </section>
 
-      {/* ─── WHO THIS IS FOR ─── */}
+      {/* ─── TESTIMONIAL ─── */}
+      <section className="py-14 md:py-20 border-t border-border">
+        <div className="container-narrow">
+          <motion.div {...fadeUp} className="relative bg-card border border-border/50 rounded-2xl p-8 md:p-12 flex flex-col md:flex-row gap-8 items-center">
+            <img
+              src={seanImg}
+              alt="Sean Connoty"
+              className="w-24 h-24 md:w-32 md:h-32 rounded-full object-cover object-top border-2 border-border/30 shrink-0"
+            />
+            <div>
+              <div className="text-4xl text-muted-foreground/20 font-serif leading-none mb-3">"</div>
+              <p className="text-lg md:text-xl text-foreground/90 leading-relaxed">
+                Zenith helped us streamline our clinic operations and build a financial model that gave us the confidence to expand. Their team felt like an extension of ours from day one.
+              </p>
+              <div className="mt-6">
+                <p className="font-medium">Sean Connoty</p>
+                <p className="text-sm text-muted-foreground">CEO, HealthStay</p>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
       <section className="py-14 md:py-20 border-t border-border">
         <div className="container-wide">
           <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-start">
@@ -592,24 +615,6 @@ const Scale = () => {
         </div>
       </section>
 
-      {/* ─── TESTIMONIAL ─── */}
-      <section className="py-14 md:py-20">
-        <div className="container-narrow">
-          <motion.div {...fadeUp} className="relative bg-card border border-border/50 rounded-2xl p-8 md:p-12">
-            <div className="text-4xl text-muted-foreground/20 font-serif leading-none mb-4">"</div>
-            <p className="text-lg md:text-xl text-foreground/90 leading-relaxed max-w-2xl">
-              Zenith helped us streamline our clinic operations and build a financial model that gave us the confidence to expand. Their team felt like an extension of ours from day one.
-            </p>
-            <div className="mt-8 flex items-center gap-4">
-              <div className="w-12 h-12 rounded-full bg-muted flex items-center justify-center text-lg font-medium">S</div>
-              <div>
-                <p className="font-medium">Sean Connoty</p>
-                <p className="text-sm text-muted-foreground">CEO, HealthStay</p>
-              </div>
-            </div>
-          </motion.div>
-        </div>
-      </section>
 
       {/* ─── CLOSING CTA ─── */}
       <section className="py-14 md:py-20 bg-foreground">
