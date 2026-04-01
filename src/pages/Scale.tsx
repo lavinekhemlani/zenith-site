@@ -627,7 +627,7 @@ const Scale = () => {
             <div className="mt-10">
               <Button variant="zenith-cta" size="xl" asChild className="group">
                 <Link to="/contact">
-                  Book a Free Strategy Call
+                  Book a Discovery Call
                   <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
                 </Link>
               </Button>
