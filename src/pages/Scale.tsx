@@ -235,7 +235,7 @@ const Scale = () => {
               </p>
               <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight leading-[1.08]">
                 Your clinic is worth more than you think.{" "}
-                <span className="italic-emphasis text-zenith-lime">We'll prove it.</span>
+                <span className="italic-emphasis" style={{ color: 'hsl(80, 70%, 35%)' }}>We'll prove it.</span>
               </h1>
               <p className="text-muted-foreground mt-6 max-w-xl text-lg leading-relaxed">
                 We help clinic owners tighten operations with AI, grow revenue, and
