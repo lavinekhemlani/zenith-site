@@ -32,7 +32,7 @@ import wellnessImg from "@/assets/scale-wellness.jpg";
 import dashboardImg from "@/assets/scale-dashboard.jpg";
 import heroImg from "@/assets/scale-hero.jpg";
 import heroClinic from "@/assets/scale-hero-clinic.jpg";
-import seanImg from "@/assets/sean-connoty.avif";
+import seanImg from "@/assets/sean-conaty.avif";
 
 const fadeUp = {
   initial: { opacity: 0, y: 24 },
@@ -484,7 +484,7 @@ const Scale = () => {
             <div className="relative h-64 md:h-auto">
               <img
                 src={seanImg}
-                alt="Sean Connoty"
+                alt="Sean Conaty"
                 className="w-full h-full object-cover object-top"
               />
             </div>
@@ -494,7 +494,7 @@ const Scale = () => {
                 Zenith were hands-on with figuring out our pricing model and unit economics. They didn't just hand us a spreadsheet — they sat with us, pressure-tested the numbers, and helped us land on a structure we actually felt confident scaling with.
               </p>
               <div className="mt-8 pt-6 border-t border-border/40">
-                <p className="font-medium text-lg">Sean Connoty</p>
+                <p className="font-medium text-lg">Sean Conaty</p>
                 <p className="text-sm text-muted-foreground mt-0.5">CEO, HealthStay</p>
               </div>
             </div>
