@@ -236,7 +236,7 @@ export function PackageLanding(p: PackageLandingProps) {
           <motion.div {...fadeUp} className="text-center mb-10">
             <SectionLabel>Pricing</SectionLabel>
             <h2 className="heading-lg mt-4">
-              Transparent <span className="italic-emphasis">structure.</span>
+              {p.pricing.subtitle ?? <>Transparent <span className="italic-emphasis">structure.</span></>}
             </h2>
           </motion.div>
           <motion.div {...fadeUp} className="overflow-x-auto rounded-xl border border-border max-w-4xl mx-auto">
