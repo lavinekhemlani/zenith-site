@@ -74,16 +74,18 @@ export function PackageLanding(p: PackageLandingProps) {
       </section>
 
       {/* PULL QUOTE */}
-      <section className="py-14 md:py-20 border-t border-border bg-muted/30">
-        <div className="container-narrow text-center">
-          <motion.div {...fadeUp}>
-            <Quote className="w-10 h-10 mx-auto mb-6 text-zenith-lime" />
-            <p className="font-serif text-2xl md:text-3xl lg:text-4xl font-medium leading-tight italic-emphasis text-foreground/90">
-              {p.pullQuote}
-            </p>
-          </motion.div>
-        </div>
-      </section>
+      {p.pullQuote && (
+        <section className="py-14 md:py-20 border-t border-border bg-muted/30">
+          <div className="container-narrow text-center">
+            <motion.div {...fadeUp}>
+              <Quote className="w-10 h-10 mx-auto mb-6 text-zenith-lime" />
+              <p className="font-serif text-2xl md:text-3xl lg:text-4xl font-medium leading-tight italic-emphasis text-foreground/90">
+                {p.pullQuote}
+              </p>
+            </motion.div>
+          </div>
+        </section>
+      )}
 
       {/* WHO IT'S FOR */}
       <section className="py-14 md:py-20 border-t border-border">
