@@ -95,14 +95,29 @@ export function PackageLanding(p: PackageLandingProps) {
               <SectionLabel>Who It's For</SectionLabel>
               <h2 className="heading-lg mt-4">{p.whoFor.intro}</h2>
             </motion.div>
-            <motion.ul {...fadeUp} transition={{ duration: 0.5, delay: 0.1 }} className="space-y-3">
-              {p.whoFor.items.map((item, i) => (
-                <li key={i} className="flex items-start gap-3">
-                  <Check className="h-5 w-5 text-zenith-lime mt-0.5 shrink-0" />
-                  <span className="text-foreground/80">{item}</span>
-                </li>
-              ))}
-            </motion.ul>
+            <motion.div {...fadeUp} transition={{ duration: 0.5, delay: 0.1 }}>
+              <ul className="space-y-3">
+                {p.whoFor.items.map((item, i) => (
+                  <li key={i} className="flex items-start gap-3">
+                    <Check className="h-5 w-5 text-zenith-lime mt-0.5 shrink-0" />
+                    <span className="text-foreground/80">{item}</span>
+                  </li>
+                ))}
+              </ul>
+              {p.whoFor.situations && p.whoFor.situations.length > 0 && (
+                <div className="mt-8 pt-6 border-t border-border">
+                  <p className="body-sm uppercase tracking-[0.15em] text-muted-foreground mb-4">Common situations</p>
+                  <ul className="space-y-3">
+                    {p.whoFor.situations.map((item, i) => (
+                      <li key={i} className="flex items-start gap-3">
+                        <Check className="h-5 w-5 text-zenith-lime mt-0.5 shrink-0" />
+                        <span className="text-foreground/80">{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </motion.div>
           </div>
         </div>
       </section>
