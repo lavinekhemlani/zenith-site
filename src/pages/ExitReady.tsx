@@ -11,16 +11,17 @@ export default function ExitReady() {
       heroAlt="Business owners closing an M&A handshake"
       metaTitle="Exit Ready | Zenith — Prepare your business to exit at maximum value"
       metaDescription="A 12-month exit preparation programme for SME owners in the UAE, Saudi Arabia, Bahrain and Qatar. Valuation, EBITDA improvement, data room, buyer process."
-      pullQuote="We prepare your business to exit at maximum value — before you need to."
       whoFor={{
         intro: "Built for owners 5–15 years in, who can feel the next chapter coming.",
         items: [
           "Business owner, 40–60 years old, GCC-based",
           "Revenue $500K–$5M (AED 2M–20M); EBITDA $100K–$1.5M",
           "Owned the business 5–15 years",
-          "Burnout, succession gap, partnership dispute, health event, or relocation in play",
+          "Trigger event in play — burnout, succession gap, partnership dispute, health event, or relocation",
+        ],
+        situations: [
           "Clinic groups (2–5 locations) preparing for a PE or strategic buyer",
-          "Approached unsolicited by a buyer and unsure what to do next",
+          "Owners approached unsolicited by a buyer and unsure what to do next",
         ],
       }}
       painPoints={[
@@ -68,13 +69,14 @@ export default function ExitReady() {
           { gap: "Wrong timing (selling under duress)", impact: "−20–40%" },
         ],
         close:
-          "A $2M business sold unprepared often closes at $1.2–1.4M. The same business, prepared over 12 months, closes at $2.4–3M. Our fee comes entirely out of the value we create — not your pocket.",
+          "A $2M business sold unprepared often closes at $1.2–1.4M. The same business, prepared over 12 months, closes at $2.4–3M. Most of our fee is success-based — we only earn the upside if you do.",
       }}
       delivers={{
         heading: "A 12-month engagement, four phases.",
+        intro: "Each phase has a defined outcome, not a list of activities.",
         phases: [
           {
-            label: "Months 1–2 · Valuation & Gap Analysis",
+            label: "Phase 01 · Months 1–2 · Valuation & Gap Analysis",
             bullets: [
               "Full business valuation (EBITDA/SDE-based + comparable transactions)",
               "Exit gap analysis: the 5 things reducing your multiple right now",
@@ -82,16 +84,16 @@ export default function ExitReady() {
             ],
           },
           {
-            label: "Months 3–6 · EBITDA Improvement",
+            label: "Phase 02 · Months 3–6 · EBITDA Improvement",
             bullets: [
               "Operational documentation (processes, playbooks, org charts)",
               "Financial clean-up: separating personal expenses, normalising add-backs",
               "Owner-dependency reduction — making the business sellable without you",
-              "AI systems deployment to automate ops and improve EBITDA",
+              "Operational automation to lift EBITDA before going to market",
             ],
           },
           {
-            label: "Months 7–10 · Deal Readiness",
+            label: "Phase 03 · Months 7–10 · Deal Readiness",
             bullets: [
               "3-year board-ready management accounts",
               "Data room build: legal, financial, operational, personnel",
@@ -100,9 +102,9 @@ export default function ExitReady() {
             ],
           },
           {
-            label: "Months 11–12 · Buyer Activation",
+            label: "Phase 04 · Months 11–12 · Buyer Activation",
             bullets: [
-              "Confidential outreach to our buyer network and family offices",
+              "Confidential outreach to our captive buyer network — family offices, Zenith Acquisition School graduates, and strategic acquirers",
               "Competitive process management — multiple buyers means a higher price",
               "Term sheet negotiation support",
               "Introductions to legal and tax advisors for close",
@@ -111,6 +113,7 @@ export default function ExitReady() {
         ],
       }}
       pricing={{
+        subtitle: <>You pay most of it <span className="italic-emphasis">only when you exit.</span></>,
         rows: [
           { structure: "Monthly retainer", amount: "$3,500–$5,000/month", when: "Upfront, monthly" },
           { structure: "Success fee", amount: "5% of exit value", when: "At close only" },
@@ -120,17 +123,17 @@ export default function ExitReady() {
           "Retainer: $4,000/mo × 12 = $48,000",
           "Exit at $2.5M · 5% = $125,000",
           "Total Zenith fee: $173,000",
-          "Client nets $2.5M vs. $1.5M unprepared — $1M more in pocket",
+          "Client nets $2.5M vs. $1.5M unprepared — even after our fee, $827K more in pocket",
         ],
         note:
           "Most of the fee is paid only when the deal closes. We're aligned with your outcome: if your exit doesn't happen at the right price, we don't get paid the upside.",
       }}
       proofPoints={[
-        "UAE: 557,000+ registered SMEs — fewer than 1% have a formal exit plan.",
-        "Saudi Vision 2030 is actively driving healthcare and services consolidation.",
-        "Regional clinic market growing 12–15% per year — multiples are at 5-year highs.",
-        "Big 4 advisors (KPMG, Deloitte) won't touch deals below $50M. SMEs are unserved.",
-        "Captive buyer pool from Acquisition School graduates — no broker in the GCC can replicate this.",
+        "UAE has 557,000+ registered SMEs — fewer than 1% have a formal exit plan.",
+        "Saudi Vision 2030 is driving healthcare and services consolidation across the region.",
+        "GCC clinic-group multiples are at 5-year highs — and rising 12–15% per year.",
+        "Big 4 advisors (KPMG, Deloitte) won't engage on deals below $50M. We are built for the SME tier they ignore.",
+        "Captive buyer pool from Zenith Acquisition School graduates — a network of trained, capital-ready GCC acquirers no broker can replicate.",
         "The window for premium exits is open now. Macro headwinds will compress multiples in 2–3 years.",
       ]}
       closingHeadline={
