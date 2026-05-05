@@ -25,7 +25,7 @@ export function Footer() {
               Zenith
             </Link>
             <p className="body-md text-muted-foreground mt-4 max-w-md">
-              Scale your idea with structured financial strategy and clear reporting—build investor trust and fundraise with confidence.
+              Zenith Group — strategic finance, capital and transaction advisory for GCC SMEs.
             </p>
           </div>
 
