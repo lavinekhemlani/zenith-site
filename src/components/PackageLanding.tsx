@@ -196,6 +196,11 @@ export function PackageLanding(p: PackageLandingProps) {
             <SectionLabel>What You Get</SectionLabel>
             <h2 className="heading-lg mt-4">{p.delivers.heading}</h2>
             {p.delivers.intro && <p className="body-md text-muted-foreground mt-4">{p.delivers.intro}</p>}
+            {p.delivers.highlight && (
+              <p className="mt-6 inline-block border-l-2 border-zenith-lime pl-4 text-left font-serif text-lg md:text-xl text-foreground/90 italic-emphasis">
+                {p.delivers.highlight}
+              </p>
+            )}
           </motion.div>
           <div className="space-y-5 max-w-4xl mx-auto">
             {p.delivers.phases.map((phase, i) => (
