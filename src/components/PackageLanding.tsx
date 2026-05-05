@@ -20,12 +20,13 @@ export interface PackageLandingProps {
   heroAlt: string;
   metaTitle: string;
   metaDescription: string;
-  pullQuote: string;
-  whoFor: { intro: string; items: string[] };
+  pullQuote?: string;
+  whoFor: { intro: string; items: string[]; situations?: string[] };
+  painPointsSubtitle?: React.ReactNode;
   painPoints: { heading: string; quotes: string[] }[];
   costTable?: { heading: string; intro: string; rows: { gap: string; impact: string }[]; close?: string };
-  delivers: { heading: string; intro?: string; phases: { label: string; bullets: string[] }[] };
-  pricing: { rows: { structure: string; amount: string; when: string }[]; example: string[]; note?: string };
+  delivers: { heading: string; intro?: string; highlight?: string; phases: { label: string; bullets: string[] }[] };
+  pricing: { subtitle?: React.ReactNode; rows: { structure: string; amount: string; when: string }[]; example: string[]; note?: string; footnote?: string };
   proofPoints: string[];
   faqs?: { q: string; a: string }[];
   closingHeadline: React.ReactNode;
@@ -73,16 +74,18 @@ export function PackageLanding(p: PackageLandingProps) {
       </section>
 
       {/* PULL QUOTE */}
-      <section className="py-14 md:py-20 border-t border-border bg-muted/30">
-        <div className="container-narrow text-center">
-          <motion.div {...fadeUp}>
-            <Quote className="w-10 h-10 mx-auto mb-6 text-zenith-lime" />
-            <p className="font-serif text-2xl md:text-3xl lg:text-4xl font-medium leading-tight italic-emphasis text-foreground/90">
-              {p.pullQuote}
-            </p>
-          </motion.div>
-        </div>
-      </section>
+      {p.pullQuote && (
+        <section className="py-14 md:py-20 border-t border-border bg-muted/30">
+          <div className="container-narrow text-center">
+            <motion.div {...fadeUp}>
+              <Quote className="w-10 h-10 mx-auto mb-6 text-zenith-lime" />
+              <p className="font-serif text-2xl md:text-3xl lg:text-4xl font-medium leading-tight italic-emphasis text-foreground/90">
+                {p.pullQuote}
+              </p>
+            </motion.div>
+          </div>
+        </section>
+      )}
 
       {/* WHO IT'S FOR */}
       <section className="py-14 md:py-20 border-t border-border">
@@ -92,14 +95,29 @@ export function PackageLanding(p: PackageLandingProps) {
               <SectionLabel>Who It's For</SectionLabel>
               <h2 className="heading-lg mt-4">{p.whoFor.intro}</h2>
             </motion.div>
-            <motion.ul {...fadeUp} transition={{ duration: 0.5, delay: 0.1 }} className="space-y-3">
-              {p.whoFor.items.map((item, i) => (
-                <li key={i} className="flex items-start gap-3">
-                  <Check className="h-5 w-5 text-zenith-lime mt-0.5 shrink-0" />
-                  <span className="text-foreground/80">{item}</span>
-                </li>
-              ))}
-            </motion.ul>
+            <motion.div {...fadeUp} transition={{ duration: 0.5, delay: 0.1 }}>
+              <ul className="space-y-3">
+                {p.whoFor.items.map((item, i) => (
+                  <li key={i} className="flex items-start gap-3">
+                    <Check className="h-5 w-5 text-zenith-lime mt-0.5 shrink-0" />
+                    <span className="text-foreground/80">{item}</span>
+                  </li>
+                ))}
+              </ul>
+              {p.whoFor.situations && p.whoFor.situations.length > 0 && (
+                <div className="mt-8 pt-6 border-t border-border">
+                  <p className="body-sm uppercase tracking-[0.15em] text-muted-foreground mb-4">Common situations</p>
+                  <ul className="space-y-3">
+                    {p.whoFor.situations.map((item, i) => (
+                      <li key={i} className="flex items-start gap-3">
+                        <Check className="h-5 w-5 text-zenith-lime mt-0.5 shrink-0" />
+                        <span className="text-foreground/80">{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </motion.div>
           </div>
         </div>
       </section>
@@ -110,7 +128,7 @@ export function PackageLanding(p: PackageLandingProps) {
           <motion.div {...fadeUp} className="text-center mb-10">
             <SectionLabel>What We Hear</SectionLabel>
             <h2 className="heading-lg mt-4">
-              The exact words <span className="italic-emphasis">owners use.</span>
+              {p.painPointsSubtitle ?? <>The exact words <span className="italic-emphasis">owners use.</span></>}
             </h2>
           </motion.div>
           <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
@@ -178,6 +196,11 @@ export function PackageLanding(p: PackageLandingProps) {
             <SectionLabel>What You Get</SectionLabel>
             <h2 className="heading-lg mt-4">{p.delivers.heading}</h2>
             {p.delivers.intro && <p className="body-md text-muted-foreground mt-4">{p.delivers.intro}</p>}
+            {p.delivers.highlight && (
+              <p className="mt-6 inline-block border-l-2 border-zenith-lime pl-4 text-left font-serif text-lg md:text-xl text-foreground/90 italic-emphasis">
+                {p.delivers.highlight}
+              </p>
+            )}
           </motion.div>
           <div className="space-y-5 max-w-4xl mx-auto">
             {p.delivers.phases.map((phase, i) => (
@@ -213,7 +236,7 @@ export function PackageLanding(p: PackageLandingProps) {
           <motion.div {...fadeUp} className="text-center mb-10">
             <SectionLabel>Pricing</SectionLabel>
             <h2 className="heading-lg mt-4">
-              Transparent <span className="italic-emphasis">structure.</span>
+              {p.pricing.subtitle ?? <>Transparent <span className="italic-emphasis">structure.</span></>}
             </h2>
           </motion.div>
           <motion.div {...fadeUp} className="overflow-x-auto rounded-xl border border-border max-w-4xl mx-auto">
@@ -252,6 +275,11 @@ export function PackageLanding(p: PackageLandingProps) {
               </div>
             )}
           </motion.div>
+          {p.pricing.footnote && (
+            <motion.p {...fadeUp} className="max-w-4xl mx-auto mt-6 text-sm text-muted-foreground text-center">
+              {p.pricing.footnote}
+            </motion.p>
+          )}
         </div>
       </section>
 

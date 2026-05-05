@@ -11,18 +11,16 @@ export default function MATransactionAdvisory() {
       heroAlt="Signed M&A deal contract on a polished conference table"
       metaTitle="M&A Transaction Advisory | Zenith — Boutique deal execution in the GCC"
       metaDescription="Boutique M&A advisory for GCC SME transactions $500K–$50M. Seller- and buyer-side. Term sheet, due diligence, negotiation, close."
-      pullQuote="You've found the deal. Now don't lose it on the table."
       whoFor={{
         intro: "For owners and buyers in a live or imminent deal who need a professional in the room.",
         items: [
-          "Seller who has received an unsolicited approach or LOI",
+          "Seller in a live process — whether approached unsolicited, mid-LOI, or already working with a broker who isn't on your side",
           "Exit Ready graduate now in active buyer conversations",
-          "Owner working with a broker but unsure they're being protected",
-          "Acquisition School graduate or first-time acquirer who has found a target",
-          "GCC family office or HNW individual making a first business acquisition",
+          "First-time acquirer (Zenith Acquisition School graduate, family office, or HNW individual) who has found a target",
           "Strategic buyer acquiring a competitor — needs independent advisory to pressure-test",
         ],
       }}
+      painPointsSubtitle={<>The exact words we hear from <span className="italic-emphasis">both sides of the table.</span></>}
       painPoints={[
         {
           heading: "Seller-side",
@@ -51,7 +49,7 @@ export default function MATransactionAdvisory() {
           ],
         },
         {
-          heading: "On the unknown",
+          heading: "On being outgunned",
           quotes: [
             "The buyer keeps asking for more information. I don't know what to share.",
             "He keeps asking me to lower the price for 'risk.' I don't know how to push back.",
@@ -65,7 +63,7 @@ export default function MATransactionAdvisory() {
         rows: [
           { gap: "Accepting the first offer without a counter-process", impact: "20–30% underpricing" },
           { gap: "Signing unfair reps and warranties", impact: "Post-close clawback of 10–20%" },
-          { gap: "No working capital peg negotiation", impact: "Buyer adjusts price by AED 200K–1M at close" },
+          { gap: "No working capital peg negotiation", impact: "Buyer adjusts price by $50K–250K at close" },
           { gap: "Earnout without proper structure", impact: "Locked in 2–3 years; earnout never pays" },
           { gap: "Deal collapses in due diligence", impact: "6 months wasted, confidential info exposed" },
           { gap: "Selling to the wrong buyer", impact: "12 years of work handed to someone who destroys it" },
@@ -75,10 +73,11 @@ export default function MATransactionAdvisory() {
       }}
       delivers={{
         heading: "Four phases. Three to six months. One outcome.",
-        intro: "We work alongside your lawyer and accountant — but we represent the deal economics, not just the documents.",
+        highlight:
+          "We work alongside your lawyer and accountant — but we represent the deal economics, not just the documents.",
         phases: [
           {
-            label: "Week 1 · Deal Assessment",
+            label: "Phase 01 · Week 1 · Deal Assessment",
             bullets: [
               "Review of incoming offer or LOI: serious buyer? Fair terms? Real risks?",
               "Preliminary valuation to anchor our view of fair value",
@@ -87,7 +86,7 @@ export default function MATransactionAdvisory() {
             ],
           },
           {
-            label: "Weeks 2–3 · Structuring & Counter",
+            label: "Phase 02 · Weeks 2–3 · Structuring & Counter",
             bullets: [
               "Counter-offer strategy without damaging the relationship",
               "Structure options: asset vs. share sale, earnout, seller financing, retention",
@@ -96,16 +95,16 @@ export default function MATransactionAdvisory() {
             ],
           },
           {
-            label: "Months 2–3 · Due Diligence",
+            label: "Phase 03 · Months 2–3 · Due Diligence",
             bullets: [
               "Coordinating seller-side DD: respond efficiently without over-sharing",
               "Financial DD support: presenting normalised EBITDA cleanly",
               "Legal coordination: reps, warranties, indemnities, non-competes",
-              "Red flag management when buyers raise issues to chip the price",
+              "Red flag management when buyers try to chip down the price during DD — anticipated and prepared for",
             ],
           },
           {
-            label: "Months 3–6 · Negotiation & Close",
+            label: "Phase 04 · Months 3–6 · Negotiation & Close",
             bullets: [
               "Term sheet negotiation — Zenith represents your interests in every conversation",
               "Price chipping defence — anticipated and prepared for in advance",
@@ -116,6 +115,7 @@ export default function MATransactionAdvisory() {
         ],
       }}
       pricing={{
+        subtitle: <>Success-based. <span className="italic-emphasis">We get paid when you do.</span></>,
         rows: [
           { structure: "Success fee (seller-side)", amount: "3–5% of transaction value", when: "At close only" },
           { structure: "Success fee (buyer-side)", amount: "2–3% of transaction value", when: "At close only" },
@@ -126,18 +126,20 @@ export default function MATransactionAdvisory() {
           "Sell at $3M · 4% = $120,000",
           "With a 3-month retainer ($6K/mo): $18K + $102K success = $120K total",
           "Client receives $3M (vs. $2.6M unadvised) — net gain $280K+",
-          "Buyer-side: 2.5% on a $2M buy = $50K. Avoid overpaying by $300K.",
+          "Buyer-side: 2.5% on a $2M buy = $50K. Often saves the buyer $200K–500K in price chips and unfair structure.",
         ],
         note:
-          "Seller-side: you pay us nothing if the deal doesn't close. Our fee comes entirely out of the value we create. Buyer-side: our fee protects you from overpaying and signing terms you'll regret for ten years.",
+          "You pay us only when the deal closes. Any retainer is credited back against the success fee. Seller-side: our fee comes out of the value we create. Buyer-side: our fee protects you from overpaying and signing terms you'll regret for ten years.",
+        footnote:
+          "Exit Ready clients receive a 1% success-fee discount when transitioning into Transaction Advisory.",
       }}
       proofPoints={[
-        "Big 4 minimum deal size in the GCC: $50M+. Every business below that has no professional representation.",
-        "UAE M&A volume grew 42% in 2023–2025 across healthcare and professional services.",
-        "Acquisition School: every graduate completing an acquisition is a Transaction Advisory alumnus or future client.",
-        "Off Deal proved boutique SME M&A is a real $17M+ business in the US.",
-        "Lavine has executed deals on both sides — fluent in GCC buyer psychology and structure norms.",
-        "Exit Ready clients receive a 1% success-fee discount when transitioning into Transaction Advisory.",
+        "Big 4 minimum deal size in the GCC is $50M+. Every SME transaction below that has no professional representation — until now.",
+        "UAE M&A volume grew 42% in 2023–2025, led by healthcare and professional services.",
+        "GCC family offices and HNW buyers are increasingly active in direct SME acquisitions.",
+        "Our team has executed deals on both sides — fluent in GCC investor and buyer psychology.",
+        "Captive buyer pool from Zenith Acquisition School — a trained network of GCC acquirers actively deploying capital.",
+        "The window for clean SME transactions is open now. Macro headwinds will compress multiples in 2–3 years.",
       ]}
       closingHeadline={
         <>
