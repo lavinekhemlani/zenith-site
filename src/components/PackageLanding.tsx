@@ -275,6 +275,11 @@ export function PackageLanding(p: PackageLandingProps) {
               </div>
             )}
           </motion.div>
+          {p.pricing.footnote && (
+            <motion.p {...fadeUp} className="max-w-4xl mx-auto mt-6 text-sm text-muted-foreground text-center">
+              {p.pricing.footnote}
+            </motion.p>
+          )}
         </div>
       </section>
 
