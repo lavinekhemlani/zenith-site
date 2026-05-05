@@ -16,6 +16,11 @@ import BlogPost from "./pages/BlogPost";
 import Admin from "./pages/Admin";
 import Investors from "./pages/Investors";
 import Scale from "./pages/Scale";
+import ExitReady from "./pages/ExitReady";
+import CapitalReady from "./pages/CapitalReady";
+import FinanceAcademy from "./pages/FinanceAcademy";
+import FinancialIntelligence from "./pages/FinancialIntelligence";
+import MATransactionAdvisory from "./pages/MATransactionAdvisory";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -39,6 +44,11 @@ const App = () => (
             <Route path="/blog/:slug" element={<BlogPost />} />
             <Route path="/investors" element={<Investors />} />
             <Route path="/scale" element={<Scale />} />
+            <Route path="/exit-ready" element={<ExitReady />} />
+            <Route path="/capital-ready" element={<CapitalReady />} />
+            <Route path="/finance-academy" element={<FinanceAcademy />} />
+            <Route path="/financial-intelligence" element={<FinancialIntelligence />} />
+            <Route path="/ma-transaction-advisory" element={<MATransactionAdvisory />} />
             <Route path="/admin" element={<Admin />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
