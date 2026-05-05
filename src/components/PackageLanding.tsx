@@ -128,7 +128,7 @@ export function PackageLanding(p: PackageLandingProps) {
           <motion.div {...fadeUp} className="text-center mb-10">
             <SectionLabel>What We Hear</SectionLabel>
             <h2 className="heading-lg mt-4">
-              The exact words <span className="italic-emphasis">owners use.</span>
+              {p.painPointsSubtitle ?? <>The exact words <span className="italic-emphasis">owners use.</span></>}
             </h2>
           </motion.div>
           <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
