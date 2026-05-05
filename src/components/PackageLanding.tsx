@@ -20,12 +20,13 @@ export interface PackageLandingProps {
   heroAlt: string;
   metaTitle: string;
   metaDescription: string;
-  pullQuote: string;
-  whoFor: { intro: string; items: string[] };
+  pullQuote?: string;
+  whoFor: { intro: string; items: string[]; situations?: string[] };
+  painPointsSubtitle?: React.ReactNode;
   painPoints: { heading: string; quotes: string[] }[];
   costTable?: { heading: string; intro: string; rows: { gap: string; impact: string }[]; close?: string };
-  delivers: { heading: string; intro?: string; phases: { label: string; bullets: string[] }[] };
-  pricing: { rows: { structure: string; amount: string; when: string }[]; example: string[]; note?: string };
+  delivers: { heading: string; intro?: string; highlight?: string; phases: { label: string; bullets: string[] }[] };
+  pricing: { subtitle?: React.ReactNode; rows: { structure: string; amount: string; when: string }[]; example: string[]; note?: string; footnote?: string };
   proofPoints: string[];
   faqs?: { q: string; a: string }[];
   closingHeadline: React.ReactNode;
