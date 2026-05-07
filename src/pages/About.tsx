@@ -5,7 +5,7 @@ import { ArrowRight, TrendingUp, Users, Target, Zap, Shield } from "lucide-react
 import lavineCeo from "@/assets/team/lavine-ceo.jpeg";
 import robertEdwards from "@/assets/team/robert-edwards.jpeg";
 import alanChau from "@/assets/team/alan-chau.jpeg";
-import mattVisser from "@/assets/team/matt-visser.jpeg";
+
 import shreyasManchanda from "@/assets/team/shreyas-manchanda.png";
 import mayankMihir from "@/assets/team/mayank-mihir.jpeg";
 import samarthSrivastava from "@/assets/team/samarth-srivastava.jpeg";
@@ -16,7 +16,7 @@ import richardPattle from "@/assets/founders/richard-pattle.jpg";
 import mattSinger from "@/assets/board/matt-singer.jpeg";
 import nikhilArora from "@/assets/board/nikhil-arora.jpeg";
 import jimmyKu from "@/assets/board/jimmy-ku.jpeg";
-import manuelSanMiguel from "@/assets/board/manuel-san-miguel.jpeg";
+
 
 const values = [
   {
@@ -60,7 +60,7 @@ const team = [
   { name: "Anirudh Kumar", role: "Chief Technology Officer", image: anirudhKumar },
   { name: "Shreyas Manchanda", role: "Chief Growth Officer", image: shreyasManchanda },
   { name: "Alan Chau", role: "Business Development Lead (East Coast)", image: alanChau },
-  { name: "Matt Visser", role: "Business Development Lead (West Coast)", image: mattVisser },
+  
   { name: "Mayank Mihir", role: "Head of Operations", image: mayankMihir },
   { name: "Kirthiga Dhinakaran", role: "Head of Finance", image: kirthigaDhinakaran },
   { name: "Samarth Srivastava", role: "Investment Research Associate", image: samarthSrivastava },
@@ -70,7 +70,7 @@ const board = [
   { name: "Evan Meagher", role: "Board Member", image: evanMeagher },
   { name: "Jimmy Ku", role: "Board Member", image: jimmyKu },
   { name: "Nikhil Arora", role: "Board Member", image: nikhilArora },
-  { name: "Manuel San Miguel", role: "Board Member", image: manuelSanMiguel },
+  
   { name: "Richard Pattle", role: "Board Member", image: richardPattle },
   { name: "Matt Singer", role: "Board Member", image: mattSinger },
 ];
