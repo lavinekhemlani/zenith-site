@@ -19,7 +19,7 @@ const authors = [
   { name: "Anirudh Kumar", role: "Chief Technology Officer" },
   { name: "Shreyas Manchanda", role: "Chief Growth Officer" },
   { name: "Alan Chau", role: "Business Development Lead (East Coast)" },
-  { name: "Matt Visser", role: "Business Development Lead (West Coast)" },
+  
   { name: "Mayank Mihir", role: "Head of Operations" },
   { name: "Kirthiga Dhinakaran", role: "Head of Finance" },
   { name: "Samarth Srivastava", role: "Investment Research Associate" },
