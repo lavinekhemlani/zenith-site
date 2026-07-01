@@ -51,6 +51,7 @@ const App = () => (
             <Route path="/financial-intelligence" element={<FinancialIntelligence />} />
             <Route path="/ma-transaction-advisory" element={<MATransactionAdvisory />} />
             <Route path="/admin" element={<Admin />} />
+            <Route path="/capital" element={<Capital />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
