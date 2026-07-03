@@ -191,20 +191,20 @@ export default function LifeSciences() {
             {/* Rows */}
             {[
               {
-                old: "Gives recommendations, then leaves — Sends a strategy memo. You're responsible for making it happen without the context they had.",
-                zenith: "Joins your team and executes from day one — Inside your org, working your problems alongside you, not advising from a distance.",
+                old: "Sends a memo, then leaves",
+                zenith: "Joins your team and executes",
               },
               {
-                old: "Hires reactively, fills gaps later — Generalist advisors patch holes with no unified strategy across functions.",
-                zenith: "An operator is in place before you feel the gap — We map your milestones and deploy the right fractional expert ahead of each one.",
+                old: "Fills gaps after you feel them",
+                zenith: "Deploys ahead of every milestone",
               },
               {
-                old: "Brings a generic playbook — Same approach for every client, not built for your stage or your science.",
-                zenith: "Matched to your exact stage and gap — The right CFO, CMO, or regulatory lead, deployed when you need them, not locked in full-time.",
+                old: "One generic playbook for everyone",
+                zenith: "Matched to your exact stage",
               },
               {
-                old: "Hands off at the finish line — Deliverable submitted, relationship ends, you execute alone at the moment it matters most.",
-                zenith: "Every specialist arrives with relationships — Investors, CROs, CMOs, and partners come in through them",
+                old: "Hands off at the finish line",
+                zenith: "Arrives with real relationships",
               },
             ].map((row, i) => (
               <motion.div
