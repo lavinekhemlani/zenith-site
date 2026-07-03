@@ -306,67 +306,133 @@ export default function LifeSciences() {
         </div>
       </section>
 
-      {/* SECTORS */}
-      <section className="py-14 md:py-20 border-t border-border bg-muted/30">
+      {/* CAPABILITIES */}
+      <section className="py-14 md:py-20 border-t border-border">
         <div className="container-wide">
-          <motion.div {...fadeUp} className="text-center mb-10">
-            <SectionLabel>Sectors</SectionLabel>
+          <motion.div {...fadeUp} className="text-center mb-12 md:mb-16">
+            <SectionLabel>Capabilities</SectionLabel>
             <h2 className="heading-lg mt-4">
-              We speak the language of{" "}
-              <span className="italic-emphasis">science and capital.</span>
+              Forward Deployed Operators,{" "}
+              <span className="italic-emphasis">Matched to Your Stage</span>
             </h2>
+            <p className="text-muted-foreground mt-4 max-w-2xl mx-auto text-lg leading-relaxed">
+              From scientific validation and clinical strategy to fundraising, market access, and scale.
+            </p>
           </motion.div>
-          <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-            {sectors.map((sector, i) => {
-              const Icon = sector.icon;
-              return (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: i * 0.08 }}
-                  className="border border-border rounded-xl p-6 md:p-8 bg-background shadow-sm"
-                >
-                  <div className="w-10 h-10 rounded-lg bg-muted/60 flex items-center justify-center mb-4">
-                    <Icon className="w-5 h-5 text-foreground/70" />
-                  </div>
-                  <h3 className="font-serif text-xl md:text-2xl font-medium mb-2">{sector.title}</h3>
-                  <p className="text-muted-foreground text-sm leading-relaxed">{sector.description}</p>
-                </motion.div>
-              );
-            })}
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {[
+              { title: "Operations & Finance", desc: "Investor-ready finance, compliant operations, and diligence-ready infrastructure." },
+              { title: "Grants & Non-Dilutive Capital", desc: "Identify, secure, and manage grants that extend runway without dilution." },
+              { title: "Clinical Strategy", desc: "Design milestone-driven clinical programs aligned with regulatory and investor expectations." },
+              { title: "Strategic Advisory", desc: "Board-level strategy with operator-led execution across science and capital." },
+              { title: "Organizational Build", desc: "Source and deploy the right leadership and specialists at every stage." },
+              { title: "Market Intelligence", desc: "Map markets, competitors, and investor dynamics to drive confident decisions." },
+              { title: "Partnership & BDiese BD", desc: "Secure licensing, strategic partnerships, and commercial opportunities." },
+              { title: "Global Market Access", desc: "Navigate reimbursement, regulation, and international market expansion." },
+              { title: "Commercial Launch", desc: "Build go-to-market, KOL, access, and positioning strategies for commercialization." },
+            ].map((item, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: i * 0.06 }}
+                className="border border-border rounded-xl p-6 md:p-8 bg-background shadow-sm"
+              >
+                <h3 className="font-serif text-lg md:text-xl font-medium mb-2">{item.title}</h3>
+                <p className="text-muted-foreground text-sm leading-relaxed">{item.desc}</p>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* HOW WE HELP */}
+      {/* OUTCOMES */}
+      <section className="py-14 md:py-20 border-t border-border bg-muted/30">
+        <div className="container-wide">
+          <motion.div {...fadeUp} className="text-center mb-12 md:mb-16">
+            <SectionLabel>Outcomes</SectionLabel>
+            <h2 className="heading-lg mt-4">
+              Specific deliverables.{" "}
+              <span className="italic-emphasis">Outcomes your investors will see on day one of diligence.</span>
+            </h2>
+          </motion.div>
+          <div className="grid md:grid-cols-3 gap-6">
+            {[
+              {
+                header: "Before You Raise",
+                bullets: [
+                  "Clinical trial financial model",
+                  "Diligence-ready data room",
+                  "Milestone-mapped runway model",
+                  "Non-dilutive capital strategy",
+                ],
+              },
+              {
+                header: "While You're Building",
+                bullets: [
+                  "CRO contract review and audit",
+                  "Protocol design review",
+                  "IND strategy document",
+                  "Grant application support",
+                ],
+              },
+              {
+                header: "When You're Ready to Raise",
+                bullets: [
+                  "Investor narrative and materials",
+                  "Warm introductions matched by stage and therapeutic area",
+                  "CRO selection shortlist",
+                  "Investor-ready data room",
+                ],
+              },
+            ].map((col, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: i * 0.1 }}
+                className="border border-border rounded-xl p-6 md:p-8 bg-background shadow-sm"
+              >
+                <h3 className="font-serif text-lg md:text-xl font-medium mb-4">{col.header}</h3>
+                <ul className="space-y-3">
+                  {col.bullets.map((bullet, j) => (
+                    <li key={j} className="flex items-start gap-3">
+                      <Check className="h-4 w-4 text-zenith-lime mt-0.5 shrink-0" />
+                      <span className="text-muted-foreground text-sm leading-relaxed">{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* PROOF POINTS */}
       <section className="py-14 md:py-20 border-t border-border">
         <div className="container-wide">
-          <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-start">
-            <motion.div {...fadeUp}>
-              <SectionLabel>How We Help</SectionLabel>
-              <h2 className="heading-lg mt-4">
-                One partner for{" "}
-                <span className="italic-emphasis">finance and strategy.</span>
-              </h2>
-            </motion.div>
-            <motion.div {...fadeUp} transition={{ duration: 0.5, delay: 0.1 }}>
-              <ul className="space-y-4">
-                {[
-                  "CFO function built for R&D-stage and revenue-stage life sciences companies",
-                  "Clinical trial budgeting, burn-rate forecasting, and milestone-based capital planning",
-                  "Regulatory pathway financial modelling — FDA, EMA, and GCC health authority submissions",
-                  "Investor readiness for venture, corporate venture, and strategic pharma partnerships",
-                  "Valuation support for licensing deals, co-development agreements, and M&A exits",
-                ].map((item, i) => (
-                  <li key={i} className="flex items-start gap-3">
-                    <Check className="h-5 w-5 text-zenith-lime mt-0.5 shrink-0" />
-                    <span className="text-foreground/80">{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
+          <motion.div {...fadeUp} className="text-center mb-12">
+            <SectionLabel>Results</SectionLabel>
+            <h2 className="heading-lg mt-4">Results</h2>
+          </motion.div>
+          <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+            {[
+              "Supported a pre-Series A biotech in closing their round ahead of schedule by rebuilding their clinical trial financial model and investor narrative.",
+              "Identified significant cost savings in a CRO contract before signing, and recovered additional costs mid-trial through renegotiation.",
+            ].map((quote, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: i * 0.1 }}
+                className="border border-border rounded-xl p-6 md:p-8 bg-background shadow-sm"
+              >
+                <p className="text-foreground/80 text-base leading-relaxed">{quote}</p>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
@@ -376,12 +442,9 @@ export default function LifeSciences() {
         <div className="container-narrow text-center">
           <motion.div {...fadeUp}>
             <h2 className="font-serif text-3xl md:text-5xl font-medium tracking-tight leading-[1.1] text-background">
-              Great science deserves{" "}
-              <span className="italic-emphasis text-zenith-lime">great company-building.</span>
+              Let's Turn Your Science Into{" "}
+              <span className="italic-emphasis text-zenith-lime">a Great Company.</span>
             </h2>
-            <p className="text-background/70 mt-6 max-w-xl mx-auto text-lg leading-relaxed">
-              Let&apos;s talk about how Zenith can support your next milestone — whether it&apos;s a raise, a licensing deal, or an exit.
-            </p>
             <div className="mt-10">
               <Button variant="zenith-cta" size="xl" asChild className="group">
                 <Link to="/contact">
@@ -393,6 +456,9 @@ export default function LifeSciences() {
           </motion.div>
         </div>
       </section>
-    </Layout>
-  );
-}
+
+      {/* SECTORS */}
+      <section className="py-14 md:py-20 border-t border-border bg-muted/30">
+        <div className="container-wide">
+          <motion.div {...fadeUp} className="text-center mb-10">
+bers/0/code--write called with file_path=src/pages/LifeSciences.tsx, content=...
