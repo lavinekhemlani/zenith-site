@@ -1,18 +1,35 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Menu, X } from "lucide-react";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Menu, X, ChevronDown } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const navigation = [
   { name: "About us", href: "/about" },
-  { name: "Industry", href: "/industry" },
+  {
+    name: "Industry",
+    href: "/industry",
+    children: [
+      { name: "Industries Overview", href: "/industry" },
+      { name: "Life Sciences & Healthcare", href: "/life-sciences" },
+    ],
+  },
   { name: "Services", href: "/services" },
   { name: "Scale", href: "/scale" },
   { name: "Pricing", href: "/pricing" },
   { name: "Blog", href: "/blog" },
   { name: "Contact us", href: "/contact" },
 ];
+
+function isActive(pathname: string, href: string) {
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -27,19 +44,46 @@ export function Header() {
 
         {/* Desktop navigation */}
         <div className="hidden lg:flex items-center gap-8">
-          {navigation.map((item) => (
-            <Link
-              key={item.name}
-              to={item.href}
-              className={`body-sm transition-colors hover:text-foreground ${
-                location.pathname === item.href
-                  ? "text-foreground"
-                  : "text-muted-foreground"
-              }`}
-            >
-              {item.name}
-            </Link>
-          ))}
+          {navigation.map((item) => {
+            if (item.children) {
+              const parentActive = isActive(location.pathname, item.href);
+              return (
+                <DropdownMenu key={item.name}>
+                  <DropdownMenuTrigger className="flex items-center gap-1 body-sm outline-none transition-colors hover:text-foreground data-[state=open]:text-foreground">
+                    <span className={parentActive ? "text-foreground" : "text-muted-foreground"}>
+                      {item.name}
+                    </span>
+                    <ChevronDown className="h-3.5 w-3.5" />
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="start" className="min-w-[200px]">
+                    {item.children.map((child) => (
+                      <DropdownMenuItem key={child.name} asChild>
+                        <Link
+                          to={child.href}
+                          className={isActive(location.pathname, child.href) ? "text-foreground" : "text-muted-foreground"}
+                        >
+                          {child.name}
+                        </Link>
+                      </DropdownMenuItem>
+                    ))}
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              );
+            }
+            return (
+              <Link
+                key={item.name}
+                to={item.href}
+                className={`body-sm transition-colors hover:text-foreground ${
+                  location.pathname === item.href
+                    ? "text-foreground"
+                    : "text-muted-foreground"
+                }`}
+              >
+                {item.name}
+              </Link>
+            );
+          })}
         </div>
 
         <div className="hidden lg:block">
@@ -70,16 +114,51 @@ export function Header() {
             className="lg:hidden bg-background border-b border-border"
           >
             <div className="container-wide py-6 flex flex-col gap-4">
-              {navigation.map((item) => (
-                <Link
-                  key={item.name}
-                  to={item.href}
-                  className="body-md py-2 text-muted-foreground hover:text-foreground transition-colors"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  {item.name}
-                </Link>
-              ))}
+              {navigation.map((item) => {
+                if (item.children) {
+                  return (
+                    <div key={item.name} className="flex flex-col gap-2">
+                      <Link
+                        to={item.href}
+                        className={`body-md py-2 transition-colors hover:text-foreground ${
+                          isActive(location.pathname, item.href)
+                            ? "text-foreground"
+                            : "text-muted-foreground"
+                        }`}
+                        onClick={() => setMobileMenuOpen(false)}
+                      >
+                        {item.name}
+                      </Link>
+                      <div className="flex flex-col gap-2 pl-4 border-l border-border">
+                        {item.children.map((child) => (
+                          <Link
+                            key={child.name}
+                            to={child.href}
+                            className={`body-sm py-1 transition-colors hover:text-foreground ${
+                              isActive(location.pathname, child.href)
+                                ? "text-foreground"
+                                : "text-muted-foreground"
+                            }`}
+                            onClick={() => setMobileMenuOpen(false)}
+                          >
+                            {child.name}
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                }
+                return (
+                  <Link
+                    key={item.name}
+                    to={item.href}
+                    className="body-md py-2 text-muted-foreground hover:text-foreground transition-colors"
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
+                    {item.name}
+                  </Link>
+                );
+              })}
               <Button variant="zenith" className="mt-4" asChild>
                 <Link to="/contact" onClick={() => setMobileMenuOpen(false)}>
                   Book a Consultation ›
