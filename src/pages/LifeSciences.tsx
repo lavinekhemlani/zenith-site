@@ -4,8 +4,41 @@ import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { SectionLabel } from "@/components/ui/section-label";
-import { ArrowRight, Check, Microscope, Dna, HeartPulse, Pill } from "lucide-react";
+import { ArrowRight, Check, Microscope, Dna, HeartPulse, Pill, Activity, FileWarning, EyeOff, UserX, Landmark, TrendingDown } from "lucide-react";
 import heroImg from "@/assets/life-sciences-hero.jpg";
+
+const founderChallenges = [
+  {
+    icon: Activity,
+    title: "Clinical Execution Gaps",
+    description: "CRO overcharges, delayed site activations, and poor trial design drain programs before key data readouts.",
+  },
+  {
+    icon: FileWarning,
+    title: "Investor Unreadiness",
+    description: "Messy books, no milestone model, and a data room assembled weeks before the pitch. Investors notice.",
+  },
+  {
+    icon: EyeOff,
+    title: "Operational Blind Spots",
+    description: "Wrong hires, missed regulatory windows, IP structuring errors. The science is right; the company isn't.",
+  },
+  {
+    icon: UserX,
+    title: "Expert Gaps at the Wrong Time",
+    description: "You need a CMO strategist or grant specialist for a few months, not full-time, and can't find one fast enough.",
+  },
+  {
+    icon: Landmark,
+    title: "Market Access Confusion",
+    description: "Reimbursement strategy, pricing, payer engagement, all deferred until commercialization, when it's too late.",
+  },
+  {
+    icon: TrendingDown,
+    title: "Capital Strategy Misaligned",
+    description: "Equity vs. non-dilutive tradeoffs, grant timing, and round sizing decisions made reactively rather than by design.",
+  },
+];
 
 const fadeUp = {
   initial: { opacity: 0, y: 24 },
