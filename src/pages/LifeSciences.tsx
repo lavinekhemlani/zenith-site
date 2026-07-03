@@ -1,0 +1,186 @@
+import { Layout } from "@/components/Layout";
+import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
+import { SectionLabel } from "@/components/ui/section-label";
+import { ArrowRight, Check, Microscope, Dna, HeartPulse, Pill } from "lucide-react";
+import heroImg from "@/assets/life-sciences-hero.jpg";
+
+const fadeUp = {
+  initial: { opacity: 0, y: 24 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true },
+  transition: { duration: 0.5 },
+};
+
+const sectors = [
+  {
+    icon: Microscope,
+    title: "Life Sciences",
+    description: "Biotech startups, research platforms, and translational science companies turning discovery into product.",
+  },
+  {
+    icon: Pill,
+    title: "Biopharma",
+    description: "Preclinical and clinical-stage companies navigating regulatory pathways, CMC, and capital strategy.",
+  },
+  {
+    icon: HeartPulse,
+    title: "Digital Health",
+    description: "Healthtech, telemedicine, and AI-driven diagnostics building scalable, compliant revenue models.",
+  },
+  {
+    icon: Dna,
+    title: "Medical Devices",
+    description: "From concept to commercialisation — financial roadmaps for R&D-heavy device development.",
+  },
+];
+
+export default function LifeSciences() {
+  return (
+    <Layout>
+      <Helmet>
+        <title>Life Sciences & Healthcare | Zenith — Turning Great Science Into Great Companies</title>
+        <meta name="description" content="Zenith helps life sciences, biopharma, digital health and medical device founders accelerate the science while we handle the company-building — finance, clinical strategy, and capital, all under one roof." />
+      </Helmet>
+
+      {/* HERO */}
+      <section className="pt-10 pb-14 md:pt-14 md:pb-20">
+        <div className="container-wide">
+          <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+            >
+              <p className="body-sm uppercase tracking-[0.2em] text-muted-foreground mb-6">
+                Industries · Healthcare & Life Sciences
+              </p>
+              <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight leading-[1.08]">
+                Turning Great Science Into{" "}
+                <span className="italic-emphasis text-foreground/60">Great Companies</span>
+              </h1>
+              <p className="text-muted-foreground mt-6 max-w-xl text-lg leading-relaxed">
+                Life Sciences | Biopharma | Digital Health | Medical Devices
+              </p>
+              <p className="text-foreground/80 mt-4 max-w-xl text-lg leading-relaxed">
+                We help founders accelerate the science while we handle the company-building — finance, clinical strategy, and capital, all under one roof.
+              </p>
+              <div className="mt-10">
+                <Button variant="zenith-cta" size="xl" asChild className="group">
+                  <Link to="/contact">
+                    Book a Consultation
+                    <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
+                  </Link>
+                </Button>
+              </div>
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.7, delay: 0.2 }}
+              className="hidden lg:block"
+            >
+              <img
+                src={heroImg}
+                alt="Scientists working in a modern biotechnology laboratory"
+                className="w-full rounded-2xl shadow-2xl"
+                width={1280}
+                height={854}
+              />
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTORS */}
+      <section className="py-14 md:py-20 border-t border-border bg-muted/30">
+        <div className="container-wide">
+          <motion.div {...fadeUp} className="text-center mb-10">
+            <SectionLabel>Sectors</SectionLabel>
+            <h2 className="heading-lg mt-4">
+              We speak the language of{" "}
+              <span className="italic-emphasis">science and capital.</span>
+            </h2>
+          </motion.div>
+          <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+            {sectors.map((sector, i) => {
+              const Icon = sector.icon;
+              return (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: i * 0.08 }}
+                  className="border border-border rounded-xl p-6 md:p-8 bg-background shadow-sm"
+                >
+                  <div className="w-10 h-10 rounded-lg bg-muted/60 flex items-center justify-center mb-4">
+                    <Icon className="w-5 h-5 text-foreground/70" />
+                  </div>
+                  <h3 className="font-serif text-xl md:text-2xl font-medium mb-2">{sector.title}</h3>
+                  <p className="text-muted-foreground text-sm leading-relaxed">{sector.description}</p>
+                </motion.div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* HOW WE HELP */}
+      <section className="py-14 md:py-20 border-t border-border">
+        <div className="container-wide">
+          <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-start">
+            <motion.div {...fadeUp}>
+              <SectionLabel>How We Help</SectionLabel>
+              <h2 className="heading-lg mt-4">
+                One partner for{" "}
+                <span className="italic-emphasis">finance and strategy.</span>
+              </h2>
+            </motion.div>
+            <motion.div {...fadeUp} transition={{ duration: 0.5, delay: 0.1 }}>
+              <ul className="space-y-4">
+                {[
+                  "CFO function built for R&D-stage and revenue-stage life sciences companies",
+                  "Clinical trial budgeting, burn-rate forecasting, and milestone-based capital planning",
+                  "Regulatory pathway financial modelling — FDA, EMA, and GCC health authority submissions",
+                  "Investor readiness for venture, corporate venture, and strategic pharma partnerships",
+                  "Valuation support for licensing deals, co-development agreements, and M&A exits",
+                ].map((item, i) => (
+                  <li key={i} className="flex items-start gap-3">
+                    <Check className="h-5 w-5 text-zenith-lime mt-0.5 shrink-0" />
+                    <span className="text-foreground/80">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* CLOSING CTA */}
+      <section className="py-14 md:py-20 bg-foreground">
+        <div className="container-narrow text-center">
+          <motion.div {...fadeUp}>
+            <h2 className="font-serif text-3xl md:text-5xl font-medium tracking-tight leading-[1.1] text-background">
+              Great science deserves{" "}
+              <span className="italic-emphasis text-zenith-lime">great company-building.</span>
+            </h2>
+            <p className="text-background/70 mt-6 max-w-xl mx-auto text-lg leading-relaxed">
+              Let&apos;s talk about how Zenith can support your next milestone — whether it&apos;s a raise, a licensing deal, or an exit.
+            </p>
+            <div className="mt-10">
+              <Button variant="zenith-cta" size="xl" asChild className="group">
+                <Link to="/contact">
+                  Book a Consultation
+                  <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
+                </Link>
+              </Button>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+    </Layout>
+  );
+}
