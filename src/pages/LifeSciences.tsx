@@ -227,6 +227,85 @@ export default function LifeSciences() {
         </div>
       </section>
 
+      {/* THREE-STAGE MODEL */}
+      <section className="py-14 md:py-20 border-t border-border">
+        <div className="container-wide">
+          <motion.div {...fadeUp} className="text-center mb-12 md:mb-16">
+            <SectionLabel>How We Work</SectionLabel>
+            <h2 className="heading-lg mt-4">
+              You Handle the Science.{" "}
+              <span className="italic-emphasis">We Handle the Rest.</span>
+            </h2>
+            <p className="text-muted-foreground mt-4 max-w-2xl mx-auto text-lg leading-relaxed">
+              Strategy, clinical, and commercial — all connected, all accountable, all under one roof.
+            </p>
+          </motion.div>
+          <div className="grid md:grid-cols-3 gap-6">
+            {[
+              {
+                label: "ESTABLISH",
+                stage: "Pre-Seed · IND Filing",
+                header: "Build before you raise.",
+                bullets: [
+                  "Financial architecture & investor-ready models",
+                  "Grants, non-dilutive capital strategy",
+                  "Ops, governance & organizational design",
+                ],
+              },
+              {
+                label: "ACCELERATE",
+                stage: "Series A · Phase I–II",
+                header: "Every dollar mapped to a milestone.",
+                bullets: [
+                  "Clinical strategy, CRO selection & oversight",
+                  "Regulatory pathway & filing support",
+                  "Program management & medical writing",
+                ],
+              },
+              {
+                label: "COMMERCIALIZE",
+                stage: "Series B · Pre-NDA & Exit",
+                header: "Approval is not the exit. We start earlier.",
+                bullets: [
+                  "Market access, payer strategy & pricing",
+                  "KOL engagement & brand positioning",
+                  "M&A readiness, partnership & BD",
+                ],
+              },
+            ].map((card, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: i * 0.1 }}
+                className="border border-border rounded-xl p-6 md:p-8 bg-background shadow-sm flex flex-col"
+              >
+                <p className="text-xs font-semibold tracking-[0.15em] text-muted-foreground uppercase mb-2">
+                  {card.label}
+                </p>
+                <p className="text-xs font-medium tracking-tight text-zenith-lime mb-4">
+                  {card.stage}
+                </p>
+                <h3 className="font-serif text-xl md:text-2xl font-medium mb-4">
+                  {card.header}
+                </h3>
+                <ul className="space-y-3 mt-auto">
+                  {card.bullets.map((bullet, j) => (
+                    <li key={j} className="flex items-start gap-3">
+                      <Check className="h-4 w-4 text-zenith-lime mt-0.5 shrink-0" />
+                      <span className="text-muted-foreground text-sm leading-relaxed">
+                        {bullet}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* SECTORS */}
       <section className="py-14 md:py-20 border-t border-border bg-muted/30">
         <div className="container-wide">
