@@ -182,10 +182,10 @@ export default function LifeSciences() {
             {/* Header */}
             <div className="grid grid-cols-2 bg-foreground text-background">
               <div className="p-4 md:p-6 border-r border-background/10">
-                <p className="font-serif fonts text-base md:text-lg tracking-tight">The Old Way</p>
+                <p className="font-sem fonts text-base md:text-lg tracking-tight">The Old Way</p>
               </div>
               <div className="p-4 md:p-6">
-                <p className="font-sem fonts text-base md:text-lg tracking-tight text-zenith-lime">The Zenith Way</p>
+                <p className="font-serif fonts text-base md:text-lg tracking-tight text-zenith-lime">The Zenith Way</p>
               </div>
             </div>
             {/* Rows */}
