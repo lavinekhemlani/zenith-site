@@ -100,14 +100,6 @@ export default function LifeSciences() {
               <p className="text-foreground/80 mt-4 max-w-xl text-lg leading-relaxed">
                 We help founders accelerate the science while we handle the company-building — finance, clinical strategy, and capital, all under one roof.
               </p>
-              <div className="mt-10">
-                <Button variant="zenith-cta" size="xl" asChild className="group">
-                  <Link to="/contact">
-                    Book a Consultation
-                    <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
-                  </Link>
-                </Button>
-              </div>
             </motion.div>
             <motion.div
               initial={{ opacity: 0, scale: 0.96 }}
@@ -522,28 +514,6 @@ export default function LifeSciences() {
         </div>
       </section>
 
-      {/* CLOSING CTA */}
-      <section className="py-14 md:py-20 bg-foreground">
-        <div className="container-narrow text-center">
-          <motion.div {...fadeUp}>
-            <h2 className="font-serif text-3xl md:text-5xl font-medium tracking-tight leading-[1.1] text-background">
-              Great science deserves{" "}
-              <span className="italic-emphasis text-zenith-lime">great company-building.</span>
-            </h2>
-            <p className="text-background/70 mt-6 max-w-xl mx-auto text-lg leading-relaxed">
-              Let&apos;s talk about how Zenith can support your next milestone — whether it&apos;s a raise, a licensing deal, or an exit.
-            </p>
-            <div className="mt-10">
-              <Button variant="zenith-cta" size="xl" asChild className="group">
-                <Link to="/contact">
-                  Book a Consultation
-                  <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
-                </Link>
-              </Button>
-            </div>
-          </motion.div>
-        </div>
-      </section>
     </Layout>
   );
 }
