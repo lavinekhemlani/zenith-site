@@ -460,6 +460,7 @@ export default function LifeSciences() {
       {/* SECTORS */}
       <section className="py-14 md:py-20 border-t border-border bg-muted/30">
         <div className="container-wide">
+          <motion.div {...fadeUp} className="text-center mb-10 md:mb-14">
             <SectionLabel>Sectors</SectionLabel>
             <h2 className="heading-lg mt-4">
               We speak the language of{" "}
