@@ -127,6 +127,43 @@ export default function LifeSciences() {
         </div>
       </section>
 
+      {/* FOUNDER CHALLENGES */}
+      <section className="py-14 md:py-20 border-t border-border">
+        <div className="container-wide">
+          <motion.div {...fadeUp} className="text-center mb-12">
+            <SectionLabel>Challenges</SectionLabel>
+            <h2 className="heading-lg mt-4">
+              What Life Science Founders{" "}
+              <span className="italic-emphasis">Deal With</span>
+            </h2>
+            <p className="text-muted-foreground mt-4 max-w-2xl mx-auto text-lg leading-relaxed">
+              Most founders drown in company-building while they need to accelerate their science.
+            </p>
+          </motion.div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {founderChallenges.map((card, i) => {
+              const Icon = card.icon;
+              return (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: i * 0.08 }}
+                  className="border border-border rounded-xl p-6 md:p-8 bg-background shadow-sm"
+                >
+                  <div className="w-10 h-10 rounded-lg bg-muted/60 flex items-center justify-center mb-4">
+                    <Icon className="w-5 h-5 text-foreground/70" />
+                  </div>
+                  <h3 className="font-serif text-lg md:text-xl font-medium mb-2">{card.title}</h3>
+                  <p className="text-muted-foreground text-sm leading-relaxed">{card.description}</p>
+                </motion.div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
       {/* SECTORS */}
       <section className="py-14 md:py-20 border-t border-border bg-muted/30">
         <div className="container-wide">
