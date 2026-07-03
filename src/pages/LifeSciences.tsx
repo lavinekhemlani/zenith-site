@@ -164,6 +164,69 @@ export default function LifeSciences() {
         </div>
       </section>
 
+      {/* COMPARISON */}
+      <section className="py-14 md:py-20 border-t border-border">
+        <div className="container-wide">
+          <motion.div {...fadeUp} className="text-center mb-12 md:mb-16">
+            <SectionLabel>Comparison</SectionLabel>
+            <h2 className="heading-lg mt-4">
+              Goodbye Consulting.{" "}
+              <span className="italic-emphasis">Welcome Embedded Operators.</span>
+            </h2>
+            <p className="text-muted-foreground mt-4 max-w-2xl mx-auto text-lg leading-relaxed">
+              Zenith's forward-deployed operators work inside your organization, not alongside it.
+            </p>
+          </motion.div>
+
+          <div className="max-w-5xl mx-auto overflow-hidden rounded-xl border border-border shadow-2xl">
+            {/* Header */}
+            <div className="grid grid-cols-2 bg-foreground text-background">
+              <div className="p-4 md:p-6 border-r border-background/10">
+                <p className="font-serif fonts text-base md:text-lg tracking-tight">The Old Way</p>
+              </div>
+              <div className="p-4 md:p-6">
+                <p className="font-sem fonts text-base md:text-lg tracking-tight text-zenith-lime">The Zenith Way</p>
+              </div>
+            </div>
+            {/* Rows */}
+            {[
+              {
+                old: "Gives recommendations, then leaves — Sends a strategy memo. You're responsible for making it happen without the context they had.",
+                zenith: "Joins your team and executes from day one — Inside your org, working your problems alongside you, not advising from a distance.",
+              },
+              {
+                old: "Hires reactively, fills gaps later — Generalist advisors patch holes with no unified strategy across functions.",
+                zenith: "An operator is in place before you feel the gap — We map your milestones and deploy the right fractional expert ahead of each one.",
+              },
+              {
+                old: "Brings a generic playbook — Same approach for every client, not built for your stage or your science.",
+                zenith: "Matched to your exact stage and gap — The right CFO, CMO, or regulatory lead, deployed when you need them, not locked in full-time.",
+              },
+              {
+                old: "Hands off at the finish line — Deliverable submitted, relationship ends, you execute alone at the moment it matters most.",
+                zenith: "Every specialist arrives with relationships — Investors, CROs, CMOs, and partners come in through them",
+              },
+            ].map((row, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: i * 0.08 }}
+                className={`grid grid-cols-2 ${i % 2 === 0 ? "bg-background" : "bg-muted/20"}`}
+              >
+                <div className="p-4 md:p-6 border-r border-border/30">
+                  <p className="text-sm md:text-base text-muted-foreground leading-relaxed">{row.old}</p>
+                </div>
+                <div className="p-4 md:p-6">
+                  <p className="text-sm md:text-base text-foreground leading-relaxed font-medium">{row.zenith}</p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* SECTORS */}
       <section className="py-14 md:py-20 border-t border-border bg-muted/30">
         <div className="container-wide">
