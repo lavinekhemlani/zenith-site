@@ -177,7 +177,7 @@ export default function LifeSciences() {
                 <p className="font-sem fonts text-base md:text-lg tracking-tight">The Old Way</p>
               </div>
               <div className="p-4 md:p-6">
-                <p className="font-serif fonts text-base md:text-lg tracking-tight text-zenith-lime">The Zenith Way</p>
+                <p className="font-serif fonts text-base md:text-lg tracking-tight text-foreground/60">The Zenith Way</p>
               </div>
             </div>
             {/* Rows */}
@@ -276,7 +276,7 @@ export default function LifeSciences() {
                 <p className="text-xs font-semibold tracking-[0.15em] text-muted-foreground uppercase mb-2">
                   {card.label}
                 </p>
-                <p className="text-xs font-medium tracking-tight text-zenith-lime mb-4">
+                <p className="text-xs font-medium tracking-tight text-foreground/60 mb-4">
                   {card.stage}
                 </p>
                 <h3 className="font-serif text-xl md:text-2xl font-medium mb-4">
@@ -285,7 +285,7 @@ export default function LifeSciences() {
                 <ul className="space-y-3 mt-auto">
                   {card.bullets.map((bullet, j) => (
                     <li key={j} className="flex items-start gap-3">
-                      <Check className="h-4 w-4 text-zenith-lime mt-0.5 shrink-0" />
+                      <Check className="h-4 w-4 text-foreground/50 mt-0.5 shrink-0" />
                       <span className="text-muted-foreground text-sm leading-relaxed">
                         {bullet}
                       </span>
@@ -391,7 +391,7 @@ export default function LifeSciences() {
                 <ul className="space-y-3">
                   {col.bullets.map((bullet, j) => (
                     <li key={j} className="flex items-start gap-3">
-                      <Check className="h-4 w-4 text-zenith-lime mt-0.5 shrink-0" />
+                      <Check className="h-4 w-4 text-foreground/50 mt-0.5 shrink-0" />
                       <span className="text-muted-foreground text-sm leading-relaxed">{bullet}</span>
                     </li>
                   ))}
@@ -435,7 +435,7 @@ export default function LifeSciences() {
           <motion.div {...fadeUp}>
             <h2 className="font-serif text-3xl md:text-5xl font-medium tracking-tight leading-[1.1] text-background">
               Let's Turn Your Science Into{" "}
-              <span className="italic-emphasis text-zenith-lime">a Great Company.</span>
+              <span className="italic-emphasis text-background/70">a Great Company.</span>
             </h2>
             <div className="mt-10">
               <Button variant="zenith-cta" size="xl" asChild className="group">
@@ -504,7 +504,7 @@ export default function LifeSciences() {
                   "Valuation support for licensing deals, co-development agreements, and M&A exits",
                 ].map((item, i) => (
                   <li key={i} className="flex items-start gap-3">
-                    <Check className="h-5 w-5 text-zenith-lime mt-0.5 shrink-0" />
+                    <Check className="h-5 w-5 text-foreground/50 mt-0.5 shrink-0" />
                     <span className="text-foreground/80">{item}</span>
                   </li>
                 ))}
