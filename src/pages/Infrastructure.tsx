@@ -197,7 +197,7 @@ export default function Infrastructure() {
       <section className="border-t border-border">
         <div className="relative w-full h-[320px] md:h-[460px] overflow-hidden">
           <img
-            src="https://images.unsplash.com/photo-1518709268805-4e9042af2176?auto=format&fit=crop&w=1600&q=80"
+            src="https://images.unsplash.com/photo-1505761671935-60b3a7427bad?auto=format&fit=crop&w=1600&q=80"
             alt="Energy grid and infrastructure operations"
             loading="lazy"
             className="absolute inset-0 w-full h-full object-cover"
