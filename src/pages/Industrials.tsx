@@ -19,6 +19,10 @@ export default function Industrials() {
       heroImageAlt="Industrial manufacturing floor"
       midImage="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=2000&q=80"
       midImageAlt="Heavy machinery in a production facility"
+      caseStudies={[
+        { metric: "500M", description: "Helped an industrial manufacturer raise 500M in project finance to build a steel production plant." },
+        { metric: "200M", description: "Helped a mining and mineral processing company raise 200M in equity." },
+      ]}
     />
   );
 }
