@@ -134,7 +134,7 @@ export default function TransactionAdvisory() {
         <div className="container-narrow text-center">
           <motion.div {...fadeUp}>
             <h2 className="font-serif text-3xl md:text-5xl font-medium tracking-tight leading-[1.1] text-background">
-              Let's Turn Your Science Into a Great Company.
+              Ready to Move Capital?
             </h2>
             <div className="mt-10">
               <Button variant="zenith-cta" size="xl" asChild className="group">
