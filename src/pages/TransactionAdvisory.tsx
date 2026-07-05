@@ -76,46 +76,12 @@ export default function TransactionAdvisory() {
       {/* OVERVIEW */}
       <section className="py-14 md:py-20 border-t border-border">
         <div className="container-wide">
-          <div className="grid lg:grid-cols-3 gap-10 lg:gap-14 items-start">
-            <motion.div {...fadeUp} className="lg:col-span-2">
-              <SectionLabel>Overview</SectionLabel>
-              <p className="text-foreground/80 text-lg md:text-xl leading-relaxed mt-6">
-                Raising capital or closing a transaction is rarely the hard part. Getting it done on time, with the right terms, and without losing momentum on the rest of the business is. From seed to Series B and beyond, our transaction advisory practice covers four core areas, each staffed by people who've executed these deals themselves, not just advised on them.
-              </p>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, scale: 0.96 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7, delay: 0.2 }}
-              className="hidden lg:block"
-            >
-              {/* PLACEHOLDER STATS — replace numbers with real values when available. */}
-              <div className="bg-foreground rounded-2xl p-8">
-                <p className="text-xs font-medium text-background/50 uppercase tracking-wider mb-6">
-                  Track Record
-                </p>
-                <div className="space-y-6">
-                  {[
-                    { value: "XXX+", label: "Transactions Closed" },
-                    { value: "$XXXM+", label: "Capital Raised" },
-                    { value: "XX weeks", label: "Average Time to Close" },
-                  ].map((stat, i) => (
-                    <div
-                      key={stat.label}
-                      className={i === 0 ? "" : "border-t border-background/10 pt-6"}
-                    >
-                      <p className="font-serif text-3xl font-medium text-background tracking-tight">
-                        {stat.value}
-                      </p>
-                      <p className="text-sm text-background/60 mt-1">{stat.label}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
-          </div>
+          <motion.div {...fadeUp}>
+            <SectionLabel>Overview</SectionLabel>
+            <p className="text-foreground/80 text-lg md:text-xl leading-relaxed mt-6 max-w-4xl">
+              Raising capital or closing a transaction is rarely the hard part. Getting it done on time, with the right terms, and without losing momentum on the rest of the business is. From seed to Series B and beyond, our transaction advisory practice covers four core areas, each staffed by people who've executed these deals themselves, not just advised on them.
+            </p>
+          </motion.div>
         </div>
       </section>
 
