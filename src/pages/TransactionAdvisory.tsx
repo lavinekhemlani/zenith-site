@@ -79,7 +79,7 @@ export default function TransactionAdvisory() {
           <motion.div {...fadeUp} className="max-w-4xl">
             <SectionLabel>Overview</SectionLabel>
             <p className="text-foreground/80 text-lg md:text-xl leading-relaxed mt-6">
-              Raising capital or closing a transaction is rarely the hard part — getting it done on time, with the right terms, and without losing momentum on the rest of the business is. Our transaction advisory practice covers four core areas, each staffed by people who've executed these deals themselves, not just advised on them.
+              Raising capital or closing a transaction is rarely the hard part. Getting it done on time, with the right terms, and without losing momentum on the rest of the business is. From seed to Series B and beyond, our transaction advisory practice covers four core areas, each staffed by people who've executed these deals themselves, not just advised on them.
             </p>
           </motion.div>
         </div>
