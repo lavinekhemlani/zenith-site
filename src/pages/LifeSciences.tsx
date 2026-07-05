@@ -414,6 +414,12 @@ export default function LifeSciences() {
         </div>
       </section>
 
+      <CaseStudies
+        items={[
+          { metric: "25M", description: "Helped a biotech company raise 25M in Series B funding." },
+        ]}
+      />
+
       {/* CLOSING CTA */}
       <section className="py-14 md:py-20 bg-foreground">
         <div className="container-narrow text-center">
