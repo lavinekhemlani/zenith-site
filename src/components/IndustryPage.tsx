@@ -22,6 +22,12 @@ export interface IndustryPageProps {
   /** Placeholder stat values — replace with real numbers when available. */
   statValues?: [string, string, string];
   metaDescription?: string;
+  /** Optional Unsplash (or other) image URLs used for hero side image and mid-page feature. */
+  heroImage?: string;
+  heroImageAlt?: string;
+  midImage?: string;
+  midImageAlt?: string;
+  midImageCaption?: string;
 }
 
 export function IndustryPage({
@@ -33,6 +39,11 @@ export function IndustryPage({
   // PLACEHOLDER VALUES — swap these for real numbers when available.
   statValues = ["XXX+", "$XXXM+", "XXX+"],
   metaDescription,
+  heroImage,
+  heroImageAlt,
+  midImage,
+  midImageAlt,
+  midImageCaption,
 }: IndustryPageProps) {
   return (
     <Layout>
