@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { SectionLabel } from "@/components/ui/section-label";
 import { ArrowRight, Check } from "lucide-react";
+import { CaseStudies } from "@/components/CaseStudies";
 
 const fadeUp = {
   initial: { opacity: 0, y: 24 },
