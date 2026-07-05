@@ -28,6 +28,7 @@ const navigation = [
       { name: "Transaction Advisory Overview", href: "/transaction-advisory" },
       { name: "Debt", href: "/debt" },
       { name: "Growth Stage Equity", href: "/growth-stage-equity" },
+      { name: "M&A", href: "/ma-advisory" },
     ],
   },
   { name: "Scale", href: "/scale" },
