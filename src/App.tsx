@@ -23,6 +23,7 @@ import FinancialIntelligence from "./pages/FinancialIntelligence";
 import MATransactionAdvisory from "./pages/MATransactionAdvisory";
 import Capital from "./pages/Capital";
 import LifeSciences from "./pages/LifeSciences";
+import TransactionAdvisory from "./pages/TransactionAdvisory";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -55,6 +56,7 @@ const App = () => (
             <Route path="/capital" element={<Capital />} />
             <Route path="/industry/life-sciences" element={<LifeSciences />} />
             <Route path="/life-sciences" element={<LifeSciences />} />
+            <Route path="/transaction-advisory" element={<TransactionAdvisory />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
