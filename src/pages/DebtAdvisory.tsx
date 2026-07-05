@@ -80,24 +80,6 @@ export default function DebtAdvisory() {
         </div>
       </section>
 
-      {/* PROOF POINT */}
-      <section className="py-14 md:py-20 border-t border-border bg-muted/30">
-        <div className="container-wide">
-          <motion.div {...fadeUp} className="max-w-4xl">
-            <SectionLabel>Proof Point</SectionLabel>
-            <div className="mt-6 border border-border rounded-xl p-6 md:p-8 bg-background shadow-sm">
-              <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-lg bg-muted/60 flex items-center justify-center shrink-0">
-                  <Landmark className="w-5 h-5 text-foreground/70" />
-                </div>
-                <p className="text-foreground/80 text-lg leading-relaxed">
-                  Advised a regional operating business on a multi-million dollar credit facility refinancing, coordinating between the client's finance team and lender counsel to compress a multi-month process into weeks.
-                </p>
-              </div>
-            </div>
-          </motion.div>
-        </div>
-      </section>
 
       {/* CLOSING CTA */}
       <section className="py-14 md:py-20 bg-foreground">
