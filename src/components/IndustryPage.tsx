@@ -29,6 +29,7 @@ export interface IndustryPageProps {
   midImage?: string;
   midImageAlt?: string;
   midImageCaption?: string;
+  caseStudies?: CaseStudyItem[];
 }
 
 export function IndustryPage({
