@@ -31,6 +31,7 @@ export interface PackageLandingProps {
   proofPoints: string[];
   faqs?: { q: string; a: string }[];
   closingHeadline: React.ReactNode;
+  caseStudies?: CaseStudyItem[];
 }
 
 const fadeUp = {
