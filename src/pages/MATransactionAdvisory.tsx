@@ -147,6 +147,9 @@ export default function MATransactionAdvisory() {
           <span className="italic-emphasis text-zenith-lime">Don't go in alone.</span>
         </>
       }
+      caseStudies={[
+        { metric: "Amer", description: "Helped a family office buy Amer Center." },
+      ]}
     />
   );
 }
