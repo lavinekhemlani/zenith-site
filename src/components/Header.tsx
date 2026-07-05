@@ -22,7 +22,6 @@ const navigation = [
       { name: "Industrials", href: "/industrials" },
       { name: "Infrastructure", href: "/infrastructure" },
       { name: "Consumer", href: "/consumer" },
-      { name: "Real Estate", href: "/real-estate" },
       { name: "Fintech", href: "/fintech" },
     ],
   },

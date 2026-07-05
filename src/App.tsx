@@ -33,7 +33,7 @@ import Industrials from "./pages/Industrials";
 import Infrastructure from "./pages/Infrastructure";
 import Consumer from "./pages/Consumer";
 import Fintech from "./pages/Fintech";
-import RealEstate from "./pages/RealEstate";
+
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -76,7 +76,7 @@ const App = () => (
             <Route path="/infrastructure" element={<Infrastructure />} />
             <Route path="/consumer" element={<Consumer />} />
             <Route path="/fintech" element={<Fintech />} />
-            <Route path="/real-estate" element={<RealEstate />} />
+            
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
