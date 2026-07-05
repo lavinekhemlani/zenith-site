@@ -25,11 +25,11 @@ const navigation = [
       { name: "Fintech", href: "/fintech" },
     ],
   },
-  { name: "Services", href: "/services" },
   {
     name: "Transaction Advisory",
     href: "/transaction-advisory",
     children: [
+      { name: "Services", href: "/services" },
       { name: "Transaction Advisory Overview", href: "/transaction-advisory" },
       { name: "Debt", href: "/debt" },
       { name: "Growth Stage Equity", href: "/growth-stage-equity" },
