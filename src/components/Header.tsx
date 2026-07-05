@@ -13,7 +13,7 @@ import { motion, AnimatePresence } from "framer-motion";
 const navigation = [
   { name: "About us", href: "/about" },
   {
-    name: "Industry",
+    name: "Industries",
     href: "/industry",
     children: [
       { name: "Industries Overview", href: "/industry" },
@@ -22,6 +22,7 @@ const navigation = [
       { name: "Industrials", href: "/industrials" },
       { name: "Infrastructure", href: "/infrastructure" },
       { name: "Consumer", href: "/consumer" },
+      { name: "Real Estate", href: "/real-estate" },
       { name: "Fintech", href: "/fintech" },
     ],
   },
