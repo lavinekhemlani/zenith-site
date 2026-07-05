@@ -21,7 +21,14 @@ const navigation = [
     ],
   },
   { name: "Services", href: "/services" },
-  { name: "Transaction Advisory", href: "/transaction-advisory" },
+  {
+    name: "Transaction Advisory",
+    href: "/transaction-advisory",
+    children: [
+      { name: "Transaction Advisory Overview", href: "/transaction-advisory" },
+      { name: "Debt", href: "/debt" },
+    ],
+  },
   { name: "Scale", href: "/scale" },
   { name: "Pricing", href: "/pricing" },
   { name: "Blog", href: "/blog" },

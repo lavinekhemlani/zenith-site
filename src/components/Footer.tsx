@@ -4,6 +4,7 @@ const quickLinks = [
   { name: "About Us", href: "/about" },
   { name: "Services", href: "/services" },
   { name: "Transaction Advisory", href: "/transaction-advisory" },
+  { name: "Debt Advisory", href: "/debt" },
   { name: "Industry", href: "/industry" },
   { name: "Pricing", href: "/pricing" },
   { name: "Contact Us", href: "/contact" },
