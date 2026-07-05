@@ -32,6 +32,7 @@ import Healthcare from "./pages/Healthcare";
 import Industrials from "./pages/Industrials";
 import Infrastructure from "./pages/Infrastructure";
 import Consumer from "./pages/Consumer";
+import Fintech from "./pages/Fintech";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -73,6 +74,7 @@ const App = () => (
             <Route path="/industrials" element={<Industrials />} />
             <Route path="/infrastructure" element={<Infrastructure />} />
             <Route path="/consumer" element={<Consumer />} />
+            <Route path="/fintech" element={<Fintech />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
