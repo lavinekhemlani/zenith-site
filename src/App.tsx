@@ -29,6 +29,7 @@ import GrowthStageEquity from "./pages/GrowthStageEquity";
 import MAAdvisory from "./pages/MAAdvisory";
 import PreIPOReadiness from "./pages/PreIPOReadiness";
 import Healthcare from "./pages/Healthcare";
+import Industrials from "./pages/Industrials";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
