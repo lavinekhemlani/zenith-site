@@ -81,53 +81,25 @@ export default function LifeSciences() {
       {/* HERO */}
       <section className="pt-10 pb-14 md:pt-14 md:pb-20">
         <div className="container-wide">
-          <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-            >
-              <p className="body-sm uppercase tracking-[0.2em] text-muted-foreground mb-6">
-                Industries · Life Sciences
-              </p>
-              <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight leading-[1.08]">
-                Turning Great Science Into{" "}
-                <span className="italic-emphasis text-foreground/60">Great Companies</span>
-              </h1>
-              <p className="text-muted-foreground mt-6 max-w-xl text-lg leading-relaxed">
-                Life Sciences | Biopharma | Digital Health | Medical Devices
-              </p>
-              <p className="text-foreground/80 mt-4 max-w-xl text-lg leading-relaxed">
-                We help founders accelerate the science while we handle the company-building — finance, clinical strategy, and capital, all under one roof.
-              </p>
-            </motion.div>
-            <motion.div
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.7, delay: 0.2 }}
-              className="hidden lg:flex flex-col gap-6"
-            >
-              <div className="bg-foreground rounded-2xl p-8">
-                <p className="text-xs font-medium text-background/50 uppercase tracking-wider mb-6">
-                  Track Record
-                </p>
-                <div className="space-y-6">
-                  <div>
-                    <p className="font-serif text-3xl font-medium text-background tracking-tight">XXX+</p>
-                    <p className="text-sm text-background/60 mt-1">Companies Served</p>
-                  </div>
-                  <div className="border-t border-background/10 pt-6">
-                    <p className="font-serif text-3xl font-medium text-background tracking-tight">$XXXM+</p>
-                    <p className="text-sm text-background/60 mt-1">Capital Raised</p>
-                  </div>
-                  <div className="border-t border-background/10 pt-6">
-                    <p className="font-serif text-3xl font-medium text-background tracking-tight">XXX+</p>
-                    <p className="text-sm text-background/60 mt-1">Successful Exits</p>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          </div>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+          >
+            <p className="body-sm uppercase tracking-[0.2em] text-muted-foreground mb-6">
+              Industries · Life Sciences
+            </p>
+            <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight leading-[1.08]">
+              Turning Great Science Into{" "}
+              <span className="italic-emphasis text-foreground/60">Great Companies</span>
+            </h1>
+            <p className="text-muted-foreground mt-6 max-w-xl text-lg leading-relaxed">
+              Life Sciences | Biopharma | Digital Health | Medical Devices
+            </p>
+            <p className="text-foreground/80 mt-4 max-w-xl text-lg leading-relaxed">
+              We help founders accelerate the science while we handle the company-building — finance, clinical strategy, and capital, all under one roof.
+            </p>
+          </motion.div>
         </div>
       </section>
 
