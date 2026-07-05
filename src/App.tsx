@@ -29,6 +29,7 @@ import GrowthStageEquity from "./pages/GrowthStageEquity";
 import MAAdvisory from "./pages/MAAdvisory";
 import PreIPOReadiness from "./pages/PreIPOReadiness";
 import Healthcare from "./pages/Healthcare";
+import Industrials from "./pages/Industrials";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -67,6 +68,7 @@ const App = () => (
             <Route path="/ma-advisory" element={<MAAdvisory />} />
             <Route path="/pre-ipo" element={<PreIPOReadiness />} />
             <Route path="/healthcare" element={<Healthcare />} />
+            <Route path="/industrials" element={<Industrials />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
