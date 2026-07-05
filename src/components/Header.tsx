@@ -17,12 +17,12 @@ const navigation = [
     href: "/industry",
     children: [
       { name: "Industries Overview", href: "/industry" },
+      { name: "Life Sciences", href: "/life-sciences" },
       { name: "Healthcare", href: "/healthcare" },
       { name: "Industrials", href: "/industrials" },
       { name: "Infrastructure", href: "/infrastructure" },
       { name: "Consumer", href: "/consumer" },
       { name: "Fintech", href: "/fintech" },
-      { name: "Life Sciences & Healthcare", href: "/life-sciences" },
     ],
   },
   { name: "Services", href: "/services" },
