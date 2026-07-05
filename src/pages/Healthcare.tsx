@@ -14,6 +14,10 @@ export default function Healthcare() {
         "Exit and acquisition readiness for practice owners",
       ]}
       statLabels={["Practices Served", "Capital Raised", "Successful Exits"]}
+      heroImage="https://images.unsplash.com/photo-1631815588090-d4bfec5b1ccb?auto=format&fit=crop&w=1200&q=80"
+      heroImageAlt="Modern healthcare practice interior"
+      midImage="https://images.unsplash.com/photo-1587351021355-a479a299d2f9?auto=format&fit=crop&w=2000&q=80"
+      midImageAlt="Clinician reviewing patient care metrics"
     />
   );
 }
