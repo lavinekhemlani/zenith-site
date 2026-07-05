@@ -74,7 +74,7 @@ export default function LifeSciences() {
   return (
     <Layout>
       <Helmet>
-        <title>Life Sciences & Healthcare | Zenith — Turning Great Science Into Great Companies</title>
+        <title>Life Sciences | Zenith — Turning Great Science Into Great Companies</title>
         <meta name="description" content="Zenith helps life sciences, biopharma, digital health and medical device founders accelerate the science while we handle the company-building — finance, clinical strategy, and capital, all under one roof." />
       </Helmet>
 
@@ -88,7 +88,7 @@ export default function LifeSciences() {
               transition={{ duration: 0.6 }}
             >
               <p className="body-sm uppercase tracking-[0.2em] text-muted-foreground mb-6">
-                Industries · Healthcare & Life Sciences
+                Industries · Life Sciences
               </p>
               <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight leading-[1.08]">
                 Turning Great Science Into{" "}
