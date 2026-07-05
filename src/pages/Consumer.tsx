@@ -14,6 +14,10 @@ export default function Consumer() {
       ]}
       statLabels={["Brands Served", "Capital Raised", "Average Margin Improvement"]}
       statValues={["XXX+", "$XXXM+", "XX%"]}
+      heroImage="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=80"
+      heroImageAlt="Consumer retail and lifestyle brand imagery"
+      midImage="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=2000&q=80"
+      midImageAlt="Consumer retail storefront"
     />
   );
 }

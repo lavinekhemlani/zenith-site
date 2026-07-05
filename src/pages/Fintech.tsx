@@ -13,6 +13,10 @@ export default function Fintech() {
         "Capital raising for fintech businesses",
       ]}
       statLabels={["Clients Served", "Capital Raised", "Successful Raises"]}
+      heroImage="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=80"
+      heroImageAlt="Fintech payments and financial technology"
+      midImage="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=2000&q=80"
+      midImageAlt="Financial data and payments infrastructure"
     />
   );
 }

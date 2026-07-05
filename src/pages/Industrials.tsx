@@ -15,6 +15,10 @@ export default function Industrials() {
       ]}
       statLabels={["Clients Served", "Capital Raised", "Average Margin Improvement"]}
       statValues={["XXX+", "$XXXM+", "XX%"]}
+      heroImage="https://images.unsplash.com/photo-1565043666747-69f6646db940?auto=format&fit=crop&w=1200&q=80"
+      heroImageAlt="Industrial manufacturing floor"
+      midImage="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=2000&q=80"
+      midImageAlt="Heavy machinery in a production facility"
     />
   );
 }
