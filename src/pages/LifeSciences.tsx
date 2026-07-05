@@ -177,7 +177,7 @@ export default function LifeSciences() {
                 <p className="font-sem fonts text-base md:text-lg tracking-tight">The Old Way</p>
               </div>
               <div className="p-4 md:p-6">
-                <p className="font-serif fonts text-base md:text-lg tracking-tight text-foreground/60">The Zenith Way</p>
+                <p className="font-serif font-medium text-base md:text-lg tracking-tight">Zenith</p>
               </div>
             </div>
             {/* Rows */}
