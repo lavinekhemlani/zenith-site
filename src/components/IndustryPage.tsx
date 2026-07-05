@@ -150,6 +150,8 @@ export function IndustryPage({
       )}
 
 
+      {caseStudies && caseStudies.length > 0 && <CaseStudies items={caseStudies} />}
+
       {/* CLOSING CTA */}
       <section className="py-14 md:py-20 bg-foreground">
         <div className="container-narrow text-center">
