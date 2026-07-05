@@ -330,6 +330,8 @@ export function PackageLanding(p: PackageLandingProps) {
         </section>
       )}
 
+      {p.caseStudies && p.caseStudies.length > 0 && <CaseStudies items={p.caseStudies} />}
+
       {/* CLOSING CTA */}
       <section className="py-14 md:py-20 bg-foreground">
         <div className="container-narrow text-center">
