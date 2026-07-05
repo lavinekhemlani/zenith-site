@@ -20,6 +20,7 @@ const navigation = [
       { name: "Healthcare", href: "/healthcare" },
       { name: "Industrials", href: "/industrials" },
       { name: "Infrastructure", href: "/infrastructure" },
+      { name: "Consumer", href: "/consumer" },
       { name: "Life Sciences & Healthcare", href: "/life-sciences" },
     ],
   },
