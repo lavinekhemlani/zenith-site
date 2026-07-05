@@ -76,12 +76,46 @@ export default function TransactionAdvisory() {
       {/* OVERVIEW */}
       <section className="py-14 md:py-20 border-t border-border">
         <div className="container-wide">
-          <motion.div {...fadeUp} className="max-w-4xl">
-            <SectionLabel>Overview</SectionLabel>
-            <p className="text-foreground/80 text-lg md:text-xl leading-relaxed mt-6">
-              Raising capital or closing a transaction is rarely the hard part. Getting it done on time, with the right terms, and without losing momentum on the rest of the business is. From seed to Series B and beyond, our transaction advisory practice covers four core areas, each staffed by people who've executed these deals themselves, not just advised on them.
-            </p>
-          </motion.div>
+          <div className="grid lg:grid-cols-3 gap-10 lg:gap-14 items-start">
+            <motion.div {...fadeUp} className="lg:col-span-2">
+              <SectionLabel>Overview</SectionLabel>
+              <p className="text-foreground/80 text-lg md:text-xl leading-relaxed mt-6">
+                Raising capital or closing a transaction is rarely the hard part. Getting it done on time, with the right terms, and without losing momentum on the rest of the business is. From seed to Series B and beyond, our transaction advisory practice covers four core areas, each staffed by people who've executed these deals themselves, not just advised on them.
+              </p>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7, delay: 0.2 }}
+              className="hidden lg:block"
+            >
+              {/* PLACEHOLDER STATS — replace numbers with real values when available. */}
+              <div className="bg-foreground rounded-2xl p-8">
+                <p className="text-xs font-medium text-background/50 uppercase tracking-wider mb-6">
+                  Track Record
+                </p>
+                <div className="space-y-6">
+                  {[
+                    { value: "XXX+", label: "Transactions Closed" },
+                    { value: "$XXXM+", label: "Capital Raised" },
+                    { value: "XX weeks", label: "Average Time to Close" },
+                  ].map((stat, i) => (
+                    <div
+                      key={stat.label}
+                      className={i === 0 ? "" : "border-t border-background/10 pt-6"}
+                    >
+                      <p className="font-serif text-3xl font-medium text-background tracking-tight">
+                        {stat.value}
+                      </p>
+                      <p className="text-sm text-background/60 mt-1">{stat.label}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+          </div>
         </div>
       </section>
 
@@ -107,18 +141,18 @@ export default function TransactionAdvisory() {
                 >
                   <Link
                     to={area.href}
-                    className="group block border border-border rounded-xl p-6 md:p-8 bg-background shadow-sm hover:border-foreground/40 hover:shadow-md transition-all duration-300"
+                    className="group block border border-border rounded-2xl p-8 md:p-10 bg-background shadow-sm hover:border-foreground/40 hover:shadow-lg transition-all duration-300"
                   >
                     <div className="flex items-start justify-between gap-4">
-                      <div className="w-10 h-10 rounded-lg bg-muted/60 flex items-center justify-center shrink-0">
-                        <Icon className="w-5 h-5 text-foreground/70" />
+                      <div className="w-14 h-14 rounded-xl bg-muted/60 flex items-center justify-center shrink-0">
+                        <Icon className="w-7 h-7 text-foreground/70" />
                       </div>
-                      <ArrowRight className="w-5 h-5 text-muted-foreground mt-2.5 shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
+                      <ArrowRight className="w-6 h-6 text-muted-foreground mt-3.5 shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
                     </div>
-                    <h3 className="font-serif text-lg md:text-xl font-medium mt-4">
+                    <h3 className="font-serif text-xl md:text-2xl font-medium mt-5">
                       {area.label}
                     </h3>
-                    <p className="text-muted-foreground mt-2 leading-relaxed">
+                    <p className="text-muted-foreground mt-3 text-lg leading-relaxed">
                       {area.description}
                     </p>
                   </Link>
