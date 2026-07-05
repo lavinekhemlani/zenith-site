@@ -29,6 +29,7 @@ const navigation = [
       { name: "Debt", href: "/debt" },
       { name: "Growth Stage Equity", href: "/growth-stage-equity" },
       { name: "M&A", href: "/ma-advisory" },
+      { name: "Pre-IPO", href: "/pre-ipo" },
     ],
   },
   { name: "Scale", href: "/scale" },
