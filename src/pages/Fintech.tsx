@@ -100,7 +100,7 @@ export default function Fintech() {
 
       {/* HERO */}
       <section className="pt-10 pb-14 md:pt-14 md:pb-20">
-        <div className="container-wide">
+        <div className="container-wide grid md:grid-cols-2 gap-10 lg:gap-14 items-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -116,6 +116,19 @@ export default function Fintech() {
             <p className="text-foreground/80 mt-6 max-w-2xl text-lg leading-relaxed">
               Fintech businesses need finance teams who understand the mechanics of the business itself, not just the accounting. We work with payments, lending, and financial infrastructure companies to build models that reflect how the business actually makes money.
             </p>
+          </motion.div>
+          <motion.div
+            initial={{ opacity: 0, scale: 0.98 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8, delay: 0.15 }}
+            className="relative w-full aspect-[4/5] rounded-xl overflow-hidden shadow-2xl border border-border"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=900&q=80"
+              alt="Fintech dashboard and digital payments"
+              loading="eager"
+              className="absolute inset-0 w-full h-full object-cover"
+            />
           </motion.div>
         </div>
       </section>
@@ -177,6 +190,18 @@ export default function Fintech() {
               ))}
             </ul>
           </motion.div>
+        </div>
+      </section>
+
+      {/* IMAGE BAND */}
+      <section className="border-t border-border">
+        <div className="relative w-full h-[320px] md:h-[460px] overflow-hidden">
+          <img
+            src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1600&q=80"
+            alt="Mobile banking and financial technology"
+            loading="lazy"
+            className="absolute inset-0 w-full h-full object-cover"
+          />
         </div>
       </section>
 

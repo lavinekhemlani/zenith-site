@@ -100,7 +100,7 @@ export default function Infrastructure() {
 
       {/* HERO */}
       <section className="pt-10 pb-14 md:pt-14 md:pb-20">
-        <div className="container-wide">
+        <div className="container-wide grid md:grid-cols-2 gap-10 lg:gap-14 items-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -116,6 +116,19 @@ export default function Infrastructure() {
             <p className="text-foreground/80 mt-6 max-w-2xl text-lg leading-relaxed">
               Infrastructure and resource projects need financing structured around multi-year timelines, shifting risk profiles, and complex regulatory environments. We build models and capital strategies that match how these businesses actually operate.
             </p>
+          </motion.div>
+          <motion.div
+            initial={{ opacity: 0, scale: 0.98 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8, delay: 0.15 }}
+            className="relative w-full aspect-[4/5] rounded-xl overflow-hidden shadow-2xl border border-border"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=900&q=80"
+              alt="Bridge infrastructure at scale"
+              loading="eager"
+              className="absolute inset-0 w-full h-full object-cover"
+            />
           </motion.div>
         </div>
       </section>
@@ -177,6 +190,18 @@ export default function Infrastructure() {
               ))}
             </ul>
           </motion.div>
+        </div>
+      </section>
+
+      {/* IMAGE BAND */}
+      <section className="border-t border-border">
+        <div className="relative w-full h-[320px] md:h-[460px] overflow-hidden">
+          <img
+            src="https://images.unsplash.com/photo-1518709268805-4e9042af2176?auto=format&fit=crop&w=1600&q=80"
+            alt="Energy grid and infrastructure operations"
+            loading="lazy"
+            className="absolute inset-0 w-full h-full object-cover"
+          />
         </div>
       </section>
 
