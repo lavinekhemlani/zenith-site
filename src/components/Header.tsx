@@ -17,6 +17,7 @@ const navigation = [
     href: "/industry",
     children: [
       { name: "Industries Overview", href: "/industry" },
+      { name: "Healthcare", href: "/healthcare" },
       { name: "Life Sciences & Healthcare", href: "/life-sciences" },
     ],
   },
