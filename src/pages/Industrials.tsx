@@ -7,11 +7,11 @@ import { SectionLabel } from "@/components/ui/section-label";
 import {
   ArrowRight,
   Check,
-  Building2,
-  FileText,
-  TrendingUp,
+  Clock,
+  BarChart3,
+  Users,
+  TrendingDown,
   Layers,
-  Compass,
 } from "lucide-react";
 import { CaseStudies } from "@/components/CaseStudies";
 
@@ -24,59 +24,59 @@ const fadeUp = {
 
 const painPoints = [
   {
-    icon: Building2,
-    text: "Capital-intensive projects need financing structured around long build timelines, and generalist advisors don't know how to model that",
-  },
-  {
-    icon: FileText,
-    text: "Owners raising project finance often don't have the technical financial packaging lenders expect",
-  },
-  {
-    icon: TrendingUp,
-    text: "Growth requires large equity or debt raises that most advisors have never actually closed",
+    icon: Clock,
+    text: "Long sales cycles and complex procurement",
   },
   {
     icon: Layers,
-    text: "Complex operational structures make it hard to present a clean investment case",
+    text: "Operations-heavy models that need capital-light scaling strategies",
   },
   {
-    icon: Compass,
-    text: "Founders default to whichever financing option is available, not the one that actually fits the business",
+    icon: Users,
+    text: "Investors who don't understand industrial assets and unit economics",
+  },
+  {
+    icon: TrendingDown,
+    text: "Supply chain and margin pressure from commodity volatility",
+  },
+  {
+    icon: BarChart3,
+    text: "The need for financial modeling that maps to real production capacity, not just projections",
   },
 ];
 
 const whatWeDo = [
-  "Structure project finance for large-scale industrial builds",
-  "Arrange equity and debt raises for industrial and manufacturing companies",
-  "Build financial models suited to long-timeline, capital-intensive projects",
-  "Advise on capital structure decisions specific to industrial operations",
-  "Support raises from early growth stage through major expansion",
+  "Structure equity and debt for industrial companies expanding capacity",
+  "Build financial models tied to production output, utilization, and throughput",
+  "Connect industrial companies with investors who understand the sector",
+  "Advise on capital structure through capex cycles and operational scaling",
+  "Support growth and late-stage raises for industrial and manufacturing operations",
 ];
 
 const capabilities = [
   {
-    title: "Project Finance",
-    desc: "Structure project finance for large-scale industrial builds with timelines lenders understand.",
+    title: "Equity & Debt Structuring",
+    desc: "Structure equity and debt for industrial companies expanding capacity.",
   },
   {
-    title: "Equity & Debt Raises",
-    desc: "Arrange equity and debt raises for industrial and manufacturing companies at scale.",
+    title: "Production-Linked Modeling",
+    desc: "Build financial models tied to production output, utilization, and throughput.",
   },
   {
-    title: "Financial Modeling",
-    desc: "Build financial models suited to long-timeline, capital-intensive projects.",
+    title: "Sector-Matched Investors",
+    desc: "Connect industrial companies with investors who understand the sector.",
   },
   {
-    title: "Capital Structure",
-    desc: "Advise on capital structure decisions specific to industrial operations.",
+    title: "Capex Cycle Advisory",
+    desc: "Advise on capital structure through capex cycles and operational scaling.",
   },
   {
-    title: "Growth Stage Support",
-    desc: "Support raises from early growth stage through major expansion.",
+    title: "Growth & Late-Stage Raises",
+    desc: "Support growth and late-stage raises for industrial and manufacturing operations.",
   },
   {
     title: "Industrial Operations",
-    desc: "Deep expertise in manufacturing, production, and operational finance.",
+    desc: "Deep expertise in industrial assets, unit economics, and production-linked capital strategy.",
   },
 ];
 
@@ -303,9 +303,9 @@ export default function Industrials() {
       <CaseStudies
         items={[
           {
-            metric: "500M",
+            metric: "65M",
             description:
-              "Helped an industrial manufacturer raise 500M in project finance to build a steel production plant.",
+              "Helped an industrial manufacturing company raise 65M in equity.",
           },
         ]}
       />
