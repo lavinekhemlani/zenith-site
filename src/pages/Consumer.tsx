@@ -18,6 +18,10 @@ export default function Consumer() {
       heroImageAlt="Consumer retail and lifestyle brand imagery"
       midImage="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=2000&q=80"
       midImageAlt="Consumer retail storefront"
+      caseStudies={[
+        { metric: "30M", description: "Helped a consumer brand raise 30M to date through a restructuring process." },
+        { metric: "Scale", description: "Helped a consumer brand scale through growth strategy and financial planning." },
+      ]}
     />
   );
 }
