@@ -82,6 +82,15 @@ export default function DebtAdvisory() {
       </section>
 
 
+      <CaseStudies
+        items={[
+          { metric: "500M", description: "Helped an industrial manufacturer raise 500M in project finance to build a steel production plant." },
+          { metric: "Debt", description: "Helped a non-banking financial institution raise debt financing to support its lending operations." },
+          { metric: "30M", description: "Helped a consumer brand raise 30M to date through a restructuring process." },
+          { metric: "100M", description: "Helped a 500M business raise 100M in debt financing." },
+        ]}
+      />
+
       {/* CLOSING CTA */}
       <section className="py-14 md:py-20 bg-foreground">
         <div className="container-narrow text-center">
