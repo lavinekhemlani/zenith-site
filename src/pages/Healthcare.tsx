@@ -92,7 +92,8 @@ export default function Healthcare() {
               Industries · Healthcare
             </p>
             <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight leading-[1.08]">
-              Turning great practices into great exits.
+              Turning Great Practices Into{" "}
+              <span className="italic-emphasis text-foreground/60">Great Growth</span>.
             </h1>
             <p className="text-foreground/80 mt-6 max-w-2xl text-lg leading-relaxed">
               Running a healthcare practice means managing patient care and business operations at the same time. We bring the financial discipline that lets practice owners see their real margins, plan multi-location growth, and prepare for an eventual sale, without stepping away from patients to do it.
@@ -234,9 +235,9 @@ export default function Healthcare() {
       <CaseStudies
         items={[
           {
-            metric: "Sale",
+            metric: "Scale",
             description:
-              "Helped a healthcare practice group prepare for a successful multi-location sale.",
+              "Helped a healthcare practice group scale from single-location to multi-site operations.",
           },
         ]}
       />
