@@ -36,7 +36,7 @@ export function CaseStudies({
     <section className="py-14 md:py-20 border-t border-border bg-foreground text-background">
       <div className="container-wide">
         <motion.div {...fadeUp} className="max-w-3xl mb-12 md:mb-16">
-          <SectionLabel className="text-background/60">{eyebrow}</SectionLabel>
+          <SectionLabel>{eyebrow}</SectionLabel>
           <h2 className="heading-lg mt-4 text-background">{heading}</h2>
         </motion.div>
 
