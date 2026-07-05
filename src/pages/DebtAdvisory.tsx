@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { SectionLabel } from "@/components/ui/section-label";
-import { ArrowRight, Check, Landmark } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 
 const fadeUp = {
   initial: { opacity: 0, y: 24 },
