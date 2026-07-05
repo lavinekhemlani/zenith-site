@@ -21,6 +21,7 @@ const navigation = [
     ],
   },
   { name: "Services", href: "/services" },
+  { name: "Transaction Advisory", href: "/transaction-advisory" },
   { name: "Scale", href: "/scale" },
   { name: "Pricing", href: "/pricing" },
   { name: "Blog", href: "/blog" },
