@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { SectionLabel } from "@/components/ui/section-label";
 import { ArrowRight, Check } from "lucide-react";
+import { CaseStudies } from "@/components/CaseStudies";
 
 const fadeUp = {
   initial: { opacity: 0, y: 24 },
@@ -80,6 +81,15 @@ export default function DebtAdvisory() {
         </div>
       </section>
 
+
+      <CaseStudies
+        items={[
+          { metric: "500M", description: "Helped an industrial manufacturer raise 500M in project finance to build a steel production plant." },
+          { metric: "Debt", description: "Helped a non-banking financial institution raise debt financing to support its lending operations." },
+          { metric: "30M", description: "Helped a consumer brand raise 30M to date through a restructuring process." },
+          { metric: "100M", description: "Helped a 500M business raise 100M in debt financing." },
+        ]}
+      />
 
       {/* CLOSING CTA */}
       <section className="py-14 md:py-20 bg-foreground">

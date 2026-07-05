@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { SectionLabel } from "@/components/ui/section-label";
 import { ArrowRight, Check, Microscope, Dna, HeartPulse, Pill, Activity, FileWarning, EyeOff, UserX, Landmark, TrendingDown } from "lucide-react";
+import { CaseStudies } from "@/components/CaseStudies";
 
 
 const founderChallenges = [
@@ -412,6 +413,12 @@ export default function LifeSciences() {
           </div>
         </div>
       </section>
+
+      <CaseStudies
+        items={[
+          { metric: "25M", description: "Helped a biotech company raise 25M in Series B funding." },
+        ]}
+      />
 
       {/* CLOSING CTA */}
       <section className="py-14 md:py-20 bg-foreground">

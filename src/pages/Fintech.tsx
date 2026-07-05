@@ -17,6 +17,10 @@ export default function Fintech() {
       heroImageAlt="Fintech payments and financial technology"
       midImage="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=2000&q=80"
       midImageAlt="Financial data and payments infrastructure"
+      caseStudies={[
+        { metric: "2.5M", description: "Helped a fintech company raise 2.5M in seed equity." },
+        { metric: "Debt", description: "Helped a non-banking financial institution raise debt financing to support its lending operations." },
+      ]}
     />
   );
 }

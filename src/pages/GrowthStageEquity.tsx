@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { SectionLabel } from "@/components/ui/section-label";
 import { ArrowRight, Check } from "lucide-react";
+import { CaseStudies } from "@/components/CaseStudies";
 
 const fadeUp = {
   initial: { opacity: 0, y: 24 },
@@ -79,6 +80,13 @@ export default function GrowthStageEquity() {
           </motion.div>
         </div>
       </section>
+
+      <CaseStudies
+        items={[
+          { metric: "2.5M", description: "Helped a fintech company raise 2.5M in seed equity." },
+          { metric: "25M", description: "Helped a biotech company raise 25M in Series B funding." },
+        ]}
+      />
 
       {/* CLOSING CTA */}
       <section className="py-14 md:py-20 bg-foreground">

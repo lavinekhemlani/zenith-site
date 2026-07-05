@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { SectionLabel } from "@/components/ui/section-label";
 import { ArrowRight, Check, Quote } from "lucide-react";
+import { CaseStudies, type CaseStudyItem } from "@/components/CaseStudies";
 import {
   Accordion,
   AccordionContent,
@@ -30,6 +31,7 @@ export interface PackageLandingProps {
   proofPoints: string[];
   faqs?: { q: string; a: string }[];
   closingHeadline: React.ReactNode;
+  caseStudies?: CaseStudyItem[];
 }
 
 const fadeUp = {
@@ -327,6 +329,8 @@ export function PackageLanding(p: PackageLandingProps) {
           </div>
         </section>
       )}
+
+      {p.caseStudies && p.caseStudies.length > 0 && <CaseStudies items={p.caseStudies} />}
 
       {/* CLOSING CTA */}
       <section className="py-14 md:py-20 bg-foreground">

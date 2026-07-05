@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { SectionLabel } from "@/components/ui/section-label";
 import { ArrowRight, Check } from "lucide-react";
+import { CaseStudies, type CaseStudyItem } from "@/components/CaseStudies";
 
 const fadeUp = {
   initial: { opacity: 0, y: 24 },
@@ -28,6 +29,7 @@ export interface IndustryPageProps {
   midImage?: string;
   midImageAlt?: string;
   midImageCaption?: string;
+  caseStudies?: CaseStudyItem[];
 }
 
 export function IndustryPage({
@@ -44,6 +46,7 @@ export function IndustryPage({
   midImage,
   midImageAlt,
   midImageCaption,
+  caseStudies,
 }: IndustryPageProps) {
   return (
     <Layout>
@@ -146,6 +149,8 @@ export function IndustryPage({
         </section>
       )}
 
+
+      {caseStudies && caseStudies.length > 0 && <CaseStudies items={caseStudies} />}
 
       {/* CLOSING CTA */}
       <section className="py-14 md:py-20 bg-foreground">
