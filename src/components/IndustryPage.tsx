@@ -46,6 +46,7 @@ export function IndustryPage({
   midImage,
   midImageAlt,
   midImageCaption,
+  caseStudies,
 }: IndustryPageProps) {
   return (
     <Layout>
