@@ -92,8 +92,7 @@ export default function Healthcare() {
               Industries · Healthcare
             </p>
             <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight leading-[1.08]">
-              Financial strategy for practices and{" "}
-              <span className="italic-emphasis text-foreground/60">wellness businesses ready to grow</span>
+              Turning great practices into great exits.
             </h1>
             <p className="text-foreground/80 mt-6 max-w-2xl text-lg leading-relaxed">
               Running a healthcare practice means managing patient care and business operations at the same time. We bring the financial discipline that lets practice owners see their real margins, plan multi-location growth, and prepare for an eventual sale, without stepping away from patients to do it.
