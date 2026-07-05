@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { SectionLabel } from "@/components/ui/section-label";
 import { ArrowRight, Check, Microscope, Dna, HeartPulse, Pill, Activity, FileWarning, EyeOff, UserX, Landmark, TrendingDown } from "lucide-react";
-import heroImg from "@/assets/life-sciences-hero.jpg";
+
 
 const founderChallenges = [
   {
@@ -107,13 +107,6 @@ export default function LifeSciences() {
               transition={{ duration: 0.7, delay: 0.2 }}
               className="hidden lg:flex flex-col gap-6"
             >
-              <img
-                src={heroImg}
-                alt="Scientists working in a modern biotechnology laboratory"
-                className="w-full rounded-2xl shadow-2xl"
-                width={1280}
-                height={854}
-              />
               <div className="bg-foreground rounded-2xl p-8">
                 <p className="text-xs font-medium text-background/50 uppercase tracking-wider mb-6">
                   Track Record
