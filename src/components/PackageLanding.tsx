@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { SectionLabel } from "@/components/ui/section-label";
 import { ArrowRight, Check, Quote } from "lucide-react";
+import { CaseStudies, type CaseStudyItem } from "@/components/CaseStudies";
 import {
   Accordion,
   AccordionContent,
