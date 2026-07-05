@@ -105,7 +105,7 @@ export default function LifeSciences() {
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.7, delay: 0.2 }}
-              className="hidden lg:block"
+              className="hidden lg:flex flex-col gap-6"
             >
               <img
                 src={heroImg}
@@ -114,6 +114,25 @@ export default function LifeSciences() {
                 width={1280}
                 height={854}
               />
+              <div className="bg-foreground rounded-2xl p-8">
+                <p className="text-xs font-medium text-background/50 uppercase tracking-wider mb-6">
+                  Track Record
+                </p>
+                <div className="space-y-6">
+                  <div>
+                    <p className="font-serif text-3xl font-medium text-background tracking-tight">XXX+</p>
+                    <p className="text-sm text-background/60 mt-1">Companies Served</p>
+                  </div>
+                  <div className="border-t border-background/10 pt-6">
+                    <p className="font-serif text-3xl font-medium text-background tracking-tight">$XXXM+</p>
+                    <p className="text-sm text-background/60 mt-1">Capital Raised</p>
+                  </div>
+                  <div className="border-t border-background/10 pt-6">
+                    <p className="font-serif text-3xl font-medium text-background tracking-tight">XXX+</p>
+                    <p className="text-sm text-background/60 mt-1">Successful Exits</p>
+                  </div>
+                </div>
+              </div>
             </motion.div>
           </div>
         </div>
