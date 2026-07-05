@@ -110,10 +110,11 @@ export default function Industrials() {
               Industries · Industrials
             </p>
             <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight leading-[1.08]">
-              Financial strategy for{" "}
+              Turning Great Industry Into{" "}
               <span className="italic-emphasis text-foreground/60">
-                manufacturing, production, and industrial operations
+                Great Scale
               </span>
+              .
             </h1>
             <p className="text-muted-foreground mt-6 max-w-2xl text-lg leading-relaxed">
               Financial strategy for manufacturing, production, and industrial
