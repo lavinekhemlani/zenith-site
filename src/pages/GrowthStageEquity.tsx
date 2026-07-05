@@ -81,6 +81,13 @@ export default function GrowthStageEquity() {
         </div>
       </section>
 
+      <CaseStudies
+        items={[
+          { metric: "2.5M", description: "Helped a fintech company raise 2.5M in seed equity." },
+          { metric: "25M", description: "Helped a biotech company raise 25M in Series B funding." },
+        ]}
+      />
+
       {/* CLOSING CTA */}
       <section className="py-14 md:py-20 bg-foreground">
         <div className="container-narrow text-center">
