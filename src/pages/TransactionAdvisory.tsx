@@ -57,12 +57,12 @@ const whatWeDo = [
 ];
 
 const caseStudies = [
-  { metric: "2.5M", description: "Helped a fintech company raise 2.5M in seed equity." },
-  { metric: "25M", description: "Helped a biotech company raise 25M in Series B funding." },
-  { metric: "500M", description: "Helped raise 500M project finance to build a steel production plant." },
-  { metric: "20M", description: "Helped a graphite processing plant in Southeast Asia raise 20M in capital." },
-  { metric: "ASX", description: "Supported an Australian graphite mining company through a pre-IPO listing on the ASX." },
-  { metric: "Amer", description: "Assisted a family office buying a government-authorized service hub." },
+  { metric: "2.5M", description: "Raised $2.5M in seed equity for a fintech company" },
+  { metric: "25M", description: "Raised $25M in Series B funding for a biotech company" },
+  { metric: "500M", description: "Secured $500M in project finance to build a steel production plant" },
+  { metric: "20M", description: "Raised $20M for a graphite processing plant in Southeast Asia" },
+  { metric: "ASX", description: "Completed a pre-IPO listing on the ASX for an Australian graphite mining company" },
+  { metric: "Amer", description: "Structured an acquisition of Amer Center for a family office" },
 ];
 
 const capabilities = [

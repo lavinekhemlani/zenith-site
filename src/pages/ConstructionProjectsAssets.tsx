@@ -109,37 +109,37 @@ const transactions = [
     image:
       "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=800&q=80",
     caption:
-      "Infrastructure financial model for an airport, capturing capex phasing and concession economics",
+      "Structured financial close for an airport, from capex phasing to concession economics",
   },
   {
     image:
       "https://images.unsplash.com/photo-1565793298595-6a879b1d9492?auto=format&fit=crop&w=800&q=80",
     caption:
-      "Debt raise for a steel and mining business",
+      "Closed a debt raise for a steel and mining business",
   },
   {
     image:
       "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80",
     caption:
-      "Financial modeling supporting a mining company's fundraise",
+      "Closed a fundraise for a mining company",
   },
   {
     image:
       "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=800&q=80",
     caption:
-      "Technical financial model for a green hydrogen plant, from electrolyzer efficiency to carbon credit monetization",
+      "Structured 500M in sovereign-backed project finance for a green hydrogen plant",
   },
   {
     image:
       "https://images.unsplash.com/photo-1565793298595-6a879b1d9492?auto=format&fit=crop&w=800&q=80",
     caption:
-      "Helped a graphite processing plant in Southeast Asia raise 20M in capital.",
+      "Raised $20M for a graphite processing plant in Southeast Asia",
   },
   {
     image:
       "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80",
     caption:
-      "Supported an Australian graphite mining company through a pre-IPO listing on the ASX.",
+      "Completed a pre-IPO listing on the ASX for an Australian graphite mining company",
   },
 ];
 
