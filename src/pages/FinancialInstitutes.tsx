@@ -128,7 +128,7 @@ const engagements = [
   },
   {
     image: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=800&q=80",
-    caption: "Helped a fintech platform close its pre-seed funding round",
+    caption: "Closed a pre-seed funding round for a fintech platform",
   },
   {
     image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80",
