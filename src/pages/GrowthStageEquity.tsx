@@ -60,6 +60,12 @@ const caseStudies = [
   { metric: "25M", description: "Helped a biotech company raise 25M in Series B funding" },
   { metric: "20M", description: "Helped a graphite processing plant in Southeast Asia raise 20M in capital" },
   { metric: "110M", description: "Helped raise 110M in equity from state governments for a steel plant" },
+  { metric: "32M", description: "Helped a geothermal drilling technology company raise 32M in growth capital" },
+  { metric: "20M", description: "Helped an immersive entertainment venture raise 20M from a family office" },
+  { metric: "500K", description: "Helped an events business raise 500K from a top-tier family office" },
+  { metric: "Series A", description: "Supported an AI company through a Series A raise" },
+  { metric: "Growth Capital", description: "Built the fundraise package for a mining company's growth capital raise" },
+  { metric: "Pre-Seed", description: "Built the pre-seed fundraising package for a fintech company, from financial model to pitch deck financials" },
 ];
 
 const capabilities = [
