@@ -136,7 +136,7 @@ const engagements = [
   },
   {
     image: "https://images.unsplash.com/photo-1607863680198-11e2cf4ba09e?auto=format&fit=crop&w=800&q=80",
-    caption: "Helped a non-banking financial institution raise debt financing to support its lending operations",
+    caption: "Structured debt financing for a non-banking financial institution's lending operations",
   },
 ];
 
