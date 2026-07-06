@@ -5,6 +5,14 @@ import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { SectionLabel } from "@/components/ui/section-label";
 import { ArrowRight, Check } from "lucide-react";
+import FoundersDealWith from "@/components/FoundersDealWith";
+
+const constructionPains = [
+  { problem: "Projects need financing structured around multi-year timelines that standard models don't capture", help: "We build models around capex phasing and long-term concession value" },
+  { problem: "Regulatory and permitting complexity makes standard financial models unusable", help: "We build models that account for regulatory reality from the start" },
+  { problem: "Raising capital for large projects requires investors who already understand the asset class", help: "We prepare materials for lenders and investors who understand project finance" },
+  { problem: "Long project timelines make it hard to keep financing partners engaged through close", help: "We stay involved through financial close and into operations" },
+];
 
 const fadeUp = {
   initial: { opacity: 0, y: 24 },
@@ -186,6 +194,8 @@ export default function ConstructionProjectsAssets() {
           </motion.div>
         </div>
       </section>
+
+      <FoundersDealWith title="What Project Founders and Developers Deal With" items={constructionPains} />
 
       {/* WHY ZENITH */}
       <section className="py-14 md:py-20 border-t border-border bg-muted/30">

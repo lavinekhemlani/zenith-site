@@ -5,6 +5,14 @@ import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { SectionLabel } from "@/components/ui/section-label";
 import { ArrowRight, Check } from "lucide-react";
+import FoundersDealWith from "@/components/FoundersDealWith";
+
+const consumerPains = [
+  { problem: "Revenue scales fast but margins lag, and founders can't show investors a clean path to profitability", help: "We build channel-specific models that show investors where the real margin sits" },
+  { problem: "Multi-channel businesses can't prove which channels actually work", help: "We break down profitability by channel so the real picture is clear" },
+  { problem: "Founders default to expensive debt or bad terms because no one is structuring the raise for them", help: "We structure debt and equity raises on the founder's behalf" },
+  { problem: "Restructuring conversations get delayed until the business is already in distress", help: "We help founders restructure early, while better options still exist" },
+];
 
 const fadeUp = {
   initial: { opacity: 0, y: 24 },
@@ -192,6 +200,8 @@ export default function Consumer() {
           </motion.div>
         </div>
       </section>
+
+      <FoundersDealWith title="What Consumer Brand Founders Deal With" items={consumerPains} />
 
       {/* WHY ZENITH */}
       <section className="py-14 md:py-20 border-t border-border bg-muted/30">

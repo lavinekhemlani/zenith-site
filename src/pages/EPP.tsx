@@ -5,6 +5,14 @@ import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { SectionLabel } from "@/components/ui/section-label";
 import { ArrowRight, Check } from "lucide-react";
+import FoundersDealWith from "@/components/FoundersDealWith";
+
+const eppPains = [
+  { problem: "Capital-intensive projects need financing structured around long build timelines that generalist advisors don't understand", help: "We build models around capex phasing and technical milestones, not standard startup timelines" },
+  { problem: "Lenders and investors misprice technical risk because they don't understand the underlying engineering", help: "We prepare technical financial models that hold up under lender and investor scrutiny" },
+  { problem: "Founders don't know whether project finance, equity, or debt fits their stage", help: "We structure the capital stack around what the project actually needs, not a default option" },
+  { problem: "Long project timelines make it hard to keep investors engaged through to financial close", help: "We stay involved through close and into operational ramp-up" },
+];
 
 const fadeUp = {
   initial: { opacity: 0, y: 24 },
@@ -201,6 +209,8 @@ export default function EPP() {
           </motion.div>
         </div>
       </section>
+
+      <FoundersDealWith title="What Energy and Power Founders Deal With" items={eppPains} />
 
       {/* WHY ZENITH */}
       <section className="py-14 md:py-20 border-t border-border bg-muted/30">

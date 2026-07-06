@@ -5,6 +5,14 @@ import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { SectionLabel } from "@/components/ui/section-label";
 import { ArrowRight, Check } from "lucide-react";
+import FoundersDealWith from "@/components/FoundersDealWith";
+
+const deepTechPains = [
+  { problem: "Investors don't understand the technology, so raises stall on questions a technical investor wouldn't ask", help: "We build financial models and narratives for investors who already understand deep tech risk" },
+  { problem: "R&D burn doesn't fit a standard startup financial model, so runway projections are often wrong", help: "We model burn around technical milestones, not generic growth curves" },
+  { problem: "Founders spend months explaining their own business model instead of raising capital", help: "We position the raise so investors arrive already understanding the space" },
+  { problem: "Scaling requires roll-up or M&A structuring most technical founders have never done", help: "We bring deal structuring experience so founders don't have to learn it under pressure" },
+];
 
 const fadeUp = {
   initial: { opacity: 0, y: 24 },
@@ -111,6 +119,8 @@ export default function DeepTech() {
           </motion.div>
         </div>
       </section>
+
+      <FoundersDealWith title="What Deep Tech Founders Deal With" items={deepTechPains} />
 
       {/* WHY ZENITH */}
       <section className="py-14 md:py-20 border-t border-border bg-muted/30">
