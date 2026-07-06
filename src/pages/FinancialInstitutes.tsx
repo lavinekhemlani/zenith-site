@@ -462,6 +462,7 @@ export default function FinancialInstitutes() {
                         alt={tile.caption}
                         loading="lazy"
                         className="absolute inset-0 w-full h-full object-cover"
+                        style={{ objectFit: 'cover' }}
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-foreground/60 via-foreground/10 to-transparent" />
                     </div>
