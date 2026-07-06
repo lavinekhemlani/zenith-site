@@ -150,7 +150,7 @@ export default function FinancialInstitutes() {
               Industries · Financial Institutes
             </p>
             <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight leading-[1.08]">
-              Capital Infrastructure for Financial Innovators.
+              Financial Institutes (Banking and Non-Banking).
             </h1>
           </motion.div>
           <motion.div
