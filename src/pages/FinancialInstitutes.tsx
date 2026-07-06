@@ -135,7 +135,7 @@ const engagements = [
     caption: "Raised $500K in capital for a fintech company",
   },
   {
-    image: "https://images.unsplash.com/photo-1607863680198-11e2cf4ba09e?auto=format&fit=crop&w=800&q=80",
+    image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80",
     caption: "Structured debt financing for a non-banking financial institution's lending operations",
   },
   {
