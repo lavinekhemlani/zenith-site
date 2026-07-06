@@ -40,7 +40,6 @@ const navigation = [
   },
   { name: "Blog", href: "/blog" },
   { name: "Contact us", href: "/contact" },
-  { name: "Contact us", href: "/contact" },
 ];
 
 function isActive(pathname: string, href: string) {
