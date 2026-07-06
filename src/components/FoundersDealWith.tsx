@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import SectionLabel from "@/components/SectionLabel";
+import { SectionLabel } from "@/components/ui/section-label";
 
 export interface PainPoint {
   problem: string;
