@@ -51,18 +51,18 @@ const transactions = [
   {
     image:
       "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80",
-    caption: "FP&A and fundraise prep for an enterprise software roll-up",
+    caption: "Completed a fundraise and structured a roll-up strategy for an enterprise software company",
   },
   {
     image:
       "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80",
-    caption: "Cash flow, tax, and fundraising support for an AI company",
+    caption: "Extended an AI company's runway through cash flow and tax restructuring",
   },
   {
     image:
       "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80",
     caption:
-      "Complete FP&A build for a proptech platform, cutting costs 40% and extending runway by 9 months",
+      "Cut costs 40% and extended runway by 9 months for a proptech platform",
   },
 ];
 
