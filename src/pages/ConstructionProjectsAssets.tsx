@@ -129,6 +129,18 @@ const transactions = [
     caption:
       "Technical financial model for a green hydrogen plant, from electrolyzer efficiency to carbon credit monetization",
   },
+  {
+    image:
+      "https://images.unsplash.com/photo-1565793298595-6a879b1d9492?auto=format&fit=crop&w=800&q=80",
+    caption:
+      "Helped a graphite processing plant in Southeast Asia raise 20M in capital.",
+  },
+  {
+    image:
+      "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80",
+    caption:
+      "Supported an Australian graphite mining company through a pre-IPO listing on the ASX.",
+  },
 ];
 
 export default function ConstructionProjectsAssets() {
