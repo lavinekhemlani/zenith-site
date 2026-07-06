@@ -133,21 +133,14 @@ const reasons = [
     icon: Shield,
     title: "Battle-Tested Experience",
     description: "We've closed deals, navigated due diligence, and prepared exits across every major sector. Your challenges aren't new to us — they're familiar territory.",
-    stat: "[TBD]",
+    stat: "56+",
     statLabel: "Founders Served",
-  },
-  {
-    icon: Users,
-    title: "Dependable CFO Function",
-    description: "Consistent, reliable financial oversight without the full-time cost. We become an extension of your team, not just a vendor.",
-    stat: "[TBD]",
-    statLabel: "Client Retention",
   },
   {
     icon: LineChart,
     title: "Investor-Ready Clarity",
     description: "Every model, every report, every data room — built to the standards that sophisticated investors expect and respect.",
-    stat: "[TBD]",
+    stat: "$560M+",
     statLabel: "Capital Raised",
   },
 ];
