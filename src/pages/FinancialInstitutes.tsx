@@ -124,7 +124,7 @@ const engagements = [
   },
   {
     image: "https://images.unsplash.com/photo-1621761191319-c6fb62004040?auto=format&fit=crop&w=800&q=80",
-    caption: "Helped a crypto fund launch with institutional backing",
+    caption: "Launched a crypto fund with institutional backing",
   },
   {
     image: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=800&q=80",
