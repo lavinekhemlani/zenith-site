@@ -454,18 +454,37 @@ export default function FinancialInstitutes() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.1 }}
               >
-                <div className="relative aspect-[4/3] rounded-xl overflow-hidden border border-border">
-                  <img
-                    src={tile.image}
-                    alt={tile.caption}
-                    loading="lazy"
-                    className="absolute inset-0 w-full h-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-foreground/60 via-foreground/10 to-transparent" />
-                </div>
-                <p className="mt-4 text-foreground/80 text-sm md:text-base leading-relaxed">
-                  {tile.caption}
-                </p>
+                {tile.link ? (
+                  <Link to={tile.link} className="block group cursor-pointer">
+                    <div className="relative aspect-[4/3] rounded-xl overflow-hidden border border-border group-hover:border-primary/30 transition-colors">
+                      <img
+                        src={tile.image}
+                        alt={tile.caption}
+                        loading="lazy"
+                        className="absolute inset-0 w-full h-full object-cover"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-foreground/60 via-foreground/10 to-transparent" />
+                    </div>
+                    <p className="mt-4 text-foreground/80 text-sm md:text-base leading-relaxed group-hover:text-primary transition-colors">
+                      {tile.caption}
+                    </p>
+                  </Link>
+                ) : (
+                  <>
+                    <div className="relative aspect-[4/3] rounded-xl overflow-hidden border border-border">
+                      <img
+                        src={tile.image}
+                        alt={tile.caption}
+                        loading="lazy"
+                        className="absolute inset-0 w-full h-full object-cover"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-foreground/60 via-foreground/10 to-transparent" />
+                    </div>
+                    <p className="mt-4 text-foreground/80 text-sm md:text-base leading-relaxed">
+                      {tile.caption}
+                    </p>
+                  </>
+                )}
               </motion.div>
             ))}
           </div>
