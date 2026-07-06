@@ -117,12 +117,27 @@ const valueDelivered = [
   },
 ];
 
-const nonBankingEngagements = [
-  "Investor-ready financial model for a crypto platform backed by a family office, covering tokenomics and liquidity scenarios",
-  "Partnership and fund-structuring model for a crypto fund preparing to launch with institutional backing",
-  "Pre-seed fundraising package for a fintech platform, from financial model to pitch deck financials",
-  "Financial model supporting a fintech company's $500K capital raise",
-  "Helped a non-banking financial institution raise debt financing to support its lending operations",
+const engagements = [
+  {
+    image: "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=800&q=80",
+    caption: "Helped a crypto platform secure institutional backing from a family office",
+  },
+  {
+    image: "https://images.unsplash.com/photo-1621761191319-c6fb62004040?auto=format&fit=crop&w=800&q=80",
+    caption: "Helped a crypto fund launch with institutional backing",
+  },
+  {
+    image: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=800&q=80",
+    caption: "Helped a fintech platform close its pre-seed funding round",
+  },
+  {
+    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80",
+    caption: "Helped a fintech company raise $500K in capital",
+  },
+  {
+    image: "https://images.unsplash.com/photo-1607863680198-11e2cf4ba09e?auto=format&fit=crop&w=800&q=80",
+    caption: "Helped a non-banking financial institution raise debt financing to support its lending operations",
+  },
 ];
 
 export default function FinancialInstitutes() {
@@ -424,44 +439,30 @@ export default function FinancialInstitutes() {
         <div className="container-wide">
           <motion.div {...fadeUp} className="mb-12 md:mb-16">
             <SectionLabel>Selected Engagements</SectionLabel>
-            <h2 className="heading-lg mt-4">Selected Engagements</h2>
           </motion.div>
-
-          {/* Non-Banking */}
-          <div className="mb-16">
-            <h3 className="font-serif text-2xl md:text-3xl font-medium mb-6">Non-Banking</h3>
-            <div className="grid md:grid-cols-2 gap-6">
-              {nonBankingEngagements.map((item, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: i * 0.1 }}
-                  className="border border-border rounded-xl p-6 md:p-8 bg-background shadow-sm"
-                >
-                  <p className="text-foreground/80 text-base md:text-lg leading-relaxed">
-                    {item}
-                  </p>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-
-          {/* Banking */}
-          <div>
-            <h3 className="font-serif text-2xl md:text-3xl font-medium mb-6">Banking</h3>
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="border border-border rounded-xl p-6 md:p-8 bg-background shadow-sm"
-            >
-              <p className="text-muted-foreground text-base md:text-lg leading-relaxed">
-                Case studies coming soon
-              </p>
-            </motion.div>
+          <div className="grid md:grid-cols-3 gap-6">
+            {engagements.map((tile, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: i * 0.1 }}
+              >
+                <div className="relative aspect-[4/3] rounded-xl overflow-hidden border border-border">
+                  <img
+                    src={tile.image}
+                    alt={tile.caption}
+                    loading="lazy"
+                    className="absolute inset-0 w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-foreground/60 via-foreground/10 to-transparent" />
+                </div>
+                <p className="mt-4 text-foreground/80 text-sm md:text-base leading-relaxed">
+                  {tile.caption}
+                </p>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
