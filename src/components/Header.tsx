@@ -38,9 +38,8 @@ const navigation = [
       { name: "Pre-IPO", href: "/pre-ipo" },
     ],
   },
-  
-  { name: "Pricing", href: "/pricing" },
   { name: "Blog", href: "/blog" },
+  { name: "Contact us", href: "/contact" },
   { name: "Contact us", href: "/contact" },
 ];
 
