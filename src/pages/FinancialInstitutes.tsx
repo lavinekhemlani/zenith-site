@@ -138,6 +138,11 @@ const engagements = [
     image: "https://images.unsplash.com/photo-1607863680198-11e2cf4ba09e?auto=format&fit=crop&w=800&q=80",
     caption: "Structured debt financing for a non-banking financial institution's lending operations",
   },
+  {
+    image: "https://bvvrmgiqvemyomylbhqo.supabase.co/storage/v1/object/public/blog-images/blog/1767590138266-nkl6f.jpg",
+    caption: "How We Helped Bloxley Raise $2.5M: A Fractional CFO Case Study",
+    link: "/blog/how-we-helped-bloxley-raise-25m-a-fractional-cfo-case-study",
+  },
 ];
 
 export default function FinancialInstitutes() {
@@ -449,18 +454,37 @@ export default function FinancialInstitutes() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.1 }}
               >
-                <div className="relative aspect-[4/3] rounded-xl overflow-hidden border border-border">
-                  <img
-                    src={tile.image}
-                    alt={tile.caption}
-                    loading="lazy"
-                    className="absolute inset-0 w-full h-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-foreground/60 via-foreground/10 to-transparent" />
-                </div>
-                <p className="mt-4 text-foreground/80 text-sm md:text-base leading-relaxed">
-                  {tile.caption}
-                </p>
+                {tile.link ? (
+                  <Link to={tile.link} className="block group cursor-pointer">
+                    <div className="relative aspect-[4/3] rounded-xl overflow-hidden border border-border group-hover:border-primary/30 transition-colors">
+                      <img
+                        src={tile.image}
+                        alt={tile.caption}
+                        loading="lazy"
+                        className="absolute inset-0 w-full h-full object-cover"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-foreground/60 via-foreground/10 to-transparent" />
+                    </div>
+                    <p className="mt-4 text-foreground/80 text-sm md:text-base leading-relaxed group-hover:text-primary transition-colors">
+                      {tile.caption}
+                    </p>
+                  </Link>
+                ) : (
+                  <>
+                    <div className="relative aspect-[4/3] rounded-xl overflow-hidden border border-border">
+                      <img
+                        src={tile.image}
+                        alt={tile.caption}
+                        loading="lazy"
+                        className="absolute inset-0 w-full h-full object-cover"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-foreground/60 via-foreground/10 to-transparent" />
+                    </div>
+                    <p className="mt-4 text-foreground/80 text-sm md:text-base leading-relaxed">
+                      {tile.caption}
+                    </p>
+                  </>
+                )}
               </motion.div>
             ))}
           </div>
