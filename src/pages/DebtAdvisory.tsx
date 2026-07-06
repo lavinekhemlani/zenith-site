@@ -282,19 +282,19 @@ export default function DebtAdvisory() {
               "Helped an industrial manufacturer raise 500M in project finance to build a steel production plant.",
           },
           {
-            metric: "Debt",
+            metric: "Onward Lending",
             description:
               "Helped a non-banking financial institution raise debt financing to support its lending operations.",
           },
           {
-            metric: "30M",
+            metric: "AI Infra",
             description:
-              "Helped a consumer brand raise 30M to date through a restructuring process.",
+              "Helped raise debt financing for an AI infrastructure and data center project in Virginia, USA.",
           },
           {
             metric: "100M",
             description:
-              "Helped a 500M business raise 100M in debt financing.",
+              "Helped raise 100M in debt financing for a real estate refinancing transaction.",
           },
         ]}
       />
