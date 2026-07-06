@@ -124,24 +124,24 @@ const transactions = [
     image:
       "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80",
     caption:
-      "Technical financial modeling for a climate tech company, from electrolyzer efficiency to carbon credit monetization",
+      "Fundraise support for a climate tech company, from electrolyzer efficiency to carbon credit monetization",
   },
   {
     image:
       "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=800&q=80",
     caption:
-      "Technical financial model for a green hydrogen plant, from electrolyzer efficiency to carbon credit monetization",
+      "500M project finance with sovereign backing for a green hydrogen plant in MENA",
   },
   {
     image:
       "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=800&q=80",
     caption:
-      "Infrastructure financial model for an airport, capturing capex phasing and concession economics",
+      "State-owned airport privatization project in the Middle East",
   },
   {
     image:
       "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80",
-    caption: "Debt raise for a steel and mining business",
+    caption: "110M equity raised from state governments and 400M debt financing for a steel plant",
   },
   {
     image:
