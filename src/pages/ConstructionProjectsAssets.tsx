@@ -178,8 +178,8 @@ export default function ConstructionProjectsAssets() {
             className="relative w-full aspect-[4/5] rounded-xl overflow-hidden shadow-2xl border border-border"
           >
             <img
-              src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=80"
-              alt="Construction site with crane and infrastructure build"
+              src="https://images.unsplash.com/photo-1763887487478-dba734cd204c?auto=format&fit=crop&w=900&q=80"
+              alt="Large ship under construction in a shipyard with cranes"
               loading="eager"
               className="absolute inset-0 w-full h-full object-cover"
             />
