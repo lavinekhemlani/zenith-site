@@ -144,52 +144,6 @@ export default function DeepTech() {
         </div>
       </section>
 
-      {/* COMPARISON */}
-      <section className="py-14 md:py-20 border-t border-border">
-        <div className="container-wide">
-          <motion.div {...fadeUp} className="text-center mb-12 md:mb-16">
-            <SectionLabel>Comparison</SectionLabel>
-            <h2 className="heading-lg mt-4">
-              Goodbye Consulting.{" "}
-              <span className="italic-emphasis">Welcome Embedded Operators.</span>
-            </h2>
-          </motion.div>
-
-          <div className="max-w-5xl mx-auto overflow-hidden rounded-xl border border-border shadow-2xl">
-            <div className="grid grid-cols-2 bg-foreground text-background">
-              <div className="p-4 md:p-6 border-r border-background/10">
-                <p className="font-semibold text-base md:text-lg tracking-tight">The Old Way</p>
-              </div>
-              <div className="p-4 md:p-6">
-                <p className="font-serif font-medium text-base md:text-lg tracking-tight">Zenith</p>
-              </div>
-            </div>
-            {[
-              { old: "Sends a memo, then leaves", zenith: "Joins your team and executes" },
-              { old: "Fills gaps after you feel them", zenith: "Deploys ahead of every milestone" },
-              { old: "One generic playbook for everyone", zenith: "Matched to your exact stage" },
-              { old: "Hands off at the finish line", zenith: "Arrives with real relationships" },
-            ].map((row, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: i * 0.08 }}
-                className={`grid grid-cols-2 ${i % 2 === 0 ? "bg-background" : "bg-muted/20"}`}
-              >
-                <div className="p-4 md:p-6 border-r border-border/30">
-                  <p className="text-sm md:text-base text-muted-foreground leading-relaxed">{row.old}</p>
-                </div>
-                <div className="p-4 md:p-6">
-                  <p className="text-sm md:text-base text-foreground leading-relaxed font-medium">{row.zenith}</p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* SPECIALIZATION GRID */}
       <section className="py-14 md:py-20 border-t border-border">
         <div className="container-wide">
