@@ -56,7 +56,7 @@ const whatWeDo = [
 ];
 
 const caseStudies = [
-  { metric: "ASX", description: "Supported an Australian graphite mining company through a pre-IPO listing on the ASX" },
+  { metric: "ASX", description: "Completed a pre-IPO listing on the ASX for an Australian graphite mining company" },
 ];
 
 const capabilities = [
