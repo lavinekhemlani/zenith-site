@@ -4,16 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { SectionLabel } from "@/components/ui/section-label";
-import {
-  ArrowRight,
-  Check,
-  TrendingDown,
-  Layers,
-  FileWarning,
-  AlertTriangle,
-  Clock,
-} from "lucide-react";
-import { CaseStudies } from "@/components/CaseStudies";
+import { ArrowRight, Check } from "lucide-react";
 
 const fadeUp = {
   initial: { opacity: 0, y: 24 },
@@ -22,79 +13,132 @@ const fadeUp = {
   transition: { duration: 0.5 },
 };
 
-const painPoints = [
+const whyZenith = [
   {
-    icon: TrendingDown,
-    text: "Consumer brands scale revenue fast but margins lag, and founders don't have the financial infrastructure to show investors a clean path to profitability",
+    title: "Embedded, Not Advisory",
+    description:
+      "Operators who work inside the deal, not just advise from a distance",
   },
   {
-    icon: Layers,
-    text: "Multi-channel businesses struggle to prove channel-level profitability, so investors can't tell which parts of the business actually work",
+    title: "Anonymized Track Record",
+    description:
+      "Real engagement experience across e-commerce, retail, jewelry, and entertainment brands",
   },
   {
-    icon: FileWarning,
-    text: "Brands raising growth capital often don't have the reporting structure institutional investors expect, which slows or kills deals",
-  },
-  {
-    icon: AlertTriangle,
-    text: "Founders default to overly generous terms or expensive debt because they don't have someone structuring the raise on their side",
-  },
-  {
-    icon: Clock,
-    text: "Restructuring conversations get delayed until the business is in distress, when better options existed earlier",
+    title: "Cross-Industry Structuring",
+    description:
+      "Debt, equity, and M&A expertise applied consistently, not reinvented per client",
   },
 ];
 
-const whatWeDo = [
-  "Structure growth equity and debt raises for consumer brands",
-  "Build channel-specific financial models that show investors where the real margin sits",
-  "Support brand restructuring, including renegotiating terms and repositioning the business for a stronger raise",
-  "Advise on growth strategy tied directly to what makes a business fundable",
-  "Prepare consumer brands for exit or next-round readiness",
-];
-
-const capabilities = [
+const specializations = [
   {
-    title: "Growth Equity & Debt Raises",
-    desc: "Structure growth equity and debt raises tailored to consumer brand trajectories.",
+    title: "E-commerce & DTC Brands",
+    description: "Cash flow optimization and channel-level financial modeling",
   },
   {
-    title: "Channel-Level Modeling",
-    desc: "Build channel-specific financial models that show investors where the real margin sits.",
+    title: "Fashion, Apparel & Jewelry",
+    description: "Debt and equity structuring for fashion and luxury goods brands",
   },
   {
-    title: "Brand Restructuring",
-    desc: "Support restructuring, including renegotiating terms and repositioning the business for a stronger raise.",
+    title: "Gaming & Entertainment",
+    description: "Fundraising support for gaming and entertainment ventures",
   },
   {
-    title: "Growth Strategy Advisory",
-    desc: "Advise on growth strategy tied directly to what makes a consumer business fundable.",
+    title: "Events & Experiential",
+    description: "Financial planning built around seasonal and event-based revenue",
   },
   {
-    title: "Exit & Round Readiness",
-    desc: "Prepare consumer brands for exit or next-round readiness with investor-grade materials.",
-  },
-  {
-    title: "Consumer Sector Expertise",
-    desc: "Deep expertise in unit economics, inventory discipline, and customer acquisition efficiency.",
+    title: "Multi-Channel Retail",
+    description: "Financial infrastructure for brands operating across DTC, wholesale, and marketplace",
   },
 ];
 
-const comparisonRows = [
-  { old: "Sends a memo, then leaves", zenith: "Joins your team and executes" },
-  { old: "Fills gaps after you feel them", zenith: "Deploys ahead of every milestone" },
-  { old: "One generic playbook for everyone", zenith: "Matched to your exact stage" },
-  { old: "Hands off at the finish line", zenith: "Arrives with real relationships" },
+const howWeWork = [
+  {
+    title: "Financial & Channel Audit",
+    description:
+      "We start by understanding the business's channels and numbers together",
+  },
+  {
+    title: "Capital Structuring",
+    description:
+      "We build the model suited to your channel mix and growth stage",
+  },
+  {
+    title: "Investor Positioning",
+    description:
+      "We prepare you for investors who understand consumer economics",
+  },
+  {
+    title: "Close & Beyond",
+    description:
+      "We stay involved through close and into your next stage of growth",
+  },
+];
+
+const valueDelivered = [
+  {
+    title: "Channel-specific financial models showing where real margin sits",
+    description: "",
+  },
+  {
+    title: "Fundraising or restructuring materials built for consumer investors",
+    description: "",
+  },
+  {
+    title: "Faster diligence cycles because the numbers are already investor-ready",
+    description: "",
+  },
+  {
+    title: "A structuring partner who stays through close, not just to the pitch",
+    description: "",
+  },
+];
+
+const transactions = [
+  {
+    image:
+      "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=80",
+    caption:
+      "Cash flow optimization for a multi-channel consumer brand across US, UK, and UAE",
+  },
+  {
+    image:
+      "https://images.unsplash.com/photo-1556742049-0f90ddc3c30c?auto=format&fit=crop&w=800&q=80",
+    caption:
+      "M&A support for an e-commerce and apparel business",
+  },
+  {
+    image:
+      "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80",
+    caption:
+      "Debt raise for a luxury jewelry business",
+  },
+  {
+    image:
+      "https://images.unsplash.com/photo-1514525253440-b393452e372b?auto=format&fit=crop&w=800&q=80",
+    caption:
+      "$20M raise supported for an immersive entertainment venture",
+  },
+  {
+    image:
+      "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=80",
+    caption:
+      "$500K raise from a family office for an events business, with cost optimization across seasonal cycles",
+  },
 ];
 
 export default function Consumer() {
   return (
     <Layout>
       <Helmet>
-        <title>Consumer | Zenith</title>
+        <title>
+          Consumer &amp; Retail | Zenith — The Numbers Behind Every Great Consumer Brand
+        </title>
         <meta
           name="description"
-          content="Financial infrastructure for consumer brands and direct-to-consumer businesses."
+          content="Zenith builds the financial clarity behind consumer brands, from single-channel DTC to multi-channel retail operations."
         />
       </Helmet>
 
@@ -107,18 +151,11 @@ export default function Consumer() {
             transition={{ duration: 0.6 }}
           >
             <p className="body-sm uppercase tracking-[0.2em] text-muted-foreground mb-6">
-              Industries · Consumer
+              Industries · Consumer &amp; Retail
             </p>
             <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight leading-[1.08]">
-              Turning Great Brands Into{" "}
-              <span className="italic-emphasis text-foreground/60">Great Leaders</span>.
+              The Numbers Behind Every Great Consumer Brand.
             </h1>
-            <p className="text-muted-foreground mt-6 max-w-2xl text-lg leading-relaxed">
-              Financial infrastructure for consumer brands and direct-to-consumer businesses.
-            </p>
-            <p className="text-foreground/80 mt-4 max-w-2xl text-lg leading-relaxed">
-              Consumer businesses live and die by unit economics, inventory discipline, and customer acquisition efficiency. We help brands understand exactly where their margin comes from and how to scale it profitably.
-            </p>
           </motion.div>
           <motion.div
             initial={{ opacity: 0, scale: 0.98 }}
@@ -128,7 +165,7 @@ export default function Consumer() {
           >
             <img
               src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=80"
-              alt="Modern consumer retail store interior"
+              alt="Modern retail store interior"
               loading="eager"
               className="absolute inset-0 w-full h-full object-cover"
             />
@@ -136,145 +173,67 @@ export default function Consumer() {
         </div>
       </section>
 
-      {/* PAIN POINTS */}
-      <section className="py-14 md:py-20 border-t border-border">
-        <div className="container-wide">
-          <motion.div {...fadeUp} className="text-center mb-12">
-            <SectionLabel>Challenges</SectionLabel>
-            <h2 className="heading-lg mt-4">
-              What Consumer Brands{" "}
-              <span className="italic-emphasis">Deal With</span>
-            </h2>
-          </motion.div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {painPoints.map((card, i) => {
-              const Icon = card.icon;
-              return (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: i * 0.08 }}
-                  className="border border-border rounded-xl p-6 md:p-8 bg-background shadow-sm"
-                >
-                  <div className="w-10 h-10 rounded-lg bg-muted/60 flex items-center justify-center mb-4">
-                    <Icon className="w-5 h-5 text-foreground/70" />
-                  </div>
-                  <p className="text-foreground/80 text-base leading-relaxed">
-                    {card.text}
-                  </p>
-                </motion.div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* WHAT WE DO */}
+      {/* APPROACH */}
       <section className="py-14 md:py-20 border-t border-border">
         <div className="container-wide">
           <motion.div {...fadeUp} className="max-w-4xl">
-            <SectionLabel>What We Do</SectionLabel>
-            <h2 className="heading-lg mt-4">
-              What <span className="italic-emphasis">We Do</span>
-            </h2>
-            <ul className="mt-8 space-y-4">
-              {whatWeDo.map((item, i) => (
-                <motion.li
-                  key={item}
-                  initial={{ opacity: 0, y: 10 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: i * 0.08 }}
-                  className="flex items-start gap-3"
-                >
-                  <Check className="h-5 w-5 text-foreground/50 mt-0.5 shrink-0" />
-                  <span className="text-foreground/80 text-lg leading-relaxed">
-                    {item}
-                  </span>
-                </motion.li>
-              ))}
-            </ul>
+            <SectionLabel>Approach</SectionLabel>
+            <div className="space-y-6 mt-6">
+              <p className="text-foreground/80 text-lg md:text-xl leading-relaxed">
+                Consumer and retail brands scale revenue fast, but margins and channel profitability often stay unclear until an investor asks the wrong question. Multi-channel businesses especially struggle to show which parts of the business actually work.
+              </p>
+              <p className="text-foreground/80 text-lg md:text-xl leading-relaxed">
+                Zenith builds the financial clarity behind consumer brands, from single-channel DTC to multi-channel retail operations, so founders know their numbers before an investor tests them.
+              </p>
+              <p className="text-foreground/80 text-lg md:text-xl leading-relaxed">
+                That means channel-specific financial models, and fundraising or restructuring materials built for how consumer businesses actually make money.
+              </p>
+            </div>
           </motion.div>
         </div>
       </section>
 
-      {/* IMAGE BAND */}
-      <section className="border-t border-border">
-        <div className="relative w-full h-[320px] md:h-[460px] overflow-hidden">
-          <img
-            src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1600&q=80"
-            alt="Consumer goods warehouse and e-commerce operations"
-            loading="lazy"
-            className="absolute inset-0 w-full h-full object-cover"
-          />
-        </div>
-      </section>
-
-      {/* COMPARISON */}
-      <section className="py-14 md:py-20 border-t border-border">
+      {/* WHY ZENITH */}
+      <section className="py-14 md:py-20 border-t border-border bg-muted/30">
         <div className="container-wide">
           <motion.div {...fadeUp} className="text-center mb-12 md:mb-16">
-            <SectionLabel>Comparison</SectionLabel>
-            <h2 className="heading-lg mt-4">
-              Goodbye Consulting.{" "}
-              <span className="italic-emphasis">
-                Welcome Embedded Operators.
-              </span>
-            </h2>
+            <SectionLabel>Why Zenith</SectionLabel>
+            <h2 className="heading-lg mt-4">Why Zenith</h2>
           </motion.div>
-
-          <div className="max-w-5xl mx-auto overflow-hidden rounded-xl border border-border shadow-2xl">
-            <div className="grid grid-cols-2 bg-foreground text-background">
-              <div className="p-4 md:p-6 border-r border-background/10">
-                <p className="font-sem fonts text-base md:text-lg tracking-tight">
-                  The Old Way
-                </p>
-              </div>
-              <div className="p-4 md:p-6">
-                <p className="font-serif font-medium text-base md:text-lg tracking-tight">
-                  Zenith
-                </p>
-              </div>
-            </div>
-            {comparisonRows.map((row, i) => (
+          <div className="grid md:grid-cols-3 gap-6">
+            {whyZenith.map((item, i) => (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: i * 0.08 }}
-                className={`grid grid-cols-2 ${i % 2 === 0 ? "bg-background" : "bg-muted/20"}`}
+                transition={{ duration: 0.4, delay: i * 0.1 }}
+                className="border border-border rounded-xl p-6 md:p-8 bg-background shadow-sm"
               >
-                <div className="p-4 md:p-6 border-r border-border/30">
-                  <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
-                    {row.old}
-                  </p>
-                </div>
-                <div className="p-4 md:p-6">
-                  <p className="text-sm md:text-base text-foreground leading-relaxed font-medium">
-                    {row.zenith}
-                  </p>
-                </div>
+                <h3 className="font-serif text-lg md:text-xl font-medium mb-3">
+                  {item.title}
+                </h3>
+                <p className="text-muted-foreground text-sm leading-relaxed">
+                  {item.description}
+                </p>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* CAPABILITIES */}
+      {/* SPECIALIZATION GRID */}
       <section className="py-14 md:py-20 border-t border-border">
         <div className="container-wide">
           <motion.div {...fadeUp} className="text-center mb-12 md:mb-16">
-            <SectionLabel>Capabilities</SectionLabel>
+            <SectionLabel>Coverage</SectionLabel>
             <h2 className="heading-lg mt-4">
-              Forward Deployed Operators,{" "}
-              <span className="italic-emphasis">Matched to Your Stage</span>
+              Our Consumer &amp; Retail{" "}
+              <span className="italic-emphasis">Coverage</span>
             </h2>
           </motion.div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {capabilities.map((item, i) => (
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
+            {specializations.map((item, i) => (
               <motion.div
                 key={i}
                 initial={{ opacity: 0, y: 20 }}
@@ -287,7 +246,7 @@ export default function Consumer() {
                   {item.title}
                 </h3>
                 <p className="text-muted-foreground text-sm leading-relaxed">
-                  {item.desc}
+                  {item.description}
                 </p>
               </motion.div>
             ))}
@@ -295,32 +254,185 @@ export default function Consumer() {
         </div>
       </section>
 
-      {/* CASE STUDIES */}
-      <CaseStudies
-        items={[
-          {
-            metric: "30M",
-            description:
-              "Helped a consumer brand raise 30M to date through a restructuring process.",
-          },
-          {
-            metric: "Scale",
-            description:
-              "Helped a consumer brand scale through growth strategy and financial planning.",
-          },
-        ]}
-      />
+      {/* IMAGE BAND */}
+      <section className="border-t border-border">
+        <div className="relative w-full h-[320px] md:h-[460px] overflow-hidden">
+          <img
+            src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1600&q=80"
+            alt="E-commerce warehouse and consumer brand operations"
+            loading="lazy"
+            className="absolute inset-0 w-full h-full object-cover"
+          />
+        </div>
+      </section>
+
+      {/* HOW WE WORK */}
+      <section className="py-14 md:py-20 border-t border-border bg-muted/30">
+        <div className="container-wide">
+          <motion.div {...fadeUp} className="text-center mb-12 md:mb-16">
+            <SectionLabel>How We Work</SectionLabel>
+            <h2 className="heading-lg mt-4">How We Work</h2>
+          </motion.div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {howWeWork.map((step, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: i * 0.1 }}
+                className="border border-border rounded-xl p-6 md:p-8 bg-background shadow-sm"
+              >
+                <h3 className="font-serif text-lg md:text-xl font-medium mb-3">
+                  {step.title}
+                </h3>
+                <p className="text-muted-foreground text-sm leading-relaxed">
+                  {step.description}
+                </p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* VALUE DELIVERED */}
+      <section className="py-14 md:py-20 border-t border-border">
+        <div className="container-wide">
+          <motion.div {...fadeUp} className="text-center mb-12 md:mb-16">
+            <SectionLabel>Value</SectionLabel>
+            <h2 className="heading-lg mt-4">Value Delivered</h2>
+          </motion.div>
+          <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+            {valueDelivered.map((item, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: i * 0.08 }}
+                className="border border-border rounded-xl p-6 md:p-8 bg-background shadow-sm"
+              >
+                <p className="font-serif text-lg md:text-xl font-medium text-foreground">
+                  {item.title}
+                </p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* OUTCOMES ORIENTATED */}
+      <section className="py-14 md:py-20 border-t border-border bg-muted/30">
+        <div className="container-wide">
+          <motion.div {...fadeUp} className="text-center mb-12 md:mb-16">
+            <SectionLabel>Outcomes</SectionLabel>
+            <h2 className="heading-lg mt-4">
+              Specific deliverables.{" "}
+              <span className="italic-emphasis">
+                Outcomes your investors will see on day one of diligence.
+              </span>
+            </h2>
+          </motion.div>
+          <div className="grid md:grid-cols-3 gap-6">
+            {[
+              {
+                header: "Early DTC",
+                bullets: [
+                  "Channel-Level Financial Model",
+                  "Cash Flow & Burn Analysis",
+                  "Pitch Deck Financials",
+                  "Unit Economics Model",
+                ],
+              },
+              {
+                header: "Multi-Channel Growth",
+                bullets: [
+                  "Channel Profitability Breakdown",
+                  "Investor-Ready Data Room",
+                  "Debt or Equity Structuring",
+                  "Warm Investor Introductions",
+                ],
+              },
+              {
+                header: "Scale / Exit",
+                bullets: [
+                  "Multi-Year Financial Model",
+                  "M&A or Restructuring Readiness",
+                  "Board-Level Reporting Package",
+                  "Exit-Ready Valuation Positioning",
+                ],
+              },
+            ].map((col, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: i * 0.1 }}
+                className="border border-border rounded-xl p-6 md:p-8 bg-background shadow-sm"
+              >
+                <h3 className="font-serif text-lg md:text-xl font-medium mb-4">
+                  {col.header}
+                </h3>
+                <ul className="space-y-3">
+                  {col.bullets.map((bullet, j) => (
+                    <li key={j} className="flex items-start gap-3">
+                      <Check className="h-4 w-4 text-foreground/50 mt-0.5 shrink-0" />
+                      <span className="text-muted-foreground text-sm leading-relaxed">
+                        {bullet}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+            ))}
+          </div>
+          <motion.div {...fadeUp} className="text-center mt-12 md:mt-16">
+            <p className="text-muted-foreground text-lg leading-relaxed">
+              Every engagement starts with a free audit. Every deliverable is built before you speak to a single investor.
+            </p>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* SELECT TRANSACTIONS */}
+      <section className="py-14 md:py-20 border-t border-border">
+        <div className="container-wide">
+          <motion.div {...fadeUp} className="mb-12 md:mb-16">
+            <SectionLabel>Select Transactions</SectionLabel>
+          </motion.div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {transactions.map((tile, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: i * 0.1 }}
+              >
+                <div className="relative aspect-[4/3] rounded-xl overflow-hidden border border-border">
+                  <img
+                    src={tile.image}
+                    alt={tile.caption}
+                    loading="lazy"
+                    className="absolute inset-0 w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-foreground/60 via-foreground/10 to-transparent" />
+                </div>
+                <p className="mt-4 text-foreground/80 text-sm md:text-base leading-relaxed">
+                  {tile.caption}
+                </p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* CLOSING CTA */}
       <section className="py-14 md:py-20 bg-foreground">
         <div className="container-narrow text-center">
           <motion.div {...fadeUp}>
-            <Button
-              variant="zenith-cta"
-              size="xl"
-              asChild
-              className="group"
-            >
+            <Button variant="zenith-cta" size="xl" asChild className="group">
               <Link to="/contact">
                 Book a Consultation
                 <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
