@@ -118,30 +118,30 @@ const transactions = [
     image:
       "https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&fit=crop&w=800&q=80",
     caption:
-      "$32M fundraise support for a geothermal drilling technology company",
+      "Closed a $32M raise for a geothermal drilling technology company",
   },
   {
     image:
       "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80",
     caption:
-      "Fundraise support for a climate tech company, from electrolyzer efficiency to carbon credit monetization",
+      "Secured a fundraise and structured carbon credit monetization for a climate tech company",
   },
   {
     image:
       "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=800&q=80",
     caption:
-      "500M project finance with sovereign backing for a green hydrogen plant in MENA",
+      "Structured 500M in sovereign-backed project finance for a green hydrogen plant",
   },
   {
     image:
       "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=800&q=80",
     caption:
-      "State-owned airport privatization project in the Middle East",
+      "Led the privatization of a state-owned airport in the Middle East",
   },
   {
     image:
       "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80",
-    caption: "110M equity raised from state governments and 400M debt financing for a steel plant",
+    caption: "Raised 110M in equity and 400M in debt financing for a steel plant",
   },
   {
     image:
