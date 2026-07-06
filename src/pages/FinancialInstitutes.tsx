@@ -39,14 +39,27 @@ const whyZenith = [
   },
 ];
 
-const specializations = [
+const bankingSpecializations = [
+  {
+    title: "Digital Banking Platforms",
+    description:
+      "Financial infrastructure and capital structuring for licensed digital banks",
+  },
+  {
+    title: "Payments & Financial Infrastructure",
+    description:
+      "Financial modeling for banking-adjacent payments platforms",
+  },
+];
+
+const nonBankingSpecializations = [
   {
     title: "Fintech Platforms",
     description:
       "Fundraising packages built for seed through growth-stage fintech companies",
   },
   {
-    title: "Digital Banking & Non-Bank Lenders",
+    title: "Non-Bank Lenders (NBFIs)",
     description:
       "Debt structuring around unconventional lending models",
   },
@@ -54,11 +67,6 @@ const specializations = [
     title: "Crypto & Digital Assets",
     description:
       "Investor-ready models covering tokenomics and liquidity scenarios",
-  },
-  {
-    title: "Payments & Infrastructure",
-    description:
-      "Financial modeling for payments and financial infrastructure platforms",
   },
   {
     title: "Family Office & Fund Structuring",
@@ -109,31 +117,12 @@ const valueDelivered = [
   },
 ];
 
-const transactions = [
-  {
-    image:
-      "https://images.unsplash.com/photo-1621761191319-c6fb62004040?auto=format&fit=crop&w=800&q=80",
-    caption:
-      "Investor-ready financial model for a crypto platform backed by a family office, covering tokenomics and liquidity scenarios",
-  },
-  {
-    image:
-      "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=800&q=80",
-    caption:
-      "Partnership and fund-structuring model for a crypto fund preparing to launch with institutional backing",
-  },
-  {
-    image:
-      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80",
-    caption:
-      "Pre-seed fundraising package for a fintech platform, from financial model to pitch deck financials",
-  },
-  {
-    image:
-      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80",
-    caption:
-      "Financial model supporting a fintech company's $500K capital raise",
-  },
+const nonBankingEngagements = [
+  "Investor-ready financial model for a crypto platform backed by a family office, covering tokenomics and liquidity scenarios",
+  "Partnership and fund-structuring model for a crypto fund preparing to launch with institutional backing",
+  "Pre-seed fundraising package for a fintech platform, from financial model to pitch deck financials",
+  "Financial model supporting a fintech company's $500K capital raise",
+  "Helped a non-banking financial institution raise debt financing to support its lending operations",
 ];
 
 export default function FinancialInstitutes() {
@@ -241,24 +230,50 @@ export default function FinancialInstitutes() {
               <span className="italic-emphasis">Coverage</span>
             </h2>
           </motion.div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
-            {specializations.map((item, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: i * 0.06 }}
-                className="border border-border rounded-xl p-6 md:p-8 bg-background shadow-sm"
-              >
-                <h3 className="font-serif text-lg md:text-xl font-medium mb-2">
-                  {item.title}
-                </h3>
-                <p className="text-muted-foreground text-sm leading-relaxed">
-                  {item.description}
-                </p>
-              </motion.div>
-            ))}
+          <div className="mb-16">
+            <h3 className="font-serif text-2xl md:text-3xl font-medium mb-6 text-center">Banking</h3>
+            <div className="grid md:grid-cols-2 gap-6 max-w-3xl mx-auto">
+              {bankingSpecializations.map((item, i) => (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: i * 0.06 }}
+                  className="border border-border rounded-xl p-6 md:p-8 bg-background shadow-sm"
+                >
+                  <h3 className="font-serif text-lg md:text-xl font-medium mb-2">
+                    {item.title}
+                  </h3>
+                  <p className="text-muted-foreground text-sm leading-relaxed">
+                    {item.description}
+                  </p>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <h3 className="font-serif text-2xl md:text-3xl font-medium mb-6 text-center">Non-Banking</h3>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
+              {nonBankingSpecializations.map((item, i) => (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: i * 0.06 }}
+                  className="border border-border rounded-xl p-6 md:p-8 bg-background shadow-sm"
+                >
+                  <h3 className="font-serif text-lg md:text-xl font-medium mb-2">
+                    {item.title}
+                  </h3>
+                  <p className="text-muted-foreground text-sm leading-relaxed">
+                    {item.description}
+                  </p>
+                </motion.div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -404,35 +419,49 @@ export default function FinancialInstitutes() {
         </div>
       </section>
 
-      {/* SELECT TRANSACTIONS */}
+      {/* SELECTED ENGAGEMENTS */}
       <section className="py-14 md:py-20 border-t border-border">
         <div className="container-wide">
           <motion.div {...fadeUp} className="mb-12 md:mb-16">
-            <SectionLabel>Select Transactions</SectionLabel>
+            <SectionLabel>Selected Engagements</SectionLabel>
+            <h2 className="heading-lg mt-4">Selected Engagements</h2>
           </motion.div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-6">
-            {transactions.map((tile, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
-              >
-                <div className="relative aspect-[4/3] rounded-xl overflow-hidden border border-border">
-                  <img
-                    src={tile.image}
-                    alt={tile.caption}
-                    loading="lazy"
-                    className="absolute inset-0 w-full h-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-foreground/60 via-foreground/10 to-transparent" />
-                </div>
-                <p className="mt-4 text-foreground/80 text-sm md:text-base leading-relaxed">
-                  {tile.caption}
-                </p>
-              </motion.div>
-            ))}
+
+          {/* Non-Banking */}
+          <div className="mb-16">
+            <h3 className="font-serif text-2xl md:text-3xl font-medium mb-6">Non-Banking</h3>
+            <div className="grid md:grid-cols-2 gap-6">
+              {nonBankingEngagements.map((item, i) => (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: i * 0.1 }}
+                  className="border border-border rounded-xl p-6 md:p-8 bg-background shadow-sm"
+                >
+                  <p className="text-foreground/80 text-base md:text-lg leading-relaxed">
+                    {item}
+                  </p>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+
+          {/* Banking */}
+          <div>
+            <h3 className="font-serif text-2xl md:text-3xl font-medium mb-6">Banking</h3>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="border border-border rounded-xl p-6 md:p-8 bg-background shadow-sm"
+            >
+              <p className="text-muted-foreground text-base md:text-lg leading-relaxed">
+                Case studies coming soon
+              </p>
+            </motion.div>
           </div>
         </div>
       </section>
