@@ -18,7 +18,12 @@ import {
   HeartPulse,
   Landmark,
   Building2,
-  Leaf
+  Leaf,
+  Microscope,
+  Cpu,
+  Flame,
+  Stethoscope,
+  HardHat
 } from "lucide-react";
 import { useState, useEffect } from "react";
 
@@ -42,84 +47,84 @@ const approachImages = [
 
 const industries = [
   {
-    name: "SaaS & Technology",
-    shortName: "SaaS",
-    icon: BarChart3,
-    description: "From seed to Series C and beyond — we help SaaS founders translate recurring revenue into investor-ready metrics.",
-    challenges: ["ARR/MRR forecasting", "Churn & retention analysis", "Unit economics optimization", "CAC/LTV modeling"],
-    stats: { raised: "$180M+", clients: "18+", exits: "3" },
+    name: "Life Sciences",
+    shortName: "Life Sciences",
+    icon: Microscope,
+    description: "From pre-seed to exit, we help life sciences founders translate scientific progress into investor-ready financial infrastructure.",
+    challenges: ["Clinical trial financial modeling", "Milestone-based capital planning", "Investor-ready data rooms", "Regulatory-aware financial structuring"],
+    stats: { raised: "[TBD]", clients: "[TBD]", exits: "[TBD]" },
     color: "from-blue-500/20 to-indigo-500/10",
     accentColor: "text-blue-600",
   },
   {
-    name: "E-commerce & DTC",
-    shortName: "E-commerce",
-    icon: ShoppingCart,
-    description: "Helping direct-to-consumer brands navigate inventory, margins, and profitable scaling strategies.",
-    challenges: ["Inventory management", "CAC optimization", "Margin analysis", "Channel profitability"],
-    stats: { raised: "$120M+", clients: "15+", exits: "2" },
-    color: "from-emerald-500/20 to-teal-500/10",
-    accentColor: "text-emerald-600",
-  },
-  {
-    name: "Professional Services",
-    shortName: "Services",
-    icon: Briefcase,
-    description: "Transform billable hours into predictable revenue with financial systems built for service businesses.",
-    challenges: ["Utilization tracking", "Revenue recognition", "Cash flow management", "Pricing optimization"],
-    stats: { raised: "$85M+", clients: "12+", exits: "1" },
-    color: "from-amber-500/20 to-orange-500/10",
-    accentColor: "text-amber-600",
-  },
-  {
-    name: "Consumer Products & CPG",
-    shortName: "CPG",
-    icon: Package,
-    description: "Navigate the complexity of physical products — from COGS to retail distribution and everything in between.",
-    challenges: ["COGS optimization", "Working capital", "Retail margins", "Supply chain finance"],
-    stats: { raised: "$115M+", clients: "10+", exits: "2" },
-    color: "from-rose-500/20 to-pink-500/10",
-    accentColor: "text-rose-600",
-  },
-  {
-    name: "Healthcare & Life Sciences",
-    shortName: "Healthcare",
-    icon: HeartPulse,
-    description: "Navigate complex regulatory requirements and reimbursement models with precision financial planning.",
-    challenges: ["Regulatory compliance", "Reimbursement modeling", "R&D capitalization", "Clinical trial budgeting"],
-    stats: { raised: "$95M+", clients: "8+", exits: "2" },
-    color: "from-red-500/20 to-rose-500/10",
-    accentColor: "text-red-600",
-  },
-  {
-    name: "Fintech & Financial Services",
-    shortName: "Fintech",
-    icon: Landmark,
-    description: "Build investor confidence with robust financial infrastructure for disruptive financial products.",
-    challenges: ["Compliance reporting", "Risk modeling", "Treasury management", "Unit economics at scale"],
-    stats: { raised: "$145M+", clients: "11+", exits: "3" },
+    name: "Deep Tech",
+    shortName: "Deep Tech",
+    icon: Cpu,
+    description: "From AI to frontier infrastructure, we help deep tech founders structure capital around technical milestones and R&D burn.",
+    challenges: ["Technical milestone-based modeling", "R&D burn structuring", "Investor narrative for complex tech", "Scaling through M&A and roll-ups"],
+    stats: { raised: "[TBD]", clients: "[TBD]", exits: "[TBD]" },
     color: "from-violet-500/20 to-purple-500/10",
     accentColor: "text-violet-600",
   },
   {
-    name: "Real Estate & PropTech",
-    shortName: "Real Estate",
-    icon: Building2,
-    description: "From property portfolios to proptech platforms — financial clarity for real estate ventures.",
-    challenges: ["Portfolio valuation", "Cash flow projections", "Debt structuring", "Asset performance"],
-    stats: { raised: "$110M+", clients: "9+", exits: "2" },
+    name: "Energy Power & Products (EPP)",
+    shortName: "EPP",
+    icon: Flame,
+    description: "We structure project finance, equity, and debt for capital-intensive energy and industrial ventures.",
+    challenges: ["Capex phasing and project finance", "Technical risk modeling", "Long-timeline capital structuring", "Operational ramp-up support"],
+    stats: { raised: "[TBD]", clients: "[TBD]", exits: "[TBD]" },
+    color: "from-amber-500/20 to-orange-500/10",
+    accentColor: "text-amber-600",
+  },
+  {
+    name: "Financial Institutes (Banking and Non-Banking)",
+    shortName: "Financial",
+    icon: Landmark,
+    description: "We help fintech, digital banks, and non-bank lenders build investor-ready financial infrastructure and secure structured capital.",
+    challenges: ["Regulatory-aware fundraising", "Non-standard lending model structuring", "Investor reporting infrastructure", "Cross-market capital and compliance"],
+    stats: { raised: "[TBD]", clients: "[TBD]", exits: "[TBD]" },
     color: "from-cyan-500/20 to-sky-500/10",
     accentColor: "text-cyan-600",
   },
   {
-    name: "CleanTech & Sustainability",
-    shortName: "CleanTech",
-    icon: Leaf,
-    description: "Help climate-focused ventures secure funding and scale impact with compelling financial narratives.",
-    challenges: ["Impact metrics", "Grant accounting", "Carbon credit valuation", "Long-term projections"],
-    stats: { raised: "$75M+", clients: "7+", exits: "1" },
-    color: "from-green-500/20 to-emerald-500/10",
-    accentColor: "text-green-600",
+    name: "Healthcare",
+    shortName: "Healthcare",
+    icon: Stethoscope,
+    description: "We help practice owners and healthcare platforms build financial structure for raises, sales, and multi-location expansion.",
+    challenges: ["Multi-location practice modeling", "Valuation-ready materials", "Capital path structuring", "Reinvestment decision modeling"],
+    stats: { raised: "[TBD]", clients: "[TBD]", exits: "[TBD]" },
+    color: "from-red-500/20 to-rose-500/10",
+    accentColor: "text-red-600",
+  },
+  {
+    name: "Consumer & Retail",
+    shortName: "Consumer",
+    icon: ShoppingCart,
+    description: "We help consumer brands and retail operators optimize cash flow, structure raises, and navigate multi-channel growth.",
+    challenges: ["Channel-specific profitability modeling", "Cash flow optimization", "Debt and equity structuring", "Early restructuring support"],
+    stats: { raised: "[TBD]", clients: "[TBD]", exits: "[TBD]" },
+    color: "from-emerald-500/20 to-teal-500/10",
+    accentColor: "text-emerald-600",
+  },
+  {
+    name: "Construction Projects & Assets",
+    shortName: "Construction",
+    icon: HardHat,
+    description: "We structure financing for large-scale projects, from infrastructure and transport to industrial plants and mining assets.",
+    challenges: ["Multi-year capex phasing models", "Regulatory and permitting financial planning", "Project finance investor positioning", "Financial close and operational support"],
+    stats: { raised: "[TBD]", clients: "[TBD]", exits: "[TBD]" },
+    color: "from-slate-500/20 to-gray-500/10",
+    accentColor: "text-slate-600",
+  },
+  {
+    name: "Private Equity",
+    shortName: "Private Equity",
+    icon: Briefcase,
+    description: "We support private equity and transaction advisory across debt, growth equity, M&A, and pre-IPO readiness.",
+    challenges: ["Transaction advisory and deal structuring", "Growth-stage equity raises", "M&A support and roll-ups", "Pre-IPO readiness and listing"],
+    stats: { raised: "[TBD]", clients: "[TBD]", exits: "[TBD]" },
+    color: "from-indigo-500/20 to-blue-500/10",
+    accentColor: "text-indigo-600",
   },
 ];
 
@@ -128,21 +133,21 @@ const reasons = [
     icon: Shield,
     title: "Battle-Tested Experience",
     description: "We've closed deals, navigated due diligence, and prepared exits across every major sector. Your challenges aren't new to us — they're familiar territory.",
-    stat: "50+",
+    stat: "[TBD]",
     statLabel: "Founders Served",
   },
   {
     icon: Users,
     title: "Dependable CFO Function",
     description: "Consistent, reliable financial oversight without the full-time cost. We become an extension of your team, not just a vendor.",
-    stat: "100%",
+    stat: "[TBD]",
     statLabel: "Client Retention",
   },
   {
     icon: LineChart,
     title: "Investor-Ready Clarity",
     description: "Every model, every report, every data room — built to the standards that sophisticated investors expect and respect.",
-    stat: "$500M+",
+    stat: "[TBD]",
     statLabel: "Capital Raised",
   },
 ];
@@ -170,7 +175,7 @@ const processSteps = [
   },
 ];
 
-export default function Industry() {
+export default function IndustryOverviewDraft() {
   const [activeIndustry, setActiveIndustry] = useState(0);
   const [heroIndex, setHeroIndex] = useState(0);
 
@@ -245,9 +250,9 @@ export default function Industry() {
                 {/* Quick Stats */}
                 <div className="grid grid-cols-3 gap-6 mt-12 pt-8 border-t border-border">
                   {[
-                    { value: "8+", label: "Industries Served" },
-                    { value: "$900M+", label: "Capital Raised" },
-                    { value: "90+", label: "Founders Helped" },
+                    { value: "[TBD]", label: "Industries Served" },
+                    { value: "[TBD]", label: "Capital Raised" },
+                    { value: "[TBD]", label: "Founders Helped" },
                   ].map((stat, index) => (
                     <motion.div
                       key={stat.label}
@@ -381,9 +386,14 @@ export default function Industry() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.5, delay: index * 0.1 }}
-                    className="aspect-square rounded-xl overflow-hidden shadow-lg hover:scale-105 transition-transform duration-300"
+                    className="relative aspect-square rounded-xl overflow-hidden shadow-lg hover:scale-105 transition-transform duration-300"
                   >
                     <img src={img.src} alt="Team member" className="w-full h-full object-cover" />
+                    <div className="absolute inset-0 flex items-end justify-center p-2">
+                      <span className="bg-amber-500/90 text-white text-[9px] font-bold px-2 py-1 rounded uppercase tracking-wide">
+                        [PLACEHOLDER - CONFIRM BEFORE LAUNCH]
+                      </span>
+                    </div>
                   </motion.div>
                 ))}
               </div>
@@ -516,7 +526,7 @@ export default function Industry() {
                   asChild
                 >
                   <Link to="/contact">
-                    Discuss Your {industries[activeIndustry].name.split(" ")[0]} Needs
+                    Discuss Your {industries[activeIndustry].name} Needs
                     <ArrowRight className="ml-2 w-4 h-4" />
                   </Link>
                 </Button>
@@ -700,6 +710,9 @@ export default function Industry() {
             <div className="mt-8">
               <div className="font-medium">Emily Zhang</div>
               <div className="text-muted-foreground text-sm">CEO, TechFlow (SaaS)</div>
+              <div className="mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 bg-amber-100 text-amber-800 rounded-full text-xs font-semibold">
+                [PLACEHOLDER - CONFIRM BEFORE LAUNCH]
+              </div>
             </div>
           </motion.div>
         </div>
