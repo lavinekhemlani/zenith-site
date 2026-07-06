@@ -36,6 +36,7 @@ import Fintech from "./pages/Fintech";
 import DeepTech from "./pages/DeepTech";
 import EPP from "./pages/EPP";
 import FinancialInstitutes from "./pages/FinancialInstitutes";
+import ConstructionProjectsAssets from "./pages/ConstructionProjectsAssets";
 
 import NotFound from "./pages/NotFound";
 
@@ -82,6 +83,7 @@ const App = () => (
             <Route path="/deep-tech" element={<DeepTech />} />
             <Route path="/energy-power-products" element={<EPP />} />
             <Route path="/financial-institutes" element={<FinancialInstitutes />} />
+            <Route path="/construction-projects-assets" element={<ConstructionProjectsAssets />} />
             
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
