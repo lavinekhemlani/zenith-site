@@ -123,8 +123,8 @@ export default function DebtAdvisory() {
             className="relative w-full aspect-[4/5] rounded-xl overflow-hidden shadow-2xl border border-border"
           >
             <img
-              src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=900&q=80"
-              alt="Financial documents and corporate finance"
+              src="https://static.vecteezy.com/system/resources/previews/048/587/371/non_2x/modern-bank-building-entrance-free-photo.jpeg"
+              alt="Modern bank building entrance"
               loading="eager"
               className="absolute inset-0 w-full h-full object-cover"
             />
