@@ -109,25 +109,25 @@ const transactions = [
     image:
       "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=800&q=80",
     caption:
-      "Fractional CFO support for a longevity clinic network, tightening burn rate and building real-time cash visibility",
+      "Extended a longevity clinic network's runway through cash flow optimization",
   },
   {
     image:
       "https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=800&q=80",
     caption:
-      "M&A strategy for a fertility clinic platform, screening 100+ targets and structuring $10M for deployment",
+      "Structured $10M for acquisition across 5 targets for a fertility clinic platform",
   },
   {
     image:
       "https://images.unsplash.com/photo-1505576391880-b3f9d713dc4f?auto=format&fit=crop&w=800&q=80",
     caption:
-      "Buy-side M&A support for a cosmetic clinics group",
+      "Completed an acquisition for a cosmetic clinics group",
   },
   {
     image:
       "https://images.unsplash.com/photo-1609220136736-443140cffec6?auto=format&fit=crop&w=800&q=80",
     caption:
-      "Roll-up structuring for a senior healthcare platform",
+      "Executed a roll-up strategy for a senior healthcare platform",
   },
 ];
 
