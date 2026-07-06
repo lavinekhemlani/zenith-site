@@ -39,14 +39,27 @@ const whyZenith = [
   },
 ];
 
-const specializations = [
+const bankingSpecializations = [
+  {
+    title: "Digital Banking Platforms",
+    description:
+      "Financial infrastructure and capital structuring for licensed digital banks",
+  },
+  {
+    title: "Payments & Financial Infrastructure",
+    description:
+      "Financial modeling for banking-adjacent payments platforms",
+  },
+];
+
+const nonBankingSpecializations = [
   {
     title: "Fintech Platforms",
     description:
       "Fundraising packages built for seed through growth-stage fintech companies",
   },
   {
-    title: "Digital Banking & Non-Bank Lenders",
+    title: "Non-Bank Lenders (NBFIs)",
     description:
       "Debt structuring around unconventional lending models",
   },
@@ -54,11 +67,6 @@ const specializations = [
     title: "Crypto & Digital Assets",
     description:
       "Investor-ready models covering tokenomics and liquidity scenarios",
-  },
-  {
-    title: "Payments & Infrastructure",
-    description:
-      "Financial modeling for payments and financial infrastructure platforms",
   },
   {
     title: "Family Office & Fund Structuring",
