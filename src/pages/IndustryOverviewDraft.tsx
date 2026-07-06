@@ -187,7 +187,7 @@ export default function IndustryOverviewDraft() {
   }, []);
 
   return (
-    <Layout>
+    <Layout footerDescription="Zenith is a specialist merchant bank providing transaction advisory across debt, growth-stage equity, M&A, and pre-IPO for companies in complex, regulated industries.">
       {/* Hero Section with Image */}
       <section className="relative overflow-hidden">
         {/* Background Image */}
