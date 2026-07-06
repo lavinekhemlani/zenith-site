@@ -24,6 +24,7 @@ const navigation = [
       { name: "Consumer", href: "/consumer" },
       { name: "Fintech", href: "/fintech" },
       { name: "Deep Tech", href: "/deep-tech" },
+      { name: "EPP", href: "/energy-power-products" },
     ],
   },
   {
