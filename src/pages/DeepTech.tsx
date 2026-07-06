@@ -180,6 +180,74 @@ export default function DeepTech() {
         </div>
       </section>
 
+      {/* OUTCOMES ORIENTATED */}
+      <section className="py-14 md:py-20 border-t border-border bg-muted/30">
+        <div className="container-wide">
+          <motion.div {...fadeUp} className="text-center mb-12 md:mb-16">
+            <SectionLabel>Outcomes</SectionLabel>
+            <h2 className="heading-lg mt-4">
+              Specific deliverables.{" "}
+              <span className="italic-emphasis">Outcomes your investors will see on day one of diligence.</span>
+            </h2>
+          </motion.div>
+          <div className="grid md:grid-cols-3 gap-6">
+            {[
+              {
+                header: "Pre-Seed / MVP",
+                bullets: [
+                  "Technical Financial Model",
+                  "Burn Rate & Runway Analysis",
+                  "Cap Table Structuring",
+                  "Pitch Deck Financials",
+                ],
+              },
+              {
+                header: "Seed / Early Traction",
+                bullets: [
+                  "SaaS Metrics Dashboard (CAC, LTV, Churn)",
+                  "Investor-Ready Data Room",
+                  "Unit Economics Model",
+                  "Warm Investor Introductions",
+                ],
+              },
+              {
+                header: "Series A / Scale",
+                bullets: [
+                  "Multi-Year Financial Model",
+                  "Roll-Up and M&A Readiness",
+                  "Board-Level Reporting Package",
+                  "Series A Investor Narrative",
+                ],
+              },
+            ].map((col, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: i * 0.1 }}
+                className="border border-border rounded-xl p-6 md:p-8 bg-background shadow-sm"
+              >
+                <h3 className="font-serif text-lg md:text-xl font-medium mb-4">{col.header}</h3>
+                <ul className="space-y-3">
+                  {col.bullets.map((bullet, j) => (
+                    <li key={j} className="flex items-start gap-3">
+                      <Check className="h-4 w-4 text-foreground/50 mt-0.5 shrink-0" />
+                      <span className="text-muted-foreground text-sm leading-relaxed">{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+            ))}
+          </div>
+          <motion.div {...fadeUp} className="text-center mt-12 md:mt-16">
+            <p className="text-muted-foreground text-lg leading-relaxed">
+              Every engagement starts with a free audit. Every deliverable is built before you speak to a single investor.
+            </p>
+          </motion.div>
+        </div>
+      </section>
+
       {/* SELECT TRANSACTIONS */}
       <section className="py-14 md:py-20 border-t border-border">
         <div className="container-wide">
