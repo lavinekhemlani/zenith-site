@@ -62,7 +62,7 @@ const caseStudies = [
   { metric: "500M", description: "Helped raise 500M project finance to build a steel production plant." },
   { metric: "20M", description: "Helped a graphite processing plant in Southeast Asia raise 20M in capital." },
   { metric: "ASX", description: "Supported an Australian graphite mining company through a pre-IPO listing on the ASX." },
-  { metric: "Amer", description: "Helped a family office buy Amer Center." },
+  { metric: "Amer", description: "Assisted a family office buying a government-authorized service hub." },
 ];
 
 const capabilities = [
