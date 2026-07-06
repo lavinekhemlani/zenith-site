@@ -13,7 +13,7 @@ export function Layout({ children, footerDescription }: LayoutProps) {
       <main className="flex-1 pt-[73px]">
         {children}
       </main>
-      <Footer />
+      <Footer description={footerDescription} />
     </div>
   );
 }
