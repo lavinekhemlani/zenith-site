@@ -19,7 +19,11 @@ const legalLinks = [
   { name: "Careers", href: "#" },
 ];
 
-export function Footer() {
+interface FooterProps {
+  description?: string;
+}
+
+export function Footer({ description }: FooterProps) {
   return (
     <footer className="bg-zenith-light-gray border-t border-border">
       <div className="container-wide section-padding">
@@ -30,7 +34,7 @@ export function Footer() {
               Zenith
             </Link>
             <p className="body-md text-muted-foreground mt-4 max-w-md">
-              Zenith Group — strategic finance, capital and transaction advisory for GCC SMEs.
+              {description || "Zenith Group — strategic finance, capital and transaction advisory for GCC SMEs."}
             </p>
           </div>
 
