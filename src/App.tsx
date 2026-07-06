@@ -36,6 +36,7 @@ import Fintech from "./pages/Fintech";
 import DeepTech from "./pages/DeepTech";
 import EPP from "./pages/EPP";
 import FinancialInstitutes from "./pages/FinancialInstitutes";
+import ConstructionProjectsAssets from "./pages/ConstructionProjectsAssets";
 
 import NotFound from "./pages/NotFound";
 
