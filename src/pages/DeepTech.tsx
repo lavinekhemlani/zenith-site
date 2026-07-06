@@ -117,10 +117,7 @@ export default function DeepTech() {
         <div className="container-wide">
           <motion.div {...fadeUp} className="text-center mb-12 md:mb-16">
             <SectionLabel>Why Zenith</SectionLabel>
-            <h2 className="heading-lg mt-4">
-              Built for{" "}
-              <span className="italic-emphasis">Founders Who Build Hard Things</span>
-            </h2>
+            <h2 className="heading-lg mt-4">Why Zenith</h2>
           </motion.div>
           <div className="grid md:grid-cols-3 gap-6">
             {whyZenith.map((item, i) => (
