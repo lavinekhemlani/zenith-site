@@ -117,12 +117,27 @@ const valueDelivered = [
   },
 ];
 
-const nonBankingEngagements = [
-  "Investor-ready financial model for a crypto platform backed by a family office, covering tokenomics and liquidity scenarios",
-  "Partnership and fund-structuring model for a crypto fund preparing to launch with institutional backing",
-  "Pre-seed fundraising package for a fintech platform, from financial model to pitch deck financials",
-  "Financial model supporting a fintech company's $500K capital raise",
-  "Helped a non-banking financial institution raise debt financing to support its lending operations",
+const engagements = [
+  {
+    image: "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=800&q=80",
+    caption: "Helped a crypto platform secure institutional backing from a family office",
+  },
+  {
+    image: "https://images.unsplash.com/photo-1621761191319-c6fb62004040?auto=format&fit=crop&w=800&q=80",
+    caption: "Helped a crypto fund launch with institutional backing",
+  },
+  {
+    image: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=800&q=80",
+    caption: "Helped a fintech platform close its pre-seed funding round",
+  },
+  {
+    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80",
+    caption: "Helped a fintech company raise $500K in capital",
+  },
+  {
+    image: "https://images.unsplash.com/photo-1607863680198-11e2cf4ba09e?auto=format&fit=crop&w=800&q=80",
+    caption: "Helped a non-banking financial institution raise debt financing to support its lending operations",
+  },
 ];
 
 export default function FinancialInstitutes() {
