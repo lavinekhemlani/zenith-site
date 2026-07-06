@@ -33,6 +33,7 @@ import Industrials from "./pages/Industrials";
 import Infrastructure from "./pages/Infrastructure";
 import Consumer from "./pages/Consumer";
 import Fintech from "./pages/Fintech";
+import DeepTech from "./pages/DeepTech";
 
 import NotFound from "./pages/NotFound";
 
@@ -76,6 +77,7 @@ const App = () => (
             <Route path="/infrastructure" element={<Infrastructure />} />
             <Route path="/consumer" element={<Consumer />} />
             <Route path="/fintech" element={<Fintech />} />
+            <Route path="/deep-tech" element={<DeepTech />} />
             
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />

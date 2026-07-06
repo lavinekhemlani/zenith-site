@@ -23,6 +23,7 @@ const navigation = [
       { name: "Infrastructure", href: "/infrastructure" },
       { name: "Consumer", href: "/consumer" },
       { name: "Fintech", href: "/fintech" },
+      { name: "Deep Tech", href: "/deep-tech" },
     ],
   },
   {
