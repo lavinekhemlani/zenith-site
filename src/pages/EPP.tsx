@@ -359,26 +359,26 @@ export default function EPP() {
                 bullets: [
                   "Technical Financial Model",
                   "Capex & Timeline Analysis",
-                  "Investor Deck Financials",
+                  "Offtake Agreement Structuring",
                   "Grant & Non-Dilutive Capital Mapping",
                 ],
               },
               {
                 header: "Growth Stage",
                 bullets: [
-                  "Offtake & Revenue Modeling",
-                  "Investor-Ready Data Room",
-                  "Debt & Equity Structuring",
-                  "Warm Investor Introductions",
+                  "Commercialization Financial Model",
+                  "Structured Debt Arrangement",
+                  "Offtake & Revenue Contract Negotiation Support",
+                  "Equity Structuring for Growth Capital",
                 ],
               },
               {
                 header: "Project Finance / Maturity",
                 bullets: [
                   "Multi-Year Concession Model",
-                  "Lender-Ready Financial Package",
+                  "Structured Debt & Lender Syndication Support",
                   "Risk & Sensitivity Analysis",
-                  "Financial Close Support",
+                  "Financial Close & Refinancing Support",
                 ],
               },
             ].map((col, i) => (
