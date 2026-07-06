@@ -250,9 +250,9 @@ export default function IndustryOverviewDraft() {
                 {/* Quick Stats */}
                 <div className="grid grid-cols-3 gap-6 mt-12 pt-8 border-t border-border">
                   {[
-                    { value: "[TBD]", label: "Industries Served" },
-                    { value: "[TBD]", label: "Capital Raised" },
-                    { value: "[TBD]", label: "Founders Helped" },
+                    { value: "8", label: "Industries Served" },
+                    { value: "$560M+", label: "Capital Raised" },
+                    { value: "56+", label: "Founders Helped" },
                   ].map((stat, index) => (
                     <motion.div
                       key={stat.label}
