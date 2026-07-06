@@ -132,7 +132,7 @@ const engagements = [
   },
   {
     image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80",
-    caption: "Helped a fintech company raise $500K in capital",
+    caption: "Raised $500K in capital for a fintech company",
   },
   {
     image: "https://images.unsplash.com/photo-1607863680198-11e2cf4ba09e?auto=format&fit=crop&w=800&q=80",
