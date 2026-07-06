@@ -532,50 +532,6 @@ export default function IndustryOverviewDraft() {
                 </Button>
               </div>
 
-              {/* Stats Card */}
-              <div className="bg-background/5 border border-background/10 rounded-2xl p-8 backdrop-blur-sm">
-                <h4 className="text-sm font-medium text-background/50 uppercase tracking-wider mb-8">
-                  Our {industries[activeIndustry].name.split(" ")[0]} Track Record
-                </h4>
-                
-                <div className="space-y-8">
-                  <div className="flex items-center justify-between pb-6 border-b border-background/10">
-                    <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 rounded-xl bg-background/10 flex items-center justify-center">
-                        <TrendingUp className="w-6 h-6 text-background" />
-                      </div>
-                      <div>
-                        <div className="text-background/60 text-sm">Capital Raised</div>
-                        <div className="heading-md text-background">{industries[activeIndustry].stats.raised}</div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center justify-between pb-6 border-b border-background/10">
-                    <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 rounded-xl bg-background/10 flex items-center justify-center">
-                        <Users className="w-6 h-6 text-background" />
-                      </div>
-                      <div>
-                        <div className="text-background/60 text-sm">Clients Served</div>
-                        <div className="heading-md text-background">{industries[activeIndustry].stats.clients}</div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 rounded-xl bg-background/10 flex items-center justify-center">
-                        <Target className="w-6 h-6 text-background" />
-                      </div>
-                      <div>
-                        <div className="text-background/60 text-sm">Successful Exits</div>
-                        <div className="heading-md text-background">{industries[activeIndustry].stats.exits}</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
             </motion.div>
           </AnimatePresence>
         </div>
