@@ -120,7 +120,7 @@ const valueDelivered = [
 const engagements = [
   {
     image: "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=800&q=80",
-    caption: "Helped a crypto platform secure institutional backing from a family office",
+    caption: "Secured institutional backing from a family office for a crypto platform",
   },
   {
     image: "https://images.unsplash.com/photo-1621761191319-c6fb62004040?auto=format&fit=crop&w=800&q=80",
