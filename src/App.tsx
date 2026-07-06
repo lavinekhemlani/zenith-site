@@ -10,6 +10,7 @@ import Services from "./pages/Services";
 import ServiceDetail from "./pages/ServiceDetail";
 import Pricing from "./pages/Pricing";
 import Industry from "./pages/Industry";
+import IndustryOverviewDraft from "./pages/IndustryOverviewDraft";
 import Contact from "./pages/Contact";
 import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
@@ -56,6 +57,7 @@ const App = () => (
             <Route path="/services/:serviceId" element={<ServiceDetail />} />
             <Route path="/pricing" element={<Pricing />} />
             <Route path="/industry" element={<Industry />} />
+            <Route path="/industries-overview-draft" element={<IndustryOverviewDraft />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/:slug" element={<BlogPost />} />
