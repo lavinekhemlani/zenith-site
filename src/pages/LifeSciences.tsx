@@ -417,6 +417,7 @@ export default function LifeSciences() {
       <CaseStudies
         items={[
           { metric: "25M", description: "Helped a biotech company raise 25M in Series B funding." },
+          { metric: "15M", description: "Helped a MedTech company raise 15M in capital through HIPAA compliance consulting and regulatory structuring." },
         ]}
       />
 
