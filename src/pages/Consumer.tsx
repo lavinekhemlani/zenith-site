@@ -109,31 +109,31 @@ const transactions = [
     image:
       "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=80",
     caption:
-      "Cash flow optimization for a multi-channel consumer brand across US, UK, and UAE",
+      "Extended runway through cash flow optimization for a multi-channel consumer brand across US, UK, and UAE operations",
   },
   {
     image:
       "https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=800&q=80",
     caption:
-      "M&A support for an e-commerce and apparel business",
+      "Completed an acquisition for an e-commerce and apparel business",
   },
   {
     image:
       "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80",
     caption:
-      "Debt raise for a luxury jewelry business",
+      "Closed a debt raise for a luxury jewelry business",
   },
   {
     image:
       "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=800&q=80",
     caption:
-      "$20M raise supported for an immersive entertainment venture",
+      "Raised $20M for an immersive entertainment venture",
   },
   {
     image:
       "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=80",
     caption:
-      "$500K raise from a family office for an events business, with cost optimization across seasonal cycles",
+      "Secured $500K from a top-tier family office for an events business",
   },
 ];
 
