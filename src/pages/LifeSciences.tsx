@@ -95,7 +95,7 @@ export default function LifeSciences() {
               <span className="italic-emphasis text-foreground/60">Great Companies</span>
             </h1>
             <p className="text-muted-foreground mt-6 max-w-xl text-lg leading-relaxed">
-              Life Sciences | Biopharma | Digital Health | Medical Devices
+              Life Sciences | Biopharma | Medical Devices
             </p>
             <p className="text-foreground/80 mt-4 max-w-xl text-lg leading-relaxed">
               We help founders accelerate the science while we handle the company-building — finance, clinical strategy, and capital, all under one roof.
