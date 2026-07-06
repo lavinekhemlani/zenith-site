@@ -158,7 +158,7 @@ export default function Healthcare() {
             className="relative w-full aspect-[4/5] rounded-xl overflow-hidden shadow-2xl border border-border"
           >
             <img
-              src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=900&q=80"
+              src="https://images.pexels.com/photos/8940023/pexels-photo-8940023.jpeg?cs=srgb&dl=pexels-vlada-karpovich-8940023.jpg&fm=jpg"
               alt="Wellness and healthcare clinic interior"
               loading="eager"
               className="absolute inset-0 w-full h-full object-cover"
@@ -252,7 +252,7 @@ export default function Healthcare() {
       <section className="border-t border-border">
         <div className="relative w-full h-[320px] md:h-[460px] overflow-hidden">
           <img
-            src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1600&q=80"
+            src="https://static.vecteezy.com/system/resources/thumbnails/036/212/975/small_2x/ai-generated-relaxation-and-harmony-in-nature-candlelit-spa-generated-by-ai-free-photo.jpg"
             alt="Medical practice and wellness interior"
             loading="lazy"
             className="absolute inset-0 w-full h-full object-cover"
