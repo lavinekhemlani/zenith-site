@@ -316,20 +316,6 @@ export default function IndustryOverviewDraft() {
                                   ))}
                                 </div>
 
-                                <div className="grid grid-cols-3 gap-4 pt-6 border-t border-border mt-auto">
-                                  <div>
-                                    <div className="font-serif text-xl font-medium">{industry.stats.raised}</div>
-                                    <div className="text-xs text-muted-foreground">Raised</div>
-                                  </div>
-                                  <div>
-                                    <div className="font-serif text-xl font-medium">{industry.stats.clients}</div>
-                                    <div className="text-xs text-muted-foreground">Clients</div>
-                                  </div>
-                                  <div>
-                                    <div className="font-serif text-xl font-medium">{industry.stats.exits}</div>
-                                    <div className="text-xs text-muted-foreground">Exits</div>
-                                  </div>
-                                </div>
                               </div>
                             )}
                           </motion.div>
