@@ -22,7 +22,7 @@ const navigation = [
       { name: "Consumer & Retail", href: "/consumer" },
       { name: "Deep Tech", href: "/deep-tech" },
       { name: "EPP", href: "/energy-power-products" },
-      { name: "Financial Institutes", href: "/financial-institutes" },
+      { name: "Financial Institutes (Banking and Non-Banking)", href: "/financial-institutes" },
       { name: "Construction, Projects & Assets", href: "/construction-projects-assets" },
     ],
   },
