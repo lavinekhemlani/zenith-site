@@ -56,11 +56,11 @@ const whatWeDo = [
 ];
 
 const caseStudies = [
-  { metric: "Amer", description: "Assisted a family office in buying a government-authorized service hub." },
-  { metric: "100+", description: "Screened 100+ fertility clinics and structured 10M for deployment across acquisition targets" },
-  { metric: "E-Commerce", description: "Supported an e-commerce and apparel business through an acquisition process" },
+  { metric: "Amer", description: "Structured an acquisition of Amer Center for a family office" },
+  { metric: "100+", description: "Structured $10M for acquisition across 5 targets for a fertility clinic platform" },
+  { metric: "E-Commerce", description: "Completed an acquisition for an e-commerce and apparel business" },
   { metric: "Cosmetic", description: "Led buy-side M&A support for a cosmetic clinics group" },
-  { metric: "Healthcare", description: "Supported an infertility-focused healthcare business through an acquisition" },
+  { metric: "Healthcare", description: "Supported an acquisition for an infertility-focused healthcare business" },
   { metric: "Enterprise", description: "Structured a roll-up strategy for an enterprise software consolidation platform" },
   { metric: "Senior Care", description: "Structured a roll-up strategy for a senior healthcare consolidation platform" },
 ];
