@@ -82,25 +82,41 @@ export default function LifeSciences() {
       {/* HERO */}
       <section className="pt-10 pb-14 md:pt-14 md:pb-20">
         <div className="container-wide">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
-            <p className="body-sm uppercase tracking-[0.2em] text-muted-foreground mb-6">
-              Industries · Life Sciences
-            </p>
-            <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight leading-[1.08]">
-              Turning Great Science Into{" "}
-              <span className="italic-emphasis text-foreground/60">Great Companies</span>
-            </h1>
-            <p className="text-muted-foreground mt-6 max-w-xl text-lg leading-relaxed">
-              Life Sciences | Biopharma | Medical Devices
-            </p>
-            <p className="text-foreground/80 mt-4 max-w-xl text-lg leading-relaxed">
-              We help founders accelerate the science while we handle the company-building — finance, clinical strategy, and capital, all under one roof.
-            </p>
-          </motion.div>
+          <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+            >
+              <p className="body-sm uppercase tracking-[0.2em] text-muted-foreground mb-6">
+                Industries · Life Sciences
+              </p>
+              <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight leading-[1.08]">
+                Turning Great Science Into{" "}
+                <span className="italic-emphasis text-foreground/60">Great Companies</span>
+              </h1>
+              <p className="text-muted-foreground mt-6 max-w-xl text-lg leading-relaxed">
+                Life Sciences | Biopharma | Medical Devices
+              </p>
+              <p className="text-foreground/80 mt-4 max-w-xl text-lg leading-relaxed">
+                We help founders accelerate the science while we handle the company-building — finance, clinical strategy, and capital, all under one roof.
+              </p>
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.98 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.7, delay: 0.1 }}
+              className="relative aspect-[4/5] lg:aspect-[4/5] overflow-hidden rounded-lg bg-muted"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=1600&q=80"
+                alt="Clinical researcher using a microscope in a life sciences laboratory"
+                loading="eager"
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-tr from-foreground/20 via-transparent to-transparent" />
+            </motion.div>
+          </div>
         </div>
       </section>
 
@@ -385,6 +401,17 @@ export default function LifeSciences() {
             ))}
           </div>
         </div>
+      </section>
+
+      {/* FULL-WIDTH BANNER */}
+      <section className="relative w-full h-[45vh] md:h-[60vh] overflow-hidden">
+        <img
+          src="https://images.unsplash.com/photo-1770195957512-b45ce419c00c?auto=format&fit=crop&w=1600&q=80"
+          alt="Two scientists in protective suits working in a life sciences cleanroom facility"
+          loading="lazy"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-foreground/70 via-foreground/20 to-transparent" />
       </section>
 
       {/* PROOF POINTS */}
