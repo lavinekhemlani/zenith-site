@@ -403,6 +403,17 @@ export default function LifeSciences() {
         </div>
       </section>
 
+      {/* FULL-WIDTH BANNER */}
+      <section className="relative w-full h-[45vh] md:h-[60vh] overflow-hidden">
+        <img
+          src="https://images.unsplash.com/photo-1770195957512-b45ce419c00c?auto=format&fit=crop&w=1600&q=80"
+          alt="Two scientists in protective suits working in a life sciences cleanroom facility"
+          loading="lazy"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-foreground/70 via-foreground/20 to-transparent" />
+      </section>
+
       {/* PROOF POINTS */}
       <section className="py-14 md:py-20 border-t border-border">
         <div className="container-wide">
