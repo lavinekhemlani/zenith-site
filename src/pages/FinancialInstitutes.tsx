@@ -43,12 +43,12 @@ const bankingSpecializations = [
   {
     title: "Digital Banking Platforms",
     description:
-      "Financial infrastructure and capital structuring for licensed digital banks",
+      "End-to-end advisory for licensed digital banks, from capital structuring to regulatory readiness and investor positioning",
   },
   {
     title: "Payments & Financial Infrastructure",
     description:
-      "Financial modeling for banking-adjacent payments platforms",
+      "Full-service support for payments platforms, covering financing, compliance strategy, and growth planning",
   },
 ];
 
@@ -56,22 +56,22 @@ const nonBankingSpecializations = [
   {
     title: "Fintech Platforms",
     description:
-      "Fundraising packages built for seed through growth-stage fintech companies",
+      "One-stop advisory for fintech companies, from fundraising strategy to financial infrastructure and investor relations",
   },
   {
     title: "Non-Bank Lenders (NBFIs)",
     description:
-      "Debt structuring around unconventional lending models",
+      "Complete advisory across debt structuring, lending model design, and lender negotiations",
   },
   {
     title: "Crypto & Digital Assets",
     description:
-      "Investor-ready models covering tokenomics and liquidity scenarios",
+      "Full-scope advisory covering tokenomics, liquidity strategy, investor readiness, and regulatory positioning",
   },
   {
     title: "Family Office & Fund Structuring",
     description:
-      "Partnership and fund-structuring models for institutional backing",
+      "End-to-end support for fund formation, partnership structuring, and institutional capital raising",
   },
 ];
 
