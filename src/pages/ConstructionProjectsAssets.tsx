@@ -207,7 +207,7 @@ export default function ConstructionProjectsAssets() {
         </div>
       </section>
 
-      <FoundersDealWith title="What Project Founders and Developers Deal With" items={constructionPains} />
+      <FoundersDealWith title="What Project Developers Deal With" items={constructionPains} />
 
       {/* WHY ZENITH */}
       <section className="py-14 md:py-20 border-t border-border bg-muted/30">
