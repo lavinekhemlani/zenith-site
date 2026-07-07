@@ -84,7 +84,7 @@ export default function BlogPost() {
   return (
     <Layout>
       <Helmet>
-        <title>{post.title} | Zenith Blog</title>
+        <title>{post.title} | Zenith Resources</title>
         <meta name="description" content={post.description} />
         <meta property="og:title" content={post.title} />
         <meta property="og:description" content={post.description} />

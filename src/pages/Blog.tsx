@@ -39,7 +39,7 @@ export default function Blog() {
   return (
     <Layout>
       <Helmet>
-        <title>Blog | Zenith - Financial Insights for Founders</title>
+        <title>Resources | Zenith - Financial Insights for Founders</title>
         <meta name="description" content="Expert financial insights, startup advice, and fundraising strategies from the Zenith team. Learn from operators who've been in the trenches." />
       </Helmet>
 
