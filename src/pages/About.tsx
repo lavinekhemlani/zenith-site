@@ -45,10 +45,9 @@ const values = [
 ];
 
 const stats = [
-  { value: "$500M+", label: "Capital Raised for Clients" },
-  { value: "50+", label: "Founders Served" },
-  { value: "5+", label: "Successful Exits" },
-  { value: "15+", label: "Industries Covered" },
+  { value: "$500M+", label: "Raised by Our CFOs on the Zenith Platform" },
+  { value: "100+", label: "Founders Served" },
+  { value: "8", label: "Industries Covered" },
 ];
 
 const team = [
@@ -90,7 +89,7 @@ export default function About() {
               </p>
 
               {/* Stats Row */}
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-10">
+              <div className="grid grid-cols-3 gap-6 mt-10">
                 {stats.map((stat, index) => (
                   <motion.div
                     key={stat.label}
