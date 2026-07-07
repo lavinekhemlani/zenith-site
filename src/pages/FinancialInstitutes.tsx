@@ -10,7 +10,7 @@ import FoundersDealWith from "@/components/FoundersDealWith";
 const fiPains = [
   { problem: "Generalist investors don't understand regulatory risk, so raises stall on compliance questions", help: "We build fundraising materials for investors who already understand fintech and regulatory risk" },
   { problem: "Non-standard lending models make it hard to find lenders who understand the business", help: "We structure debt around the business's actual lending model, not a generic template" },
-  { problem: "Founders don't have the reporting infrastructure institutional investors expect", help: "We build investor-ready financial models and data rooms from day one" },
+  { problem: "Companies don't have the reporting infrastructure institutional investors expect", help: "We build investor-ready financial models and data rooms from day one" },
   { problem: "Scaling across markets adds regulatory and financial complexity most advisors miss", help: "We structure capital and reporting to hold up across every market the business operates in" },
 ];
 
@@ -209,7 +209,7 @@ export default function FinancialInstitutes() {
         </div>
       </section>
 
-      <FoundersDealWith title="What Fintech and Financial Institution Founders Deal With" items={fiPains} />
+      <FoundersDealWith title="What Financial Institutions Deal With" items={fiPains} />
 
       {/* WHY ZENITH */}
       <section className="py-14 md:py-20 border-t border-border bg-muted/30">

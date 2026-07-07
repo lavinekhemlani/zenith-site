@@ -195,7 +195,7 @@ export default function Healthcare() {
         </div>
       </section>
 
-      <FoundersDealWith title="What Healthcare Founders Deal With" items={healthcarePains} />
+      <FoundersDealWith title="What Healthcare Businesses Deal With" items={healthcarePains} />
 
       {/* WHY ZENITH */}
       <section className="py-14 md:py-20 border-t border-border bg-muted/30">
