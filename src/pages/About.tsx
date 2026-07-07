@@ -45,10 +45,9 @@ const values = [
 ];
 
 const stats = [
-  { value: "$500M+", label: "Capital Raised for Clients" },
-  { value: "50+", label: "Founders Served" },
-  { value: "5+", label: "Successful Exits" },
-  { value: "15+", label: "Industries Covered" },
+  { value: "$500M+", label: "Raised by Our CFOs on the Zenith Platform" },
+  { value: "100+", label: "Founders Served" },
+  { value: "8", label: "Industries Covered" },
 ];
 
 const team = [
