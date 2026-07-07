@@ -105,16 +105,15 @@ export default function LifeSciences() {
             <motion.div
               initial={{ opacity: 0, scale: 0.98 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.7, delay: 0.1 }}
-              className="relative aspect-[4/5] lg:aspect-[4/5] overflow-hidden rounded-lg bg-muted"
+              transition={{ duration: 0.8, delay: 0.15 }}
+              className="relative w-full aspect-[4/5] rounded-xl overflow-hidden shadow-2xl border border-border"
             >
               <img
                 src="https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=1600&q=80"
                 alt="Clinical researcher using a microscope in a life sciences laboratory"
                 loading="eager"
-                className="absolute inset-0 h-full w-full object-cover"
+                className="absolute inset-0 w-full h-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-tr from-foreground/20 via-transparent to-transparent" />
             </motion.div>
           </div>
         </div>
