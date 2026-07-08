@@ -41,7 +41,7 @@ const staticRoutes: SitemapEntry[] = [
   { path: "/financial-intelligence", changefreq: "monthly", priority: "0.7" },
   { path: "/ma-transaction-advisory", changefreq: "monthly", priority: "0.7" },
   { path: "/capital", changefreq: "monthly", priority: "0.7" },
-  { path: "/industry/life-sciences", changefreq: "monthly", priority: "0.7" },
+  // Note: /industry/life-sciences is a 301 redirect to /life-sciences — excluded from sitemap.
   { path: "/life-sciences", changefreq: "monthly", priority: "0.7" },
   { path: "/transaction-advisory", changefreq: "monthly", priority: "0.7" },
   { path: "/debt", changefreq: "monthly", priority: "0.7" },
