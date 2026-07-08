@@ -17,7 +17,7 @@ import workspaceHeroImg from "@/assets/pricing/workspace-hero.jpg";
 const plans = [
   {
     name: "Growth",
-    price: "$5,000",
+    price: "$6,000",
     period: "/month",
     tagline: "For early to mid-stage startups",
     description: "Scale with confidence and investor-ready financials.",
