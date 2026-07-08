@@ -70,7 +70,7 @@ const App = () => (
             <Route path="/ma-transaction-advisory" element={<MATransactionAdvisory />} />
             <Route path="/admin" element={<Admin />} />
             <Route path="/capital" element={<Capital />} />
-            <Route path="/industry/life-sciences" element={<LifeSciences />} />
+            <Route path="/industry/life-sciences" element={<Navigate to="/life-sciences" replace />} />
             <Route path="/life-sciences" element={<LifeSciences />} />
             <Route path="/transaction-advisory" element={<TransactionAdvisory />} />
             <Route path="/debt" element={<DebtAdvisory />} />
