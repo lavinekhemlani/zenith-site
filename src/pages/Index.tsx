@@ -1,5 +1,5 @@
-import { Helmet } from "react-helmet-async";
 import { Layout } from "@/components/Layout";
+import { Helmet } from "react-helmet-async";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { ServicesPreview } from "@/components/sections/ServicesPreview";
 import { ProblemsSection } from "@/components/sections/ProblemsSection";
@@ -13,11 +13,9 @@ const Index = () => {
   return (
     <Layout>
       <Helmet>
-        <title>Zenith | Financial Infrastructure That Scales With You</title>
-        <meta
-          name="description"
-          content="From seed round to 9-figure exits — without anxiety. Zenith provides fractional CFOs, financial strategy, and capital advisory for founders who need investor-ready financials, fast."
-        />
+        <title>Zenith | Transaction Advisory & Fractional CFO for Growth-Stage Companies</title>
+        <meta name="description" content="Capital and transaction advisory for founders — equity raises, debt, and M&A exits. Diligence-ready financials, industry-matched CFOs in 24 hours. GCC, Hong Kong, US." />
+        <meta name="keywords" content="transaction advisory, M&A advisory, fundraising advisory, due diligence preparation, fractional CFO, CFO services, life sciences CFO, GCC" />
       </Helmet>
       <HeroSection />
       <ServicesPreview />

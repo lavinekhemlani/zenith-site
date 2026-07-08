@@ -1,0 +1,25 @@
+# Zenith Group
+
+> Zenith Group provides strategic finance, capital and transaction advisory for
+> growth-stage companies — equity raises, debt raises, and M&A/exits — plus
+> industry-matched fractional CFO services. Serving founders in the GCC, Hong Kong,
+> and the US. Specialist depth in life sciences companies at $2–20M ARR.
+
+Key facts:
+- Services: transaction advisory (equity, debt, M&A/exit), transaction readiness
+  audits, financial model preparation for due diligence, M&A readiness assessment,
+  buy-side due diligence, fractional CFO matching (industry-specific, placed in
+  24 hours), real-time financial dashboards (MRR, ARR, NDR, CAC, LTV).
+- Team includes operators with $200M IPO M&A experience and the former CFO of
+  CoreWeave ($23B IPO).
+- Positioning: hired for the capital event — the raise, the debt facility, or the
+  exit. Founders who fix diligence issues before going to market close rounds
+  faster and on better terms.
+
+## Pages
+- [Services](https://zenithglobal.io/services): transaction advisory and CFO services
+- [Industries](https://zenithglobal.io/industry): sectors covered, incl. life sciences, SaaS, healthcare
+- [Pricing](https://zenithglobal.io/pricing): engagement models
+- [About](https://zenithglobal.io/about): team and track record
+- [Blog](https://zenithglobal.io/blog): guides on valuation, diligence, CIMs, deal structures
+- [Contact](https://zenithglobal.io/contact): book a Transaction Readiness Audit

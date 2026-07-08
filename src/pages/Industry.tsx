@@ -1,4 +1,5 @@
 import { Layout } from "@/components/Layout";
+import { Helmet } from "react-helmet-async";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
@@ -183,6 +184,10 @@ export default function Industry() {
 
   return (
     <Layout>
+      <Helmet>
+        <title>Industries | Zenith — Specialized CFO Services by Sector</title>
+        <meta name="description" content="From life sciences to fintech, we bring sector-specific finance expertise that turns into better decisions, faster fundraises and stronger exits." />
+      </Helmet>
       {/* Hero Section with Image */}
       <section className="relative overflow-hidden">
         {/* Background Image */}

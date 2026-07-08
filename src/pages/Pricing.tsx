@@ -1,4 +1,5 @@
 import { Layout } from "@/components/Layout";
+import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
@@ -172,6 +173,10 @@ const faqs = [
 export default function Pricing() {
   return (
     <Layout>
+      <Helmet>
+        <title>Pricing | Zenith Fractional CFO Services</title>
+        <meta name="description" content="Transparent pricing, no hidden fees. World-class financial leadership at a fraction of the cost of a full-time CFO hire." />
+      </Helmet>
       {/* Hero Section */}
       <section className="relative overflow-hidden">
         {/* Background Image */}

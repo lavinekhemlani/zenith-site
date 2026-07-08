@@ -1,4 +1,5 @@
 import { Layout } from "@/components/Layout";
+import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import { CTASection } from "@/components/sections/CTASection";
 import { ArrowRight, TrendingUp, Users, Target, Zap, Shield } from "lucide-react";
@@ -71,6 +72,10 @@ const board = [
 export default function About() {
   return (
     <Layout>
+      <Helmet>
+        <title>About Zenith | The Finance Team Founders Deserve</title>
+        <meta name="description" content="We've closed the deals, raised the rounds and navigated the exits. Meet the team bringing battle-tested financial strategy to fast-moving companies." />
+      </Helmet>
       {/* Hero Section */}
       <section className="section-padding bg-gradient-to-br from-background via-background to-muted/30 overflow-hidden">
         <div className="container-wide">

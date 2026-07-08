@@ -1,4 +1,5 @@
 import { Layout } from "@/components/Layout";
+import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -75,6 +76,10 @@ export default function Contact() {
 
   return (
     <Layout>
+      <Helmet>
+        <title>Contact Zenith | Talk to a CFO About Your Finances</title>
+        <meta name="description" content="Get in touch for a quick conversation — no pressure, just clarity on how to build a stronger financial foundation for your company." />
+      </Helmet>
       {/* Hero Section */}
       <section className="section-padding overflow-hidden">
         <div className="container-wide">

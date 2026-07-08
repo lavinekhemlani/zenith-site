@@ -15,4 +15,8 @@ export default defineConfig(({ mode }) => ({
       "@": path.resolve(__dirname, "./src"),
     },
   },
+  ssr: {
+    // CJS packages that must be bundled for the prerender build to import them
+    noExternal: ["react-helmet-async"],
+  },
 }));
