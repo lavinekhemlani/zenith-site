@@ -33,6 +33,7 @@ import DeepTech from "./pages/DeepTech";
 import EPP from "./pages/EPP";
 import FinancialInstitutes from "./pages/FinancialInstitutes";
 import ConstructionProjectsAssets from "./pages/ConstructionProjectsAssets";
+import FAQ from "./pages/FAQ";
 
 import NotFound from "./pages/NotFound";
 
@@ -46,6 +47,7 @@ const AppRoutes = () => (
     <Route path="/industry" element={<Industry />} />
     <Route path="/industries-overview-draft" element={<IndustryOverviewDraft />} />
     <Route path="/contact" element={<Contact />} />
+    <Route path="/faq" element={<FAQ />} />
     <Route path="/blog" element={<Blog />} />
     <Route path="/blog/:slug" element={<BlogPost />} />
     <Route path="/investors" element={<Investors />} />

@@ -95,62 +95,91 @@ async function fetchBlogMeta(slug) {
   }
 }
 
+const DEFAULT_TITLE = "Zenith | Financial infrastructure that scales with you.";
+const DEFAULT_DESCRIPTION = "From seed round to 9-figure exits - without anxiety.";
+
+function articleSchema(blogPost, canonical) {
+  return `<script type="application/ld+json">${JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: blogPost.title,
+    description: blogPost.description || undefined,
+    image: blogPost.featured_image || undefined,
+    datePublished: blogPost.published_at || undefined,
+    dateModified: blogPost.updated_at || blogPost.published_at || undefined,
+    author: { "@type": "Organization", name: "Zenith" },
+    publisher: { "@type": "Organization", name: "Zenith", logo: { "@type": "ImageObject", url: `${BASE_URL}/favicon.png` } },
+    mainEntityOfPage: canonical,
+  })}</script>`;
+}
+
 function buildHead({ path, helmetHead, blogPost }) {
   const canonicalPath = CANONICAL_OVERRIDES[path] ?? path;
   const canonical = canonicalPath === "/" ? BASE_URL : `${BASE_URL}${canonicalPath}`;
 
-  let title = extract(/<title[^>]*>([\s\S]*?)<\/title>/, helmetHead);
-  let description = extract(/name="description"[^>]*content="([^"]*)"/, helmetHead) ||
-    extract(/content="([^"]*)"[^>]*name="description"/, helmetHead);
-  let ogImage = DEFAULT_OG_IMAGE;
-
+  // Blog posts are fetched from Supabase asynchronously and are NOT resolved
+  // during renderToString, so helmetHead is unreliable — rebuild from the
+  // separately-fetched post data.
   if (blogPost) {
-    title = `${blogPost.title} | Zenith Resources`;
-    description = blogPost.description || description;
-    if (blogPost.featured_image) ogImage = blogPost.featured_image;
+    const title = `${blogPost.title} | Zenith Resources`;
+    const description = blogPost.description || DEFAULT_DESCRIPTION;
+    const ogImage = blogPost.featured_image || DEFAULT_OG_IMAGE;
+    const t = escapeHtml(title);
+    const d = escapeHtml(description);
+    return [
+      `<title>${t}</title>`,
+      `<meta name="description" content="${d}">`,
+      `<link rel="canonical" href="${canonical}">`,
+      `<meta property="og:type" content="article">`,
+      `<meta property="og:title" content="${t}">`,
+      `<meta property="og:description" content="${d}">`,
+      `<meta property="og:image" content="${escapeHtml(ogImage)}">`,
+      `<meta property="og:url" content="${canonical}">`,
+      `<meta name="twitter:card" content="summary_large_image">`,
+      `<meta name="twitter:title" content="${t}">`,
+      `<meta name="twitter:description" content="${d}">`,
+      `<meta name="twitter:image" content="${escapeHtml(ogImage)}">`,
+      `<script type="application/ld+json">${ORG_JSONLD}</script>`,
+      articleSchema(blogPost, canonical),
+    ].join("\n    ");
   }
 
-  // Fall back to site defaults for pages that don't set their own tags.
-  if (!title) title = "Zenith | Financial infrastructure that scales with you.";
-  if (!description) description = "From seed round to 9-figure exits - without anxiety.";
+  // Non-blog pages: PRESERVE the page's own Helmet tags (title, description,
+  // keywords, any JSON-LD it sets) and only add what's globally missing.
+  const has = (re) => re.test(helmetHead);
+  const parts = [];
+  const head = (helmetHead || "").trim();
+  if (head) parts.push(head);
 
+  const title = extract(/<title[^>]*>([\s\S]*?)<\/title>/, helmetHead) || DEFAULT_TITLE;
+  const description =
+    extract(/name="description"[^>]*content="([^"]*)"/, helmetHead) ||
+    extract(/content="([^"]*)"[^>]*name="description"/, helmetHead) ||
+    DEFAULT_DESCRIPTION;
   const t = escapeHtml(title);
   const d = escapeHtml(description);
 
-  const lines = [
-    `<title>${t}</title>`,
-    `<meta name="description" content="${d}">`,
-    `<link rel="canonical" href="${canonical}">`,
-    `<meta property="og:type" content="${blogPost ? "article" : "website"}">`,
-    `<meta property="og:title" content="${t}">`,
-    `<meta property="og:description" content="${d}">`,
-    `<meta property="og:image" content="${escapeHtml(ogImage)}">`,
-    `<meta property="og:url" content="${canonical}">`,
-    `<meta name="twitter:card" content="summary_large_image">`,
-    `<meta name="twitter:title" content="${t}">`,
-    `<meta name="twitter:description" content="${d}">`,
-    `<meta name="twitter:image" content="${escapeHtml(ogImage)}">`,
-    `<script type="application/ld+json">${ORG_JSONLD}</script>`,
-  ];
+  if (!has(/<title[^>]*>/)) parts.push(`<title>${t}</title>`);
+  if (!has(/name="description"/)) parts.push(`<meta name="description" content="${d}">`);
+  parts.push(`<link rel="canonical" href="${canonical}">`);
 
-  if (blogPost) {
-    lines.push(
-      `<script type="application/ld+json">${JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "Article",
-        headline: blogPost.title,
-        description: blogPost.description || undefined,
-        image: blogPost.featured_image || undefined,
-        datePublished: blogPost.published_at || undefined,
-        dateModified: blogPost.updated_at || blogPost.published_at || undefined,
-        author: { "@type": "Organization", name: "Zenith" },
-        publisher: { "@type": "Organization", name: "Zenith", logo: { "@type": "ImageObject", url: `${BASE_URL}/favicon.png` } },
-        mainEntityOfPage: canonical,
-      })}</script>`
+  // Add OG/Twitter only if the page didn't set its own.
+  if (!has(/property="og:title"/)) {
+    parts.push(
+      `<meta property="og:type" content="website">`,
+      `<meta property="og:title" content="${t}">`,
+      `<meta property="og:description" content="${d}">`,
+      `<meta property="og:image" content="${DEFAULT_OG_IMAGE}">`,
+      `<meta property="og:url" content="${canonical}">`,
+      `<meta name="twitter:card" content="summary_large_image">`,
+      `<meta name="twitter:title" content="${t}">`,
+      `<meta name="twitter:description" content="${d}">`,
+      `<meta name="twitter:image" content="${DEFAULT_OG_IMAGE}">`
     );
   }
 
-  return lines.join("\n    ");
+  parts.push(`<script type="application/ld+json">${ORG_JSONLD}</script>`);
+  return parts.join("\n    ");
 }
 
 async function loadRenderer() {
