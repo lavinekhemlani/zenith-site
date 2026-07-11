@@ -10,6 +10,7 @@ const quickLinks = [
   { name: "Pre-IPO Readiness", href: "/pre-ipo" },
   { name: "Industry", href: "/industry" },
   { name: "Pricing", href: "/pricing" },
+  { name: "FAQ", href: "/faq" },
   { name: "Contact Us", href: "/contact" },
 ];
 
