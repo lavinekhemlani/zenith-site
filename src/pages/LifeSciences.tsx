@@ -517,7 +517,7 @@ export default function LifeSciences() {
                 {[
                   "CFO function built for R&D-stage and revenue-stage life sciences companies",
                   "Clinical trial budgeting, burn-rate forecasting, and milestone-based capital planning",
-                  "Regulatory pathway financial modelling — FDA, EMA, and GCC health authority submissions",
+                  "Regulatory pathway financial modelling — FDA and EMA submissions",
                   "Investor readiness for venture, corporate venture, and strategic pharma partnerships",
                   "Valuation support for licensing deals, co-development agreements, and M&A exits",
                 ].map((item, i) => (

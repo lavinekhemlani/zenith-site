@@ -109,7 +109,7 @@ const transactions = [
     image:
       "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=80",
     caption:
-      "Extended runway through cash flow optimization for a multi-channel consumer brand across US, UK, and UAE operations",
+      "Extended runway through cash flow optimization for a multi-channel consumer brand across US and international operations",
   },
   {
     image:

@@ -5,22 +5,22 @@ export default function FinancialIntelligence() {
   return (
     <PackageLanding
       eyebrow="Zenith · Financial Intelligence"
-      title={<>In the Gulf, the right introduction is worth more than <span className="italic-emphasis text-foreground/60">any pitch deck.</span></>}
-      subtitle="A curated introduction service into Zenith's GED (Gulf Elite Decision-maker) network — family offices, PE funds, sovereign co-investment desks, and enterprise procurement leads you cannot reach cold."
+      title={<>The right introduction is worth more than <span className="italic-emphasis text-foreground/60">any pitch deck.</span></>}
+      subtitle="A curated introduction service into Zenith's vetted network — family offices, PE funds, institutional investors, and enterprise decision-makers you cannot reach cold."
       heroImage={heroImg}
-      heroAlt="Private business meeting in a Dubai family office lounge"
-      metaTitle="Financial Intelligence | Zenith — GCC family office and investor introductions"
-      metaDescription="Curated, vouched introductions to GCC family offices, PE funds, sovereign co-investment desks and enterprise decision-makers. Network access, productized."
-      pullQuote="In the Gulf, the right introduction is worth more than any pitch deck."
+      heroAlt="Private business meeting in a family office lounge"
+      metaTitle="Financial Intelligence | Zenith — Family office and investor introductions"
+      metaDescription="Curated, vouched introductions to family offices, PE funds, institutional investors and enterprise decision-makers across the US. Network access, productized."
+      pullQuote="The right introduction is worth more than any pitch deck."
       whoFor={{
         intro: "For founders, funds and BD leads who keep running into gatekeepers instead of decision-makers.",
         items: [
           "Founder or BD lead, growth-stage business ($2M–$50M revenue)",
-          "Targeting family offices, PE funds, sovereign co-investment, or enterprise procurement",
-          "Has tried tier-1 GCC contacts independently and failed",
+          "Targeting family offices, PE funds, institutional investors, or enterprise procurement",
+          "Has tried reaching tier-1 investors independently and failed",
           "Has a credible business — just lacks the trusted relationship layer",
-          "International funds or corporates entering the GCC needing a local intermediary",
-          "Praxos clinic groups seeking PE or family office growth partners",
+          "Funds or corporates entering the US market needing a trusted intermediary",
+          "Growth-stage companies seeking PE or family-office growth partners",
         ],
       }}
       painPoints={[
@@ -30,7 +30,7 @@ export default function FinancialIntelligence() {
             "I've emailed the family office three times. Nothing.",
             "I can't figure out who actually makes decisions at that firm.",
             "I went to a networking event and met 200 people who can't help me.",
-            "My product is perfect for Saudi — but I have zero contacts there.",
+            "My product is perfect for these investors — but I have zero contacts there.",
           ],
         },
         {
@@ -68,7 +68,7 @@ export default function FinancialIntelligence() {
             label: "Week 1 · Intake & Mapping",
             bullets: [
               "90-minute session to understand exactly who you need to meet",
-              "Mapped against the live GED network: family offices, PE, sovereign co-invest, corporate procurement",
+              "Mapped against our live network: family offices, PE, institutional investors, corporate procurement",
               "Honest brief: which intros are achievable, which are not — no false promises",
             ],
           },
@@ -116,10 +116,10 @@ export default function FinancialIntelligence() {
       }}
       proofPoints={[
         "Already operational with paying clients — not theoretical.",
-        "DIFC alone has 500+ registered single-family offices. The capital exists; the access gap is the product.",
+        "The US has thousands of single-family offices. The capital exists; the access gap is the product.",
         "Acquisition School buyer pool: a curated, vetted network no competitor can replicate.",
-        "Lavine's track record: closed ME advisory transactions across UAE and Saudi.",
-        "GCC business culture: trust precedes transaction. Every operator knows it.",
+        "Lavine's track record: closed advisory transactions across multiple markets.",
+        "Trust precedes transaction. Every operator knows it.",
         "Network compounds — the 10th year of this product is dramatically more valuable than the 1st.",
       ]}
       closingHeadline={

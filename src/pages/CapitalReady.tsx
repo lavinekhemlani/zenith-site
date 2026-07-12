@@ -8,14 +8,14 @@ export default function CapitalReady() {
       title={<>You don't have a funding problem. You have a <span className="italic-emphasis text-foreground/60">preparation problem.</span></>}
       subtitle="A 3-month sprint to make your business investor-grade — model, materials, target list, warm intros — and close your raise on the right terms."
       heroImage={heroImg}
-      heroAlt="Founder presenting to investors with a Gulf skyline behind"
-      metaTitle="Capital Ready | Zenith — Raise growth capital in the GCC"
-      metaDescription="A 3-month investor-readiness sprint for GCC founders raising $500K–$5M. Financial model, IM, deck, data room, GCC family office introductions."
+      heroAlt="Founder presenting to investors with a city skyline behind"
+      metaTitle="Capital Ready | Zenith — Raise growth capital in the US"
+      metaDescription="A 3-month investor-readiness sprint for US founders raising $500K–$5M. Financial model, IM, deck, data room, and warm investor introductions."
       whoFor={{
         intro: "Built for growth-stage founders who can run a business — but haven't yet learned to speak the investor's language.",
         items: [
-          "Founder or owner, 30–55, GCC-based",
-          "Revenue $1M–$10M (AED 4M–36M)",
+          "Founder or owner, 30–55, US-based",
+          "Revenue $1M–$10M",
           "Raising equity $500K–$5M or debt $1M–$10M",
           "Has tried investors informally and been ignored or ghosted",
         ],
@@ -85,7 +85,7 @@ export default function CapitalReady() {
               "3-year financial model with base, upside and downside scenarios",
               "Investment thesis: the 2-paragraph story that makes an investor say yes",
               "Right investor class identified (family office, VC, PE, strategic)",
-              "50 qualified, GCC-native, sector-matched investor targets",
+              "50 qualified, sector-matched investor targets",
             ],
           },
           {
@@ -100,7 +100,7 @@ export default function CapitalReady() {
           {
             label: "Phase 03 · Month 3 · Investor Activation",
             bullets: [
-              "Warm introductions via our GCC network — family offices, PE, strategics",
+              "Warm introductions via our investor network — family offices, PE, strategics",
               "Investor meeting management: scheduling, follow-up, info requests",
               "Term sheet analysis — Zenith red-flags any unfair clauses",
               "Negotiation advisory: leverage, competitive tension, close",
@@ -125,12 +125,12 @@ export default function CapitalReady() {
           "The fee comes out of the raise — you're typically not writing a cheque from your pocket. If we don't raise, you owe us nothing on the success side.",
       }}
       proofPoints={[
-        "GCC family offices and PE funds are actively deploying into growth-stage SMEs.",
-        "Saudi PIF and Vision 2030 are building a generational capital-deployment ecosystem.",
-        "Healthcare PE consolidation in the GCC is in full swing — buyers exist; SMEs just can't reach them.",
-        "Big 4 mandates start at $50M+ — every SME below that is unserved.",
-        "Captive buyer and investor pool from Zenith Acquisition School — a network of trained, capital-ready GCC backers no broker can replicate.",
-        "Our team has executed deals on both sides — fluent in GCC investor and buyer psychology.",
+        "Family offices and PE funds are actively deploying into growth-stage companies.",
+        "Record levels of private capital are chasing quality growth-stage deals.",
+        "Healthcare PE consolidation is in full swing — buyers exist; founders just can't reach them.",
+        "Big 4 mandates start at $50M+ — every company below that is unserved.",
+        "Captive buyer and investor pool from Zenith Acquisition School — a network of trained, capital-ready backers no broker can replicate.",
+        "Our team has executed deals on both sides — fluent in investor and buyer psychology.",
       ]}
       closingHeadline={
         <>

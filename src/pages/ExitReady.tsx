@@ -6,16 +6,16 @@ export default function ExitReady() {
     <PackageLanding
       eyebrow="Zenith · Exit Ready"
       title={<>Exit at <span className="italic-emphasis text-foreground/60">maximum value</span> — before you need to.</>}
-      subtitle="A 12-month preparation programme for SME owners in the GCC. We make your business sellable, then run a competitive process so you exit on your terms."
+      subtitle="A 12-month preparation programme for business owners in the US. We make your business sellable, then run a competitive process so you exit on your terms."
       heroImage={heroImg}
       heroAlt="Business owners closing an M&A handshake"
       metaTitle="Exit Ready | Zenith — Prepare your business to exit at maximum value"
-      metaDescription="A 12-month exit preparation programme for SME owners in the UAE, Saudi Arabia, Bahrain and Qatar. Valuation, EBITDA improvement, data room, buyer process."
+      metaDescription="A 12-month exit preparation programme for US business owners. Valuation, EBITDA improvement, data room, buyer process."
       whoFor={{
         intro: "Built for owners 5–15 years in, who can feel the next chapter coming.",
         items: [
-          "Business owner, 40–60 years old, GCC-based",
-          "Revenue $500K–$5M (AED 2M–20M); EBITDA $100K–$1.5M",
+          "Business owner, 40–60 years old, US-based",
+          "Revenue $500K–$5M; EBITDA $100K–$1.5M",
           "Owned the business 5–15 years",
           "Trigger event in play — burnout, succession gap, partnership dispute, health event, or relocation",
         ],
@@ -129,11 +129,11 @@ export default function ExitReady() {
           "Most of the fee is paid only when the deal closes. We're aligned with your outcome: if your exit doesn't happen at the right price, we don't get paid the upside.",
       }}
       proofPoints={[
-        "UAE has 557,000+ registered SMEs — fewer than 1% have a formal exit plan.",
-        "Saudi Vision 2030 is driving healthcare and services consolidation across the region.",
-        "GCC clinic-group multiples are at 5-year highs — and rising 12–15% per year.",
-        "Big 4 advisors (KPMG, Deloitte) won't engage on deals below $50M. We are built for the SME tier they ignore.",
-        "Captive buyer pool from Zenith Acquisition School graduates — a network of trained, capital-ready GCC acquirers no broker can replicate.",
+        "Most owner-operated businesses reach exit with no formal plan — and leave money on the table.",
+        "Private equity consolidation in healthcare and services is accelerating — buyers are active and acquisitive.",
+        "Sale-ready, well-documented businesses command a premium to unprepared peers.",
+        "Big 4 advisors (KPMG, Deloitte) won't engage on deals below $50M. We are built for the lower-middle-market tier they ignore.",
+        "Captive buyer pool from Zenith Acquisition School graduates — a network of trained, capital-ready acquirers no broker can replicate.",
         "The window for premium exits is open now. Macro headwinds will compress multiples in 2–3 years.",
       ]}
       closingHeadline={

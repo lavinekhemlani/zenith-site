@@ -6,11 +6,11 @@ export default function MATransactionAdvisory() {
     <PackageLanding
       eyebrow="Zenith · M&A Transaction Advisory"
       title={<>You've found the deal. <span className="italic-emphasis text-foreground/60">Now don't lose it on the table.</span></>}
-      subtitle="Independent deal execution for GCC SME transactions ($500K–$50M). Whether you've received an offer, signed an LOI, or found a target — we sit on your side of the table."
+      subtitle="Independent deal execution for lower-middle-market transactions ($500K–$50M). Whether you've received an offer, signed an LOI, or found a target — we sit on your side of the table."
       heroImage={heroImg}
       heroAlt="Signed M&A deal contract on a polished conference table"
-      metaTitle="M&A Transaction Advisory | Zenith — Boutique deal execution in the GCC"
-      metaDescription="Boutique M&A advisory for GCC SME transactions $500K–$50M. Seller- and buyer-side. Term sheet, due diligence, negotiation, close."
+      metaTitle="M&A Transaction Advisory | Zenith — Boutique deal execution for US companies"
+      metaDescription="Boutique M&A advisory for US lower-middle-market transactions $500K–$50M. Seller- and buyer-side. Term sheet, due diligence, negotiation, close."
       whoFor={{
         intro: "For owners and buyers in a live or imminent deal who need a professional in the room.",
         items: [
@@ -134,11 +134,11 @@ export default function MATransactionAdvisory() {
           "Exit Ready clients receive a 1% success-fee discount when transitioning into Transaction Advisory.",
       }}
       proofPoints={[
-        "Big 4 minimum deal size in the GCC is $50M+. Every SME transaction below that has no professional representation — until now.",
-        "UAE M&A volume grew 42% in 2023–2025, led by healthcare and professional services.",
-        "GCC family offices and HNW buyers are increasingly active in direct SME acquisitions.",
-        "Our team has executed deals on both sides — fluent in GCC investor and buyer psychology.",
-        "Captive buyer pool from Zenith Acquisition School — a trained network of GCC acquirers actively deploying capital.",
+        "Big 4 firms won't touch deals below ~$50M. Every transaction under that line has no professional representation — until now.",
+        "Lower-middle-market M&A is growing fast, led by healthcare and professional services.",
+        "Family offices and HNW buyers are increasingly active in direct acquisitions.",
+        "Our team has executed deals on both sides — fluent in investor and buyer psychology.",
+        "Captive buyer pool from Zenith Acquisition School — a trained network of acquirers actively deploying capital.",
         "The window for clean SME transactions is open now. Macro headwinds will compress multiples in 2–3 years.",
       ]}
       closingHeadline={

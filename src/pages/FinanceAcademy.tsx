@@ -6,17 +6,17 @@ export default function FinanceAcademy() {
     <PackageLanding
       eyebrow="Zenith · Finance Academy"
       title={<>You built a successful business without finance. <span className="italic-emphasis text-foreground/60">Now it's the thing that could kill it.</span></>}
-      subtitle="A 12-week cohort programme for GCC clinic and SME owners. Read your own numbers fluently. Make decisions with data, not gut. Walk into any bank or investor room with confidence."
+      subtitle="A 12-week cohort programme for US business owners. Read your own numbers fluently. Make decisions with data, not gut. Walk into any bank or investor room with confidence."
       heroImage={heroImg}
       heroAlt="Cohort of business owners learning financial literacy"
       metaTitle="Finance Academy | Zenith — 12-week financial literacy for SME owners"
-      metaDescription="A practical 12-week cohort programme for GCC clinic and SME owners. P&L, cashflow, pricing, valuation — built on your numbers, not textbook theory."
+      metaDescription="A practical 12-week cohort programme for US business owners. P&L, cashflow, pricing, valuation — built on your numbers, not textbook theory."
       pullQuote="You built a successful business without understanding finance. Now it's the thing that could kill it."
       whoFor={{
         intro: "For owners whose business works — but whose finances are quietly chaotic.",
         items: [
-          "Clinic or SME owner, 30–55, GCC-based",
-          "Revenue AED 500K–10M",
+          "Business owner, 30–55, US-based",
+          "Revenue $500K–$10M",
           "No formal financial training — learned on the job or just hired an accountant",
           "Decisions made on gut feel and bank balance, not financial data",
           "Has been told financials are 'messy' or 'unclear' by an investor or bank",
@@ -130,11 +130,11 @@ export default function FinanceAcademy() {
           "The price point is deliberately approachable. The goal isn't education — it's transformation. By the end, you can hold your own with any bank, investor or buyer.",
       }}
       proofPoints={[
-        "UAE accountancy sector is $4.2B — owners spend on compliance, not literacy.",
-        "GCC banks require 2 years of management accounts to lend. Most SMEs can't produce them.",
-        "Saudi SME funding (Kafalah, Monsha'at) requires clean financials — millions of businesses need this skill.",
+        "Owners spend heavily on compliance and bookkeeping — almost nothing on financial literacy.",
+        "Lenders require two years of clean management accounts. Most owner-run businesses can't produce them.",
+        "Most SME lending and funding programmes require clean financials — millions of businesses need this skill.",
         "Acquisition School proved the same audience pays $6K for transformation education.",
-        "No Arabic-language, ME-specific financial coaching for clinic owners exists today.",
+        "There's no practical, owner-first financial coaching for growing US businesses — only textbook courses.",
         "Lavine has seen exactly where financial illiteracy costs owners in M&A and fundraising negotiations.",
       ]}
       closingHeadline={
