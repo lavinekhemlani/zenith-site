@@ -14,8 +14,8 @@ const Index = () => {
     <Layout>
       <Helmet>
         <title>Zenith | Transaction Advisory & Fractional CFO for Growth-Stage Companies</title>
-        <meta name="description" content="Capital and transaction advisory for founders — equity raises, debt, and M&A exits. Diligence-ready financials, industry-matched CFOs in 24 hours. GCC, Hong Kong, US." />
-        <meta name="keywords" content="transaction advisory, M&A advisory, fundraising advisory, due diligence preparation, fractional CFO, CFO services, life sciences CFO, GCC" />
+        <meta name="description" content="Capital and transaction advisory for US founders — equity raises, debt, and M&A exits. Diligence-ready financials and industry-matched CFOs for growth-stage companies." />
+        <meta name="keywords" content="transaction advisory, M&A advisory, fundraising advisory, due diligence preparation, fractional CFO, CFO services, life sciences CFO, US" />
       </Helmet>
       <HeroSection />
       <ServicesPreview />

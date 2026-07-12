@@ -14,7 +14,7 @@ import {
 const faqs = [
   {
     q: "What does Zenith do?",
-    a: "Zenith is a transaction advisory and CFO services firm. We prepare growth-stage companies for capital events — equity raises, debt raises, and M&A exits — and match founders with industry-specific fractional CFOs within 24 hours. We serve companies in the GCC, Hong Kong, and the US, with specialist depth in life sciences at $2–20M ARR.",
+    a: "Zenith is a transaction advisory and CFO services firm. We prepare growth-stage companies for capital events — equity raises, debt raises, and M&A exits — and match founders with industry-specific fractional CFOs within 24 hours. We serve growth-stage companies across the United States, with specialist depth in life sciences at $2–20M ARR.",
   },
   {
     q: "What is transaction readiness?",

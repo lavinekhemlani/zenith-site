@@ -38,7 +38,7 @@ const ORG_JSONLD = JSON.stringify({
   image: DEFAULT_OG_IMAGE,
   description:
     "Strategic finance, capital and transaction advisory for growth-stage companies — equity raises, debt raises, and M&A exits — plus industry-matched fractional CFO services.",
-  areaServed: ["AE", "SA", "HK", "US"],
+  areaServed: ["US"],
   serviceType: [
     "Transaction Advisory",
     "M&A Advisory",
