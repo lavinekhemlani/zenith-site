@@ -59,6 +59,69 @@ const ORG_JSONLD = JSON.stringify({
   ],
 });
 
+const WEBSITE_JSONLD = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Zenith",
+  url: BASE_URL,
+});
+
+// Friendly breadcrumb labels for known slugs; anything else is title-cased.
+const CRUMB_LABELS = {
+  "life-sciences": "Life Sciences",
+  healthcare: "Healthcare",
+  fintech: "Fintech",
+  "deep-tech": "Deep Tech",
+  industrials: "Industrials",
+  infrastructure: "Infrastructure",
+  consumer: "Consumer",
+  "energy-power-products": "Energy & Power Products",
+  "financial-institutes": "Financial Institutions",
+  "construction-projects-assets": "Construction & Projects",
+  "transaction-advisory": "Transaction Advisory",
+  "growth-stage-equity": "Growth Stage Equity",
+  "ma-advisory": "M&A Advisory",
+  "ma-transaction-advisory": "M&A Transaction Advisory",
+  "pre-ipo": "Pre-IPO Readiness",
+  "capital-ready": "Capital Ready",
+  "exit-ready": "Exit Ready",
+  "finance-academy": "Finance Academy",
+  "financial-intelligence": "Financial Intelligence",
+  debt: "Debt Advisory",
+  faq: "FAQ",
+  blog: "Blog",
+  about: "About",
+  services: "Services",
+  pricing: "Pricing",
+  contact: "Contact",
+  industry: "Industries",
+  investors: "Investors",
+  scale: "Scale",
+  capital: "Capital",
+};
+
+function titleCase(slug) {
+  return slug.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+}
+
+function breadcrumbSchema(path, leafName) {
+  const segments = path.split("/").filter(Boolean);
+  if (!segments.length) return null;
+  const items = [{ "@type": "ListItem", position: 1, name: "Home", item: BASE_URL }];
+  let acc = "";
+  segments.forEach((seg, i) => {
+    acc += `/${seg}`;
+    const isLeaf = i === segments.length - 1;
+    const name = isLeaf && leafName ? leafName : CRUMB_LABELS[seg] || titleCase(seg);
+    items.push({ "@type": "ListItem", position: i + 2, name, item: `${BASE_URL}${acc}` });
+  });
+  return `<script type="application/ld+json">${JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items,
+  })}</script>`;
+}
+
 function unescapeHtml(s) {
   return s
     .replace(/&lt;/g, "<")
@@ -141,7 +204,10 @@ function buildHead({ path, helmetHead, blogPost }) {
       `<meta name="twitter:image" content="${escapeHtml(ogImage)}">`,
       `<script type="application/ld+json">${ORG_JSONLD}</script>`,
       articleSchema(blogPost, canonical),
-    ].join("\n    ");
+      breadcrumbSchema(path, blogPost.title),
+    ]
+      .filter(Boolean)
+      .join("\n    ");
   }
 
   // Non-blog pages: PRESERVE the page's own Helmet tags (title, description,
@@ -179,6 +245,12 @@ function buildHead({ path, helmetHead, blogPost }) {
   }
 
   parts.push(`<script type="application/ld+json">${ORG_JSONLD}</script>`);
+  if (path === "/") {
+    parts.push(`<script type="application/ld+json">${WEBSITE_JSONLD}</script>`);
+  } else {
+    const crumb = breadcrumbSchema(path);
+    if (crumb) parts.push(crumb);
+  }
   return parts.join("\n    ");
 }
 
