@@ -14,6 +14,19 @@ const quickLinks = [
   { name: "Contact Us", href: "/contact" },
 ];
 
+const industryLinks = [
+  { name: "Life Sciences", href: "/life-sciences" },
+  { name: "Healthcare", href: "/healthcare" },
+  { name: "Fintech", href: "/fintech" },
+  { name: "Deep Tech", href: "/deep-tech" },
+  { name: "Industrials", href: "/industrials" },
+  { name: "Infrastructure", href: "/infrastructure" },
+  { name: "Consumer", href: "/consumer" },
+  { name: "Energy & Power Products", href: "/energy-power-products" },
+  { name: "Financial Institutions", href: "/financial-institutes" },
+  { name: "Construction & Projects", href: "/construction-projects-assets" },
+];
+
 const legalLinks = [
   { name: "Terms & Conditions", href: "#" },
   { name: "Privacy Policy", href: "#" },
@@ -28,7 +41,7 @@ export function Footer({ description }: FooterProps) {
   return (
     <footer className="bg-zenith-light-gray border-t border-border">
       <div className="container-wide section-padding">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12">
           {/* Brand */}
           <div className="lg:col-span-2">
             <Link to="/" className="font-serif text-2xl font-medium">
@@ -46,6 +59,25 @@ export function Footer({ description }: FooterProps) {
             </h4>
             <ul className="space-y-3">
               {quickLinks.map((link) => (
+                <li key={link.name}>
+                  <Link
+                    to={link.href}
+                    className="body-sm text-muted-foreground hover:text-foreground transition-colors"
+                  >
+                    {link.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Industries */}
+          <div>
+            <h4 className="font-sans font-semibold text-sm uppercase tracking-wider mb-4">
+              Industries
+            </h4>
+            <ul className="space-y-3">
+              {industryLinks.map((link) => (
                 <li key={link.name}>
                   <Link
                     to={link.href}
