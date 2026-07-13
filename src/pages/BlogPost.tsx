@@ -9,6 +9,7 @@ import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
 import { Helmet } from "react-helmet-async";
 import { useEffect } from "react";
 import { marked } from "marked";
+import DOMPurify from "isomorphic-dompurify";
 
 interface BlogPost {
   id: string;
