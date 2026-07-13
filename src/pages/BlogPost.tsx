@@ -9,6 +9,7 @@ import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
 import { Helmet } from "react-helmet-async";
 import { useEffect } from "react";
 import { marked } from "marked";
+import DOMPurify from "isomorphic-dompurify";
 
 interface BlogPost {
   id: string;
@@ -227,7 +228,7 @@ export default function BlogPost() {
               prose-hr:border-border
               prose-hr:my-12
             "
-            dangerouslySetInnerHTML={{ __html: marked.parse(post.content, { breaks: true }) as string }}
+            dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(marked.parse(post.content, { breaks: true }) as string) }}
           />
 
           {/* Bottom divider */}

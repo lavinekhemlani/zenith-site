@@ -38,12 +38,15 @@ interface BlogPost {
   updated_at: string;
 }
 
-const ADMIN_PASSWORD = "zenith2024";
+
 
 export default function Admin() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [isAuthChecking, setIsAuthChecking] = useState(true);
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [authError, setAuthError] = useState("");
+  const [isSigningIn, setIsSigningIn] = useState(false);
   const [selectedPost, setSelectedPost] = useState<BlogPost | null>(null);
   const [isCreating, setIsCreating] = useState(false);
   const [formData, setFormData] = useState({
@@ -61,28 +64,56 @@ export default function Admin() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
-  // Check session storage for auth
-  useEffect(() => {
-    const authStatus = sessionStorage.getItem("zenith_admin_auth");
-    if (authStatus === "true") {
-      setIsAuthenticated(true);
+  // Verify session + admin role
+  const verifyAdmin = async () => {
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) {
+      setIsAuthenticated(false);
+      return false;
     }
+    const { data: roles } = await supabase
+      .from("user_roles")
+      .select("role")
+      .eq("user_id", user.id)
+      .eq("role", "admin")
+      .maybeSingle();
+    const ok = !!roles;
+    setIsAuthenticated(ok);
+    if (!ok) {
+      await supabase.auth.signOut();
+      setAuthError("This account is not an admin.");
+    }
+    return ok;
+  };
+
+  useEffect(() => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(() => {
+      verifyAdmin();
+    });
+    verifyAdmin().finally(() => setIsAuthChecking(false));
+    return () => subscription.unsubscribe();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (password === ADMIN_PASSWORD) {
-      setIsAuthenticated(true);
-      sessionStorage.setItem("zenith_admin_auth", "true");
-      setAuthError("");
-    } else {
-      setAuthError("Invalid password");
+    setAuthError("");
+    setIsSigningIn(true);
+    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    setIsSigningIn(false);
+    if (error) {
+      setAuthError(error.message);
+      return;
+    }
+    const ok = await verifyAdmin();
+    if (!ok) {
+      setAuthError("This account is not an admin.");
     }
   };
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    await supabase.auth.signOut();
     setIsAuthenticated(false);
-    sessionStorage.removeItem("zenith_admin_auth");
   };
 
   const { data: posts, isLoading } = useQuery({
@@ -288,6 +319,9 @@ export default function Admin() {
   };
 
   // Login screen
+  if (isAuthChecking) {
+    return <div className="min-h-screen bg-background flex items-center justify-center"><Skeleton className="h-24 w-64" /></div>;
+  }
   if (!isAuthenticated) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center p-6">
@@ -305,20 +339,33 @@ export default function Admin() {
             </CardHeader>
             <CardContent>
               <form onSubmit={handleLogin} className="space-y-4">
-                <div>
-                  <Label htmlFor="password" className="sr-only">Password</Label>
+                <div className="space-y-2">
+                  <Label htmlFor="email">Email</Label>
+                  <Input
+                    id="email"
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="admin@example.com"
+                    required
+                    autoComplete="email"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="password">Password</Label>
                   <Input
                     id="password"
                     type="password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    placeholder="Enter password"
-                    className="text-center"
+                    placeholder="Password"
+                    required
+                    autoComplete="current-password"
                   />
-                  {authError && <p className="text-destructive text-sm mt-2 text-center">{authError}</p>}
+                  {authError && <p className="text-destructive text-sm mt-2">{authError}</p>}
                 </div>
-                <Button type="submit" className="w-full">
-                  Continue
+                <Button type="submit" className="w-full" disabled={isSigningIn}>
+                  {isSigningIn ? "Signing in…" : "Sign in"}
                 </Button>
               </form>
             </CardContent>
