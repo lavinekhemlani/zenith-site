@@ -38,7 +38,7 @@ interface BlogPost {
   updated_at: string;
 }
 
-const ADMIN_PASSWORD = "zenith2024";
+
 
 export default function Admin() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
