@@ -25,8 +25,9 @@ Deno.serve(async (req) => {
 
     const { data, error } = await supabase
       .from("blog_posts")
-      .select("*")
-      .order("created_at", { ascending: false })
+      .select("id,title,slug,description,featured_image,author_name,author_role,author_image,published,published_at,created_at,updated_at")
+      .eq("published", true)
+      .order("published_at", { ascending: false })
       .limit(10);
 
     if (error) {
