@@ -228,7 +228,7 @@ export default function BlogPost() {
               prose-hr:border-border
               prose-hr:my-12
             "
-            dangerouslySetInnerHTML={{ __html: marked.parse(post.content, { breaks: true }) as string }}
+            dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(marked.parse(post.content, { breaks: true }) as string) }}
           />
 
           {/* Bottom divider */}
