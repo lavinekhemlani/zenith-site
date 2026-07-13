@@ -42,8 +42,11 @@ const ADMIN_PASSWORD = "zenith2024";
 
 export default function Admin() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [isAuthChecking, setIsAuthChecking] = useState(true);
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [authError, setAuthError] = useState("");
+  const [isSigningIn, setIsSigningIn] = useState(false);
   const [selectedPost, setSelectedPost] = useState<BlogPost | null>(null);
   const [isCreating, setIsCreating] = useState(false);
   const [formData, setFormData] = useState({
@@ -61,28 +64,56 @@ export default function Admin() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
-  // Check session storage for auth
-  useEffect(() => {
-    const authStatus = sessionStorage.getItem("zenith_admin_auth");
-    if (authStatus === "true") {
-      setIsAuthenticated(true);
+  // Verify session + admin role
+  const verifyAdmin = async () => {
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) {
+      setIsAuthenticated(false);
+      return false;
     }
+    const { data: roles } = await supabase
+      .from("user_roles")
+      .select("role")
+      .eq("user_id", user.id)
+      .eq("role", "admin")
+      .maybeSingle();
+    const ok = !!roles;
+    setIsAuthenticated(ok);
+    if (!ok) {
+      await supabase.auth.signOut();
+      setAuthError("This account is not an admin.");
+    }
+    return ok;
+  };
+
+  useEffect(() => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(() => {
+      verifyAdmin();
+    });
+    verifyAdmin().finally(() => setIsAuthChecking(false));
+    return () => subscription.unsubscribe();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (password === ADMIN_PASSWORD) {
-      setIsAuthenticated(true);
-      sessionStorage.setItem("zenith_admin_auth", "true");
-      setAuthError("");
-    } else {
-      setAuthError("Invalid password");
+    setAuthError("");
+    setIsSigningIn(true);
+    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    setIsSigningIn(false);
+    if (error) {
+      setAuthError(error.message);
+      return;
+    }
+    const ok = await verifyAdmin();
+    if (!ok) {
+      setAuthError("This account is not an admin.");
     }
   };
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    await supabase.auth.signOut();
     setIsAuthenticated(false);
-    sessionStorage.removeItem("zenith_admin_auth");
   };
 
   const { data: posts, isLoading } = useQuery({
