@@ -319,6 +319,9 @@ export default function Admin() {
   };
 
   // Login screen
+  if (isAuthChecking) {
+    return <div className="min-h-screen bg-background flex items-center justify-center"><Skeleton className="h-24 w-64" /></div>;
+  }
   if (!isAuthenticated) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center p-6">
@@ -336,20 +339,33 @@ export default function Admin() {
             </CardHeader>
             <CardContent>
               <form onSubmit={handleLogin} className="space-y-4">
-                <div>
-                  <Label htmlFor="password" className="sr-only">Password</Label>
+                <div className="space-y-2">
+                  <Label htmlFor="email">Email</Label>
+                  <Input
+                    id="email"
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="admin@example.com"
+                    required
+                    autoComplete="email"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="password">Password</Label>
                   <Input
                     id="password"
                     type="password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    placeholder="Enter password"
-                    className="text-center"
+                    placeholder="Password"
+                    required
+                    autoComplete="current-password"
                   />
-                  {authError && <p className="text-destructive text-sm mt-2 text-center">{authError}</p>}
+                  {authError && <p className="text-destructive text-sm mt-2">{authError}</p>}
                 </div>
-                <Button type="submit" className="w-full">
-                  Continue
+                <Button type="submit" className="w-full" disabled={isSigningIn}>
+                  {isSigningIn ? "Signing in…" : "Sign in"}
                 </Button>
               </form>
             </CardContent>
