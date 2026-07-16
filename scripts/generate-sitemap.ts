@@ -1,6 +1,7 @@
 import { writeFileSync } from "fs";
 import { resolve } from "path";
 import { createClient } from "@supabase/supabase-js";
+import { programmaticPaths } from "../src/data/programmatic-pages";
 
 const BASE_URL = "https://zenithglobal.io";
 
@@ -33,6 +34,7 @@ const staticRoutes: SitemapEntry[] = [
   { path: "/industry", changefreq: "monthly", priority: "0.8" },
   { path: "/contact", changefreq: "monthly", priority: "0.8" },
   { path: "/faq", changefreq: "monthly", priority: "0.8" },
+  { path: "/transaction-readiness-score", changefreq: "monthly", priority: "0.8" },
   { path: "/blog", changefreq: "weekly", priority: "0.8" },
   { path: "/investors", changefreq: "monthly", priority: "0.7" },
   { path: "/scale", changefreq: "monthly", priority: "0.7" },
@@ -58,6 +60,10 @@ const staticRoutes: SitemapEntry[] = [
   { path: "/energy-power-products", changefreq: "monthly", priority: "0.7" },
   { path: "/financial-institutes", changefreq: "monthly", priority: "0.7" },
   { path: "/construction-projects-assets", changefreq: "monthly", priority: "0.7" },
+  // Programmatic SEO pages: /cfo-for-[industry] + /[city]-transaction-advisory
+  ...programmaticPaths.map(
+    (path): SitemapEntry => ({ path, changefreq: "monthly", priority: "0.7" }),
+  ),
 ];
 
 async function fetchBlogPosts(): Promise<SitemapEntry[]> {

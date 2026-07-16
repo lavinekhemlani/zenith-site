@@ -127,10 +127,16 @@ export default function FAQ() {
             Book a Transaction Readiness Audit — a focused conversation on where you
             stand and what a capital event will require.
           </p>
-          <div className="mt-8">
+          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
             <Button variant="zenith" size="lg" asChild>
               <Link to="/contact">
                 Book a Transaction Readiness Audit
+                <span className="ml-1">›</span>
+              </Link>
+            </Button>
+            <Button variant="zenith-ghost" size="lg" asChild>
+              <Link to="/transaction-readiness-score">
+                Get your free Transaction Readiness Score
                 <span className="ml-1">›</span>
               </Link>
             </Button>

@@ -34,6 +34,9 @@ import EPP from "./pages/EPP";
 import FinancialInstitutes from "./pages/FinancialInstitutes";
 import ConstructionProjectsAssets from "./pages/ConstructionProjectsAssets";
 import FAQ from "./pages/FAQ";
+import TransactionReadinessScore from "./pages/TransactionReadinessScore";
+import ProgrammaticPage from "./pages/ProgrammaticPage";
+import { programmaticPages } from "./data/programmatic-pages";
 
 import NotFound from "./pages/NotFound";
 
@@ -48,6 +51,7 @@ const AppRoutes = () => (
     <Route path="/industries-overview-draft" element={<IndustryOverviewDraft />} />
     <Route path="/contact" element={<Contact />} />
     <Route path="/faq" element={<FAQ />} />
+    <Route path="/transaction-readiness-score" element={<TransactionReadinessScore />} />
     <Route path="/blog" element={<Blog />} />
     <Route path="/blog/:slug" element={<BlogPost />} />
     <Route path="/investors" element={<Investors />} />
@@ -75,6 +79,11 @@ const AppRoutes = () => (
     <Route path="/energy-power-products" element={<EPP />} />
     <Route path="/financial-institutes" element={<FinancialInstitutes />} />
     <Route path="/construction-projects-assets" element={<ConstructionProjectsAssets />} />
+
+    {/* Programmatic SEO pages: /cfo-for-[industry] + /[city]-transaction-advisory */}
+    {programmaticPages.map((page) => (
+      <Route key={page.path} path={page.path} element={<ProgrammaticPage page={page} />} />
+    ))}
 
     {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
     <Route path="*" element={<NotFound />} />

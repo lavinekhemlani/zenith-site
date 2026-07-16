@@ -1,18 +1,33 @@
 import { renderToString } from "react-dom/server";
 import { StaticRouter } from "react-router-dom/server";
+import { QueryClient } from "@tanstack/react-query";
 import AppProviders from "./AppProviders";
 import AppRoutes from "./AppRoutes";
 
 export interface RenderResult {
   appHtml: string;
   head: string;
+  ssrData: { slug: string; post: unknown } | null;
 }
 
-export function render(url: string): RenderResult {
+export function render(url: string, opts?: { blogPost?: { slug?: string } | null }): RenderResult {
   const helmetContext: { helmet?: Record<string, { toString(): string }> } = {};
 
+  // A fresh client per render — prevents data leaking between prerendered pages.
+  const queryClient = new QueryClient({
+    defaultOptions: { queries: { retry: false } },
+  });
+
+  let ssrData: { slug: string; post: unknown } | null = null;
+  const bp = opts?.blogPost;
+  if (bp && bp.slug) {
+    // Seed the exact query BlogPost.tsx reads, so the article renders during SSR.
+    queryClient.setQueryData(["blog-post", bp.slug], bp);
+    ssrData = { slug: bp.slug, post: bp };
+  }
+
   const appHtml = renderToString(
-    <AppProviders helmetContext={helmetContext}>
+    <AppProviders helmetContext={helmetContext} queryClient={queryClient}>
       <StaticRouter location={url}>
         <AppRoutes />
       </StaticRouter>
@@ -27,5 +42,5 @@ export function render(url: string): RenderResult {
         .join("\n    ")
     : "";
 
-  return { appHtml, head };
+  return { appHtml, head, ssrData };
 }

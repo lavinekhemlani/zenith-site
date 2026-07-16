@@ -98,6 +98,32 @@ const CRUMB_LABELS = {
   investors: "Investors",
   scale: "Scale",
   capital: "Capital",
+  "transaction-readiness-score": "Transaction Readiness Score",
+  // Programmatic industry pages
+  "cfo-for-saas": "Fractional CFO for SaaS",
+  "cfo-for-biotech": "Fractional CFO for Biotech",
+  "cfo-for-life-sciences": "Fractional CFO for Life Sciences",
+  "cfo-for-healthcare": "Fractional CFO for Healthcare",
+  "cfo-for-medical-devices": "Fractional CFO for Medical Devices",
+  "cfo-for-ecommerce": "Fractional CFO for E-commerce",
+  "cfo-for-fintech": "Fractional CFO for Fintech",
+  "cfo-for-logistics": "Fractional CFO for Logistics",
+  "cfo-for-manufacturing": "Fractional CFO for Manufacturing",
+  "cfo-for-professional-services": "Fractional CFO for Professional Services",
+  "cfo-for-consumer-brands": "Fractional CFO for Consumer Brands",
+  "cfo-for-real-estate": "Fractional CFO for Real Estate",
+  "cfo-for-energy": "Fractional CFO for Energy",
+  "cfo-for-hospitality": "Fractional CFO for Hospitality",
+  "cfo-for-education": "Fractional CFO for Education",
+  // Programmatic city pages
+  "dubai-transaction-advisory": "Dubai Transaction Advisory",
+  "abu-dhabi-transaction-advisory": "Abu Dhabi Transaction Advisory",
+  "riyadh-transaction-advisory": "Riyadh Transaction Advisory",
+  "doha-transaction-advisory": "Doha Transaction Advisory",
+  "hong-kong-transaction-advisory": "Hong Kong Transaction Advisory",
+  "singapore-transaction-advisory": "Singapore Transaction Advisory",
+  "london-transaction-advisory": "London Transaction Advisory",
+  "new-york-transaction-advisory": "New York Transaction Advisory",
 };
 
 function titleCase(slug) {
@@ -148,7 +174,7 @@ function escapeHtml(s) {
 
 async function fetchBlogMeta(slug) {
   try {
-    const url = `${SUPABASE_URL}/rest/v1/blog_posts?slug=eq.${encodeURIComponent(slug)}&published=eq.true&select=title,description,featured_image,published_at,updated_at`;
+    const url = `${SUPABASE_URL}/rest/v1/blog_posts?slug=eq.${encodeURIComponent(slug)}&published=eq.true&select=*`;
     const res = await fetch(url, { headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` } });
     if (!res.ok) return null;
     const rows = await res.json();
@@ -289,14 +315,24 @@ async function main() {
 
   for (const path of routes) {
     try {
-      const { appHtml, head } = render(path);
       const blogSlug = path.startsWith("/blog/") ? path.slice("/blog/".length) : null;
       const blogPost = blogSlug ? await fetchBlogMeta(blogSlug) : null;
+      const { appHtml, head, ssrData } = render(path, { blogPost });
       const seoBlock = buildHead({ path, helmetHead: head, blogPost });
 
-      const html = template
+      let html = template
         .replace(/<!--seo:start-->[\s\S]*?<!--seo:end-->/, `<!--seo:start-->\n    ${seoBlock}\n    <!--seo:end-->`)
         .replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`);
+
+      // Serialize SSR blog data so the client seeds the same cache → hydration
+      // matches and the full article text stays in the served HTML.
+      if (ssrData) {
+        const json = JSON.stringify(ssrData).replace(/</g, "\\u003c");
+        html = html.replace(
+          "<script type=\"module\"",
+          `<script>window.__ZEN_BLOG__=${json}</script>\n    <script type="module"`
+        );
+      }
 
       const outDir = path === "/" ? resolve(ROOT, "dist") : resolve(ROOT, "dist", path.slice(1));
       mkdirSync(outDir, { recursive: true });
