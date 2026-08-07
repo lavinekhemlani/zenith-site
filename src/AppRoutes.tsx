@@ -85,6 +85,7 @@ const AppRoutes = () => (
 
     {/* Zenith v2 rebuild — lives alongside the live site until switch-over */}
     <Route path="/v2" element={<PromotedHome />} />
+    <Route path="/v2/legacy" element={<V2Home />} />
     <Route path="/v2/home" element={<HomeVariantsIndex />} />
     <Route path="/v2/home/:id" element={<HomeVariant />} />
 
