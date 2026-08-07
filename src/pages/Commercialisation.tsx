@@ -51,16 +51,25 @@ const cases = [
     sector: "Deep tech → financial institutions",
     challenge: "COBOL-related technology sold into banks, with technical buyers and long procurement cycles.",
     action: "Embedded an operator who built the enterprise motion, positioning and buyer navigation end to end.",
+    image:
+      "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=80",
+    alt: "Global network infrastructure representing enterprise technology sold into banks",
   },
   {
     sector: "B2B sales enablement",
     challenge: "Teams selling complex products without a repeatable way to explain or close them.",
     action: "Built and ran training programmes tied to live pipeline, not classroom theory.",
+    image:
+      "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1200&q=80",
+    alt: "Sales team working through a pipeline session in a meeting room",
   },
   {
     sector: "Brand commercialisation",
     challenge: "Established brands taking product to market alongside large-name partners.",
     action: "Ran commercialisation across pharmaceutical, consumer and technology partnerships.",
+    image:
+      "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=80",
+    alt: "Retail storefront representing consumer brand commercialisation",
   },
 ];
 
