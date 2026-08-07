@@ -34,6 +34,7 @@ import EPP from "./pages/EPP";
 import FinancialInstitutes from "./pages/FinancialInstitutes";
 import ConstructionProjectsAssets from "./pages/ConstructionProjectsAssets";
 import FAQ from "./pages/FAQ";
+import Commercialisation from "./pages/Commercialisation";
 import TransactionReadinessScore from "./pages/TransactionReadinessScore";
 import ProgrammaticPage from "./pages/ProgrammaticPage";
 import { programmaticPages } from "./data/programmatic-pages";
@@ -54,6 +55,7 @@ const AppRoutes = () => (
     <Route path="/industries-overview-draft" element={<IndustryOverviewDraft />} />
     <Route path="/contact" element={<Contact />} />
     <Route path="/faq" element={<FAQ />} />
+    <Route path="/commercialisation" element={<Commercialisation />} />
     <Route path="/transaction-readiness-score" element={<TransactionReadinessScore />} />
     <Route path="/blog" element={<Blog />} />
     <Route path="/blog/:slug" element={<BlogPost />} />
