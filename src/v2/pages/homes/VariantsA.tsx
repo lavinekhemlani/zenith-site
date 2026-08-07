@@ -66,7 +66,14 @@ export function Home3() {
         </div>
       </HeroMedia>
       <Section><StatBar /></Section>
-      <Body index />
+      <Section tone="band">
+        <SectionHead title="Who we work for" support="Three mandates, one desk." />
+        <Audiences />
+      </Section>
+      <Section><SectionHead title="What we do" /><ServiceIndex /></Section>
+      <Section tone="band"><SectionHead title="Sectors" /><IndustryRow /></Section>
+      <CTA />
+
     </>
   );
 }
