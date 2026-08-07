@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { MonoLink, Section, SectionHead } from "@/v2/components/kit";
-import { ADVISORY, CAPITAL, INDUSTRIES, OFFICES, PILLAR_LIST, STATS } from "./shared";
+import { INDUSTRIES, OFFICES, PILLAR_LIST, STATS } from "./shared";
 
 export const ink = "var(--ink)";
 export const line = "1px solid var(--line)";
