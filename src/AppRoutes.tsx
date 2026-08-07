@@ -38,6 +38,7 @@ import TransactionReadinessScore from "./pages/TransactionReadinessScore";
 import ProgrammaticPage from "./pages/ProgrammaticPage";
 import { programmaticPages } from "./data/programmatic-pages";
 import V2Home from "./v2/pages/Home";
+import { HomeVariant, HomeVariantsIndex } from "./v2/pages/homes";
 
 
 import NotFound from "./pages/NotFound";
