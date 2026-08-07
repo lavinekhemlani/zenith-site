@@ -38,7 +38,7 @@ import TransactionReadinessScore from "./pages/TransactionReadinessScore";
 import ProgrammaticPage from "./pages/ProgrammaticPage";
 import { programmaticPages } from "./data/programmatic-pages";
 import V2Home from "./v2/pages/Home";
-import { HomeVariant, HomeVariantsIndex } from "./v2/pages/homes";
+import { HomeVariant, HomeVariantsIndex, PromotedHome } from "./v2/pages/homes";
 
 
 import NotFound from "./pages/NotFound";
@@ -84,7 +84,8 @@ const AppRoutes = () => (
     <Route path="/construction-projects-assets" element={<ConstructionProjectsAssets />} />
 
     {/* Zenith v2 rebuild — lives alongside the live site until switch-over */}
-    <Route path="/v2" element={<V2Home />} />
+    <Route path="/v2" element={<PromotedHome />} />
+    <Route path="/v2/legacy" element={<V2Home />} />
     <Route path="/v2/home" element={<HomeVariantsIndex />} />
     <Route path="/v2/home/:id" element={<HomeVariant />} />
 

@@ -1,5 +1,5 @@
 import { MonoLink, Section, SectionHead } from "@/v2/components/kit";
-import { Body, CTA, HeroCard, HeroMedia, IMG, ImageBand, IndustryRow, ServiceIndex, ServiceRows, StatBar, StatStrip, line, rule } from "./parts";
+import { Audiences, Body, CTA, HeroCard, HeroMedia, IMG, ImageBand, IndustryRow, ServiceIndex, ServiceRows, StatBar, StatStrip, line, rule } from "./parts";
 import { OFFICES } from "./shared";
 
 /* ---------- 1. FULL BLEED — CLASSIC ---------- */
@@ -66,7 +66,14 @@ export function Home3() {
         </div>
       </HeroMedia>
       <Section><StatBar /></Section>
-      <Body index />
+      <Section tone="band">
+        <SectionHead title="Who we work for" support="Three mandates, one desk." />
+        <Audiences />
+      </Section>
+      <Section><SectionHead title="What we do" /><ServiceIndex /></Section>
+      <Section tone="band"><SectionHead title="Sectors" /><IndustryRow /></Section>
+      <CTA />
+
     </>
   );
 }

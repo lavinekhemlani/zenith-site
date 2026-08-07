@@ -12,7 +12,7 @@ export const rule = "2px solid var(--ink)";
 export const IMG = {
   city: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=2400&q=80",
   towers: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2400&q=80",
-  harbour: "https://images.unsplash.com/photo-1536431311719-398b6704d4cc?auto=format&fit=crop&w=2400&q=80",
+  harbour: "https://images.unsplash.com/photo-1444723121867-7a241cacace9?auto=format&fit=crop&w=2400&q=80",
   desk: "https://images.unsplash.com/photo-1444653614773-995cb1ef9efa?auto=format&fit=crop&w=2400&q=80",
   glass: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=2400&q=80",
   bridge: "https://images.unsplash.com/photo-1493397212122-2b85dda8106b?auto=format&fit=crop&w=2400&q=80",
@@ -239,5 +239,60 @@ export function Body({ headTitle = "What we do", index }: { headTitle?: string; 
       </Section>
       <CTA />
     </>
+  );
+}
+
+/* ---------- audiences ---------- */
+
+export const AUDIENCES = [
+  {
+    kicker: "01 — Founders & operators",
+    title: "For founders",
+    line: "Growth capital and a finance function that survives diligence.",
+    items: ["Growth-stage equity", "Debt advisory", "Office of the CFO"],
+    to: "/v2/advisory",
+    img: "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1400&q=80",
+    alt: "Founders in a working session",
+  },
+  {
+    kicker: "02 — Funds & sponsors",
+    title: "For funds",
+    line: "Placement, co-investment and structures that clear an IC.",
+    items: ["Fund placement", "Co-investment", "Transaction advisory"],
+    to: "/v2/capital-markets",
+    img: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1400&q=80",
+    alt: "Investment committee meeting",
+  },
+  {
+    kicker: "03 — Financiers & fintechs",
+    title: "For financiers",
+    line: "Warehouse lines, credit structuring and institutional backing.",
+    items: ["Private credit", "Structured finance", "Institutional capital"],
+    to: "/v2/industries",
+    img: "https://images.unsplash.com/photo-1444653614773-995cb1ef9efa?auto=format&fit=crop&w=1400&q=80",
+    alt: "Financial data on screen",
+  },
+];
+
+export function Audiences() {
+  return (
+    <div className="aud-grid">
+      {AUDIENCES.map((a) => (
+        <Link key={a.title} to={a.to} className="aud-card">
+          <div className="aud-media">
+            <img src={a.img} alt={a.alt} loading="lazy" />
+            <span className="aud-num">{a.kicker}</span>
+          </div>
+          <h3>{a.title}</h3>
+          <p className="small" style={{ color: "var(--muted)", marginTop: 10 }}>{a.line}</p>
+          <ul className="aud-list">
+            {a.items.map((i) => (
+              <li key={i}>{i}</li>
+            ))}
+          </ul>
+          <span className="aud-cta">Enter →</span>
+        </Link>
+      ))}
+    </div>
   );
 }
