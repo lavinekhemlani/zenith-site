@@ -55,6 +55,7 @@ const AppRoutes = () => (
     <Route path="/industries-overview-draft" element={<IndustryOverviewDraft />} />
     <Route path="/contact" element={<Contact />} />
     <Route path="/faq" element={<FAQ />} />
+    <Route path="/commercialisation" element={<Commercialisation />} />
     <Route path="/transaction-readiness-score" element={<TransactionReadinessScore />} />
     <Route path="/blog" element={<Blog />} />
     <Route path="/blog/:slug" element={<BlogPost />} />
