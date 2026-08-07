@@ -1,0 +1,243 @@
+import type { CSSProperties, ReactNode } from "react";
+import { Link } from "react-router-dom";
+import { MonoLink, Section, SectionHead } from "@/v2/components/kit";
+import { ADVISORY, CAPITAL, INDUSTRIES, OFFICES, PILLAR_LIST, STATS } from "./shared";
+
+export const ink = "var(--ink)";
+export const line = "1px solid var(--line)";
+export const rule = "2px solid var(--ink)";
+
+/* ---------- imagery ---------- */
+
+export const IMG = {
+  city: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=2400&q=80",
+  towers: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2400&q=80",
+  harbour: "https://images.unsplash.com/photo-1536431311719-398b6704d4cc?auto=format&fit=crop&w=2400&q=80",
+  desk: "https://images.unsplash.com/photo-1444653614773-995cb1ef9efa?auto=format&fit=crop&w=2400&q=80",
+  glass: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=2400&q=80",
+  bridge: "https://images.unsplash.com/photo-1493397212122-2b85dda8106b?auto=format&fit=crop&w=2400&q=80",
+  port: "https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=2400&q=80",
+  atrium: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=2400&q=80",
+  skyline: "https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=2400&q=80",
+  stair: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=2400&q=80",
+};
+
+/* ---------- hero shell ---------- */
+
+export function HeroMedia({
+  src,
+  alt,
+  minHeight = "78vh",
+  align = "flex-end",
+  justify = "flex-start",
+  overlay = "linear-gradient(90deg, rgba(255,255,255,0.86) 0%, rgba(255,255,255,0.35) 55%, rgba(255,255,255,0) 100%)",
+  children,
+  inner,
+}: {
+  src: string;
+  alt: string;
+  minHeight?: string;
+  align?: CSSProperties["alignItems"];
+  justify?: CSSProperties["justifyContent"];
+  overlay?: string;
+  children: ReactNode;
+  inner?: CSSProperties;
+}) {
+  return (
+    <section style={{ position: "relative", minHeight, display: "flex", overflow: "hidden" }}>
+      <img
+        src={src}
+        alt={alt}
+        loading="eager"
+        style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}
+      />
+      <div style={{ position: "absolute", inset: 0, background: overlay }} />
+      <div
+        style={{
+          position: "relative",
+          width: "100%",
+          display: "flex",
+          alignItems: align,
+          justifyContent: justify,
+          ...inner,
+        }}
+      >
+        <div className="container" style={{ width: "100%" }}>
+          {children}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function HeroCard({ children, style }: { children: ReactNode; style?: CSSProperties }) {
+  return (
+    <div
+      style={{
+        background: "var(--paper)",
+        borderTop: "3px solid var(--ink)",
+        padding: "clamp(26px,3vw,44px)",
+        maxWidth: 560,
+        ...style,
+      }}
+    >
+      {children}
+    </div>
+  );
+}
+
+/* ---------- shared body sections ---------- */
+
+export function StatBar({ compact }: { compact?: boolean }) {
+  return (
+    <div style={{ borderTop: rule, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(170px,1fr))" }}>
+      {STATS.map(([v, l]) => (
+        <div key={l} style={{ borderRight: line, padding: compact ? "20px 20px 22px 0" : "26px 24px 30px 0" }}>
+          <p
+            style={{
+              fontFamily: "var(--font-display)",
+              fontSize: compact ? 34 : "clamp(32px,3.4vw,50px)",
+              fontWeight: 700,
+              lineHeight: 1,
+              letterSpacing: "-0.03em",
+            }}
+          >
+            {v}
+          </p>
+          <p className="mono" style={{ marginTop: 12 }}>{l}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function StatStrip() {
+  return (
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: "repeat(auto-fit, minmax(150px,1fr))",
+        gap: 24,
+        borderTop: line,
+        paddingTop: 20,
+        marginTop: 26,
+      }}
+    >
+      {STATS.map(([v, l]) => (
+        <div key={l}>
+          <p style={{ fontFamily: "var(--font-display)", fontSize: 28, fontWeight: 700, lineHeight: 1 }}>{v}</p>
+          <p className="mono" style={{ marginTop: 8 }}>{l}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function ServiceRows() {
+  return (
+    <div style={{ display: "grid", gap: 40, gridTemplateColumns: "repeat(auto-fit, minmax(300px,1fr))" }}>
+      {PILLAR_LIST.map(({ pillar, list }) => (
+        <div key={pillar.path} style={{ borderTop: rule, paddingTop: 18 }}>
+          <h3>{pillar.name}</h3>
+          <ul style={{ listStyle: "none", padding: 0, margin: "18px 0 0" }}>
+            {list.map((s) => (
+              <li key={s.slug} style={{ borderTop: line, padding: "13px 0" }}>
+                <Link to={s.path} style={{ color: ink, textDecoration: "none", fontWeight: 600 }}>
+                  {s.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function ServiceIndex() {
+  const all = [...CAPITAL, ...ADVISORY];
+  return (
+    <div style={{ borderTop: rule }}>
+      {all.map((s, n) => (
+        <Link
+          key={s.slug}
+          to={s.path}
+          style={{
+            display: "grid",
+            gridTemplateColumns: "64px minmax(0,1fr) auto",
+            gap: 20,
+            alignItems: "baseline",
+            borderBottom: line,
+            padding: "16px 0",
+            textDecoration: "none",
+            color: ink,
+          }}
+        >
+          <span className="mono">{String(n + 1).padStart(2, "0")}</span>
+          <span style={{ fontFamily: "var(--font-display)", fontSize: "clamp(19px,2vw,28px)", fontWeight: 700, letterSpacing: "-0.02em" }}>
+            {s.name}
+          </span>
+          <span className="mono">{s.pillar === "advisory" ? "ADV" : "CM"}</span>
+        </Link>
+      ))}
+    </div>
+  );
+}
+
+export function IndustryRow() {
+  return (
+    <div style={{ display: "grid", gap: 0, gridTemplateColumns: "repeat(auto-fit, minmax(240px,1fr))" }}>
+      {INDUSTRIES.map((i) => (
+        <Link
+          key={i.slug}
+          to={i.path}
+          style={{ borderTop: line, padding: "18px 32px 18px 0", textDecoration: "none", color: ink, fontWeight: 600 }}
+        >
+          {i.name}
+        </Link>
+      ))}
+    </div>
+  );
+}
+
+export function ImageBand({ src, alt, caption }: { src: string; alt: string; caption: string }) {
+  return (
+    <section style={{ position: "relative", height: "46vh", minHeight: 300, overflow: "hidden", display: "flex", alignItems: "flex-end" }}>
+      <img src={src} alt={alt} loading="lazy" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+      <div style={{ position: "absolute", inset: 0, background: "linear-gradient(0deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0) 60%)" }} />
+      <div className="container" style={{ position: "relative", paddingBottom: 28, width: "100%" }}>
+        <p className="mono">{caption}</p>
+      </div>
+    </section>
+  );
+}
+
+export function CTA() {
+  return (
+    <Section tone="band">
+      <div style={{ display: "grid", gap: 32, gridTemplateColumns: "repeat(auto-fit, minmax(280px,1fr))", alignItems: "end" }}>
+        <h2>Bring us a structure.</h2>
+        <div>
+          <MonoLink to="/v2/contact">Start a conversation →</MonoLink>
+          <p className="mono" style={{ marginTop: 16 }}>{OFFICES.join(" · ")}</p>
+        </div>
+      </div>
+    </Section>
+  );
+}
+
+export function Body({ headTitle = "What we do", index }: { headTitle?: string; index?: boolean }) {
+  return (
+    <>
+      <Section tone="band">
+        <SectionHead title={headTitle} />
+        {index ? <ServiceIndex /> : <ServiceRows />}
+      </Section>
+      <Section>
+        <SectionHead title="Sectors" />
+        <IndustryRow />
+      </Section>
+      <CTA />
+    </>
+  );
+}
