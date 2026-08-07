@@ -34,6 +34,7 @@ import EPP from "./pages/EPP";
 import FinancialInstitutes from "./pages/FinancialInstitutes";
 import ConstructionProjectsAssets from "./pages/ConstructionProjectsAssets";
 import FAQ from "./pages/FAQ";
+import Commercialisation from "./pages/Commercialisation";
 import TransactionReadinessScore from "./pages/TransactionReadinessScore";
 import ProgrammaticPage from "./pages/ProgrammaticPage";
 import { programmaticPages } from "./data/programmatic-pages";
