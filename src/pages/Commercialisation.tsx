@@ -51,16 +51,25 @@ const cases = [
     sector: "Deep tech → financial institutions",
     challenge: "COBOL-related technology sold into banks, with technical buyers and long procurement cycles.",
     action: "Embedded an operator who built the enterprise motion, positioning and buyer navigation end to end.",
+    image:
+      "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=80",
+    alt: "Global network infrastructure representing enterprise technology sold into banks",
   },
   {
     sector: "B2B sales enablement",
     challenge: "Teams selling complex products without a repeatable way to explain or close them.",
     action: "Built and ran training programmes tied to live pipeline, not classroom theory.",
+    image:
+      "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1200&q=80",
+    alt: "Sales team working through a pipeline session in a meeting room",
   },
   {
     sector: "Brand commercialisation",
     challenge: "Established brands taking product to market alongside large-name partners.",
     action: "Ran commercialisation across pharmaceutical, consumer and technology partnerships.",
+    image:
+      "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=80",
+    alt: "Retail storefront representing consumer brand commercialisation",
   },
 ];
 
@@ -127,12 +136,12 @@ export default function Commercialisation() {
       <div className="bg-background text-foreground">
         {/* HERO */}
         <section className="pt-10 pb-14 md:pt-14 md:pb-20">
-          <div className="container-wide">
+          <div className="container-wide grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className="max-w-4xl"
+              className="lg:col-span-7"
             >
               <p className="body-sm uppercase tracking-[0.2em] text-muted-foreground mb-6">
                 Growth &amp; Commercialisation
@@ -151,8 +160,22 @@ export default function Commercialisation() {
                 </Button>
               </div>
             </motion.div>
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.1 }}
+              className="lg:col-span-5"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1400&q=80"
+                alt="Embedded operator working alongside a founding team"
+                loading="lazy"
+                className="w-full h-[320px] md:h-[420px] lg:h-[520px] object-cover rounded-xl"
+              />
+            </motion.div>
           </div>
         </section>
+
 
         {/* PROBLEM */}
         <section className="py-20 md:py-28 border-t border-border">
@@ -203,6 +226,16 @@ export default function Commercialisation() {
           </div>
         </section>
 
+        {/* BANNER */}
+        <section className="border-t border-border">
+          <img
+            src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2000&q=80"
+            alt="Corporate towers representing the enterprise markets our operators sell into"
+            loading="lazy"
+            className="w-full h-[260px] md:h-[420px] object-cover"
+          />
+        </section>
+
         {/* TRACK RECORD */}
         <section className="py-20 md:py-28 border-t border-border">
           <div className="container-wide">
@@ -221,20 +254,29 @@ export default function Commercialisation() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.45, delay: i * 0.08 }}
-                  className="p-8 md:p-10 flex flex-col border border-border rounded-xl"
+                  className="flex flex-col border border-border rounded-xl overflow-hidden"
                 >
-                  <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">{c.sector}</p>
-                  <div className="mt-8 space-y-6 text-[15px] leading-relaxed">
-                    <div>
-                      <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">Challenge</p>
-                      <p className="mt-2 text-foreground/80">{c.challenge}</p>
-                    </div>
-                    <div>
-                      <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">What we did</p>
-                      <p className="mt-2 text-foreground/80">{c.action}</p>
+                  <img
+                    src={c.image}
+                    alt={c.alt}
+                    loading="lazy"
+                    className="w-full h-52 object-cover"
+                  />
+                  <div className="p-8 md:p-10">
+                    <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">{c.sector}</p>
+                    <div className="mt-8 space-y-6 text-[15px] leading-relaxed">
+                      <div>
+                        <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">Challenge</p>
+                        <p className="mt-2 text-foreground/80">{c.challenge}</p>
+                      </div>
+                      <div>
+                        <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">What we did</p>
+                        <p className="mt-2 text-foreground/80">{c.action}</p>
+                      </div>
                     </div>
                   </div>
                 </motion.article>
+
               ))}
             </div>
           </div>
