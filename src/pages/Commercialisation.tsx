@@ -136,12 +136,12 @@ export default function Commercialisation() {
       <div className="bg-background text-foreground">
         {/* HERO */}
         <section className="pt-10 pb-14 md:pt-14 md:pb-20">
-          <div className="container-wide">
+          <div className="container-wide grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className="max-w-4xl"
+              className="lg:col-span-7"
             >
               <p className="body-sm uppercase tracking-[0.2em] text-muted-foreground mb-6">
                 Growth &amp; Commercialisation
@@ -160,8 +160,22 @@ export default function Commercialisation() {
                 </Button>
               </div>
             </motion.div>
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.1 }}
+              className="lg:col-span-5"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1400&q=80"
+                alt="Embedded operator working alongside a founding team"
+                loading="lazy"
+                className="w-full h-[320px] md:h-[420px] lg:h-[520px] object-cover rounded-xl"
+              />
+            </motion.div>
           </div>
         </section>
+
 
         {/* PROBLEM */}
         <section className="py-20 md:py-28 border-t border-border">
