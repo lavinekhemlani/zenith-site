@@ -85,6 +85,9 @@ const AppRoutes = () => (
 
     {/* Zenith v2 rebuild — lives alongside the live site until switch-over */}
     <Route path="/v2" element={<V2Home />} />
+    <Route path="/v2/home" element={<HomeVariantsIndex />} />
+    <Route path="/v2/home/:id" element={<HomeVariant />} />
+
 
     {/* Programmatic SEO pages: /cfo-for-[industry] + /[city]-transaction-advisory */}
     {programmaticPages.map((page) => (
