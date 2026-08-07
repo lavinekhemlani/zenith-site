@@ -155,34 +155,41 @@ export function ServiceRows() {
 }
 
 export function ServiceIndex() {
-  const all = [...CAPITAL, ...ADVISORY];
   return (
-    <div style={{ borderTop: rule }}>
-      {all.map((s, n) => (
-        <Link
-          key={s.slug}
-          to={s.path}
-          style={{
-            display: "grid",
-            gridTemplateColumns: "64px minmax(0,1fr) auto",
-            gap: 20,
-            alignItems: "baseline",
-            borderBottom: line,
-            padding: "16px 0",
-            textDecoration: "none",
-            color: ink,
-          }}
-        >
-          <span className="mono">{String(n + 1).padStart(2, "0")}</span>
-          <span style={{ fontFamily: "var(--font-display)", fontSize: "clamp(19px,2vw,28px)", fontWeight: 700, letterSpacing: "-0.02em" }}>
-            {s.name}
-          </span>
-          <span className="mono">{s.pillar === "advisory" ? "ADV" : "CM"}</span>
-        </Link>
+    <div className="svc-grid">
+      {PILLAR_LIST.map(({ pillar, list }, pi) => (
+        <section key={pillar.path} className="svc-col">
+          <header className="svc-col-head">
+            <span className="mono">{String(pi + 1).padStart(2, "0")} / {pillar.name === "Advisory" ? "ADV" : "CM"}</span>
+            <h3
+              style={{
+                fontFamily: "var(--font-display)",
+                fontSize: "clamp(22px,2.2vw,30px)",
+                fontWeight: 700,
+                letterSpacing: "-0.02em",
+                margin: "10px 0 6px",
+              }}
+            >
+              {pillar.name}
+            </h3>
+            <p style={{ color: "var(--muted)", maxWidth: "42ch" }}>{pillar.blurb}</p>
+          </header>
+
+          <div>
+            {list.map((s) => (
+              <Link key={s.slug} to={s.path} className="svc-item">
+                <span className="svc-item-name">{s.name}</span>
+                <span className="svc-item-line">{s.oneLine}</span>
+                <span className="svc-item-arrow" aria-hidden>→</span>
+              </Link>
+            ))}
+          </div>
+        </section>
       ))}
     </div>
   );
 }
+
 
 const IND_IMG: Record<string, string> = {
   "lending-and-fintech": "https://images.unsplash.com/photo-1601597111158-2fceff292cdc?auto=format&fit=crop&w=1200&q=80",
