@@ -1,0 +1,139 @@
+// Zenith v2 content model (PART 7). Tags on Tombstone and Insight power every
+// filtered view on the site — service[] and industry[] use these slugs.
+
+export type PillarSlug = "capital-markets" | "advisory";
+
+export type ServiceSlug =
+  | "debt-placement"
+  | "private-credit"
+  | "project-finance"
+  | "fund-placement"
+  | "fractional-cfo"
+  | "transaction-advisory"
+  | "embedded-operators"
+  | "fundraise-readiness";
+
+export type IndustrySlug =
+  | "lending-and-fintech"
+  | "infrastructure-and-energy"
+  | "life-sciences-and-medtech"
+  | "real-assets-and-shipping"
+  | "asset-managers-and-funds"
+  | "industrials-and-materials";
+
+export type OfficeSlug = "hong-kong" | "dubai" | "new-york";
+
+/** Fixed role vocabulary — these words carry regulatory weight in HK and the DIFC. */
+export type MandateRole =
+  | "Debt advisory · sole arranger"
+  | "Debt advisory"
+  | "Placement agent"
+  | "Financial adviser"
+  | "Transaction advisory"
+  | "Fractional CFO";
+
+export interface BodySection {
+  heading: string;
+  paragraphs: string[];
+}
+
+export interface Tombstone {
+  slug: string;
+  amount: number | null;
+  currency: "USD" | "EUR" | "AED" | "HKD";
+  /** Structure headline, e.g. "Senior secured warehouse facility". */
+  headline: string;
+  /** Supporting structure detail line(s). */
+  structure_line: string;
+  sector: IndustrySlug[];
+  service: ServiceSlug[];
+  geography: string;
+  role: MandateRole;
+  counterparty_type: string;
+  status: string;
+  is_live: boolean;
+  is_named: boolean;
+  client_name?: string;
+  body_sections?: BodySection[];
+  published_at?: string;
+}
+
+export interface Insight {
+  slug: string;
+  title: string;
+  answer_block: string;
+  body?: string;
+  sector: IndustrySlug[];
+  service: ServiceSlug[];
+  author: string;
+  published_at: string;
+  updated_at: string;
+}
+
+export interface GlossaryTerm {
+  slug: string;
+  term: string;
+  /** Pattern: "[Term] is a [category] that [what it does]." */
+  definition_sentence: string;
+  body?: string[];
+  related_terms: string[];
+  related_service?: ServiceSlug;
+}
+
+export interface Person {
+  slug: string;
+  name: string;
+  role: string;
+  credential_line: string;
+  bio?: string;
+  office: OfficeSlug;
+  expertise: string[];
+}
+
+export interface Phase {
+  label: string;
+  title: string;
+  items: string[];
+}
+
+export interface ParameterRow {
+  parameter: string;
+  range: string;
+}
+
+export interface FAQ {
+  question: string;
+  answer: string;
+}
+
+export interface Service {
+  slug: ServiceSlug;
+  pillar: PillarSlug;
+  name: string;
+  /** 40–60 words. The block AI engines quote. */
+  answer_block: string;
+  lede: string;
+  audience: { label: string; detail: string }[];
+  phases: Phase[];
+  parameters_table: ParameterRow[];
+  commercial_model: string;
+  industries: IndustrySlug[];
+  faq: FAQ[];
+}
+
+export interface ServiceRoute {
+  service: ServiceSlug;
+  /** What that service means in this sector's terms. */
+  detail: string;
+}
+
+export interface Industry {
+  slug: IndustrySlug;
+  name: string;
+  /** Sector-specific thesis used as the H1. */
+  thesis: string;
+  /** Real sector POV. Empty array renders a visible [SECTOR POV — TO BE SUPPLIED] block. */
+  pov_body: string[];
+  service_routes: ServiceRoute[];
+  faq: FAQ[];
+}
