@@ -234,14 +234,28 @@ const V2Home = () => {
         )}
       </Section>
 
-      {/* CONTACT */}
-      <Section>
-        <SectionHead
-          title="Bring us a structure"
-          support="Tell us the amount, the asset and the timetable. We will tell you whether it is financeable, and by whom."
-        />
-        <MonoLink to="/v2/contact">Start a conversation →</MonoLink>
-        <LastReviewed date={null} />
+      {/* CONTACT — dark CTA cell */}
+      <Section tone="dark">
+        <div
+          style={{
+            display: "grid",
+            gap: 40,
+            gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
+            alignItems: "end",
+          }}
+        >
+          <div>
+            <h2>Bring us a structure</h2>
+            <p className="lede" style={{ marginTop: 16, color: "var(--line-2)" }}>
+              Tell us the amount, the asset and the timetable. We will tell you whether it is
+              financeable, and by whom.
+            </p>
+          </div>
+          <div>
+            <MonoLink to="/v2/contact">Start a conversation →</MonoLink>
+            <LastReviewed date={null} />
+          </div>
+        </div>
       </Section>
     </V2Layout>
   );
