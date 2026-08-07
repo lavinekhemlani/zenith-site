@@ -1,5 +1,5 @@
 import { MonoLink, Section, SectionHead } from "@/v2/components/kit";
-import { Body, CTA, HeroCard, HeroMedia, IMG, ImageBand, IndustryRow, ServiceIndex, ServiceRows, StatBar, StatStrip, line, rule } from "./parts";
+import { Audiences, Body, CTA, HeroCard, HeroMedia, IMG, ImageBand, IndustryRow, ServiceIndex, ServiceRows, StatBar, StatStrip, line, rule } from "./parts";
 import { OFFICES } from "./shared";
 
 /* ---------- 1. FULL BLEED — CLASSIC ---------- */
