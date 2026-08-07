@@ -452,7 +452,7 @@
 /* Industry tiles — portrait image cards with type on image */
 .zen .ind-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 24px;
 }
 @media (max-width: 1100px) { .zen .ind-grid { grid-template-columns: repeat(2, 1fr); } }
