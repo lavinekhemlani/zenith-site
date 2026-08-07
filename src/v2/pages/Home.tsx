@@ -28,19 +28,85 @@ const V2Home = () => {
         />
       </Helmet>
 
-      {/* HERO */}
+      {/* HERO — Direction 1: Monumental index + ruled stat grid */}
       <Section>
-        <p className="mono">Capital markets · Advisory</p>
-        <h1 style={{ marginTop: 20 }}>
-          Capital raised against <span className="hl">structure</span>, not story.
-        </h1>
-        <p className="lede" style={{ marginTop: 28 }}>
-          Zenith arranges debt and equity for private companies and funds, and runs the office of the
-          CFO around the transaction — from first model to signed facility.
-        </p>
-        <div style={{ display: "flex", gap: 24, marginTop: 36, flexWrap: "wrap" }}>
-          <MonoLink to="/v2/work">See the transaction record →</MonoLink>
-          <MonoLink to="/v2/contact">Discuss a mandate →</MonoLink>
+        <div style={{ position: "relative" }}>
+          <span
+            aria-hidden="true"
+            style={{
+              position: "absolute",
+              top: -24,
+              left: -12,
+              fontFamily: "var(--font-display)",
+              fontSize: "clamp(180px, 24vw, 320px)",
+              fontWeight: 700,
+              lineHeight: 0.85,
+              color: "var(--line)",
+              opacity: 0.35,
+              letterSpacing: "-0.04em",
+              userSelect: "none",
+              pointerEvents: "none",
+            }}
+          >
+            01
+          </span>
+          <div style={{ position: "relative", paddingTop: "clamp(80px, 12vw, 140px)" }}>
+            <p className="mono">Capital markets · Advisory</p>
+            <h1 style={{ marginTop: 20 }}>
+              Capital raised against <span className="hl">structure</span>, not story.
+            </h1>
+            <p className="lede" style={{ marginTop: 28 }}>
+              Zenith arranges debt and equity for private companies and funds, and runs the office
+              of the CFO around the transaction — from first model to signed facility.
+            </p>
+            <div style={{ display: "flex", gap: 24, marginTop: 36, flexWrap: "wrap" }}>
+              <MonoLink to="/v2/work">See the transaction record →</MonoLink>
+              <MonoLink to="/v2/contact">Discuss a mandate →</MonoLink>
+            </div>
+          </div>
+        </div>
+
+        {/* Ruled stat grid */}
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
+            gap: 0,
+            marginTop: 72,
+            borderTop: "2px solid var(--ink)",
+          }}
+        >
+          {[
+            ["100+", "Clients served"],
+            ["8b+", "Aggregate transaction value"],
+            ["40+", "Industries"],
+            ["15+", "Global markets"],
+          ].map(([value, label]) => (
+            <div
+              key={label}
+              style={{
+                padding: "24px 28px 24px 0",
+                borderRight: "1px solid var(--line)",
+              }}
+            >
+              <p
+                className="stat-value"
+                style={{
+                  fontFamily: "var(--font-display)",
+                  fontSize: "clamp(32px, 4vw, 52px)",
+                  fontWeight: 700,
+                  letterSpacing: "-0.02em",
+                  lineHeight: 1,
+                  margin: 0,
+                }}
+              >
+                {value}
+              </p>
+              <p className="small" style={{ marginTop: 10, color: "var(--muted)" }}>
+                {label}
+              </p>
+            </div>
+          ))}
         </div>
       </Section>
 
@@ -168,14 +234,28 @@ const V2Home = () => {
         )}
       </Section>
 
-      {/* CONTACT */}
-      <Section>
-        <SectionHead
-          title="Bring us a structure"
-          support="Tell us the amount, the asset and the timetable. We will tell you whether it is financeable, and by whom."
-        />
-        <MonoLink to="/v2/contact">Start a conversation →</MonoLink>
-        <LastReviewed date={null} />
+      {/* CONTACT — dark CTA cell */}
+      <Section tone="dark">
+        <div
+          style={{
+            display: "grid",
+            gap: 40,
+            gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
+            alignItems: "end",
+          }}
+        >
+          <div>
+            <h2>Bring us a structure</h2>
+            <p className="lede" style={{ marginTop: 16, color: "var(--line-2)" }}>
+              Tell us the amount, the asset and the timetable. We will tell you whether it is
+              financeable, and by whom.
+            </p>
+          </div>
+          <div>
+            <MonoLink to="/v2/contact">Start a conversation →</MonoLink>
+            <LastReviewed date={null} />
+          </div>
+        </div>
       </Section>
     </V2Layout>
   );
