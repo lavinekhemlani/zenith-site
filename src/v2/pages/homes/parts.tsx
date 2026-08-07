@@ -241,3 +241,58 @@ export function Body({ headTitle = "What we do", index }: { headTitle?: string; 
     </>
   );
 }
+
+/* ---------- audiences ---------- */
+
+export const AUDIENCES = [
+  {
+    kicker: "01 — Founders & operators",
+    title: "For founders",
+    line: "Growth capital and a finance function that survives diligence.",
+    items: ["Growth-stage equity", "Debt advisory", "Office of the CFO"],
+    to: "/v2/advisory",
+    img: "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1400&q=80",
+    alt: "Founders in a working session",
+  },
+  {
+    kicker: "02 — Funds & sponsors",
+    title: "For funds",
+    line: "Placement, co-investment and structures that clear an IC.",
+    items: ["Fund placement", "Co-investment", "Transaction advisory"],
+    to: "/v2/capital-markets",
+    img: "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1400&q=80",
+    alt: "Investment committee meeting",
+  },
+  {
+    kicker: "03 — Financiers & fintechs",
+    title: "For financiers",
+    line: "Warehouse lines, credit structuring and institutional backing.",
+    items: ["Private credit", "Structured finance", "Institutional capital"],
+    to: "/v2/industries",
+    img: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=1400&q=80",
+    alt: "Financial data on screen",
+  },
+];
+
+export function Audiences() {
+  return (
+    <div className="aud-grid">
+      {AUDIENCES.map((a) => (
+        <Link key={a.title} to={a.to} className="aud-card">
+          <div className="aud-media">
+            <img src={a.img} alt={a.alt} loading="lazy" />
+            <span className="aud-num">{a.kicker}</span>
+          </div>
+          <h3>{a.title}</h3>
+          <p className="small" style={{ color: "var(--muted)", marginTop: 10 }}>{a.line}</p>
+          <ul className="aud-list">
+            {a.items.map((i) => (
+              <li key={i}>{i}</li>
+            ))}
+          </ul>
+          <span className="aud-cta">Enter →</span>
+        </Link>
+      ))}
+    </div>
+  );
+}
