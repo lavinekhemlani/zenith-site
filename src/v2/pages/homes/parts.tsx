@@ -184,21 +184,29 @@ export function ServiceIndex() {
   );
 }
 
+const IND_IMG: Record<string, string> = {
+  "lending-and-fintech": "https://images.unsplash.com/photo-1601597111158-2fceff292cdc?auto=format&fit=crop&w=1200&q=80",
+  "infrastructure-and-energy": "https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=1200&q=80",
+  "life-sciences-and-medtech": "https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=1200&q=80",
+  "real-assets-and-shipping": "https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1200&q=80",
+  "asset-managers-and-funds": "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1200&q=80",
+  "industrials-and-materials": "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=1200&q=80",
+};
+
 export function IndustryRow() {
   return (
-    <div style={{ display: "grid", gap: 0, gridTemplateColumns: "repeat(auto-fit, minmax(240px,1fr))" }}>
+    <div className="ind-grid">
       {INDUSTRIES.map((i) => (
-        <Link
-          key={i.slug}
-          to={i.path}
-          style={{ borderTop: line, padding: "18px 32px 18px 0", textDecoration: "none", color: ink, fontWeight: 600 }}
-        >
-          {i.name}
+        <Link key={i.slug} to={i.path} className="ind-tile">
+          <img src={IND_IMG[i.slug]} alt={i.name} loading="lazy" />
+          <span className="ind-scrim" />
+          <h3>{i.name}</h3>
         </Link>
       ))}
     </div>
   );
 }
+
 
 export function ImageBand({ src, alt, caption }: { src: string; alt: string; caption: string }) {
   return (
