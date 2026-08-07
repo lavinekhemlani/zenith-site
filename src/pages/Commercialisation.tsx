@@ -226,6 +226,16 @@ export default function Commercialisation() {
           </div>
         </section>
 
+        {/* BANNER */}
+        <section className="border-t border-border">
+          <img
+            src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2000&q=80"
+            alt="Corporate towers representing the enterprise markets our operators sell into"
+            loading="lazy"
+            className="w-full h-[260px] md:h-[420px] object-cover"
+          />
+        </section>
+
         {/* TRACK RECORD */}
         <section className="py-20 md:py-28 border-t border-border">
           <div className="container-wide">
@@ -244,20 +254,29 @@ export default function Commercialisation() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.45, delay: i * 0.08 }}
-                  className="p-8 md:p-10 flex flex-col border border-border rounded-xl"
+                  className="flex flex-col border border-border rounded-xl overflow-hidden"
                 >
-                  <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">{c.sector}</p>
-                  <div className="mt-8 space-y-6 text-[15px] leading-relaxed">
-                    <div>
-                      <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">Challenge</p>
-                      <p className="mt-2 text-foreground/80">{c.challenge}</p>
-                    </div>
-                    <div>
-                      <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">What we did</p>
-                      <p className="mt-2 text-foreground/80">{c.action}</p>
+                  <img
+                    src={c.image}
+                    alt={c.alt}
+                    loading="lazy"
+                    className="w-full h-52 object-cover"
+                  />
+                  <div className="p-8 md:p-10">
+                    <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">{c.sector}</p>
+                    <div className="mt-8 space-y-6 text-[15px] leading-relaxed">
+                      <div>
+                        <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">Challenge</p>
+                        <p className="mt-2 text-foreground/80">{c.challenge}</p>
+                      </div>
+                      <div>
+                        <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">What we did</p>
+                        <p className="mt-2 text-foreground/80">{c.action}</p>
+                      </div>
                     </div>
                   </div>
                 </motion.article>
+
               ))}
             </div>
           </div>
