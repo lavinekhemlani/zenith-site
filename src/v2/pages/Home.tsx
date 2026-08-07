@@ -28,72 +28,48 @@ const V2Home = () => {
         />
       </Helmet>
 
-      {/* HERO — Direction 1: Monumental index + ruled stat grid */}
-      <Section>
-        <div style={{ position: "relative" }}>
-          <span
-            aria-hidden="true"
-            style={{
-              position: "absolute",
-              top: -24,
-              left: -12,
-              fontFamily: "var(--font-display)",
-              fontSize: "clamp(180px, 24vw, 320px)",
-              fontWeight: 700,
-              lineHeight: 0.85,
-              color: "var(--line)",
-              opacity: 0.35,
-              letterSpacing: "-0.04em",
-              userSelect: "none",
-              pointerEvents: "none",
-            }}
-          >
-            01
-          </span>
-          <div style={{ position: "relative", paddingTop: "clamp(80px, 12vw, 140px)" }}>
-            <p className="mono">Capital markets · Advisory</p>
-            <h1 style={{ marginTop: 20 }}>
-              Capital raised against <span className="hl">structure</span>, not story.
-            </h1>
-            <p className="lede" style={{ marginTop: 28 }}>
-              Zenith arranges debt and equity for private companies and funds, and runs the office
-              of the CFO around the transaction — from first model to signed facility.
-            </p>
-            <div style={{ display: "flex", gap: 24, marginTop: 36, flexWrap: "wrap" }}>
-              <MonoLink to="/v2/work">See the transaction record →</MonoLink>
-              <MonoLink to="/v2/contact">Discuss a mandate →</MonoLink>
+      {/* HERO — full-bleed photograph with light overlay card */}
+      <section className="hero-media">
+        <img
+          src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2400&q=80"
+          alt="Financial district towers at first light"
+          loading="eager"
+        />
+        <div className="hero-inner">
+          <div className="container">
+            <div className="hero-card">
+              <p className="mono">Capital markets · Advisory</p>
+              <h1 style={{ marginTop: 18, fontSize: "clamp(36px, 4.6vw, 64px)" }}>
+                Capital raised against <span className="hl">structure</span>, not story.
+              </h1>
+              <p className="lede" style={{ marginTop: 22 }}>
+                Zenith arranges debt and equity for private companies and funds, and runs the office
+                of the CFO around the transaction — from first model to signed facility.
+              </p>
+              <div style={{ display: "flex", gap: 24, marginTop: 30, flexWrap: "wrap" }}>
+                <MonoLink to="/v2/work">See the transaction record →</MonoLink>
+                <MonoLink to="/v2/contact">Discuss a mandate →</MonoLink>
+              </div>
             </div>
           </div>
         </div>
+      </section>
 
-        {/* Ruled stat grid */}
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
-            gap: 0,
-            marginTop: 72,
-            borderTop: "2px solid var(--ink)",
-          }}
-        >
+      {/* Ruled stat bar */}
+      <Section>
+        <div className="hero-statbar">
           {[
             ["100+", "Clients served"],
             ["8b+", "Aggregate transaction value"],
             ["40+", "Industries"],
             ["15+", "Global markets"],
           ].map(([value, label]) => (
-            <div
-              key={label}
-              style={{
-                padding: "24px 28px 24px 0",
-                borderRight: "1px solid var(--line)",
-              }}
-            >
+            <div key={label}>
               <p
                 className="stat-value"
                 style={{
                   fontFamily: "var(--font-display)",
-                  fontSize: "clamp(32px, 4vw, 52px)",
+                  fontSize: "clamp(30px, 3.6vw, 48px)",
                   fontWeight: 700,
                   letterSpacing: "-0.02em",
                   lineHeight: 1,
@@ -109,6 +85,7 @@ const V2Home = () => {
           ))}
         </div>
       </Section>
+
 
       {/* ANSWER BLOCK */}
       <Section tone="band">

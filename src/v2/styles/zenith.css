@@ -122,19 +122,97 @@
   background: var(--paper-2);
 }
 
+/* dark-band retained as a light "quiet" band — the site is light mode only */
 .zen .dark-band {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--paper-2);
+  color: var(--ink);
+  border-top: 2px solid var(--ink);
 }
 
 .zen .dark-band h2,
 .zen .dark-band h3 {
-  color: var(--paper);
+  color: var(--ink);
 }
 
 .zen .dark-band .mono {
-  color: var(--line-2);
+  color: var(--muted);
 }
+
+.zen .dark-band .lede {
+  color: var(--ink-80) !important;
+}
+
+/* ---------- Goldman-style overlay hero ---------- */
+
+.zen .hero-media {
+  position: relative;
+  width: 100%;
+  min-height: clamp(460px, 62vh, 660px);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  background: var(--paper-2);
+}
+
+.zen .hero-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+}
+
+/* soft light scrim so the overlay card reads on any photo */
+.zen .hero-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    rgba(255, 255, 255, 0.94) 0%,
+    rgba(255, 255, 255, 0.82) 34%,
+    rgba(255, 255, 255, 0.28) 62%,
+    rgba(255, 255, 255, 0.06) 100%
+  );
+}
+
+.zen .hero-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: clamp(48px, 7vw, 96px) 0;
+}
+
+.zen .hero-card {
+  max-width: 720px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: saturate(140%) blur(2px);
+  border-top: 3px solid var(--ink);
+  padding: clamp(28px, 3.4vw, 44px) clamp(28px, 3.4vw, 44px) clamp(30px, 3.4vw, 40px);
+}
+
+.zen .hero-statbar {
+  border-top: 2px solid var(--ink);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 821px) {
+  .zen .hero-statbar {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.zen .hero-statbar > div {
+  padding: 22px 24px 22px 0;
+  border-right: 1px solid var(--line);
+}
+
+.zen .hero-statbar > div:last-child {
+  border-right: 0;
+}
+
 
 .zen .section-head {
   display: grid;
