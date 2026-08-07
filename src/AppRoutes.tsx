@@ -37,6 +37,8 @@ import FAQ from "./pages/FAQ";
 import TransactionReadinessScore from "./pages/TransactionReadinessScore";
 import ProgrammaticPage from "./pages/ProgrammaticPage";
 import { programmaticPages } from "./data/programmatic-pages";
+import V2Home from "./v2/pages/Home";
+
 
 import NotFound from "./pages/NotFound";
 
@@ -80,10 +82,15 @@ const AppRoutes = () => (
     <Route path="/financial-institutes" element={<FinancialInstitutes />} />
     <Route path="/construction-projects-assets" element={<ConstructionProjectsAssets />} />
 
+    {/* Zenith v2 rebuild — lives alongside the live site until switch-over */}
+    <Route path="/v2" element={<V2Home />} />
+
     {/* Programmatic SEO pages: /cfo-for-[industry] + /[city]-transaction-advisory */}
     {programmaticPages.map((page) => (
       <Route key={page.path} path={page.path} element={<ProgrammaticPage page={page} />} />
     ))}
+
+
 
     {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
     <Route path="*" element={<NotFound />} />
