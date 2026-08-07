@@ -117,3 +117,19 @@ export function HomeVariant() {
     </V2Layout>
   );
 }
+
+/** Promoted homepage — full-bleed "Type on Image" direction. */
+export function PromotedHome() {
+  return (
+    <V2Layout>
+      <Helmet>
+        <title>Zenith — Capital markets and advisory</title>
+        <meta
+          name="description"
+          content="Zenith arranges financeable transactions for founders, funds and financiers. Hong Kong, Dubai and New York."
+        />
+      </Helmet>
+      <Home3 />
+    </V2Layout>
+  );
+}
