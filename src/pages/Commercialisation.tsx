@@ -51,19 +51,16 @@ const cases = [
     sector: "Deep tech → financial institutions",
     challenge: "COBOL-related technology sold into banks, with technical buyers and long procurement cycles.",
     action: "Embedded an operator who built the enterprise motion, positioning and buyer navigation end to end.",
-    outcome: "[OUTCOME PLACEHOLDER — metric to be confirmed]",
   },
   {
     sector: "B2B sales enablement",
     challenge: "Teams selling complex products without a repeatable way to explain or close them.",
     action: "Built and ran training programmes tied to live pipeline, not classroom theory.",
-    outcome: "[OUTCOME PLACEHOLDER — metric to be confirmed]",
   },
   {
     sector: "Brand commercialisation",
     challenge: "Established brands taking product to market alongside large-name partners.",
     action: "Ran commercialisation across pharmaceutical, consumer and technology partnerships.",
-    outcome: "[OUTCOME PLACEHOLDER — metric to be confirmed]",
   },
 ];
 
@@ -108,7 +105,7 @@ export default function Commercialisation() {
   };
 
   const field =
-    "w-full bg-transparent border-b border-background/25 py-3 text-background placeholder:text-background/40 focus:outline-none focus:border-zenith-copper transition-colors";
+    "w-full bg-transparent border-b border-foreground/15 py-3 text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:border-zenith-copper transition-colors";
 
   return (
     <Layout>
@@ -127,9 +124,9 @@ export default function Commercialisation() {
         <meta name="twitter:card" content="summary_large_image" />
       </Helmet>
 
-      <div className="bg-foreground text-background">
+      <div className="bg-background text-foreground">
         {/* HERO */}
-        <section className="pt-20 pb-24 md:pt-32 md:pb-36">
+        <section className="pt-10 pb-14 md:pt-14 md:pb-20">
           <div className="container-wide">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -137,23 +134,19 @@ export default function Commercialisation() {
               transition={{ duration: 0.6 }}
               className="max-w-4xl"
             >
-              <p className="text-xs uppercase tracking-[0.28em] text-zenith-copper mb-8">
+              <p className="body-sm uppercase tracking-[0.2em] text-muted-foreground mb-6">
                 Growth &amp; Commercialisation
               </p>
-              <h1 className="font-serif font-medium tracking-tight leading-[1.03] text-4xl md:text-6xl lg:text-7xl">
+              <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight leading-[1.08]">
                 We don't send consultants. We embed an operator who already knows
                 your market.
               </h1>
-              <p className="mt-8 max-w-2xl text-lg md:text-xl text-background/65 leading-relaxed">
+              <p className="mt-8 max-w-2xl text-lg md:text-xl text-muted-foreground leading-relaxed">
                 They sit inside your business and own go-to-market — your category,
                 your buyers, your number.
               </p>
               <div className="mt-12">
-                <Button
-                  size="lg"
-                  className="bg-background text-foreground hover:bg-background/90 rounded-none px-8"
-                  asChild
-                >
+                <Button size="lg" className="rounded-full px-8" asChild>
                   <a href="#contact">Book a 30-minute call</a>
                 </Button>
               </div>
@@ -162,12 +155,12 @@ export default function Commercialisation() {
         </section>
 
         {/* PROBLEM */}
-        <section className="py-20 md:py-28 border-t border-background/12">
+        <section className="py-20 md:py-28 border-t border-border">
           <div className="container-wide">
             <motion.h2 {...fadeUp} className="font-serif text-3xl md:text-4xl tracking-tight max-w-2xl">
               The three ways this usually goes wrong.
             </motion.h2>
-            <div className="mt-14 grid md:grid-cols-3 gap-px bg-background/12 border border-background/12">
+            <div className="mt-14 grid md:grid-cols-3 gap-6">
               {problems.map((p, i) => (
                 <motion.div
                   key={p.title}
@@ -175,10 +168,10 @@ export default function Commercialisation() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.45, delay: i * 0.08 }}
-                  className="bg-foreground p-8 md:p-10"
+                  className="p-8 md:p-10 border border-border rounded-xl"
                 >
                   <h3 className="font-serif text-xl md:text-2xl leading-snug">{p.title}</h3>
-                  <p className="mt-4 text-background/60 leading-relaxed max-w-[38ch]">{p.body}</p>
+                  <p className="mt-4 text-muted-foreground leading-relaxed max-w-[38ch]">{p.body}</p>
                 </motion.div>
               ))}
             </div>
@@ -186,12 +179,12 @@ export default function Commercialisation() {
         </section>
 
         {/* HOW IT WORKS */}
-        <section className="py-20 md:py-28 border-t border-background/12">
+        <section className="py-20 md:py-28 border-t border-border">
           <div className="container-wide">
             <motion.h2 {...fadeUp} className="font-serif text-3xl md:text-4xl tracking-tight max-w-2xl">
               How it works.
             </motion.h2>
-            <div className="mt-14 space-y-px">
+            <div className="mt-14 space-y-0">
               {steps.map((s, i) => (
                 <motion.div
                   key={s.n}
@@ -199,11 +192,11 @@ export default function Commercialisation() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.45, delay: i * 0.08 }}
-                  className="grid md:grid-cols-12 gap-6 md:gap-10 py-8 md:py-10 border-t border-background/12"
+                  className="grid md:grid-cols-12 gap-6 md:gap-10 py-8 md:py-10 border-t border-border"
                 >
-                  <p className="md:col-span-2 text-sm tracking-[0.2em] text-zenith-copper">{s.n}</p>
+                  <p className="md:col-span-2 text-sm tracking-[0.2em] text-muted-foreground">{s.n}</p>
                   <h3 className="md:col-span-4 font-serif text-2xl leading-snug">{s.title}</h3>
-                  <p className="md:col-span-6 text-background/60 leading-relaxed max-w-[52ch]">{s.body}</p>
+                  <p className="md:col-span-6 text-muted-foreground leading-relaxed max-w-[52ch]">{s.body}</p>
                 </motion.div>
               ))}
             </div>
@@ -211,16 +204,16 @@ export default function Commercialisation() {
         </section>
 
         {/* TRACK RECORD */}
-        <section className="py-20 md:py-28 border-t border-background/12">
+        <section className="py-20 md:py-28 border-t border-border">
           <div className="container-wide">
-            <motion.div {...fadeUp} className="border-y border-background/20 py-12 md:py-16 text-center">
+            <motion.div {...fadeUp} className="border-y border-border py-12 md:py-16 text-center">
               <p className="font-serif text-6xl md:text-8xl tracking-tight leading-none">100+</p>
-              <p className="mt-5 text-xs uppercase tracking-[0.28em] text-background/55">
+              <p className="mt-5 text-xs uppercase tracking-[0.28em] text-muted-foreground">
                 Fractional engagements
               </p>
             </motion.div>
 
-            <div className="mt-16 grid md:grid-cols-3 gap-px bg-background/12 border border-background/12">
+            <div className="mt-16 grid md:grid-cols-3 gap-6">
               {cases.map((c, i) => (
                 <motion.article
                   key={c.sector}
@@ -228,23 +221,17 @@ export default function Commercialisation() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.45, delay: i * 0.08 }}
-                  className="bg-foreground p-8 md:p-10 flex flex-col"
+                  className="p-8 md:p-10 flex flex-col border border-border rounded-xl"
                 >
-                  <p className="text-xs uppercase tracking-[0.2em] text-zenith-copper">{c.sector}</p>
+                  <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">{c.sector}</p>
                   <div className="mt-8 space-y-6 text-[15px] leading-relaxed">
                     <div>
-                      <p className="text-xs uppercase tracking-[0.18em] text-background/40">Challenge</p>
-                      <p className="mt-2 text-background/75">{c.challenge}</p>
+                      <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">Challenge</p>
+                      <p className="mt-2 text-foreground/80">{c.challenge}</p>
                     </div>
                     <div>
-                      <p className="text-xs uppercase tracking-[0.18em] text-background/40">What we did</p>
-                      <p className="mt-2 text-background/75">{c.action}</p>
-                    </div>
-                    <div className="pt-2">
-                      <p className="text-xs uppercase tracking-[0.18em] text-background/40">Outcome</p>
-                      <p className="mt-2 text-zenith-copper border border-dashed border-zenith-copper/40 px-3 py-2 inline-block">
-                        {c.outcome}
-                      </p>
+                      <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">What we did</p>
+                      <p className="mt-2 text-foreground/80">{c.action}</p>
                     </div>
                   </div>
                 </motion.article>
@@ -254,15 +241,15 @@ export default function Commercialisation() {
         </section>
 
         {/* SECTORS */}
-        <section className="py-20 md:py-28 border-t border-background/12">
+        <section className="py-20 md:py-28 border-t border-border">
           <div className="container-wide">
             <motion.h2 {...fadeUp} className="font-serif text-3xl md:text-4xl tracking-tight max-w-2xl">
               Sectors we operate in.
             </motion.h2>
-            <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-background/12 border border-background/12">
+            <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-border border border-border rounded-xl overflow-hidden">
               {sectors.map((s) => (
-                <div key={s} className="bg-foreground px-6 py-8 md:py-10">
-                  <p className="text-base md:text-lg text-background/80">{s}</p>
+                <div key={s} className="bg-background px-6 py-8 md:py-10">
+                  <p className="text-base md:text-lg text-foreground/80">{s}</p>
                 </div>
               ))}
             </div>
@@ -270,12 +257,12 @@ export default function Commercialisation() {
         </section>
 
         {/* WHO THIS IS FOR */}
-        <section className="py-20 md:py-28 border-t border-background/12">
+        <section className="py-20 md:py-28 border-t border-border">
           <div className="container-wide grid md:grid-cols-12 gap-10">
             <motion.h2 {...fadeUp} className="md:col-span-5 font-serif text-3xl md:text-4xl tracking-tight">
               Who this is for.
             </motion.h2>
-            <motion.div {...fadeUp} className="md:col-span-7 space-y-6 text-lg text-background/65 leading-relaxed max-w-[52ch]">
+            <motion.div {...fadeUp} className="md:col-span-7 space-y-6 text-lg text-muted-foreground leading-relaxed max-w-[52ch]">
               <p>
                 Founders and CEOs scaling into the US, Series A onward — where the
                 next stage of revenue needs an operator, not another advisor.
@@ -289,13 +276,13 @@ export default function Commercialisation() {
         </section>
 
         {/* CTA + FORM */}
-        <section id="contact" className="py-20 md:py-32 border-t border-background/12">
+        <section id="contact" className="py-20 md:py-32 border-t border-border">
           <div className="container-wide grid md:grid-cols-12 gap-14">
             <motion.div {...fadeUp} className="md:col-span-5">
               <h2 className="font-serif text-3xl md:text-5xl tracking-tight leading-[1.06]">
                 Tell us what you're trying to sell, and to whom.
               </h2>
-              <p className="mt-6 text-background/60 leading-relaxed max-w-[38ch]">
+              <p className="mt-6 text-muted-foreground leading-relaxed max-w-[38ch]">
                 A 30-minute call. If we have the right operator for your category,
                 we'll say so. If we don't, we'll say that too.
               </p>
@@ -308,7 +295,7 @@ export default function Commercialisation() {
             >
               <div className="grid sm:grid-cols-2 gap-8">
                 <div>
-                  <label htmlFor="name" className="text-xs uppercase tracking-[0.2em] text-background/45">
+                  <label htmlFor="name" className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
                     Name
                   </label>
                   <input
@@ -320,7 +307,7 @@ export default function Commercialisation() {
                   />
                 </div>
                 <div>
-                  <label htmlFor="company" className="text-xs uppercase tracking-[0.2em] text-background/45">
+                  <label htmlFor="company" className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
                     Company
                   </label>
                   <input
@@ -333,7 +320,7 @@ export default function Commercialisation() {
                 </div>
               </div>
               <div>
-                <label htmlFor="email" className="text-xs uppercase tracking-[0.2em] text-background/45">
+                <label htmlFor="email" className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
                   Email
                 </label>
                 <input
@@ -346,7 +333,7 @@ export default function Commercialisation() {
                 />
               </div>
               <div>
-                <label htmlFor="problem" className="text-xs uppercase tracking-[0.2em] text-background/45">
+                <label htmlFor="problem" className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
                   What you're solving
                 </label>
                 <textarea
@@ -358,11 +345,7 @@ export default function Commercialisation() {
                   onChange={(e) => setForm({ ...form, problem: e.target.value })}
                 />
               </div>
-              <Button
-                type="submit"
-                size="lg"
-                className="bg-background text-foreground hover:bg-background/90 rounded-none px-8"
-              >
+              <Button type="submit" size="lg" className="rounded-full px-8">
                 Book a 30-minute call
               </Button>
             </motion.form>
