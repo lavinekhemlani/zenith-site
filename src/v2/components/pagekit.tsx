@@ -29,15 +29,33 @@ export function V2Page({
   );
 }
 
+/**
+ * Marker highlight: maximum one per page, on the single most important phrase
+ * in the H1. `mark` must be a literal substring of `title`.
+ */
+function renderMarked(title: string, mark?: string) {
+  if (!mark || !title.includes(mark)) return title;
+  const [before, ...rest] = title.split(mark);
+  return (
+    <>
+      {before}
+      <mark className="hl">{mark}</mark>
+      {rest.join(mark)}
+    </>
+  );
+}
+
 export function PageHero({
   eyebrow,
   title,
+  mark,
   lede,
   image,
   crumbs,
 }: {
   eyebrow: string;
   title: string;
+  mark?: string;
   lede?: string;
   image?: string;
   crumbs?: { to: string; label: string }[];
