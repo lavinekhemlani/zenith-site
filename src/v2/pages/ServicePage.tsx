@@ -59,10 +59,6 @@ export default function ServicePage({ pillar }: { pillar: PillarSlug }) {
         mark={service.h1_mark}
         lede={service.lede}
         image={SERVICE_IMAGE[service.slug]}
-        crumbs={[
-          { to: "/v2", label: "Zenith" },
-          { to: PILLARS[pillar].path, label: PILLARS[pillar].name },
-        ]}
       />
 
       <Section>
