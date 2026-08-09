@@ -56,7 +56,43 @@ export default function WorkDetail() {
             ) : (
               <ToBeSupplied label="Case narrative" />
             )}
+
+            <div className="rule-top-strong" style={{ paddingTop: 16, marginTop: 8 }}>
+              <p className="mono" style={{ margin: 0 }}>
+                Related
+              </p>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 20, marginTop: 12 }}>
+                {item.service.map((s) => {
+                  const svc = serviceBySlug(s);
+                  return svc ? (
+                    <MonoLink key={s} to={svc.path}>
+                      {svc.name} →
+                    </MonoLink>
+                  ) : null;
+                })}
+                {item.sector.map((s) => {
+                  const ind = industryBySlug(s);
+                  return ind ? (
+                    <MonoLink key={s} to={ind.path}>
+                      {ind.name} →
+                    </MonoLink>
+                  ) : null;
+                })}
+              </div>
+            </div>
+
+            <LastReviewed
+              date={
+                item.updated_at
+                  ? new Date(item.updated_at).toLocaleDateString("en-GB", {
+                      month: "long",
+                      year: "numeric",
+                    })
+                  : null
+              }
+            />
           </div>
+
           <FactsRail facts={facts} />
         </div>
       </Section>
