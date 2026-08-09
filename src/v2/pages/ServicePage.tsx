@@ -27,13 +27,13 @@ import type { PillarSlug } from "@/v2/data/types";
 
 const SERVICE_IMAGE: Record<string, string> = {
   "debt-placement": IMG.towers,
-  "private-credit": IMG.glass,
+  "private-credit": IMG.city,
   "project-finance": IMG.port,
-  "fund-placement": IMG.atrium,
-  "fractional-cfo": IMG.desk,
+  "fund-placement": IMG.glass,
+  "fractional-cfo": IMG.atrium,
   "transaction-advisory": IMG.stair,
   "embedded-operators": IMG.bridge,
-  "fundraise-readiness": IMG.skyline,
+  "fundraise-readiness": IMG.harbour,
 };
 
 export default function ServicePage({ pillar }: { pillar: PillarSlug }) {
