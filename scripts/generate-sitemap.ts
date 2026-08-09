@@ -150,7 +150,7 @@ async function main() {
   }));
 
   const blogEntries = await fetchBlogPosts();
-  const entries = [...staticRoutes, ...serviceEntries, ...blogEntries];
+  const entries = [...staticRoutes, ...serviceEntries, ...blogEntries, ...v2StaticRoutes];
 
   writeFileSync(resolve("public/sitemap.xml"), generateSitemap(entries));
   console.log(`sitemap.xml written (${entries.length} entries)`);
