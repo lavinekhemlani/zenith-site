@@ -84,7 +84,7 @@ export function PageHero({
         <p className="mono" style={{ marginBottom: 16 }}>
           {eyebrow}
         </p>
-        <h1 style={{ maxWidth: "18ch" }}>{title}</h1>
+        <h1 style={{ maxWidth: "18ch" }}>{renderMarked(title, mark)}</h1>
         {lede && (
           <p className="lede" style={{ maxWidth: "60ch", marginTop: 20 }}>
             {lede}
