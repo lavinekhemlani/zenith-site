@@ -553,3 +553,12 @@
   transition: opacity 180ms ease, transform 180ms ease;
 }
 .svc-item:hover .svc-item-arrow { opacity: 1; transform: translateX(0); }
+
+/* ---------- generic ruled link rows ---------- */
+.zen .row-link {
+  transition: background 180ms ease, padding-left 180ms ease;
+}
+.zen .row-link:hover {
+  background: rgba(15, 23, 42, 0.04);
+  padding-left: 14px;
+}
