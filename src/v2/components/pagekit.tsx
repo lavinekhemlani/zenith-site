@@ -199,3 +199,64 @@ export function CTASection({
     </Section>
   );
 }
+
+/**
+ * PROMPT 5 — cross-link tile. One string, two renders.
+ * On a service page the heading is the industry; on an industry page it is the
+ * service. The copy is the same string in both places. No icons.
+ */
+export function CrossLinkTiles({
+  mode,
+  items,
+}: {
+  mode: "service" | "industry";
+  items: { anchor: string; name: string; to: string; copy: string; count: number; countHref: string }[];
+}) {
+  return (
+    <div style={{ display: "grid", gap: 34, gridTemplateColumns: "repeat(auto-fit, minmax(290px, 1fr))" }}>
+      {items.map((t) => (
+        <div
+          key={t.anchor}
+          id={t.anchor}
+          style={{ borderTop: "1px solid var(--line)", paddingTop: 16, scrollMarginTop: 96 }}
+        >
+          <h3 style={{ fontSize: 17, fontWeight: 600, margin: 0, letterSpacing: "-0.01em" }}>{t.name}</h3>
+          <p className="small" style={{ color: "var(--muted)", margin: "10px 0 0", maxWidth: "46ch" }}>
+            {t.copy}
+          </p>
+          {t.count > 0 && (
+            <p style={{ margin: "14px 0 0" }}>
+              <Link className="mlink" to={t.countHref}>
+                {t.count} {t.count === 1 ? "mandate" : "mandates"} → {t.name}
+              </Link>
+            </p>
+          )}
+          <p style={{ margin: "14px 0 0" }}>
+            <Link className="mlink" to={t.to}>
+              {mode === "service" ? "Sector page" : "Service page"} →
+            </Link>
+          </p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** FAQPage structured data. Emit once per page, alongside <FaqList />. */
+export function FaqSchema({ faq }: { faq: FAQ[] }) {
+  if (!faq.length) return null;
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
+  };
+  return (
+    <Helmet>
+      <script type="application/ld+json">{JSON.stringify(data)}</script>
+    </Helmet>
+  );
+}
