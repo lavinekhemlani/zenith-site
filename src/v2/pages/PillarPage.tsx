@@ -2,7 +2,7 @@ import { useParams, Navigate } from "react-router-dom";
 import { PILLARS, SERVICES } from "@/v2/data/taxonomy";
 import { SERVICE_CONTENT } from "@/v2/data/services-content";
 import { INDUSTRY_CONTENT } from "@/v2/data/industries-content";
-import { Section, SectionHead, LinkRows as _unused } from "@/v2/components/kit";
+import { Section, SectionHead } from "@/v2/components/kit";
 import { CTASection, LinkRows, PageHero, V2Page } from "@/v2/components/pagekit";
 import { IMG } from "@/v2/pages/homes/parts";
 import type { PillarSlug } from "@/v2/data/types";
@@ -76,5 +76,3 @@ export function ServicePillarRedirect() {
   if (!service) return <Navigate to="/v2" replace />;
   return <Navigate to={`/v2/${service.pillar}/${service.slug}`} replace />;
 }
-
-export { _unused };
