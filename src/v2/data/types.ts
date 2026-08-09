@@ -23,14 +23,23 @@ export type IndustrySlug =
 
 export type OfficeSlug = "hong-kong" | "dubai" | "new-york";
 
-/** Fixed role vocabulary — these words carry regulatory weight in HK and the DIFC. */
+/**
+ * Fixed role vocabulary — these words carry regulatory weight in HK and the DIFC.
+ * Do not add to this set without counsel review.
+ */
 export type MandateRole =
-  | "Debt advisory · sole arranger"
+  | "Financial modelling lead"
   | "Debt advisory"
+  | "Debt advisory · placement"
   | "Placement agent"
-  | "Financial adviser"
-  | "Transaction advisory"
-  | "Fractional CFO";
+  | "Placement support"
+  | "Transaction finance partner"
+  | "Fundraise readiness"
+  | "Fundraise readiness · investor introductions"
+  | "Buy-side diligence"
+  | "Sole external consultant";
+
+export type MandateStatus = "live" | "closed" | "advised" | "ongoing";
 
 export interface BodySection {
   heading: string;
@@ -39,8 +48,11 @@ export interface BodySection {
 
 export interface Tombstone {
   slug: string;
+  /** null → the structure line becomes the display element instead. */
   amount: number | null;
   currency: "USD" | "EUR" | "AED" | "HKD";
+  /** e.g. "total project cost", "pre-money valuation" */
+  amount_label?: string;
   /** Structure headline, e.g. "Senior secured warehouse facility". */
   headline: string;
   /** Supporting structure detail line(s). */
@@ -50,13 +62,16 @@ export interface Tombstone {
   geography: string;
   role: MandateRole;
   counterparty_type: string;
-  status: string;
+  status: MandateStatus;
+  status_label: string;
   is_live: boolean;
   is_named: boolean;
   client_name?: string;
   body_sections?: BodySection[];
   published_at?: string;
+  updated_at?: string;
 }
+
 
 export interface Insight {
   slug: string;
