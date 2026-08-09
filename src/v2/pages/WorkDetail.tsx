@@ -1,5 +1,5 @@
 import { Navigate, useParams } from "react-router-dom";
-import { FactsRail, Section, ToBeSupplied } from "@/v2/components/kit";
+import { FactsRail, LastReviewed, MonoLink, Section, ToBeSupplied } from "@/v2/components/kit";
 import { CTASection, PageHero, V2Page } from "@/v2/components/pagekit";
 import { tombstoneBySlug } from "@/v2/data/content";
 import { industryBySlug, serviceBySlug } from "@/v2/data/taxonomy";
