@@ -1,0 +1,183 @@
+import type { ReactNode } from "react";
+import { Helmet } from "react-helmet-async";
+import { Link } from "react-router-dom";
+import { V2Layout } from "@/v2/components/V2Layout";
+import { MonoLink, Section } from "@/v2/components/kit";
+import type { FAQ } from "@/v2/data/types";
+
+export function V2Page({
+  title,
+  description,
+  children,
+}: {
+  title: string;
+  description: string;
+  children: ReactNode;
+}) {
+  return (
+    <V2Layout>
+      <Helmet>
+        <title>{title}</title>
+        <meta name="description" content={description} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:type" content="website" />
+        <meta name="twitter:card" content="summary_large_image" />
+      </Helmet>
+      {children}
+    </V2Layout>
+  );
+}
+
+export function PageHero({
+  eyebrow,
+  title,
+  lede,
+  image,
+  crumbs,
+}: {
+  eyebrow: string;
+  title: string;
+  lede?: string;
+  image?: string;
+  crumbs?: { to: string; label: string }[];
+}) {
+  return (
+    <section
+      style={{
+        position: "relative",
+        borderBottom: "1px solid var(--line)",
+        minHeight: image ? "52vh" : undefined,
+        display: "flex",
+        alignItems: "flex-end",
+        overflow: "hidden",
+      }}
+    >
+      {image && (
+        <>
+          <img
+            src={image}
+            alt=""
+            loading="eager"
+            style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}
+          />
+          <div
+            style={{
+              position: "absolute",
+              inset: 0,
+              background:
+                "linear-gradient(90deg, rgba(255,255,255,0.94) 0%, rgba(255,255,255,0.72) 55%, rgba(255,255,255,0.25) 100%)",
+            }}
+          />
+        </>
+      )}
+      <div className="container" style={{ position: "relative", padding: "72px 0 56px" }}>
+        {crumbs && crumbs.length > 0 && (
+          <nav style={{ display: "flex", gap: 10, marginBottom: 18, flexWrap: "wrap" }}>
+            {crumbs.map((c) => (
+              <MonoLink key={c.to} to={c.to}>
+                {c.label} /
+              </MonoLink>
+            ))}
+          </nav>
+        )}
+        <p className="mono" style={{ marginBottom: 16 }}>
+          {eyebrow}
+        </p>
+        <h1 style={{ maxWidth: "18ch" }}>{title}</h1>
+        {lede && (
+          <p className="lede" style={{ maxWidth: "60ch", marginTop: 20 }}>
+            {lede}
+          </p>
+        )}
+      </div>
+    </section>
+  );
+}
+
+export function LinkRows({
+  items,
+}: {
+  items: { to: string; name: string; detail?: string; index?: string }[];
+}) {
+  return (
+    <div style={{ borderTop: "2px solid var(--ink)" }}>
+      {items.map((i) => (
+        <Link
+          key={i.to}
+          to={i.to}
+          className="row-link"
+          style={{
+            display: "grid",
+            gridTemplateColumns: "72px 1fr auto",
+            gap: 20,
+            alignItems: "baseline",
+            padding: "22px 0",
+            borderBottom: "1px solid var(--line)",
+            textDecoration: "none",
+            color: "var(--ink)",
+          }}
+        >
+          <span className="mono">{i.index ?? ""}</span>
+          <span>
+            <span style={{ fontSize: 20, fontWeight: 600 }}>{i.name}</span>
+            {i.detail && (
+              <span className="small" style={{ display: "block", color: "var(--muted)", marginTop: 4 }}>
+                {i.detail}
+              </span>
+            )}
+          </span>
+          <span className="mono">→</span>
+        </Link>
+      ))}
+    </div>
+  );
+}
+
+export function FaqList({ faq }: { faq: FAQ[] }) {
+  return (
+    <div style={{ borderTop: "2px solid var(--ink)" }}>
+      {faq.map((f) => (
+        <div
+          key={f.question}
+          style={{
+            display: "grid",
+            gap: 20,
+            gridTemplateColumns: "minmax(220px, 1fr) 2fr",
+            padding: "24px 0",
+            borderBottom: "1px solid var(--line)",
+          }}
+        >
+          <h3 style={{ fontSize: 18, margin: 0 }}>{f.question}</h3>
+          <p className="small" style={{ margin: 0, color: "var(--ink-80)", maxWidth: "62ch" }}>
+            {f.answer}
+          </p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function CTASection({
+  title = "Start with the structure, not the pitch.",
+  body = "Tell us the transaction and the timetable. If it is not something we should run, we will say so.",
+}: {
+  title?: string;
+  body?: string;
+}) {
+  return (
+    <Section tone="dark">
+      <div style={{ display: "grid", gap: 24, gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))" }}>
+        <h2 style={{ maxWidth: "16ch" }}>{title}</h2>
+        <div>
+          <p className="lede" style={{ maxWidth: "48ch" }}>
+            {body}
+          </p>
+          <div style={{ marginTop: 24 }}>
+            <MonoLink to="/v2/contact">Contact Zenith →</MonoLink>
+          </div>
+        </div>
+      </div>
+    </Section>
+  );
+}
