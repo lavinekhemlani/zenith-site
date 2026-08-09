@@ -19,27 +19,50 @@ export const INDUSTRY_CONTENT: Industry[] = [
   {
     slug: "lending-and-fintech",
     name: "Lending and fintech",
-    thesis: "A lending business is only as financeable as its data tape.",
+    thesis: "A lending group isn't one credit. It's several, stacked.",
+    thesis_mark: "It's several, stacked.",
+    lede:
+      "Originators are financed entity by entity, tranche by tranche, against a book a credit committee can take apart line by line — not against a story about growth.",
+    answer_block:
+      "Lending and fintech businesses raise debt against a loan book rather than a balance sheet, which makes the loan tape — not the pitch — the thing that gets underwritten. Zenith structures and places warehouse, onward-lending and corporate facilities for originators from first institutional facility through programmatic debt, and runs the borrowing-base and covenant reporting those facilities require.",
     pov_body: [
-      "Lenders underwrite the book, not the brand. Before a warehouse conversation is worth having, the originator needs loan-level data, a stable credit policy and static-pool loss curves that hold up across vintages.",
-      "The common failure is sequencing. Platforms approach banks with a growth narrative and no eligibility criteria, and spend two quarters learning what the borrowing base should have been. The work is to define the structure first, then find the lender whose credit box already fits it.",
+      "A cross-border lending group cannot be financed as a single credit. A USD senior tranche at a holding company and a local-currency or ECB-eligible tranche at an operating NBFC answer to different regulatory perimeters, different lender universes and different pricing logic. Run as one process with one deck, both tranches underperform: the offshore lender discounts for structural subordination it was never walked through, and the onshore lender prices country and currency risk that the group has, in fact, already hedged operationally. Financed entity by entity, with the intercreditor position drawn before the first approach, each tranche is priced by the lenders who actually compete for it.",
+      "A credit committee tests the tape. Cohort and vintage performance, static-pool loss curves, roll rates between delinquency buckets, the provisioning policy and — above all — whether the reporting behind those numbers can be trusted month after month. Growth is a reason to look; it is never a reason to approve. The tapes that fail are rarely the ones showing losses. They are the ones where field definitions moved between extracts, where the tape cannot be reconciled to the statutory accounts, or where the credit policy on paper is not the policy the underwriting engine actually applies.",
+      "Between a statutory finance function and a facility finance function there is a gap that no organisation chart shows. Statutory finance closes the month for the auditor. Facility finance produces a borrowing-base certificate on a contractual date, tests covenants before the lender does, and can explain a variance in an eligibility bucket the same afternoon it is asked about. The gap only becomes visible at the first missed or restated certificate — at which point it stops being an internal capability question and becomes a lender conversation, on the lender's terms, usually attached to a waiver fee.",
+      "The second tranche is priced by the first tranche's reporting history. Every clean monthly report is diligence for the next raise, completed in advance and at no incremental cost. Twelve months of certificates delivered on time, reconciled and never restated does more for the next facility's margin than any amount of negotiation at the term-sheet stage. It is the cheapest pricing leverage a borrower will ever hold, and it is the one lever that cannot be pulled retrospectively.",
     ],
     service_routes: [
       { service: "debt-placement", detail: "Warehouse and forward-flow facilities against the loan book." },
       { service: "private-credit", detail: "Fund-provided facilities where a bank process will not clear." },
       { service: "fractional-cfo", detail: "Reporting and covenant discipline a lender will accept." },
+      { service: "transaction-advisory", detail: "Earnings quality and tape defence through a sale or a financing." },
       { service: "fundraise-readiness", detail: "Equity to sit beneath the debt structure." },
     ],
     faq: [
       {
         question: "How much origination history do lenders want?",
         answer:
-          "Enough vintages to see a loss curve flatten — usually 12 to 24 months, depending on tenor. Shorter books can still be financed, at tighter eligibility and lower advance rates.",
+          "Enough vintages for a loss curve to flatten — usually 12 to 24 months, depending on tenor. Shorter books can still be financed, at tighter eligibility criteria and lower advance rates, and refinanced once the data exists.",
       },
       {
         question: "Equity or debt first?",
         answer:
-          "Equity funds the first-loss and the operating company; debt funds the book. Raising equity to lend is the most expensive way to run a lending business.",
+          "Equity funds the first-loss piece and the operating company; debt funds the book. Raising equity to lend is the most expensive way to run a lending business, and lenders read it as a signal that the structure was never designed.",
+      },
+      {
+        question: "What does a warehouse facility actually cost?",
+        answer:
+          "Margin is the smallest part of it. Undrawn fees, the eligibility haircut, the excess-spread trap and the cost of the reporting infrastructure the facility requires all belong in the same number. A cheap facility with a 60% advance rate is usually more expensive than a dearer one at 85%.",
+      },
+      {
+        question: "Can a lender in one market finance a book in another?",
+        answer:
+          "Sometimes, and rarely quickly. A lender learning a new jurisdiction prices the uncertainty and moves at committee speed. The shortlist should lead with desks that have underwritten comparable books, with new entrants run in parallel rather than instead.",
+      },
+      {
+        question: "What breaks a facility after close?",
+        answer:
+          "Reporting, almost always — a late certificate, a restated tape, or an eligibility breach nobody modelled. Covenant breaches driven by performance are negotiable; breaches driven by administration are expensive because they put the lender's confidence in the borrower's numbers into question.",
       },
     ],
   },

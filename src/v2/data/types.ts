@@ -151,6 +151,11 @@ export interface Industry {
   name: string;
   /** Sector-specific thesis used as the H1. */
   thesis: string;
+  /** Literal substring of thesis to receive the single marker highlight. */
+  thesis_mark?: string;
+  /** 40–60 words. The block AI engines quote. */
+  answer_block?: string;
+  lede?: string;
   /** Real sector POV. Empty array renders a visible [SECTOR POV — TO BE SUPPLIED] block. */
   pov_body: string[];
   service_routes: ServiceRoute[];
