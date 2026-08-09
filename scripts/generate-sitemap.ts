@@ -2,6 +2,7 @@ import { writeFileSync } from "fs";
 import { resolve } from "path";
 import { createClient } from "@supabase/supabase-js";
 import { programmaticPaths } from "../src/data/programmatic-pages";
+import { cases } from "../src/v2/data/cases";
 
 const BASE_URL = "https://zenithglobal.io";
 
@@ -92,7 +93,16 @@ const v2StaticRoutes: SitemapEntry[] = [
   { path: "/v2/firm/offices", changefreq: "monthly", priority: "0.7" },
   { path: "/v2/firm/careers", changefreq: "monthly", priority: "0.7" },
   { path: "/v2/contact", changefreq: "monthly", priority: "0.8" },
+  ...cases.map(
+    (c): SitemapEntry => ({
+      path: `/v2/work/${c.slug}`,
+      lastmod: c.updated_at,
+      changefreq: "monthly",
+      priority: "0.7",
+    }),
+  ),
 ];
+
 
 async function fetchBlogPosts(): Promise<SitemapEntry[]> {
   try {

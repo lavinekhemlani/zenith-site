@@ -1,11 +1,11 @@
 import type { GlossaryTerm, IndustrySlug, Insight, Person, ServiceSlug, Tombstone } from "./types";
+import { cases } from "./cases";
 
 /**
- * Real transaction records only. Nothing here is invented — every collection
- * below stays empty until verified copy is supplied, and consuming views render
- * a visible [TO BE SUPPLIED] state instead of filler.
+ * Real transaction records only. Nothing here is invented — the case library
+ * lives in ./cases.ts and every record is anonymised to the published rules.
  */
-export const tombstones: Tombstone[] = [];
+export const tombstones: Tombstone[] = cases;
 
 /** Mandates that cannot be published. Set once the real count is confirmed. */
 export const ndaMandateCount: number | null = null;
@@ -15,6 +15,7 @@ export const insights: Insight[] = [];
 export const glossary: GlossaryTerm[] = [];
 
 export const people: Person[] = [];
+
 
 // ---------- tagging: the cross-sell mechanism ----------
 
