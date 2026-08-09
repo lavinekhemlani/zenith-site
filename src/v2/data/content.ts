@@ -49,3 +49,11 @@ export function insightsByIndustry(industry: IndustrySlug, limit?: number) {
 
 export const tombstoneBySlug = (slug: string) => tombstones.find((t) => t.slug === slug);
 export const glossaryBySlug = (slug: string) => glossary.find((g) => g.slug === slug);
+
+/**
+ * Number of published mandates tagged to both a service and an industry.
+ * The UI renders nothing when this is zero — never "0 mandates".
+ */
+export function caseCount(service: ServiceSlug, industry: IndustrySlug) {
+  return tombstones.filter((t) => t.service.includes(service) && t.sector.includes(industry)).length;
+}
