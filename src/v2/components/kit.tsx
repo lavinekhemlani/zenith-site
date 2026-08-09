@@ -83,7 +83,7 @@ export function AnswerBlock({ children }: { children: ReactNode }) {
 /* ---------------- tombstone ---------------- */
 
 function formatAmount(amount: number | null, currency: string) {
-  if (amount === null) return "AMOUNT TBS";
+  if (amount === null) return null;
   return `${currency} ${amount.toLocaleString("en-US")}`;
 }
 
@@ -93,8 +93,10 @@ export function TombstoneCard({ item, href }: { item: Tombstone; href?: string }
     ["Geography", item.geography],
     ["Role", item.role],
     ["Counterparty", item.counterparty_type],
-    ["Status", item.status],
+    ["Status", item.status_label],
   ];
+
+  const amount = formatAmount(item.amount, item.currency);
 
   return (
     <article className="tbs" style={{ borderTop: "2px solid var(--sig)", paddingTop: 22 }}>
@@ -103,23 +105,30 @@ export function TombstoneCard({ item, href }: { item: Tombstone; href?: string }
           Live
         </span>
       )}
+      {/* No publishable amount → the structure line becomes the display element. */}
       <p
         className="tombstone-amount"
         style={{
           fontFamily: "var(--font-display)",
-          fontSize: 48,
+          fontSize: amount ? 48 : 32,
           fontWeight: 800,
           letterSpacing: "-0.035em",
-          lineHeight: 1.02,
-          margin: "10px 0 20px",
+          lineHeight: amount ? 1.02 : 1.15,
+          margin: "10px 0 12px",
         }}
       >
-        {formatAmount(item.amount, item.currency)}
+        {amount ?? item.headline}
       </p>
-      <p style={{ fontSize: 17, fontWeight: 600 }}>{item.headline}</p>
+      {amount && item.amount_label && (
+        <p className="mono" style={{ margin: "0 0 14px" }}>
+          {item.amount_label}
+        </p>
+      )}
+      {amount && <p style={{ fontSize: 17, fontWeight: 600 }}>{item.headline}</p>}
       <p className="small" style={{ color: "var(--muted)", marginTop: 6 }}>
         {item.structure_line}
       </p>
+
 
       <dl style={{ margin: "22px 0 0", borderTop: "1px solid var(--line)", paddingTop: 16 }}>
         {rows.map(([label, value]) => (
