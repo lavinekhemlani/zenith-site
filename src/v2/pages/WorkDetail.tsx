@@ -10,14 +10,22 @@ export default function WorkDetail() {
   if (!item) return <Navigate to="/v2/work" replace />;
 
   const facts: [string, string][] = [
-    ["Amount", item.amount === null ? "AMOUNT TBS" : `${item.currency} ${item.amount.toLocaleString("en-US")}`],
+    ...(item.amount !== null
+      ? ([
+          [
+            "Amount",
+            `${item.currency} ${item.amount.toLocaleString("en-US")}${item.amount_label ? ` (${item.amount_label})` : ""}`,
+          ],
+        ] as [string, string][])
+      : []),
     ["Role", item.role],
     ["Sector", item.sector.map((s) => industryBySlug(s)?.name ?? s).join(" · ")],
     ["Service", item.service.map((s) => serviceBySlug(s)?.name ?? s).join(" · ")],
     ["Geography", item.geography],
     ["Counterparty", item.counterparty_type],
-    ["Status", item.status],
+    ["Status", item.status_label],
   ];
+
 
   return (
     <V2Page title={`${item.headline} | Zenith`} description={item.structure_line}>
