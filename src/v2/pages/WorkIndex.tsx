@@ -1,14 +1,25 @@
-import { useMemo, useState } from "react";
-import { Section, SectionHead, FilterRow, TombstoneGrid } from "@/v2/components/kit";
+import { useMemo } from "react";
+import { Helmet } from "react-helmet-async";
+import { Link, useSearchParams } from "react-router-dom";
+import { Section, FilterRow, TombstoneGrid } from "@/v2/components/kit";
 import { CTASection, PageHero, V2Page } from "@/v2/components/pagekit";
-import { filterTombstones, ndaMandateCount } from "@/v2/data/content";
+import { filterTombstones } from "@/v2/data/content";
 import { INDUSTRIES, SERVICES } from "@/v2/data/taxonomy";
 import type { IndustrySlug, ServiceSlug } from "@/v2/data/types";
 import { IMG } from "@/v2/pages/homes/parts";
 
+/** Filters compose and are crawlable: /v2/work?service=x&industry=y */
 export default function WorkIndex() {
-  const [service, setService] = useState<string | null>(null);
-  const [industry, setIndustry] = useState<string | null>(null);
+  const [params, setParams] = useSearchParams();
+  const service = params.get("service");
+  const industry = params.get("industry");
+
+  const setParam = (key: string) => (value: string | null) => {
+    const next = new URLSearchParams(params);
+    if (value) next.set(key, value);
+    else next.delete(key);
+    setParams(next, { replace: true });
+  };
 
   const rows = useMemo(
     () =>
@@ -24,10 +35,16 @@ export default function WorkIndex() {
       title="Work | Zenith"
       description="Selected mandates across debt placement, private credit, project finance, fund placement and advisory."
     >
+      {/* Filtered views are canonicalised to the unfiltered parent. */}
+      <Helmet>
+        <link rel="canonical" href="https://zenithglobal.io/v2/work" />
+      </Helmet>
+
       <PageHero
-        eyebrow="Transaction record"
-        title="Work."
-        lede="Mandates are listed once they are signed and clearable for publication. Nothing on this page is illustrative."
+        eyebrow="Experience"
+        title="The work is confidential. The results aren't."
+        mark="The results aren't."
+        lede="Mandates are anonymised where the client requires it. Every figure on this page comes from a real engagement — nothing here is illustrative — and we will walk qualified counterparties through the detail on a call."
         image={IMG.city}
       />
 
@@ -36,22 +53,53 @@ export default function WorkIndex() {
           <FilterRow
             label="Service"
             value={service}
-            onChange={setService}
+            onChange={setParam("service")}
             options={SERVICES.map((s) => ({ value: s.slug, label: s.name }))}
           />
           <FilterRow
-            label="Sector"
+            label="Industry"
             value={industry}
-            onChange={setIndustry}
+            onChange={setParam("industry")}
             options={INDUSTRIES.map((i) => ({ value: i.slug, label: i.name }))}
           />
         </div>
+
         <TombstoneGrid items={rows} empty="Transaction record" />
-        <p className="mono" style={{ marginTop: 32 }}>
-          {ndaMandateCount === null
-            ? "Confidential mandates not shown — count to be confirmed."
-            : `${ndaMandateCount} further mandates cannot be published.`}
-        </p>
+
+        {/* Permanent card. Never filters out. */}
+        <div
+          className="nda"
+          style={{
+            borderTop: "2px solid var(--ink)",
+            paddingTop: 22,
+            marginTop: 44,
+            maxWidth: 420,
+          }}
+        >
+          <p className="mono" style={{ margin: 0 }}>
+            Under NDA
+          </p>
+          <p
+            style={{
+              fontFamily: "var(--font-display)",
+              fontSize: 32,
+              fontWeight: 800,
+              letterSpacing: "-0.035em",
+              lineHeight: 1.15,
+              margin: "10px 0 12px",
+            }}
+          >
+            Mandates we can't publish
+          </p>
+          <p className="small" style={{ color: "var(--muted)", margin: 0 }}>
+            We'll walk you through the ones relevant to your situation on a call.
+          </p>
+          <p style={{ margin: "16px 0 0" }}>
+            <Link className="mlink" to="/v2/contact">
+              Request a call →
+            </Link>
+          </p>
+        </div>
       </Section>
 
       <CTASection />

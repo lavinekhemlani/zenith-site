@@ -125,6 +125,10 @@ export interface Service {
   slug: ServiceSlug;
   pillar: PillarSlug;
   name: string;
+  /** H1 override. Falls back to `name`. */
+  h1?: string;
+  /** Literal substring of h1 to receive the single marker highlight. */
+  h1_mark?: string;
   /** 40–60 words. The block AI engines quote. */
   answer_block: string;
   lede: string;

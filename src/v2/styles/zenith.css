@@ -3,14 +3,14 @@
 .zen {
   --paper: #ffffff;
   --paper-2: #f6f5f1;
-  --ink: #1e293b;
-  --ink-80: #334155;
-  --muted: #64748b;
-  --line: #e2e8f0;
-  --line-2: #94a3b8;
-  --mark: #cbd5e1;
-  --ink-on-mark: #0f172a;
-  --sig: #334155;
+  --ink: #0e141b;
+  --ink-80: #3a424d;
+  --muted: #6b7480;
+  --line: #e2e1db;
+  --line-2: #c9c7be;
+  --mark: #e7f15e;
+  --ink-on-mark: #0e141b;
+  --sig: #1b3a5c;
 
   --font-display: "Libre Baskerville", Georgia, "Times New Roman", serif;
   --font-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
