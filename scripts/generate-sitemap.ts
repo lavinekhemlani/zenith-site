@@ -2,6 +2,7 @@ import { writeFileSync } from "fs";
 import { resolve } from "path";
 import { createClient } from "@supabase/supabase-js";
 import { programmaticPaths } from "../src/data/programmatic-pages";
+import { cases } from "../src/v2/data/cases";
 
 const BASE_URL = "https://zenithglobal.io";
 
