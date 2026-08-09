@@ -2,6 +2,8 @@ import { Navigate, useParams } from "react-router-dom";
 import { AnswerBlock, LastReviewed, Section, ToBeSupplied } from "@/v2/components/kit";
 import { CTASection, LinkRows, PageHero, V2Page } from "@/v2/components/pagekit";
 import { insights } from "@/v2/data/content";
+import { Prose } from "@/v2/components/autolink";
+import { glossaryTermBySlug, insightBySlug, lastReviewed } from "@/content";
 import { serviceBySlug, industryBySlug } from "@/v2/data/taxonomy";
 
 export default function InsightDetail() {
@@ -24,23 +26,25 @@ export default function InsightDetail() {
         <div style={{ maxWidth: "68ch" }}>
           <AnswerBlock>{post.answer_block}</AnswerBlock>
           {post.body ? (
-            post.body.split("\n\n").map((p) => (
-              <p key={p} className="small" style={{ color: "var(--ink-80)", marginTop: 18 }}>
-                {p}
-              </p>
-            ))
+            <Prose text={post.body} />
           ) : (
             <div style={{ marginTop: 28 }}>
               <ToBeSupplied label="Article body" />
             </div>
           )}
-          <LastReviewed date={post.updated_at} />
+          <LastReviewed date={lastReviewed(post.updated_at)} />
         </div>
       </Section>
 
       <Section tone="band">
         <LinkRows
           items={[
+            ...(insightBySlug(slug)?.relatedTerms ?? []).flatMap((t) => {
+              const term = glossaryTermBySlug(t);
+              return term
+                ? [{ to: `/v2/glossary/${term.slug}`, name: term.term, detail: "Glossary" }]
+                : [];
+            }),
             ...post.service.map((s) => ({
               to: serviceBySlug(s)?.path ?? "/v2",
               name: serviceBySlug(s)?.name ?? s,

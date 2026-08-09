@@ -562,3 +562,15 @@
   background: rgba(15, 23, 42, 0.04);
   padding-left: 14px;
 }
+
+/* Cross-link tiles are deep-link targets from the opposite page type. */
+.zen [id] { scroll-margin-top: 96px; }
+
+/* Glossary terms auto-linked on first use inside case and insight prose. */
+.glossary-link {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid var(--line-2);
+  box-shadow: inset 0 -0.35em 0 rgba(231, 241, 94, 0.45);
+}
+.glossary-link:hover { box-shadow: inset 0 -0.65em 0 rgba(231, 241, 94, 0.8); }

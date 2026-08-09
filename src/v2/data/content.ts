@@ -1,20 +1,40 @@
 import type { GlossaryTerm, IndustrySlug, Insight, Person, ServiceSlug, Tombstone } from "./types";
 import { cases } from "./cases";
+import { glossary as glossaryJson, insights as insightsJson } from "@/content";
 
 /**
- * Real transaction records only. Nothing here is invented — the case library
- * lives in ./cases.ts and every record is anonymised to the published rules.
+ * Real transaction records only. Nothing here is invented — the content
+ * library lives in /src/content/*.json and every record is anonymised to the
+ * published rules. This module only adapts JSON into the v2 render shapes.
  */
 export const tombstones: Tombstone[] = cases;
 
 /** Mandates that cannot be published. Set once the real count is confirmed. */
 export const ndaMandateCount: number | null = null;
 
-export const insights: Insight[] = [];
+export const insights: Insight[] = insightsJson.map((i) => ({
+  slug: i.slug,
+  title: i.title,
+  answer_block: i.answerBlock,
+  body: i.body,
+  sector: i.sector,
+  service: i.service,
+  author: "Zenith",
+  published_at: i.publishedAt,
+  updated_at: i.updatedAt,
+}));
 
-export const glossary: GlossaryTerm[] = [];
+export const glossary: GlossaryTerm[] = glossaryJson.map((g) => ({
+  slug: g.slug,
+  term: g.term,
+  definition_sentence: g.definitionSentence,
+  body: [g.body, g.workedExample].filter(Boolean) as string[],
+  related_terms: g.relatedTerms ?? [],
+  related_service: g.relatedService,
+}));
 
 export const people: Person[] = [];
+
 
 
 // ---------- tagging: the cross-sell mechanism ----------
