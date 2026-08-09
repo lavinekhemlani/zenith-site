@@ -23,10 +23,8 @@ export default function IndustriesIndex() {
           {INDUSTRY_CONTENT.map((i) => (
             <Link key={i.slug} to={`/v2/industries/${i.slug}`} className="ind-tile">
               <img src={INDUSTRY_IMAGE[i.slug]} alt={i.name} loading="lazy" />
-              <div className="ind-tile-body">
-                <h3>{i.name}</h3>
-                <p className="small">{i.thesis}</p>
-              </div>
+              <span className="ind-scrim" />
+              <h3>{i.name}</h3>
             </Link>
           ))}
         </div>
