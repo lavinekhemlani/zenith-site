@@ -83,35 +83,8 @@ export default function ServicePage({ pillar }: { pillar: PillarSlug }) {
         </div>
       </Section>
 
-      <Section>
-        <SectionHead
-          title="How it works"
-          support={
-            isCapital
-              ? "Three phases. The desk stays open after the first close."
-              : "Three phases, each with a defined output and a handover point."
-          }
-        />
-        <PhaseColumns phases={service.phases} />
-      </Section>
-
-      <Section tone="band">
-        <SectionHead
-          title={isCapital ? "Parameters" : "Engagement"}
-          support="Indicative ranges. Every mandate is sized on its own facts."
-        />
-        <DataTable
-          headers={[isCapital ? "Parameter" : "Term", isCapital ? "Range" : "Detail"]}
-          rows={service.parameters_table.map((r) => [r.parameter, r.range])}
-        />
-        <div style={{ marginTop: 34, borderTop: "2px solid var(--sig)", paddingTop: 16 }}>
-          <p className="mono" style={{ margin: 0 }}>
-            Commercial model
-          </p>
-          <p style={{ maxWidth: "62ch", marginTop: 10 }}>{service.commercial_model}</p>
-        </div>
-      </Section>
-
+{PROCESS}
+{TABLE}
       <Section>
         <SectionHead
           title="Sectors"
