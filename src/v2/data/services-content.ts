@@ -10,71 +10,110 @@ export const SERVICE_CONTENT: Service[] = [
     slug: "debt-placement",
     pillar: "capital-markets",
     name: "Debt placement",
+    h1: "Debt for companies that lend.",
+    h1_mark: "that lend.",
     answer_block:
-      "Debt placement is the arrangement of borrowed capital from banks, funds and institutional lenders on behalf of a company or platform. Zenith structures the facility, prepares the lender materials, runs a competitive process and negotiates terms through to signing and first drawdown.",
+      "Debt placement is the process of structuring a credit facility and taking it to the lenders most likely to fund it. It applies to lending businesses and asset-backed originators that have outgrown their existing funding. Zenith structures warehouse, onward-lending and corporate facilities from USD 10m to USD 150m and runs the placement process across banks, private credit funds and development finance institutions.",
     lede:
-      "Warehouse lines, onward-lending facilities and asset-backed structures, arranged against cash flows a lender can underwrite.",
+      "Lending businesses live and die by their facilities. Zenith structures the debt, builds what credit funds actually diligence, and runs the reporting the facility requires — so the first tranche is never the last.",
     audience: [
-      { label: "Lending platforms", detail: "Originators that need a warehouse before scaling the book." },
-      { label: "Asset owners", detail: "Companies financing equipment, receivables or contracted revenue." },
-      { label: "Growth companies", detail: "Businesses that prefer debt to further equity dilution." },
+      {
+        label: "Consumer and embedded lenders",
+        detail:
+          "Platforms originating across one or more markets, moving past founder and family capital into institutional debt.",
+      },
+      {
+        label: "SME and working capital lenders",
+        detail:
+          "Invoice, revenue-based and supply-chain originators with a performing book and no warehouse.",
+      },
+      {
+        label: "Specialty finance originators",
+        detail:
+          "Litigation, royalty, trade, equipment and tax-credit strategies that need institutional-grade reporting before institutional money arrives.",
+      },
+      {
+        label: "Marketplaces adding credit",
+        detail:
+          "Platforms bolting on a lending product and discovering they now need a credit finance function.",
+      },
     ],
     phases: [
       {
-        label: "Phase 01",
+        label: "Phase",
         title: "Structure",
         items: [
-          "Collateral and cash-flow review",
-          "Facility sizing and structure options",
-          "Borrowing base and eligibility criteria",
-          "Indicative terms and pricing bands",
+          "Facility strategy and sizing",
+          "Portfolio model: cohorts, loss curves, cash flows",
+          "Eligibility criteria and advance rates",
+          "Lender-grade data room and loan tape",
         ],
       },
       {
-        label: "Phase 02",
-        title: "Process",
+        label: "Phase",
+        title: "Place",
         items: [
-          "Lender materials and financial model",
-          "Targeted lender list, staged outreach",
-          "Management sessions and Q&A",
-          "Term sheet comparison and selection",
+          "Lender universe mapped by mandate fit",
+          "Negative-list protocol agreed with the borrower",
+          "DDQ management across parallel processes",
+          "Term sheet and covenant negotiation support",
         ],
       },
       {
-        label: "Phase 03",
-        title: "Close",
+        label: "Phase",
+        title: "Hold",
         items: [
-          "Diligence response and data room",
-          "Documentation and covenant negotiation",
-          "Conditions precedent tracking",
-          "Signing and first drawdown",
+          "Borrowing-base calculation and certificates",
+          "Covenant compliance tested before it's tested",
+          "Monthly lender reporting on the facility schedule",
+          "Track-record packaging for the next tranche",
         ],
       },
     ],
     parameters_table: [
-      { parameter: "Facility size", range: "USD 5m – 250m" },
-      { parameter: "Structure", range: "Senior secured, revolving or amortising" },
-      { parameter: "Security", range: "Receivables, equipment, contracted cash flows" },
-      { parameter: "Timeline to term sheet", range: "6 – 10 weeks" },
-      { parameter: "Timeline to drawdown", range: "3 – 6 months" },
+      { parameter: "Facility size", range: "USD 10m – 150m" },
+      { parameter: "Tenor", range: "1 – 4 years" },
+      { parameter: "Structures", range: "Warehouse, onward-lending, corporate, forward-flow" },
+      { parameter: "Security", range: "Borrowing base against receivables; share pledge; account control" },
+      {
+        parameter: "Lender types",
+        range: "International banks, private credit funds, DFIs, special situations desks",
+      },
+      { parameter: "Indicative timeline", range: "12 – 20 weeks from mandate to first close" },
     ],
     commercial_model:
-      "A monthly work fee for the structuring and process phases, plus a success fee on funds drawn. Fees are agreed in writing before work starts.",
-    industries: ["lending-and-fintech", "real-assets-and-shipping", "infrastructure-and-energy"],
+      "A monthly retainer covers the desk — facility strategy, lender relationships, and the diligence pack maintained live. A success fee is paid on closed tranches. Banks staff a debt capital markets desk; lenders at this scale rent one.",
+    industries: ["lending-and-fintech", "real-assets-and-shipping", "industrials-and-materials"],
     faq: [
       {
-        question: "How early is too early for a warehouse facility?",
+        question: "What size facility can you realistically place?",
         answer:
-          "Lenders underwrite performance data. If the book has not yet produced enough vintage data to show loss rates, the sensible first step is a smaller forward-flow or a structured facility with tighter eligibility, then a refinance once the data exists.",
+          "USD 10m to USD 150m is the working range. Below USD 10m the institutional lender universe thins out and a forward-flow or a smaller structured line is usually the honest answer; above USD 150m the process becomes a syndicated one and the timetable extends accordingly.",
       },
       {
-        question: "Do you lend your own balance sheet?",
-        answer: "No. Zenith acts as arranger and adviser. Capital comes from third-party lenders.",
+        question: "How long does a debt placement process take?",
+        answer:
+          "Twelve to twenty weeks from mandate to first close, assuming the loan tape and the portfolio model exist. Where the reporting has to be rebuilt first, add four to eight weeks — and do that work before outreach rather than during it.",
       },
       {
-        question: "What does a lender ask for first?",
+        question: "Do you work with lenders that have no track record with the borrower's market?",
         answer:
-          "A loan-level data tape, the credit policy, static-pool loss curves, and a model that ties the facility mechanics to the borrowing base.",
+          "Sometimes, but it is rarely the fastest route. A lender learning a new jurisdiction prices the uncertainty and moves at committee speed. The shortlist leads with desks that have already underwritten comparable books, with new entrants run in parallel rather than instead.",
+      },
+      {
+        question: "What does a credit committee actually test in a loan tape?",
+        answer:
+          "Cohort and vintage performance, loss curves, roll rates, the provisioning policy, and whether field definitions are consistent month to month. What sinks a tape is not weak performance; it is a tape that cannot be reconciled to the accounts.",
+      },
+      {
+        question: "What happens if a rating agency flags the borrower mid-process?",
+        answer:
+          "It gets disclosed to the lenders in the process immediately, with the analysis behind it. Withheld information found in diligence costs the facility; disclosed information costs a conversation and, occasionally, a covenant.",
+      },
+      {
+        question: "Do you charge a retainer, a success fee, or both?",
+        answer:
+          "Both. The retainer funds the structuring, the data room and the lender process; the success fee is paid on tranches that actually close. Both are agreed in writing before work starts, and there is no equity component.",
       },
     ],
   },
