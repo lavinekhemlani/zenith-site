@@ -202,5 +202,53 @@
     "industry": "industrials-and-materials",
     "weight": 50,
     "copy": "Getting credit for equity already in the ground: capex spent, plant commissioned and contracts signed, presented as de-risking rather than as sunk cost."
+  },
+  {
+    "service": "debt-placement",
+    "industry": "ecommerce-and-dtc",
+    "weight": 92,
+    "copy": "Inventory and receivables facilities placed against a book that turns. The work is the SKU tape, the ageing and the settlement timing — the growth story is not the collateral."
+  },
+  {
+    "service": "private-credit",
+    "industry": "ecommerce-and-dtc",
+    "weight": 78,
+    "copy": "Flexible growth facilities from funds that will lend against contribution margin and cohort behaviour where a bank credit box will not."
+  },
+  {
+    "service": "fractional-cfo",
+    "industry": "ecommerce-and-dtc",
+    "weight": 84,
+    "copy": "Channel-level contribution margin, cohort retention and inventory reporting rebuilt from order data, on a monthly cadence."
+  },
+  {
+    "service": "transaction-advisory",
+    "industry": "ecommerce-and-dtc",
+    "weight": 70,
+    "copy": "Returns provisioning, deferred revenue and cohort quality of earnings prepared before a buyer's adviser finds them."
+  },
+  {
+    "service": "debt-placement",
+    "industry": "consumer-and-cpg",
+    "weight": 88,
+    "copy": "Purchase-order, inventory and receivables lines sized to the gap between paying a co-manufacturer and being paid by a retailer."
+  },
+  {
+    "service": "transaction-advisory",
+    "industry": "consumer-and-cpg",
+    "weight": 86,
+    "copy": "Trade spend reclassification and deduction reconciliation — the single most common source of consumer deal repricing — run before the process starts."
+  },
+  {
+    "service": "fractional-cfo",
+    "industry": "consumer-and-cpg",
+    "weight": 80,
+    "copy": "Velocity by door, channel mix and gross margin after trade spend, reported to the standard a strategic buyer applies."
+  },
+  {
+    "service": "fundraise-readiness",
+    "industry": "consumer-and-cpg",
+    "weight": 64,
+    "copy": "Model, materials and channel evidence assembled so the raise runs on numbers a buyer would recognise."
   }
 ]
