@@ -90,7 +90,7 @@ export default function Team() {
       <Section>
         <SectionHead
           title="Board and advisors"
-          lede="Backed by leaders from top investment banks and venture firms."
+          support="Backed by leaders from top investment banks and venture firms."
         />
         <PersonGrid people={board} min={180} />
       </Section>
@@ -98,7 +98,7 @@ export default function Team() {
       <Section>
         <SectionHead
           title="Our CFOs"
-          lede="Operators who have built what you are building, matched to the mandate."
+          support="Operators who have built what you are building, matched to the mandate."
         />
         <PersonGrid people={cfos} min={220} />
       </Section>
