@@ -157,7 +157,7 @@ export function TombstoneCard({ item, href }: { item: Tombstone; href?: string }
 
 export function TombstoneGrid({ items, empty }: { items: Tombstone[]; empty?: string }) {
   if (items.length === 0) {
-    return <ToBeSupplied label={empty ?? "Transaction record"} />;
+    return <ToBeSupplied label={empty ?? "Case studies"} />;
   }
   return (
     <div

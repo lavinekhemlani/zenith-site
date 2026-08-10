@@ -4,7 +4,7 @@ import { INDUSTRIES, PILLARS, SERVICES } from "@/v2/data/taxonomy";
 
 export const STATS: [string, string][] = [
   ["100+", "Clients served"],
-  ["8b+", "Aggregate transaction value"],
+  ["4B+", "Aggregate transaction value"],
   ["40+", "Industries"],
   ["15+", "Global markets"],
 ];

@@ -4,7 +4,12 @@ import { PageHero, V2Page } from "@/v2/components/pagekit";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { IMG } from "@/v2/pages/homes/parts";
-import { OFFICES } from "@/v2/pages/homes/shared";
+
+const OFFICE_ADDRESSES: { city: string; address: string }[] = [
+  { city: "Hong Kong", address: "12B Wing Cheong Commercial Building, Jervois Street, Hong Kong" },
+  { city: "Dubai", address: "[Address — TO BE SUPPLIED]" },
+  { city: "New York", address: "235 West 48th Street, New York" },
+];
 
 const field: React.CSSProperties = {
   width: "100%",
@@ -123,11 +128,11 @@ export default function Contact() {
           <div>
             <SectionHead title="Offices" />
             <div style={{ borderTop: "2px solid var(--ink)" }}>
-              {OFFICES.map((o) => (
-                <div key={o} style={{ borderBottom: "1px solid var(--line)", padding: "18px 0" }}>
-                  <p style={{ fontSize: 19, fontWeight: 600, margin: 0 }}>{o}</p>
+              {OFFICE_ADDRESSES.map((o) => (
+                <div key={o.city} style={{ borderBottom: "1px solid var(--line)", padding: "18px 0" }}>
+                  <p style={{ fontSize: 19, fontWeight: 600, margin: 0 }}>{o.city}</p>
                   <p className="mono" style={{ marginTop: 6 }}>
-                    [Address and telephone — TO BE SUPPLIED]
+                    {o.address}
                   </p>
                 </div>
               ))}

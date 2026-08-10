@@ -322,5 +322,101 @@
       "fundraise-readiness"
     ],
     "updatedAt": "2026-08-10"
+  },
+  {
+    "slug": "ecommerce-and-dtc",
+    "name": "E-commerce & DTC",
+    "h1": "Inventory is the balance sheet. Finance it that way.",
+    "highlight": "Finance it that way.",
+    "lede": "Most e-commerce businesses raise equity to fund stock. The cheaper answer is usually a facility secured on the inventory and the receivable.",
+    "answerBlock": "E-commerce and direct-to-consumer businesses carry working capital cycles that equity is an expensive way to fund. Zenith structures and places inventory, receivables and revenue-based facilities for online retailers and marketplaces, and builds the contribution-margin, cohort and channel reporting a lender or an acquirer will test before pricing anything.",
+    "pov": [
+      {
+        "heading": "Contribution margin, not blended gross margin",
+        "body": "Blended gross margin hides the two things a lender cares about: which channels pay for themselves after fulfilment, returns and paid acquisition, and which are being subsidised by the rest of the book.\n\nThe reporting that gets a facility priced is contribution margin after all variable costs, cut by channel and by cohort, rebuilt from order-level data rather than asserted in a deck."
+      },
+      {
+        "heading": "Returns and deferred revenue are diligence issues, not accounting details",
+        "body": "Returns provisioning, gift cards and subscriptions sitting in deferred revenue are where e-commerce diligence findings cluster. A returns rate estimated rather than measured by cohort will be restated, and the restatement lands at the worst possible moment in a process.\n\nCleaning this up takes quarters, which is why it should start well before a raise or a sale is live."
+      },
+      {
+        "heading": "Working capital facilities beat dilutive rounds for stock",
+        "body": "Stock that turns predictably is financeable collateral. Where a business can evidence turns, sell-through and a stable returns profile, an inventory or receivables line funds growth at a fraction of the cost of equity.\n\nThe work is making the asset legible: a clean tape of SKUs, ageing, turns and marketplace settlement timing that a lender can advance against."
+      }
+    ],
+    "faq": [
+      {
+        "question": "Can an e-commerce business raise debt without profitability?",
+        "answer": "Frequently, yes, where the collateral is legible. Inventory and receivables facilities are advanced against the asset and its turn, not against EBITDA, so the test is sell-through, ageing, returns behaviour and settlement timing from the marketplace or payment processor rather than a profit line."
+      },
+      {
+        "question": "What reporting does a lender want from a DTC brand?",
+        "answer": "Contribution margin after all variable costs by channel, cohort retention and repeat rates rebuilt from order-level data, inventory ageing and turns by SKU, and a measured returns rate by cohort. Blended gross margin and ROAS on their own do not get a facility priced."
+      },
+      {
+        "question": "How are marketplace receivables financed?",
+        "answer": "Against the settlement schedule of the platform, with an advance rate reflecting the platform's payment terms, chargeback and reserve behaviour. The concentration risk of a single marketplace is priced explicitly, so evidencing a second channel usually improves both advance rate and margin."
+      },
+      {
+        "question": "When should an e-commerce business bring in a fractional CFO?",
+        "answer": "Usually between USD 3m and USD 30m of revenue, and immediately where a raise, a facility or a sale sits inside eighteen months. Inventory and returns accounting is the most common source of repricing in e-commerce diligence and it cannot be fixed in the weeks before a process."
+      }
+    ],
+    "services": [
+      "debt-placement",
+      "private-credit",
+      "fractional-cfo",
+      "transaction-advisory",
+      "fundraise-readiness"
+    ],
+    "updatedAt": "2026-08-10"
+  },
+  {
+    "slug": "consumer-and-cpg",
+    "name": "Consumer & CPG",
+    "h1": "Trade spend is where consumer deals get repriced.",
+    "highlight": "where consumer deals get repriced.",
+    "lede": "Velocity by door and honest trade spend accounting decide the multiple. Both take longer to build than most processes allow.",
+    "answerBlock": "Consumer and CPG businesses are financed and acquired on the quality of their channel economics: velocity by door, retail versus direct mix, and trade spend and deduction accounting that survives diligence. Zenith arranges working capital and growth facilities for branded consumer businesses, and prepares the reporting and quality of earnings work strategic buyers and lenders test first.",
+    "pov": [
+      {
+        "heading": "Trade spend booked as marketing is a restatement waiting to happen",
+        "body": "Slotting fees, promotional allowances and deductions belong against revenue. Where they sit in marketing spend, reported gross margin overstates the real economics and the correction lands during diligence, usually alongside a reduced multiple.\n\nRebuilding the accounting properly takes quarters of clean data, not a schedule prepared in the fortnight before a data room opens."
+      },
+      {
+        "heading": "Velocity by door is the only growth number that travels",
+        "body": "Distribution gains flatter a revenue line for a year. What a strategic buyer underwrites is whether the product moves once it is on the shelf, measured per door per week and held against comparable sets.\n\nA brand that can evidence velocity holding as doors expand is a different asset from one whose growth is entirely distribution-led, and it is priced accordingly."
+      },
+      {
+        "heading": "Inventory and co-packer terms decide the working capital need",
+        "body": "Minimum order quantities, co-manufacturing lead times and retailer payment terms set the cash cycle long before a finance team sees it. The gap between paying a co-packer and being paid by a retailer is the facility size, and it is measurable well in advance.\n\nSized properly, that gap is funded with a receivables or inventory line rather than with equity raised at the wrong point in the cycle."
+      }
+    ],
+    "faq": [
+      {
+        "question": "How should trade spend be accounted for in a CPG business?",
+        "answer": "As a deduction from revenue, not as marketing expense. Slotting fees, promotional allowances and retailer deductions all reduce net revenue, and where they are booked below the gross margin line the reported margin overstates the economics. Diligence finds this reliably and the correction usually costs multiple."
+      },
+      {
+        "question": "What do strategic acquirers look at first in a consumer brand?",
+        "answer": "Velocity per door per week against a comparable set, channel mix between retail and direct, gross margin after trade spend, and the durability of repeat purchase. Revenue growth that comes purely from new distribution is underwritten differently from growth in an existing door base."
+      },
+      {
+        "question": "Can a consumer brand finance inventory rather than raise equity?",
+        "answer": "Where purchase orders and retailer terms are evidenced, yes. Purchase-order, inventory and receivables facilities fund the gap between paying a co-manufacturer and being paid by the retailer, which is a defined and measurable cycle rather than a general funding need."
+      },
+      {
+        "question": "When should a consumer business start quality of earnings work?",
+        "answer": "Twelve to eighteen months before a process. Trade spend reclassification, deduction reconciliation and returns provisioning all need several clean quarters behind them before they read as evidence rather than as an adjustment prepared for the buyer."
+      }
+    ],
+    "services": [
+      "debt-placement",
+      "private-credit",
+      "fractional-cfo",
+      "transaction-advisory",
+      "fundraise-readiness"
+    ],
+    "updatedAt": "2026-08-10"
   }
 ]

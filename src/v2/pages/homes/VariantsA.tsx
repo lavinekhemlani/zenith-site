@@ -62,7 +62,7 @@ export function Home3() {
         <div style={{ paddingBottom: 56, maxWidth: 900 }}>
           <p className="mono">Hong Kong · Dubai · New York</p>
           <h1 style={{ marginTop: 18, fontSize: "clamp(38px,6vw,86px)", lineHeight: 1 }}>We arrange financeable transactions.</h1>
-          <div style={{ marginTop: 30 }}><MonoLink to="/v2/work">Transaction record →</MonoLink></div>
+          <div style={{ marginTop: 30 }}><MonoLink to="/v2/work">Case studies →</MonoLink></div>
         </div>
       </HeroMedia>
       <Section><StatBar /></Section>
