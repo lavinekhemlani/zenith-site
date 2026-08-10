@@ -175,19 +175,23 @@ export default function ServicePage({ pillar }: { pillar: PillarSlug }) {
         />
       </Section>
 
-      <Section tone="band">
-        <SectionHead title="Selected transactions" support="Tagged to this service." />
-        <TombstoneGrid items={tombstonesByService(service.slug, 3)} empty="Transaction record" />
-      </Section>
+      {tombstonesByService(service.slug).length > 0 && (
+        <Section tone="band">
+          <SectionHead title="Selected transactions" support="Tagged to this service." />
+          <TombstoneGrid items={tombstonesByService(service.slug, 3)} />
+        </Section>
+      )}
+
 
       {insights.length > 0 && (
         <Section>
-          <SectionHead title="Insights" />
+          <SectionHead title="Insights" support="Written out of this service." />
           <LinkRows
             items={insights.map((i) => ({ to: `/v2/insights/${i.slug}`, name: i.title, detail: i.answer_block }))}
           />
         </Section>
       )}
+
 
       <Section tone={insights.length > 0 ? "band" : undefined}>
         <SectionHead title="Questions we are asked" />

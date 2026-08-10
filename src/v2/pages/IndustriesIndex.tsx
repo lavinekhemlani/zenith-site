@@ -18,13 +18,24 @@ export default function IndustriesIndex() {
       />
 
       <Section>
-        <SectionHead title="Sectors" support="Each page carries the sector thesis and the services that route into it." />
+        <SectionHead
+          title="Sectors"
+          support="Each page carries the sector thesis and the services that route into it."
+        />
         <div className="ind-grid">
           {INDUSTRY_CONTENT.map((i) => (
             <Link key={i.slug} to={`/v2/industries/${i.slug}`} className="ind-tile">
               <img src={INDUSTRY_IMAGE[i.slug]} alt={i.name} loading="lazy" />
               <span className="ind-scrim" />
-              <h3>{i.name}</h3>
+              <h3>
+                {i.name}
+                <span
+                  className="small"
+                  style={{ display: "block", fontWeight: 400, marginTop: 8, opacity: 0.86 }}
+                >
+                  {i.lede}
+                </span>
+              </h3>
             </Link>
           ))}
         </div>

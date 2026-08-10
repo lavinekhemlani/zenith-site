@@ -3,6 +3,7 @@ import { resolve } from "path";
 import { createClient } from "@supabase/supabase-js";
 import { programmaticPaths } from "../src/data/programmatic-pages";
 import { cases } from "../src/v2/data/cases";
+import insightsJson from "../src/content/insights.json";
 
 const BASE_URL = "https://zenithglobal.io";
 
@@ -97,6 +98,14 @@ const v2StaticRoutes: SitemapEntry[] = [
     (c): SitemapEntry => ({
       path: `/v2/work/${c.slug}`,
       lastmod: c.updated_at,
+      changefreq: "monthly",
+      priority: "0.7",
+    }),
+  ),
+  ...insightsJson.map(
+    (i): SitemapEntry => ({
+      path: `/v2/insights/${i.slug}`,
+      lastmod: i.updatedAt,
       changefreq: "monthly",
       priority: "0.7",
     }),

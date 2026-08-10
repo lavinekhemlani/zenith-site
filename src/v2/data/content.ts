@@ -12,17 +12,24 @@ export const tombstones: Tombstone[] = cases;
 /** Mandates that cannot be published. Set once the real count is confirmed. */
 export const ndaMandateCount: number | null = null;
 
-export const insights: Insight[] = insightsJson.map((i) => ({
-  slug: i.slug,
-  title: i.title,
-  answer_block: i.answerBlock,
-  body: i.body,
-  sector: i.sector,
-  service: i.service,
-  author: "Zenith",
-  published_at: i.publishedAt,
-  updated_at: i.updatedAt,
-}));
+export const insights: Insight[] = insightsJson
+  .map((i) => ({
+    slug: i.slug,
+    title: i.title,
+    answer_block: i.answerBlock,
+    body: i.body,
+    outline: i.outline,
+    sections: i.sections,
+    related_terms: i.relatedTerms ?? [],
+    sector: i.sector,
+    service: i.service,
+    author: "Zenith",
+    published_at: i.publishedAt,
+    updated_at: i.updatedAt,
+  }))
+  // Reverse-chronological. publishedAt runs forward on a fortnightly cadence.
+  .sort((a, b) => (a.published_at < b.published_at ? 1 : -1));
+
 
 export const glossary: GlossaryTerm[] = glossaryJson.map((g) => ({
   slug: g.slug,
