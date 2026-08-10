@@ -242,6 +242,77 @@ export function CrossLinkTiles({
   );
 }
 
+/** FAQ accordion. Same data as <FaqList />, collapsed by default. */
+export function FaqAccordion({ faq }: { faq: FAQ[] }) {
+  if (!faq.length) return null;
+  return (
+    <div style={{ borderTop: "2px solid var(--ink)" }}>
+      {faq.map((f) => (
+        <details key={f.question} className="faq-item" style={{ borderBottom: "1px solid var(--line)" }}>
+          <summary
+            style={{
+              cursor: "pointer",
+              listStyle: "none",
+              padding: "22px 0",
+              display: "flex",
+              gap: 20,
+              alignItems: "baseline",
+              justifyContent: "space-between",
+            }}
+          >
+            <h3 style={{ fontSize: 19, margin: 0, maxWidth: "52ch" }}>{f.question}</h3>
+            <span className="mono" aria-hidden>
+              +
+            </span>
+          </summary>
+          <p className="small" style={{ color: "var(--ink-80)", maxWidth: "62ch", margin: "0 0 24px" }}>
+            {f.answer}
+          </p>
+        </details>
+      ))}
+    </div>
+  );
+}
+
+/**
+ * Content → taxonomy. Every case and insight links back to each of its
+ * service[] and sector[] pages from a tag row at the foot of the article.
+ */
+export function TagRow({
+  services,
+  sectors,
+}: {
+  services: { to: string; label: string }[];
+  sectors: { to: string; label: string }[];
+}) {
+  const all = [...services, ...sectors];
+  if (!all.length) return null;
+  return (
+    <div style={{ borderTop: "1px solid var(--line)", paddingTop: 18, marginTop: 40 }}>
+      <p className="mono" style={{ margin: "0 0 12px" }}>
+        Filed under
+      </p>
+      <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+        {all.map((t) => (
+          <Link
+            key={t.to}
+            to={t.to}
+            className="mono"
+            style={{
+              border: "1px solid var(--line)",
+              padding: "7px 12px",
+              textDecoration: "none",
+              color: "var(--ink)",
+            }}
+          >
+            {t.label}
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 /** FAQPage structured data. Emit once per page, alongside <FaqList />. */
 export function FaqSchema({ faq }: { faq: FAQ[] }) {
   if (!faq.length) return null;
@@ -260,3 +331,37 @@ export function FaqSchema({ faq }: { faq: FAQ[] }) {
     </Helmet>
   );
 }
+
+/** Article structured data. dateModified is real, from the record's updatedAt. */
+export function ArticleSchema({
+  headline,
+  description,
+  url,
+  datePublished,
+  dateModified,
+}: {
+  headline: string;
+  description: string;
+  url: string;
+  datePublished: string;
+  dateModified: string;
+}) {
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline,
+    description,
+    datePublished,
+    dateModified,
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    author: { "@type": "Organization", name: "Zenith" },
+    publisher: { "@type": "Organization", name: "Zenith" },
+  };
+  return (
+    <Helmet>
+      <link rel="canonical" href={url} />
+      <script type="application/ld+json">{JSON.stringify(data)}</script>
+    </Helmet>
+  );
+}
+
