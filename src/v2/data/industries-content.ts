@@ -8,7 +8,7 @@ import { industries as industriesJson, type IndustryRecord } from "@/content";
  */
 export const INDUSTRY_IMAGE: Record<IndustrySlug, string> = {
   "lending-and-fintech":
-    "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1600&q=80",
+    "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=80",
   "infrastructure-and-energy":
     "https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=1600&q=80",
   "life-sciences-and-medtech":
