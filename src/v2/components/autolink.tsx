@@ -21,7 +21,7 @@ function linkParagraph(text: string, used: Set<string>): ReactNode[] {
     const after = text.slice(m.index + m[0].length);
     return [
       ...linkParagraph(before, used),
-      <Link key={g.slug} to={`/v2/glossary/${g.slug}`} className="glossary-link">
+      <Link key={g.slug} to={`/glossary/${g.slug}`} className="glossary-link">
         {m[0]}
       </Link>,
       ...linkParagraph(after, used),

@@ -11,7 +11,7 @@ export function Home1() {
         <HeroCard>
           <p className="mono">Capital markets · Advisory</p>
           <h1 style={{ marginTop: 16, fontSize: "clamp(32px,4vw,54px)" }}>Private capital. Public discipline.</h1>
-          <div style={{ marginTop: 26 }}><MonoLink to="/v2/contact">Discuss a mandate →</MonoLink></div>
+          <div style={{ marginTop: 26 }}><MonoLink to="/contact">Discuss a mandate →</MonoLink></div>
         </HeroCard>
       </HeroMedia>
       <Section><StatBar /></Section>
@@ -37,8 +37,8 @@ export function Home2() {
           <p className="mono">Zenith</p>
           <h1 style={{ marginTop: 18, fontSize: "clamp(34px,4.4vw,60px)" }}>Capital. Structure. Execution.</h1>
           <div style={{ marginTop: 26, display: "flex", gap: 24, justifyContent: "center", flexWrap: "wrap" }}>
-            <MonoLink to="/v2/capital-markets">Capital markets →</MonoLink>
-            <MonoLink to="/v2/advisory">Advisory →</MonoLink>
+            <MonoLink to="/capital-markets">Capital markets →</MonoLink>
+            <MonoLink to="/advisory">Advisory →</MonoLink>
           </div>
         </HeroCard>
       </HeroMedia>
@@ -62,7 +62,7 @@ export function Home3() {
         <div style={{ paddingBottom: 56, maxWidth: 900 }}>
           <p className="mono">Hong Kong · Dubai · New York</p>
           <h1 style={{ marginTop: 18, fontSize: "clamp(38px,6vw,86px)", lineHeight: 1 }}>We arrange financeable transactions.</h1>
-          <div style={{ marginTop: 30 }}><MonoLink to="/v2/work">Case studies →</MonoLink></div>
+          <div style={{ marginTop: 30 }}><MonoLink to="/work">Case studies →</MonoLink></div>
         </div>
       </HeroMedia>
       <Section><StatBar /></Section>

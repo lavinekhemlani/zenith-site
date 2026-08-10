@@ -33,7 +33,7 @@ import { lastReviewed } from "@/content";
 export default function IndustryPage() {
   const { slug = "" } = useParams();
   const industry = industryContentBySlug(slug);
-  if (!industry) return <Navigate to="/v2/industries" replace />;
+  if (!industry) return <Navigate to="/industries" replace />;
 
   // Ordered by the record's `services` array, not by weight.
   const all = crossLinksForIndustry(industry.slug);
@@ -60,8 +60,8 @@ export default function IndustryPage() {
 
       <Section>
         <div style={{ display: "flex", gap: 28, flexWrap: "wrap", marginBottom: 40 }}>
-          <MonoLink to="/v2/contact">Discuss a mandate →</MonoLink>
-          <MonoLink to={`/v2/work?industry=${industry.slug}`}>See the case studies →</MonoLink>
+          <MonoLink to="/contact">Discuss a mandate →</MonoLink>
+          <MonoLink to={`/work?industry=${industry.slug}`}>See the case studies →</MonoLink>
         </div>
         <AnswerBlock>{industry.answerBlock}</AnswerBlock>
       </Section>
@@ -92,10 +92,10 @@ export default function IndustryPage() {
             items={links.map((l) => ({
               anchor: l.service,
               name: serviceBySlug(l.service)?.name ?? l.service,
-              to: `${serviceBySlug(l.service)?.path ?? "/v2"}#${industry.slug}`,
+              to: `${serviceBySlug(l.service)?.path ?? "/"}#${industry.slug}`,
               copy: l.copy,
               count: caseCount(l.service, industry.slug),
-              countHref: `/v2/work?service=${l.service}&industry=${industry.slug}`,
+              countHref: `/work?service=${l.service}&industry=${industry.slug}`,
             }))}
           />
         </Section>
@@ -113,7 +113,7 @@ export default function IndustryPage() {
           <SectionHead title="Insights" support="Written for this sector." />
           <LinkRows
             items={insights.map((i) => ({
-              to: `/v2/insights/${i.slug}`,
+              to: `/insights/${i.slug}`,
               name: i.title,
               detail: i.answer_block,
             }))}

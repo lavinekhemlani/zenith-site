@@ -34,7 +34,7 @@ export default function Offices() {
         title="Three offices, one process."
         lede="Delaware incorporated. Coverage runs across Asia, the Gulf and the Americas, with one team on each mandate regardless of where it sits."
         image={IMG.bridge}
-        crumbs={[{ to: "/v2", label: "Zenith" }]}
+        crumbs={[{ to: "/", label: "Zenith" }]}
       />
 
       <Section>

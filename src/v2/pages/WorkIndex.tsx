@@ -8,7 +8,7 @@ import { INDUSTRIES, SERVICES } from "@/v2/data/taxonomy";
 import type { IndustrySlug, ServiceSlug } from "@/v2/data/types";
 import { IMG } from "@/v2/pages/homes/parts";
 
-/** Filters compose and are crawlable: /v2/work?service=x&industry=y */
+/** Filters compose and are crawlable: /work?service=x&industry=y */
 export default function WorkIndex() {
   const [params, setParams] = useSearchParams();
   const service = params.get("service");
@@ -37,7 +37,7 @@ export default function WorkIndex() {
     >
       {/* Filtered views are canonicalised to the unfiltered parent. */}
       <Helmet>
-        <link rel="canonical" href="https://zenithglobal.io/v2/work" />
+        <link rel="canonical" href="https://zenithglobal.io/work" />
       </Helmet>
 
       <PageHero
@@ -95,7 +95,7 @@ export default function WorkIndex() {
             We'll walk you through the ones relevant to your situation on a call.
           </p>
           <p style={{ margin: "16px 0 0" }}>
-            <Link className="mlink" to="/v2/contact">
+            <Link className="mlink" to="/contact">
               Request a call →
             </Link>
           </p>

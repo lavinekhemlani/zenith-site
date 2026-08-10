@@ -192,7 +192,7 @@ export function CTASection({
             {body}
           </p>
           <div style={{ marginTop: 24 }}>
-            <MonoLink to="/v2/contact">Contact Zenith →</MonoLink>
+            <MonoLink to="/contact">Contact Zenith →</MonoLink>
           </div>
         </div>
       </div>

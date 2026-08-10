@@ -30,7 +30,7 @@ function Switcher({ current }: { current?: string }) {
         {VARIANTS.map((v) => (
           <Link
             key={v.id}
-            to={`/v2/home/${v.id}`}
+            to={`/home/${v.id}`}
             className={`pill${current === v.id ? " is-active" : ""}`}
             style={{ textDecoration: "none" }}
           >
@@ -56,7 +56,7 @@ export function HomeVariantsIndex() {
           {VARIANTS.map((v) => (
             <Link
               key={v.id}
-              to={`/v2/home/${v.id}`}
+              to={`/home/${v.id}`}
               style={{
                 display: "grid",
                 gridTemplateColumns: "72px minmax(0,1fr) minmax(0,1.4fr)",

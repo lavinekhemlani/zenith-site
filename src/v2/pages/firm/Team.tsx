@@ -79,7 +79,7 @@ export default function Team() {
         title="The people on the mandate."
         lede="Senior people do the work. There is no layer between the person you meet and the person who runs the process."
         image={IMG.glass}
-        crumbs={[{ to: "/v2", label: "Zenith" }]}
+        crumbs={[{ to: "/", label: "Zenith" }]}
       />
 
       <Section>

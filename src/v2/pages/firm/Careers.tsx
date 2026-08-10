@@ -13,7 +13,7 @@ export default function Careers() {
         title="We hire people who have run the process."
         lede="Small team, senior work, no pyramid. Every hire owns mandates rather than supporting them."
         image={IMG.stair}
-        crumbs={[{ to: "/v2", label: "Zenith" }]}
+        crumbs={[{ to: "/", label: "Zenith" }]}
       />
 
       <Section>

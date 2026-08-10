@@ -24,7 +24,7 @@ export default function IndustriesIndex() {
         />
         <div className="ind-grid">
           {INDUSTRY_CONTENT.map((i) => (
-            <Link key={i.slug} to={`/v2/industries/${i.slug}`} className="ind-tile">
+            <Link key={i.slug} to={`/industries/${i.slug}`} className="ind-tile">
               <img src={INDUSTRY_IMAGE[i.slug]} alt={i.name} loading="lazy" />
               <span className="ind-scrim" />
               <h3>

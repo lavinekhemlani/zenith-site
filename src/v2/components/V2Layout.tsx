@@ -18,7 +18,7 @@ function Header() {
         }}
       >
         <Link
-          to="/v2"
+          to="/"
           style={{
             fontFamily: "var(--font-display)",
             fontWeight: 800,
@@ -33,10 +33,10 @@ function Header() {
         <nav style={{ display: "flex", flexWrap: "wrap", gap: 20, alignItems: "center" }}>
           <MonoLink to={PILLARS["capital-markets"].path}>Capital markets</MonoLink>
           <MonoLink to={PILLARS.advisory.path}>Advisory</MonoLink>
-          <MonoLink to="/v2/industries">Industries</MonoLink>
-          <MonoLink to="/v2/work">Case studies</MonoLink>
-          <MonoLink to="/v2/insights">Insights</MonoLink>
-          <MonoLink to="/v2/contact">Contact</MonoLink>
+          <MonoLink to="/industries">Industries</MonoLink>
+          <MonoLink to="/work">Case studies</MonoLink>
+          <MonoLink to="/insights">Insights</MonoLink>
+          <MonoLink to="/contact">Contact</MonoLink>
         </nav>
       </div>
     </header>
@@ -82,11 +82,11 @@ function Footer() {
         {col("Advisory", advisory)}
         {col("Industries", INDUSTRIES)}
         {col("Firm", [
-          { path: "/v2/firm/team", name: "Team" },
-          { path: "/v2/firm/offices", name: "Offices" },
-          { path: "/v2/firm/careers", name: "Careers" },
-          { path: "/v2/glossary", name: "Glossary" },
-          { path: "/v2/contact", name: "Contact" },
+          { path: "/firm/team", name: "Team" },
+          { path: "/firm/offices", name: "Offices" },
+          { path: "/firm/careers", name: "Careers" },
+          { path: "/glossary", name: "Glossary" },
+          { path: "/contact", name: "Contact" },
         ])}
       </div>
       <div className="container" style={{ marginTop: 48 }}>

@@ -9,7 +9,7 @@ import { serviceBySlug, industryBySlug } from "@/v2/data/taxonomy";
 export default function InsightDetail() {
   const { slug = "" } = useParams();
   const post = insights.find((i) => i.slug === slug);
-  if (!post) return <Navigate to="/v2/insights" replace />;
+  if (!post) return <Navigate to="/insights" replace />;
 
   // One shared set: a glossary term links on its first use in the article.
   const used = new Set<string>();
@@ -23,7 +23,7 @@ export default function InsightDetail() {
       <ArticleSchema
         headline={post.title}
         description={post.answer_block}
-        url={`https://zenithglobal.io/v2/insights/${post.slug}`}
+        url={`https://zenithglobal.io/insights/${post.slug}`}
         datePublished={post.published_at}
         dateModified={post.updated_at}
       />
@@ -32,8 +32,8 @@ export default function InsightDetail() {
         eyebrow={lastReviewed(post.published_at) ?? "Insight"}
         title={post.title}
         crumbs={[
-          { to: "/v2", label: "Zenith" },
-          { to: "/v2/insights", label: "Insights" },
+          { to: "/", label: "Zenith" },
+          { to: "/insights", label: "Insights" },
         ]}
       />
 
@@ -62,11 +62,11 @@ export default function InsightDetail() {
 
           <TagRow
             services={post.service.map((s) => ({
-              to: serviceBySlug(s)?.path ?? "/v2",
+              to: serviceBySlug(s)?.path ?? "/",
               label: serviceBySlug(s)?.name ?? s,
             }))}
             sectors={post.sector.map((s) => ({
-              to: `/v2/industries/${s}`,
+              to: `/industries/${s}`,
               label: industryBySlug(s)?.name ?? s,
             }))}
           />
@@ -79,7 +79,7 @@ export default function InsightDetail() {
         <Section tone="band">
           <LinkRows
             items={terms.map((t) => ({
-              to: `/v2/glossary/${t.slug}`,
+              to: `/glossary/${t.slug}`,
               name: t.term,
               detail: t.definitionSentence,
             }))}
@@ -92,7 +92,7 @@ export default function InsightDetail() {
           <LinkRows
             items={[
               {
-                to: serviceBySlug(primaryService)?.path ?? "/v2",
+                to: serviceBySlug(primaryService)?.path ?? "/",
                 name: serviceBySlug(primaryService)?.name ?? primaryService,
                 detail: "The service this note comes out of.",
               },

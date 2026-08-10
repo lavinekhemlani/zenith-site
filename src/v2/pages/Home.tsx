@@ -47,8 +47,8 @@ const V2Home = () => {
                 of the CFO around the transaction — from first model to signed facility.
               </p>
               <div style={{ display: "flex", gap: 24, marginTop: 30, flexWrap: "wrap" }}>
-                <MonoLink to="/v2/work">See the case studies →</MonoLink>
-                <MonoLink to="/v2/contact">Discuss a mandate →</MonoLink>
+                <MonoLink to="/work">See the case studies →</MonoLink>
+                <MonoLink to="/contact">Discuss a mandate →</MonoLink>
               </div>
             </div>
           </div>
@@ -150,7 +150,7 @@ const V2Home = () => {
         />
         <TombstoneGrid items={featured} empty="Featured tombstones" />
         <div style={{ marginTop: 40, display: "flex", gap: 24, flexWrap: "wrap" }}>
-          <MonoLink to="/v2/work">All transactions →</MonoLink>
+          <MonoLink to="/work">All transactions →</MonoLink>
           <span className="mono">
             {ndaMandateCount === null
               ? "[NDA mandate count — TO BE SUPPLIED]"
@@ -202,7 +202,7 @@ const V2Home = () => {
           <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
             {insights.slice(0, 4).map((a) => (
               <li key={a.slug} className="rule-top" style={{ padding: "18px 0" }}>
-                <Link to={`/v2/insights/${a.slug}`} style={{ color: "var(--ink)", textDecoration: "none" }}>
+                <Link to={`/insights/${a.slug}`} style={{ color: "var(--ink)", textDecoration: "none" }}>
                   <span style={{ fontWeight: 600 }}>{a.title}</span>
                 </Link>
               </li>
@@ -229,7 +229,7 @@ const V2Home = () => {
             </p>
           </div>
           <div>
-            <MonoLink to="/v2/contact">Start a conversation →</MonoLink>
+            <MonoLink to="/contact">Start a conversation →</MonoLink>
             <LastReviewed date={null} />
           </div>
         </div>

@@ -168,7 +168,7 @@ export function TombstoneGrid({ items, empty }: { items: Tombstone[]; empty?: st
       }}
     >
       {items.map((t) => (
-        <TombstoneCard key={t.slug} item={t} href={`/v2/work/${t.slug}`} />
+        <TombstoneCard key={t.slug} item={t} href={`/work/${t.slug}`} />
       ))}
     </div>
   );
