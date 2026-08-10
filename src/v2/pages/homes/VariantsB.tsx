@@ -123,7 +123,7 @@ export function Home10() {
           <p className="mono">Zenith</p>
           <h1 style={{ marginTop: 16, fontSize: "clamp(32px,4vw,54px)" }}>Structure. Capital. Certainty.</h1>
           <div style={{ marginTop: 26, display: "flex", gap: 26, flexWrap: "wrap" }}>
-            <MonoLink to="/v2/work">Transaction record →</MonoLink>
+            <MonoLink to="/v2/work">Case studies →</MonoLink>
             <MonoLink to="/v2/contact">Discuss a mandate →</MonoLink>
           </div>
           <StatStrip />

@@ -34,7 +34,7 @@ function Header() {
           <MonoLink to={PILLARS["capital-markets"].path}>Capital markets</MonoLink>
           <MonoLink to={PILLARS.advisory.path}>Advisory</MonoLink>
           <MonoLink to="/v2/industries">Industries</MonoLink>
-          <MonoLink to="/v2/work">Work</MonoLink>
+          <MonoLink to="/v2/work">Case studies</MonoLink>
           <MonoLink to="/v2/insights">Insights</MonoLink>
           <MonoLink to="/v2/contact">Contact</MonoLink>
         </nav>
@@ -91,7 +91,7 @@ function Footer() {
       </div>
       <div className="container" style={{ marginTop: 48 }}>
         <p className="mono">
-          Zenith · Delaware incorporated · Hong Kong · Dubai · New York
+          Zenith · Delaware incorporated · 12B Wing Cheong Commercial Building, Jervois Street, Hong Kong · Dubai · 235 West 48th Street, New York
         </p>
       </div>
     </footer>

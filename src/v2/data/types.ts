@@ -19,7 +19,9 @@ export type IndustrySlug =
   | "life-sciences-and-medtech"
   | "real-assets-and-shipping"
   | "asset-managers-and-funds"
-  | "industrials-and-materials";
+  | "industrials-and-materials"
+  | "ecommerce-and-dtc"
+  | "consumer-and-cpg";
 
 export type OfficeSlug = "hong-kong" | "dubai" | "new-york";
 

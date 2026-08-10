@@ -8,11 +8,11 @@ export default function IndustriesIndex() {
   return (
     <V2Page
       title="Industries | Zenith"
-      description="Sector coverage across lending and fintech, infrastructure and energy, life sciences, real assets, fund managers and industrials."
+      description="Sector coverage across lending and fintech, infrastructure and energy, life sciences, real assets, fund managers, industrials, e-commerce and consumer."
     >
       <PageHero
         eyebrow="Coverage"
-        title="Six sectors we underwrite in."
+        title="Eight sectors we work in."
         lede="Coverage is deliberately narrow. We work where we can read the collateral, the contracts and the counterparties without a learning curve."
         image={IMG.harbour}
       />

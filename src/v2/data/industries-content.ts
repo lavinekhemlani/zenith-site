@@ -19,6 +19,10 @@ export const INDUSTRY_IMAGE: Record<IndustrySlug, string> = {
     "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1600&q=80",
   "industrials-and-materials":
     "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=1600&q=80",
+  "ecommerce-and-dtc":
+    "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1600&q=80",
+  "consumer-and-cpg":
+    "https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&w=1600&q=80",
 };
 
 export const INDUSTRY_CONTENT: IndustryRecord[] = industriesJson;

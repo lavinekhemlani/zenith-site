@@ -61,7 +61,7 @@ export default function IndustryPage() {
       <Section>
         <div style={{ display: "flex", gap: 28, flexWrap: "wrap", marginBottom: 40 }}>
           <MonoLink to="/v2/contact">Discuss a mandate →</MonoLink>
-          <MonoLink to={`/v2/work?industry=${industry.slug}`}>See the transaction record →</MonoLink>
+          <MonoLink to={`/v2/work?industry=${industry.slug}`}>See the case studies →</MonoLink>
         </div>
         <AnswerBlock>{industry.answerBlock}</AnswerBlock>
       </Section>

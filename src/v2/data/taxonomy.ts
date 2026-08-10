@@ -109,6 +109,16 @@ export const INDUSTRIES: { slug: IndustrySlug; name: string; path: string }[] = 
     name: "Industrials and materials",
     path: "/v2/industries/industrials-and-materials",
   },
+  {
+    slug: "ecommerce-and-dtc",
+    name: "E-commerce and DTC",
+    path: "/v2/industries/ecommerce-and-dtc",
+  },
+  {
+    slug: "consumer-and-cpg",
+    name: "Consumer and CPG",
+    path: "/v2/industries/consumer-and-cpg",
+  },
 ];
 
 export const serviceBySlug = (slug: ServiceSlug) => SERVICES.find((s) => s.slug === slug);

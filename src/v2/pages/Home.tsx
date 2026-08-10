@@ -47,7 +47,7 @@ const V2Home = () => {
                 of the CFO around the transaction — from first model to signed facility.
               </p>
               <div style={{ display: "flex", gap: 24, marginTop: 30, flexWrap: "wrap" }}>
-                <MonoLink to="/v2/work">See the transaction record →</MonoLink>
+                <MonoLink to="/v2/work">See the case studies →</MonoLink>
                 <MonoLink to="/v2/contact">Discuss a mandate →</MonoLink>
               </div>
             </div>
@@ -145,7 +145,7 @@ const V2Home = () => {
       {/* TRANSACTION RECORD */}
       <Section tone="dark">
         <SectionHead
-          title="The transaction record"
+          title="Case studies"
           support="Every mandate is published as a tombstone: amount, structure, role, counterparty type and status. Where a client cannot be named, the structure still is."
         />
         <TombstoneGrid items={featured} empty="Featured tombstones" />
