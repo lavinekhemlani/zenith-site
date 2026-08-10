@@ -131,7 +131,7 @@ async function fetchBlogPosts(): Promise<SitemapEntry[]> {
     }
 
     return (data || []).map((post) => ({
-      path: `/blog/${post.slug}`,
+      path: `/v1/blog/${post.slug}`,
       lastmod: post.updated_at || post.published_at,
       changefreq: "monthly",
       priority: "0.6",
