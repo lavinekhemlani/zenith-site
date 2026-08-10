@@ -27,10 +27,12 @@ export function render(url: string, opts?: { blogPost?: { slug?: string } | null
     ssrData = { slug: bp.slug, post: bp };
   }
 
+  const isV1 = url === "/v1" || url.startsWith("/v1/");
+
   const appHtml = renderToString(
     <AppProviders helmetContext={helmetContext} queryClient={queryClient}>
-      <StaticRouter location={url}>
-        <AppRoutes />
+      <StaticRouter location={url} basename={isV1 ? "/v1" : undefined}>
+        {isV1 ? <V1Routes /> : <AppRoutes />}
       </StaticRouter>
     </AppProviders>
   );
