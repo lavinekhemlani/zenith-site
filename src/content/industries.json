@@ -1,0 +1,199 @@
+[
+  {
+    "slug": "lending-and-fintech",
+    "name": "Lending & Fintech",
+    "h1": "A lending group isn't one credit. It's several, stacked.",
+    "highlight": "It's several, stacked.",
+    "lede": "Lending businesses raise against a loan book, not a balance sheet — which makes the loan tape, not the pitch, the thing that gets underwritten.",
+    "answerBlock": "Lending and fintech businesses raise debt against a loan book rather than a balance sheet, which makes the loan tape — not the pitch — the thing that gets underwritten. Zenith structures and places warehouse, onward-lending and corporate facilities for originators from first institutional facility through programmatic debt, and runs the borrowing-base and covenant reporting those facilities require.",
+    "pov": [
+      {
+        "heading": "Why a cross-border group has to be financed entity by entity",
+        "body": "A holding company in Singapore and an operating NBFC in India are not one borrower with two addresses. The holdco tranche is a USD senior facility answering to international credit funds, documented under English or Singapore law, secured on share pledges and intercompany loans. The India tranche is a local-currency or external commercial borrowing facility answering to a different regulatory perimeter, a different lender universe, and pricing logic that has almost nothing to do with the first.\n\nRun as a single process with a single deck, both fail. The international funds see a structure they can't take security over; the domestic lenders see a group story that doesn't address the entity they're actually lending to. The placement has to be built entity by entity, with a separate lender universe, a separate diligence pack, and a separate negotiation for each."
+      },
+      {
+        "heading": "What a credit committee actually tests",
+        "body": "Not the growth story. The loan tape — every loan, every field, every month. Cohort and vintage performance, so the committee can see whether recent originations behave like older ones. Loss curves that flatten where they should. Roll rates between delinquency buckets. Underwriting policy documentation that matches what the tape shows actually happened.\n\nAnd underneath all of it, one question: can the reporting behind these numbers be trusted month after month? A borrower who can produce a clean tape once has demonstrated a report. A borrower who produces one every month for a year has demonstrated a system."
+      },
+      {
+        "heading": "Statutory finance and facility finance are different disciplines",
+        "body": "Most lenders arrive at their first institutional facility with a finance function built for statutory reporting — annual accounts, tax, audit. A facility commits them to something else entirely: a borrowing base recalculated monthly against eligibility criteria and advance rates, covenant certificates on a fixed schedule, and portfolio reporting a credit committee will actually read.\n\nThe gap between the two is invisible until the first missed certificate, at which point it stops being an internal problem and becomes a lender conversation. Building the facility reporting function before the facility closes is materially cheaper than explaining a breach afterwards."
+      },
+      {
+        "heading": "The second tranche is priced by the first tranche's reporting",
+        "body": "Every clean monthly report is diligence for the next raise, done in advance. A borrower with twelve months of on-time borrowing-base certificates and covenant compliance walks into an upsize conversation with an evidenced track record; a borrower without one starts from scratch, at a worse price, with a longer process.\n\nThis is the cheapest pricing leverage available to a lending business and it is almost entirely operational rather than financial."
+      }
+    ],
+    "faq": [
+      "What size debt facility can a lending business realistically raise?",
+      "What does a lender want to see in a loan tape?",
+      "How long does a debt placement process take for a lending business?",
+      "Can a lender with no rating raise institutional debt?",
+      "What happens if a rating agency flags the borrower mid-process?",
+      "What is the difference between a warehouse facility and a forward flow agreement?"
+    ],
+    "services": ["debt-placement", "private-credit", "fractional-cfo", "transaction-advisory", "fundraise-readiness"],
+    "updatedAt": "2026-08-10"
+  },
+  {
+    "slug": "infrastructure-and-energy",
+    "name": "Infrastructure & Energy",
+    "h1": "Emerging-technology projects don't stall at equity. They stall at debt sizing.",
+    "highlight": "They stall at debt sizing.",
+    "lede": "The capital intensity is conventional project finance. The revenue side isn't — and that's where the process stops.",
+    "answerBlock": "Infrastructure and energy projects are financed against contracted cash flows, which means debt capacity is set by the quality of the offtake rather than the quality of the asset. Zenith builds the project finance models lenders test — debt sizing and sculpting to DSCR, covenant design, and commodity scenario analysis — on programmes from USD 100m to USD 600m across MENA, West Africa and Asia.",
+    "pov": [
+      {
+        "heading": "Debt sizing is where emerging-technology projects stop",
+        "body": "Equity is usually available for a credible energy transition project. Debt is where it stalls, because lenders size against contracted cash flows and emerging-technology projects rarely have a full offtake book at a bankable price. Hydrogen and ammonia are the clearest current example: immature offtake markets, thin pricing benchmarks, and equipment with limited operating history at scale.\n\nThe sponsor's instinct at this point is almost always to argue about the discount rate. That is the wrong argument. The lender isn't disputing the return — they're disputing whether the cash flow exists to service the debt in the downside."
+      },
+      {
+        "heading": "Make the uncertainty legible instead of arguing it away",
+        "body": "A lender who can see exactly which assumption breaks the covenant, and by how much, can price that risk. A lender who can't, declines — not because the project is bad, but because the exposure is unbounded.\n\nThat means scenario analysis run as a matrix rather than as a set of single-variable sensitivities. On a hydrogen and ammonia programme, output price, input power cost and production ramp interact; testing them one at a time produces three answers, none of which describes the actual downside. The covenant headroom has to be tested scenario by scenario, with the breaking point named."
+      },
+      {
+        "heading": "ECA cover and vendor finance are structural, not residual",
+        "body": "Export credit agency cover and vendor financing are usually treated as things to look at once the senior debt is sized. On projects with significant imported equipment, they should shape the structure from the start — they change the effective cost of capital, the tenor available, and in some cases the senior lenders' willingness to participate at all.\n\nThe same applies to available government support. Viability gap funding and tax incentives belong in the model as quantified line items, not as narrative in the information memorandum."
+      },
+      {
+        "heading": "What sculpting to DSCR costs the sponsor",
+        "body": "Sculpting the repayment profile to a target DSCR maximises debt capacity, which is usually the sponsor's objective. It also concentrates repayment in the years the model says cash flow is strongest — which means the sponsor carries the timing risk if the ramp is slower than modelled.\n\nThe trade-off is real and worth making explicit before term sheets rather than after. A sculpted profile with a covenant that breaks at a 15% production shortfall is a different instrument from one that breaks at 30%, even at the same headline leverage."
+      }
+    ],
+    "faq": [
+      "How do lenders size debt for a project with incomplete offtake?",
+      "What is debt sculpting and what does it cost the sponsor?",
+      "When should a project pursue export credit agency cover?",
+      "What DSCR do project lenders typically require?",
+      "What is a pre-bankability model and when do you need one?"
+    ],
+    "services": ["project-finance", "private-credit", "fund-placement", "fractional-cfo", "transaction-advisory", "embedded-operators", "fundraise-readiness"],
+    "updatedAt": "2026-08-10"
+  },
+  {
+    "slug": "life-sciences-and-medtech",
+    "name": "Life Sciences & Medtech",
+    "h1": "Regulatory milestones and financing milestones almost never align.",
+    "highlight": "almost never align.",
+    "lede": "The science advances on its own schedule. The cash doesn't — and most rounds are sized to the wrong one.",
+    "answerBlock": "Life sciences and medtech companies raise against regulatory and clinical milestones rather than revenue, which means the round has to be sized to a milestone the company can actually reach with the money. Zenith runs fundraise readiness for clinical-stage and commercial-stage companies — data rooms, diligence trackers, financial models and parallel non-dilutive workstreams — from seed through Series B.",
+    "pov": [
+      {
+        "heading": "The two calendars don't sync",
+        "body": "A clearance, a trial readout, or a reimbursement decision moves on a regulatory calendar the company doesn't control. Cash moves on a burn schedule it does. Almost every difficult raise in this sector traces back to those two calendars being out of phase — the company needs money six months before the milestone that would have priced the round properly.\n\nThe practical consequence is that the financing plan has to be built backwards from the milestone, with the bridge to it explicitly funded, rather than forwards from the current burn."
+      },
+      {
+        "heading": "A revenue model and a cash model answer different questions",
+        "body": "This is most acute in placed-instrument businesses — analysers deployed into clinics generating recurring consumable revenue. The revenue model shows a convincing curve. The cash model shows something else: instrument capex funded ahead of the revenue it generates, a receivables build tracking the ramp, and one-time regulatory spend that lands in the same period.\n\nStack those three and a business growing several-fold on paper can run out of money. Companies raise on the revenue model and fail on the cash model, and the gap between them is usually discovered mid-process rather than before it."
+      },
+      {
+        "heading": "Narrowing the indication is what makes the round fundable",
+        "body": "Early-stage diagnostics and therapeutics companies frequently pitch a platform — several indications, several applications, an ambitious total addressable market. Investors respond by trying to work out which company they're being asked to fund.\n\nMost seed rounds that stall aren't underpriced; they're under-specified. Narrowing to a single lead indication and sizing the raise to a defined milestone rather than to the roadmap is usually the fastest path to a term sheet, and it is a positioning decision rather than a financial one."
+      },
+      {
+        "heading": "Run non-dilutive in parallel, not afterwards",
+        "body": "Companies with cleared products and contracted revenue frequently have a working capital requirement that is better served by debt than by equity — venture debt, revenue-based structures, or royalty financing depending on the asset.\n\nRunning that conversation alongside the equity process changes the equity negotiation, because the company is no longer solving its entire requirement with one instrument. Run sequentially, it changes nothing, because by the time the debt conversation starts the round is already priced."
+      }
+    ],
+    "faq": [
+      "How much should a seed-stage diagnostics company raise?",
+      "What goes in a data room for a life sciences raise?",
+      "When should a medtech company use venture debt instead of equity?",
+      "What does a diligence tracker do that a data room doesn't?",
+      "How do investors price a company before FDA clearance?"
+    ],
+    "services": ["private-credit", "fractional-cfo", "transaction-advisory", "embedded-operators", "fundraise-readiness"],
+    "updatedAt": "2026-08-10"
+  },
+  {
+    "slug": "real-assets-and-shipping",
+    "name": "Real Assets & Shipping",
+    "h1": "The asset moves, or it sits under someone else's lease.",
+    "highlight": "under someone else's lease.",
+    "lede": "Either way, the security a lender actually gets is thinner than the asset base implies.",
+    "answerBlock": "Real assets and shipping businesses borrow against collateral that either moves across jurisdictions or sits under a leasehold interest, which makes the enforceable security package narrower than the balance sheet suggests. Zenith structures and diligences facilities for vessel owners, leasing books and multi-site operators, with covenant packages built around utilisation rather than loan-to-value.",
+    "pov": [
+      {
+        "heading": "What security actually attaches",
+        "body": "A flexible workspace operator running twelve sites looks like a real estate business. It isn't — it holds long leases and sells short occupancy, which is lease arbitrage. The lender's security is over an operating company and a set of leasehold interests, not over property, and enforcing it means stepping into leases rather than selling assets.\n\nShipping has the mirror problem: the asset is genuinely owned and genuinely valuable, but it moves between jurisdictions, and the enforceability of a mortgage depends on where the vessel happens to be. In both cases the headline asset base overstates the recovery."
+      },
+      {
+        "heading": "Occupancy and utilisation are the covenants that matter",
+        "body": "Loan-to-value is close to meaningless in a leasehold business and only intermittently useful in shipping, where valuations swing with charter rates. The covenants that actually predict distress are operational: occupancy by site, utilisation by asset, charter coverage, weighted average lease expiry against the facility tenor.\n\nA covenant package built on LTV will pass right up until the business fails. One built on utilisation gives both sides warning."
+      },
+      {
+        "heading": "The information request is the first real diligence event",
+        "body": "Before any credit decision, a lender learns most of what matters from how the borrower responds to the first structured information request. Group structure and intercompany flows. Financials disaggregated to site or asset level rather than consolidated into invisibility. The full lease or charter book with expiry and break profile. Unit economics per location or per vessel.\n\nWhat a borrower can produce in two weeks — and in what form — says more about operational control than the audited accounts do."
+      }
+    ],
+    "faq": [
+      "What security can a lender take over a leasehold business?",
+      "What covenants apply to a flexible workspace or multi-site operator?",
+      "How is vessel finance structured for a first acquisition?",
+      "What does site-level reporting need to show a lender?"
+    ],
+    "services": ["debt-placement", "private-credit", "project-finance", "fund-placement", "fractional-cfo", "transaction-advisory", "fundraise-readiness"],
+    "updatedAt": "2026-08-10"
+  },
+  {
+    "slug": "asset-managers-and-funds",
+    "name": "Asset Managers & Funds",
+    "h1": "Sub-scale GPs fail two ways, and fixing one doesn't fix the other.",
+    "highlight": "doesn't fix the other.",
+    "lede": "Relationships without materials that survive an investment committee. Or materials with no way into the room.",
+    "answerBlock": "Fund managers raising below institutional scale face two independent problems: access to LP decision-makers, and materials that survive an investment committee. Zenith places LP capital for successor vehicles, top-ups into existing structures, co-investment sleeves and separately managed accounts, with a senior advisor who backs the strategy personally into decision-maker relationships.",
+    "pov": [
+      {
+        "heading": "The two failure modes are independent",
+        "body": "Some GPs have the relationships and a deck that doesn't survive an investment committee. Others have polished materials and no way into the rooms where allocations get decided. These are different problems with different fixes, and solving one does nothing for the other — which is why generalist fundraising advice so often produces no result.\n\nDiagnosing which one a manager actually has is the first piece of work, and it is frequently not the one they think."
+      },
+      {
+        "heading": "What an LP investment committee tests that a deck doesn't answer",
+        "body": "Attribution — which returns came from the strategy versus from beta, and which individuals were responsible. Track record verification at the deal level, not the fund level. Team stability and key-person exposure. Alignment: GP commitment, fee structure, and what happens to carry if the team changes.\n\nAlmost none of this is in a standard pitch deck, and all of it arrives in the second meeting. A manager who hasn't prepared it loses momentum precisely when the process should accelerate."
+      },
+      {
+        "heading": "Top-ups into existing structures are an underused route",
+        "body": "Most sub-scale managers frame the question as raising Fund II. For many, additional capital into the existing vehicle, a co-investment sleeve, or a separately managed account for a single anchor is faster, cheaper, and builds the track record that makes Fund II raisable.\n\nIt is a less impressive answer than a new fund close, and frequently a better one."
+      }
+    ],
+    "faq": [
+      "How does a sub-scale GP access institutional LPs?",
+      "What does an LP investment committee diligence beyond the deck?",
+      "What is a fund of one and when does it make sense?",
+      "Can a manager raise additional capital into an existing vehicle?"
+    ],
+    "services": ["private-credit", "fund-placement", "transaction-advisory"],
+    "updatedAt": "2026-08-10"
+  },
+  {
+    "slug": "industrials-and-materials",
+    "name": "Industrials & Materials",
+    "h1": "Equity already in the ground still has to be recognised by the debt stack.",
+    "highlight": "recognised by the debt stack.",
+    "lede": "Most sponsors ask how much more equity they need. Frequently the better question is what the existing contribution should have bought them.",
+    "answerBlock": "Industrials and materials projects are financed against commodity cash flows, where price, volume and input cost move independently and the capital structure often has to account for equity contributed years before the debt process begins. Zenith builds phased project finance models for processing and production facilities — capacity build-up, debt sizing and sculpting, and commodity scenario analysis run as a matrix.",
+    "pov": [
+      {
+        "heading": "Getting credit for equity already in the ground",
+        "body": "Brownfield revivals and staged expansions frequently involve a sponsor who has already funded an acquisition or an earlier phase from equity. When the debt process starts, the ratio arithmetic gets applied to the remaining capex in isolation — producing an equity requirement that ignores what has already been contributed.\n\nOn a project where a sponsor had funded a USD 187m acquisition entirely from equity against a USD 553m total project cost, the project was already 33.8% equity — over-equitised against its own 70/30 target — while the model was calling for another USD 151.65m. Nobody had asked the lenders to treat the prior contribution as qualifying sponsor equity. Reframing that question was worth more than any point of margin."
+      },
+      {
+        "heading": "Commodity scenarios are a matrix, not a set of sensitivities",
+        "body": "Testing tin price, concentrate availability and recovery rate one at a time produces three answers, none of which describes the actual downside. The variables correlate — availability tightens when prices rise, recovery falls when feed quality drops — and the combinations that break the covenant are usually not the ones a single-variable sensitivity finds.\n\nThe same applies to steel: input cost, output price and utilisation have to be tested together, and the output of that work is a named breaking point rather than a range."
+      },
+      {
+        "heading": "Pre-bankability work is cheaper than a failed process",
+        "body": "Most sponsors discover which assumptions they can't defend during lender diligence, when the cost of that discovery includes momentum, credibility and often the process itself.\n\nSmelting economics are the clearest illustration: the model lives on concentrate supply and treatment charges, two variables that move independently and are frequently modelled as if they don't. A model assuming stable feedstock at a stable TC/RC isn't a bankable model — it's a brochure, and it will be identified as one in the first technical review."
+      }
+    ],
+    "faq": [
+      "How is a phased capex programme financed?",
+      "Can equity contributed before the debt process count toward the sponsor ratio?",
+      "How should commodity price risk be modelled for a lender?",
+      "What is a pre-bankability project finance model?",
+      "How do treatment and refining charges affect smelter debt capacity?"
+    ],
+    "services": ["debt-placement", "private-credit", "project-finance", "fractional-cfo", "transaction-advisory", "embedded-operators", "fundraise-readiness"],
+    "updatedAt": "2026-08-10"
+  }
+]
