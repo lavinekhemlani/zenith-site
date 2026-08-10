@@ -25,14 +25,38 @@
       }
     ],
     "faq": [
-      "What size debt facility can a lending business realistically raise?",
-      "What does a lender want to see in a loan tape?",
-      "How long does a debt placement process take for a lending business?",
-      "Can a lender with no rating raise institutional debt?",
-      "What happens if a rating agency flags the borrower mid-process?",
-      "What is the difference between a warehouse facility and a forward flow agreement?"
+      {
+        "question": "What size debt facility can a lending business realistically raise?",
+        "answer": "Facility size is set by the loan tape, not the pitch. Lenders size against demonstrated origination volume, vintage performance and loss curves, not projected growth. A first institutional facility is typically sized conservatively against a defined eligible pool with advance rates and eligibility criteria; upsizes follow once twelve months of clean borrowing-base and covenant reporting exist. Cross-border groups need this exercise repeated entity by entity."
+      },
+      {
+        "question": "What does a lender want to see in a loan tape?",
+        "answer": "Every loan, every field, every month. Cohort and vintage performance showing whether recent originations behave like older ones, loss curves that flatten as expected, roll rates between delinquency buckets, and underwriting policy documentation consistent with what the tape actually shows happened. Beyond the numbers, the credit committee is testing whether the reporting can be trusted repeatedly, not just once."
+      },
+      {
+        "question": "How long does a debt placement process take for a lending business?",
+        "answer": "It depends on whether the facility reporting function already exists. A borrower with clean, monthly, audit-ready loan-tape reporting can move through diligence quickly because the credit committee's core questions are already answered in the data. A borrower building that reporting capability during the process, rather than before it, should expect the timeline to extend materially, since gaps in the tape become negotiation points rather than closed items."
+      },
+      {
+        "question": "Can a lender with no rating raise institutional debt?",
+        "answer": "Yes, but the loan tape has to do the work a rating would otherwise do. Institutional credit funds will underwrite an unrated originator on the strength of vintage performance, cohort data and a demonstrated reporting system, provided the borrowing-base mechanics and covenant reporting are built to institutional standard before the facility closes. Absence of a rating raises the diligence bar; it does not close the market."
+      },
+      {
+        "question": "What happens if a rating agency flags the borrower mid-process?",
+        "answer": "It shifts the conversation from the growth story to the tape. Lenders will want the flagged issue addressed with data — cohort or vintage evidence, underwriting policy documentation, and an explanation reconciled against what the loan tape actually shows. A flag is manageable if the reporting system behind it is credible; it becomes a structural problem only if the borrower cannot produce consistent monthly evidence to answer it."
+      },
+      {
+        "question": "What is the difference between a warehouse facility and a forward flow agreement?",
+        "answer": "A warehouse facility is a revolving debt line secured against a pool of originated loans, drawn as new loans are added and repaid as they amortise or are sold, with a borrowing base recalculated monthly. A forward flow agreement is a commitment by a buyer to purchase loans meeting agreed criteria as they are originated, transferring the asset rather than financing it on the originator's balance sheet."
+      }
     ],
-    "services": ["debt-placement", "private-credit", "fractional-cfo", "transaction-advisory", "fundraise-readiness"],
+    "services": [
+      "debt-placement",
+      "private-credit",
+      "fractional-cfo",
+      "transaction-advisory",
+      "fundraise-readiness"
+    ],
     "updatedAt": "2026-08-10"
   },
   {
@@ -61,13 +85,36 @@
       }
     ],
     "faq": [
-      "How do lenders size debt for a project with incomplete offtake?",
-      "What is debt sculpting and what does it cost the sponsor?",
-      "When should a project pursue export credit agency cover?",
-      "What DSCR do project lenders typically require?",
-      "What is a pre-bankability model and when do you need one?"
+      {
+        "question": "How do lenders size debt for a project with incomplete offtake?",
+        "answer": "They size against contracted cash flow, not installed capacity or sponsor equity. Where the offtake book is partial, debt capacity is constrained to the portion of revenue that is genuinely contracted at a bankable price, with uncontracted volumes stress-tested rather than credited. The practical response is to make the uncertainty legible — a scenario matrix showing exactly which assumption breaks the covenant and by how much — rather than to argue the discount rate."
+      },
+      {
+        "question": "What is debt sculpting and what does it cost the sponsor?",
+        "answer": "Sculpting shapes the repayment profile to a target DSCR rather than a flat amortisation schedule, which maximises debt capacity by concentrating repayment in the years the model projects strongest cash flow. The cost is timing risk: if the production ramp is slower than modelled, the sponsor carries that shortfall. A sculpted profile breaking at a 15% shortfall is materially riskier than one breaking at 30%, even at identical headline leverage."
+      },
+      {
+        "question": "When should a project pursue export credit agency cover?",
+        "answer": "From the start of structuring, not after senior debt is sized. On projects with significant imported equipment, ECA cover and vendor financing change the effective cost of capital, the tenor available, and sometimes whether senior lenders will participate at all. Treating them as residual items considered late in the process typically means the structure has already been optimised around the wrong assumptions."
+      },
+      {
+        "question": "What DSCR do project lenders typically require?",
+        "answer": "There is no fixed threshold; it depends on offtake quality, commodity exposure and sector precedent, and lenders test it against covenant headroom under stress rather than as a single target number. What matters more than the headline ratio is the scenario at which the covenant actually breaks — a sculpted profile can carry the same DSCR while tolerating a materially different production or price shortfall before default."
+      },
+      {
+        "question": "What is a pre-bankability model and when do you need one?",
+        "answer": "It is a project finance model built to the standard lenders will actually test — debt sizing and sculpting to DSCR, covenant design, and commodity or offtake scenarios run as a matrix rather than one variable at a time — completed before term sheets are sought. It is needed whenever offtake, technology or commodity exposure is unproven, because assumptions surfaced during lender diligence rather than beforehand cost momentum and credibility."
+      }
     ],
-    "services": ["project-finance", "private-credit", "fund-placement", "fractional-cfo", "transaction-advisory", "embedded-operators", "fundraise-readiness"],
+    "services": [
+      "project-finance",
+      "private-credit",
+      "fund-placement",
+      "fractional-cfo",
+      "transaction-advisory",
+      "embedded-operators",
+      "fundraise-readiness"
+    ],
     "updatedAt": "2026-08-10"
   },
   {
@@ -96,13 +143,34 @@
       }
     ],
     "faq": [
-      "How much should a seed-stage diagnostics company raise?",
-      "What goes in a data room for a life sciences raise?",
-      "When should a medtech company use venture debt instead of equity?",
-      "What does a diligence tracker do that a data room doesn't?",
-      "How do investors price a company before FDA clearance?"
+      {
+        "question": "How much should a seed-stage diagnostics company raise?",
+        "answer": "Enough to reach a specific regulatory or clinical milestone with a funded bridge, not enough to cover the roadmap. Sizing the round backwards from the milestone — rather than forwards from current burn — avoids raising into a gap where cash runs out six months before the event that would have priced the next round properly. Narrowing to a single lead indication, rather than pitching a platform, is usually what makes the number defensible to investors."
+      },
+      {
+        "question": "What goes in a data room for a life sciences raise?",
+        "answer": "Clinical and regulatory documentation mapped against the milestone timeline, a financial model that separates revenue projections from an actual cash model, and evidence supporting the narrowed indication being pitched. For placed-instrument businesses, this includes instrument capex schedules and receivables build alongside the consumable revenue curve, since the revenue model and the cash model routinely answer different questions."
+      },
+      {
+        "question": "When should a medtech company use venture debt instead of equity?",
+        "answer": "Once the product is cleared and generating contracted revenue, a working capital requirement is often better served by venture debt, revenue-based financing or royalty structures than by further dilution. The value is greatest when that conversation runs in parallel with an equity process, since it changes the equity negotiation; run afterwards, once the round is priced, it changes nothing."
+      },
+      {
+        "question": "What does a diligence tracker do that a data room doesn't?",
+        "answer": "A data room stores documents; a diligence tracker manages the live process of investor questions, follow-ups and outstanding items across parallel workstreams. It keeps the regulatory-milestone and cash-burn calendars visible against each other, and surfaces gaps — such as an under-modelled receivables build — before an investor finds them mid-process rather than during it."
+      },
+      {
+        "question": "How do investors price a company before FDA clearance?",
+        "answer": "Largely on the credibility of the path to the milestone rather than current revenue: the strength of the clinical data, the specificity of the regulatory strategy, and whether the raise is sized to reach clearance with a funded bridge rather than run out before it. A narrowed, well-evidenced single indication prices more predictably than a broad platform story with an ambitious total addressable market."
+      }
     ],
-    "services": ["private-credit", "fractional-cfo", "transaction-advisory", "embedded-operators", "fundraise-readiness"],
+    "services": [
+      "private-credit",
+      "fractional-cfo",
+      "transaction-advisory",
+      "embedded-operators",
+      "fundraise-readiness"
+    ],
     "updatedAt": "2026-08-10"
   },
   {
@@ -127,12 +195,32 @@
       }
     ],
     "faq": [
-      "What security can a lender take over a leasehold business?",
-      "What covenants apply to a flexible workspace or multi-site operator?",
-      "How is vessel finance structured for a first acquisition?",
-      "What does site-level reporting need to show a lender?"
+      {
+        "question": "What security can a lender take over a leasehold business?",
+        "answer": "Security over an operating company and its leasehold interests, not over property, since the business itself typically holds long leases and sells short occupancy. Enforcement means stepping into leases rather than seizing or selling assets, which makes the recoverable value narrower than the headline site count or revenue implies. Covenant design should reflect this rather than a property-style loan-to-value approach."
+      },
+      {
+        "question": "What covenants apply to a flexible workspace or multi-site operator?",
+        "answer": "Operational covenants rather than loan-to-value, which is close to meaningless in a leasehold structure: occupancy by site, weighted average lease expiry measured against the facility tenor, and site-level unit economics. These metrics give both borrower and lender early warning of distress, whereas an LTV-based covenant will typically hold right up until the business fails."
+      },
+      {
+        "question": "How is vessel finance structured for a first acquisition?",
+        "answer": "Around the asset's mobility and charter income rather than a static loan-to-value figure, since valuations swing with charter rates and the enforceability of a mortgage depends on the vessel's jurisdiction at any given time. Covenants are typically built on charter coverage and utilisation, and diligence focuses heavily on the charter book — coverage, expiry and break profile — alongside the security package."
+      },
+      {
+        "question": "What does site-level reporting need to show a lender?",
+        "answer": "Financials disaggregated to site or asset level rather than consolidated group figures, group structure and intercompany flows, the full lease or charter book with expiry and break dates, and unit economics per location or per vessel. How quickly and clearly a borrower can produce this in response to a first information request tells a lender more about operational control than audited accounts do."
+      }
     ],
-    "services": ["debt-placement", "private-credit", "project-finance", "fund-placement", "fractional-cfo", "transaction-advisory", "fundraise-readiness"],
+    "services": [
+      "debt-placement",
+      "private-credit",
+      "project-finance",
+      "fund-placement",
+      "fractional-cfo",
+      "transaction-advisory",
+      "fundraise-readiness"
+    ],
     "updatedAt": "2026-08-10"
   },
   {
@@ -157,12 +245,28 @@
       }
     ],
     "faq": [
-      "How does a sub-scale GP access institutional LPs?",
-      "What does an LP investment committee diligence beyond the deck?",
-      "What is a fund of one and when does it make sense?",
-      "Can a manager raise additional capital into an existing vehicle?"
+      {
+        "question": "How does a sub-scale GP access institutional LPs?",
+        "answer": "Through direct relationships with decision-makers who back the strategy personally, since institutional allocation decisions are rarely made from unsolicited materials alone. The first diagnostic step is identifying whether the manager's real gap is relationships or investment-committee-ready materials, because these are independent problems and generalist fundraising effort aimed at the wrong one produces no result."
+      },
+      {
+        "question": "What does an LP investment committee diligence beyond the deck?",
+        "answer": "Attribution — which returns came from the strategy versus from beta, and which individuals were responsible — track record verification at the deal level rather than the fund level, team stability and key-person exposure, and alignment through GP commitment, fee structure and carry treatment if the team changes. Almost none of this sits in a standard pitch deck, and it typically surfaces in the second meeting."
+      },
+      {
+        "question": "What is a fund of one and when does it make sense?",
+        "answer": "A separately managed account structured for a single anchor investor rather than a commingled vehicle. It suits managers who need to demonstrate a track record or deploy strategy for one large allocator before attempting a full fund raise. It is often faster and cheaper to close than Fund II, and the resulting performance record can make the subsequent commingled raise materially easier."
+      },
+      {
+        "question": "Can a manager raise additional capital into an existing vehicle?",
+        "answer": "Yes — a top-up into an existing structure, or a co-investment sleeve alongside it, is frequently a faster and cheaper route than launching a new fund, and it builds the track record that makes a future flagship raise more credible. Most sub-scale managers default to framing the need as Fund II when the existing vehicle can absorb the capital instead."
+      }
     ],
-    "services": ["private-credit", "fund-placement", "transaction-advisory"],
+    "services": [
+      "private-credit",
+      "fund-placement",
+      "transaction-advisory"
+    ],
     "updatedAt": "2026-08-10"
   },
   {
@@ -187,13 +291,36 @@
       }
     ],
     "faq": [
-      "How is a phased capex programme financed?",
-      "Can equity contributed before the debt process count toward the sponsor ratio?",
-      "How should commodity price risk be modelled for a lender?",
-      "What is a pre-bankability project finance model?",
-      "How do treatment and refining charges affect smelter debt capacity?"
+      {
+        "question": "How is a phased capex programme financed?",
+        "answer": "Each phase is sized against the commodity cash flows it will generate, with debt sculpted to DSCR and capacity build-up modelled explicitly rather than assumed linear. Where a sponsor has funded an earlier phase or acquisition from equity before the debt process starts, that prior contribution needs to be credited against the sponsor ratio, or the remaining capex arithmetic overstates the equity still required."
+      },
+      {
+        "question": "Can equity contributed before the debt process count toward the sponsor ratio?",
+        "answer": "It should, but lenders will not apply it automatically — the sponsor has to make the case explicitly. On one project, a sponsor had funded a USD 187m acquisition entirely from equity against a USD 553m total cost, already 33.8% equity against a 70/30 target, yet the model was calling for a further USD 151.65m because nobody had asked lenders to treat the prior contribution as qualifying sponsor equity."
+      },
+      {
+        "question": "How should commodity price risk be modelled for a lender?",
+        "answer": "As a matrix, not a set of single-variable sensitivities. Price, volume and input cost move independently and often correlate — availability tightens as prices rise, recovery falls as feed quality drops — so testing them one at a time misses the combinations that actually break the covenant. The output lenders want is a named breaking point, not a range of isolated outcomes."
+      },
+      {
+        "question": "What is a pre-bankability project finance model?",
+        "answer": "A model built and stress-tested to the standard a lender's technical and credit teams will apply, before the sponsor takes it to market — commodity scenarios run as a matrix, debt sized and sculpted against DSCR, and every material assumption defensible under scrutiny. Doing this work beforehand is materially cheaper than having an indefensible assumption identified during lender diligence, which costs momentum and credibility."
+      },
+      {
+        "question": "How do treatment and refining charges affect smelter debt capacity?",
+        "answer": "Smelter economics live on concentrate supply and treatment or refining charges, two variables that move independently of each other and of output price. A model assuming stable feedstock at a stable TC/RC understates downside risk and will be flagged in the first technical review. Debt capacity has to be sized against scenarios where feedstock and TC/RC move against the borrower simultaneously, not just against the base case."
+      }
     ],
-    "services": ["debt-placement", "private-credit", "project-finance", "fractional-cfo", "transaction-advisory", "embedded-operators", "fundraise-readiness"],
+    "services": [
+      "debt-placement",
+      "private-credit",
+      "project-finance",
+      "fractional-cfo",
+      "transaction-advisory",
+      "embedded-operators",
+      "fundraise-readiness"
+    ],
     "updatedAt": "2026-08-10"
   }
 ]

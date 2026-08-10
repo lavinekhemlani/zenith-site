@@ -3,7 +3,9 @@
     "slug": "checks-before-taking-a-convertible-note-to-lenders",
     "title": "Twelve things we check before taking a convertible note to lenders",
     "answerBlock": "A senior secured convertible note can look investable and fail on a dozen specific points that only surface in structured review. These are the twelve checks Zenith runs on any convertible before it goes to a lender — covering conversion mechanics, discount and fees, security, the acquisition case, and the lead investor.",
-    "service": ["transaction-advisory"],
+    "service": [
+      "transaction-advisory"
+    ],
     "sector": [],
     "outline": [
       "Conversion price against the actual trading tape, not the stated reference",
@@ -19,17 +21,129 @@
       "Issuer filer status and reporting history",
       "Whether the lead is verifiable and has done comparable deals"
     ],
-    "relatedTerms": ["convertible-note", "original-issue-discount", "senior-secured", "intercreditor-agreement", "events-of-default", "quality-of-earnings", "ebitda-add-back", "warrant-coverage"],
+    "relatedTerms": [
+      "convertible-note",
+      "original-issue-discount",
+      "senior-secured",
+      "intercreditor-agreement",
+      "events-of-default",
+      "quality-of-earnings",
+      "ebitda-add-back",
+      "warrant-coverage"
+    ],
     "note": "Written entirely as method. Must not reference any specific transaction, issuer or counterparty.",
     "publishedAt": "2026-08-15",
-    "updatedAt": "2026-08-15"
+    "updatedAt": "2026-08-15",
+    "sections": [
+      {
+        "heading": "Conversion price against the actual trading tape, not the stated reference",
+        "paragraphs": [
+          "The first check is arithmetic, not judgement. A term sheet will quote a conversion price by reference to a stated period — often a volume-weighted average over ten or twenty trading days — but the reference period chosen can be picked to flatter the discount. We rebuild the calculation from the raw tape ourselves, using the actual print history, rather than accepting the issuer's own summary of it.",
+          "Thinly traded names make this worse. A short reference window on a stock with low daily volume can be moved by a handful of trades, deliberately or not, so the stated conversion price may not reflect anything a lender could actually transact at. We flag any period where average daily volume would not support the note's own conversion size without materially moving the price.",
+          "Where the tape shows sustained divergence between the reference price and the current price, that gap becomes the first line item in the credit memo, because it directly changes the effective discount a lender is being asked to accept."
+        ]
+      },
+      {
+        "heading": "Whether the conversion valuation is pre- or post-money to the note itself",
+        "paragraphs": [
+          "Term sheets are frequently ambiguous, whether by drafting habit or by design, about whether the conversion price is calculated before or after the note's own principal and accrued interest are added to the capitalisation. The difference changes the effective ownership a lender receives on conversion by a measurable amount, and it is rarely obvious from a single read of the document.",
+          "We resolve this by modelling both interpretations against the stated cap table and comparing the resulting share counts. If the two readings produce materially different outcomes, that is evidence the term sheet needs to be redrafted before it goes anywhere near a lender, because an ambiguity that favours the issuer in negotiation will not survive scrutiny at close.",
+          "This check also interacts with warrant coverage, where warrants are priced off the same conversion mechanic. An error here compounds across every instrument attached to the note rather than staying contained to the note itself."
+        ]
+      },
+      {
+        "heading": "Original issue discount measured against the stated use of proceeds — what actually lands in the company",
+        "paragraphs": [
+          "Original issue discount reduces the amount a company actually receives relative to the face value of the note it issues. A note with a face value of 10 and an original issue discount of 8% delivers 9.2 to the company before any further fees, and every subsequent cash flow projection should be built from that lower figure, not the face value.",
+          "We reconcile the discount, placement fees and any advisory fees against the stated use of proceeds line by line. Where the sum of deductions leaves materially less cash than the use-of-proceeds narrative implies is needed, that gap is a solvency question for the lender, not a rounding error for the borrower to explain away later.",
+          "This check also exposes notes where the discount has been structured to compensate for weak underlying security, which is a separate and more serious finding covered in the next section."
+        ]
+      },
+      {
+        "heading": "Whether the security description in the term sheet describes any security at all",
+        "paragraphs": [
+          "Senior secured is a label, not a fact, and we test it as one. A term sheet that references a general security agreement without identifying the specific collateral, its priority, and the jurisdiction of perfection is describing an intention rather than a security interest. We ask for the actual filed instrument, not a summary of it.",
+          "Intercreditor position matters as much as the collateral itself. A note described as senior secured behind an undisclosed working capital facility with its own floating charge is not senior in any meaningful sense, and the intercreditor agreement — where one exists — is the only document that settles the point.",
+          "Where no security has actually been perfected at the time the term sheet is issued, we say so plainly, because a lender pricing the note as secured debt when it is functionally unsecured is pricing the wrong instrument.",
+          "We also check what constitutes an event of default under the security documents specifically, since default triggers under the note and under any security agreement do not always match."
+        ]
+      },
+      {
+        "heading": "Guarantors, intercreditor position, and what constitutes an event of default",
+        "paragraphs": [
+          "A guarantee is only as good as the guarantor's own balance sheet and the enforceability of the guarantee in the relevant jurisdiction. We ask for the guarantor's most recent financial statements and confirm the guarantee has actually been executed and registered where registration is required, rather than merely referenced as forthcoming.",
+          "The intercreditor agreement, where multiple creditors sit behind the same obligor, determines who gets paid first and in what order enforcement actions can be taken. We read it for standstill periods, turnover provisions and any carve-outs that could subordinate the note holder in practice even where the term sheet describes the note as senior.",
+          "Events of default across the note, the guarantee and any intercreditor documentation need to trigger consistently. Where a default under one document does not cross-default the others, a lender can find itself holding a technically defaulted note with no practical remedy available."
+        ]
+      },
+      {
+        "heading": "Lead investor's committed amount versus their intended sell-down",
+        "paragraphs": [
+          "A lead investor's role in a convertible note is partly signalling — other lenders take comfort from a credible lead having done its own diligence and committed real capital. That signal is worth less if the lead intends to sell down most of its position immediately after close, which changes its economic exposure to the credit it is supposedly vouching for.",
+          "We ask directly what portion of the committed amount the lead intends to hold to maturity and what portion is placed with the expectation of near-term syndication. A lead retaining a small fraction of a large headline commitment is providing less alignment than the headline number suggests.",
+          "This check is straightforward to run and frequently skipped, which is precisely why it belongs on the list."
+        ]
+      },
+      {
+        "heading": "Target acquisition multiple on total consideration, including earnout and seller paper",
+        "paragraphs": [
+          "Where note proceeds fund an acquisition, the multiple quoted in the deck is usually calculated on upfront cash consideration only. We recalculate it on total consideration, adding any earnout at its full potential value and any seller paper at face value, because that is the number the target's shareholders are actually being paid and the number the deal ultimately has to earn back.",
+          "Earnouts structured around aggressive post-close targets frequently push the effective multiple materially higher than the headline figure once modelled in full, and a lender pricing off the headline multiple is pricing a different, more attractive deal than the one actually being financed.",
+          "We also check whether the earnout is contingent on performance the acquirer controls, since an earnout the buyer can influence unilaterally is functionally deferred consideration rather than a risk-sharing mechanism."
+        ]
+      },
+      {
+        "heading": "Quality of earnings adjustments and which add-backs survive",
+        "paragraphs": [
+          "A quality of earnings review exists to separate sustainable earnings from adjustments made for the purpose of the transaction. We ask for the full list of EBITDA add-backs, not the summary total, and test each one against a simple question: would this cost recur if the business continued operating exactly as it has been.",
+          "Add-backs for one-off legal costs or a discrete restructuring charge are typically defensible. Add-backs for management fees the new owner will simply reinstate under a different name, or for cost savings not yet contracted or implemented, are not, and we exclude them from the working EBITDA figure regardless of how they are presented in the deck.",
+          "The gap between reported and adjusted EBITDA, once add-backs are stripped back to what actually survives scrutiny, is often the single largest driver of whether the target multiple discussed above is defensible at all."
+        ]
+      },
+      {
+        "heading": "Run-rate revenue claims against trailing actuals",
+        "paragraphs": [
+          "Run-rate revenue — the most recent month or quarter annualised — is a legitimate metric for a fast-growing business, but it is also the easiest number in a deck to distort, whether through a single strong month, a large one-time order, or a change in recognition policy timed to the reporting period.",
+          "We reconstruct the run-rate from underlying invoicing or billing data rather than accepting the summary figure, and compare it against trailing twelve-month actuals to establish whether growth is genuine or a step change driven by a single event that will not repeat.",
+          "Where the gap between run-rate and trailing actual growth is wide, we ask for the specific driver and test whether it is structural or one-time before it is allowed to inform the credit case."
+        ]
+      },
+      {
+        "heading": "Internal consistency between term sheet, deck and model",
+        "paragraphs": [
+          "These three documents are typically produced by different people at different times, and it is common for figures to drift between them without anyone reconciling the change. We line up the key numbers — facility size, pricing, use of proceeds, revenue projections — across all three and flag every discrepancy, however small.",
+          "A small inconsistency, such as a use-of-proceeds figure that does not sum correctly, is often just an editing error. A larger one, such as a model that assumes a lower discount than the term sheet states, suggests the documents were not prepared with the same set of final terms and need to be reconciled before circulation.",
+          "This is a mechanical check, but it is also often the fastest way to find the more serious problems described elsewhere in this list, because a document that has not been checked for internal consistency has usually not been checked for anything else either."
+        ]
+      },
+      {
+        "heading": "Issuer filer status and reporting history",
+        "paragraphs": [
+          "An issuer's filing history establishes whether it has actually met its disclosure obligations on time, over a period long enough to demonstrate a pattern rather than a single clean quarter. We pull the filing record directly from the relevant registry rather than relying on the deck's characterisation of it.",
+          "Late filings, restatements, or gaps in the filing history are each treated as a separate flag, and a pattern of any one of them changes how much weight the rest of the diligence pack can bear, because a lender is ultimately relying on the same disclosure regime going forward.",
+          "Where an issuer has previously changed auditors shortly before a restatement, or has a gap in its reporting history that is not explained in the deck, we treat that as requiring direct explanation from management before the note is presented to a lender."
+        ]
+      },
+      {
+        "heading": "Whether the lead is verifiable and has done comparable deals",
+        "paragraphs": [
+          "The final check returns to the lead investor, this time testing whether the firm and the individuals behind it can actually be verified against a track record of comparable transactions, rather than a general reputation for activity in the space.",
+          "We ask for a list of prior convertible note transactions the lead has led, confirm at least a sample of them independently, and check whether those deals performed as represented. A lead whose prior deals cannot be verified, or whose verified deals have a poor outcome record, changes the weight the market should place on their participation here.",
+          "Taken together, these twelve checks are designed to be run before a note goes to a lender, not after a lender asks the first hard question, because the cost of finding a problem at that stage is materially higher than finding it now."
+        ]
+      }
+    ]
   },
   {
     "slug": "how-lenders-size-a-warehouse-facility",
     "title": "How lenders actually size a warehouse facility",
     "answerBlock": "Warehouse facility size is set by the borrowing base, not by the borrower's ask. Lenders apply eligibility criteria to the loan tape, strip out ineligible receivables, apply an advance rate to what remains, and layer concentration limits on top. The result is usually smaller than the originator expects.",
-    "service": ["debt-placement"],
-    "sector": ["lending-and-fintech"],
+    "service": [
+      "debt-placement"
+    ],
+    "sector": [
+      "lending-and-fintech"
+    ],
     "outline": [
       "The borrowing base as the actual sizing mechanism",
       "Eligibility criteria: what gets excluded and why",
@@ -38,16 +152,78 @@
       "A worked example: USD 100m book to an effective facility size",
       "Why the gap between book size and facility size is the diligence conversation"
     ],
-    "relatedTerms": ["borrowing-base", "eligibility-criteria", "advance-rate", "concentration-limit", "warehouse-facility", "loan-tape"],
+    "relatedTerms": [
+      "borrowing-base",
+      "eligibility-criteria",
+      "advance-rate",
+      "concentration-limit",
+      "warehouse-facility",
+      "loan-tape"
+    ],
     "publishedAt": "2026-08-29",
-    "updatedAt": "2026-08-29"
+    "updatedAt": "2026-08-29",
+    "sections": [
+      {
+        "heading": "The borrowing base as the actual sizing mechanism",
+        "paragraphs": [
+          "The number an originator puts forward as the facility they need is rarely the number a lender arrives at, because lenders size warehouse facilities off the borrowing base rather than off the borrower's stated requirement. The borrowing base is a formula applied to the loan tape, and it produces its own answer regardless of what the originator was hoping for.",
+          "The mechanism is sequential. Eligibility criteria are applied first to strip out receivables that cannot count towards the base at all. An advance rate is then applied to what remains. Concentration limits are layered on top, capping how much of the eligible pool can come from any single obligor, geography or vintage. Each step reduces the number further.",
+          "Understanding this sequence before a facility is proposed changes how an originator prepares its tape, because the improvements that move the borrowing base — cleaner eligibility, diversified concentration — are visible and correctable well before a term sheet is drafted."
+        ]
+      },
+      {
+        "heading": "Eligibility criteria: what gets excluded and why",
+        "paragraphs": [
+          "Eligibility criteria define which receivables in the loan tape are allowed to count towards the borrowing base at all. Common exclusions include loans past a defined delinquency threshold, loans to obligors already in default on other facilities, loans with a remaining tenor shorter than a stated minimum, and loans originated outside the agreed underwriting box.",
+          "These criteria are negotiated, but they are not arbitrary. A lender sets them to exclude exactly the receivables most likely to underperform, based on its own experience with comparable portfolios, and an originator that pushes back on a specific criterion should expect to be asked for the data that justifies the exception.",
+          "The practical effect is that a loan tape with a face value of 100 can easily see 10 to 20% excluded before any advance rate is even applied, simply on eligibility grounds, which is the first and largest gap most originators underestimate."
+        ]
+      },
+      {
+        "heading": "Advance rates by asset quality and what moves them",
+        "paragraphs": [
+          "The advance rate is the percentage of the eligible pool a lender will actually fund against, and it moves with asset quality. Senior secured consumer loans with strong historical loss performance might see an advance rate in the region of 85%, while unsecured or higher-risk consumer paper might see 60% or lower, purely as an illustrative range.",
+          "Advance rates are not static once set. They are typically tested and can step down if the loan tape's performance deteriorates against agreed triggers — rising delinquency, a shift in vintage performance, or a change in the obligor mix — which means the facility can shrink even if the originator's book keeps growing.",
+          "Originators who track their own eligible pool and advance rate exposure monthly, rather than waiting for the lender's own calculation, are better positioned to anticipate a step-down before it happens rather than discover it in a borrowing base certificate."
+        ]
+      },
+      {
+        "heading": "Concentration limits — obligor, geography, product, vintage",
+        "paragraphs": [
+          "Concentration limits cap how much of the eligible, advance-rate-adjusted pool can be attributed to any single dimension of risk. A limit might restrict any single obligor to 1% of the base, any single geography to 25%, or any single vintage to 30%, again as illustrative figures rather than a universal standard.",
+          "These limits exist because a diversified pool behaves more predictably than a concentrated one, and a lender pricing a warehouse facility is pricing the pool's aggregate behaviour, not any individual loan within it. A portfolio that looks eligible and well-advanced on paper can still be excluded in large part if it is concentrated in a single product or region.",
+          "For an originator, the practical implication is that growth strategy and facility size are linked. A deliberate push into a single high-performing product line can, past a certain point, start reducing the effective facility size rather than increasing it, once concentration limits bind."
+        ]
+      },
+      {
+        "heading": "A worked example: USD 100m book to an effective facility size",
+        "paragraphs": [
+          "As an illustrative example, consider an originator with a USD 100m loan tape. Eligibility criteria exclude 15% of the pool on delinquency and underwriting-box grounds, leaving USD 85m eligible. An advance rate of 75%, reflecting a moderate-risk asset class, is then applied, producing USD 63.75m of nominal facility capacity.",
+          "Concentration limits are then tested against the eligible pool. If a single geography represents 35% of the book against a 25% limit, the excess above that limit is stripped out before the advance rate calculation in practice, or capped in the ongoing borrowing base test, further reducing usable capacity in subsequent periods as the book grows unevenly.",
+          "The gap between the USD 100m headline book and an effective facility size closer to USD 55m to 60m once all three mechanisms are applied is not unusual, and it is the reason originators are consistently surprised by term sheets that appear to undersize their request."
+        ]
+      },
+      {
+        "heading": "Why the gap between book size and facility size is the diligence conversation",
+        "paragraphs": [
+          "The distance between the originator's headline book and the lender's calculated facility size is not a negotiating gambit on either side — it is the substance of the diligence process itself, and treating it as such changes how productively the conversation goes.",
+          "Originators who arrive with their own borrowing base calculation, run on the lender's expected eligibility criteria, advance rate assumptions and concentration limits, remove most of the surprise from the process and can direct the conversation towards the specific line items where they believe the lender's assumptions are too conservative.",
+          "Originators who arrive only with the headline book size and a funding target spend the early stage of the process reconciling expectations rather than negotiating terms, which is time better spent elsewhere."
+        ]
+      }
+    ]
   },
   {
     "slug": "what-a-credit-committee-looks-for-in-a-loan-tape",
     "title": "What a credit committee looks for in a loan tape",
     "answerBlock": "A credit committee reads the loan tape before it reads anything else. It tests cohort and vintage performance, loss curve shape, roll rates between delinquency buckets, and whether underwriting policy documentation matches what the tape shows actually happened.",
-    "service": ["debt-placement", "transaction-advisory"],
-    "sector": ["lending-and-fintech"],
+    "service": [
+      "debt-placement",
+      "transaction-advisory"
+    ],
+    "sector": [
+      "lending-and-fintech"
+    ],
     "outline": [
       "Field completeness and what missing fields signal",
       "Cohort and vintage analysis — do recent originations behave like older ones",
@@ -56,16 +232,79 @@
       "Reconciling underwriting policy against observed behaviour",
       "Static pool analysis and why lenders prefer it to portfolio averages"
     ],
-    "relatedTerms": ["loan-tape", "cohort-analysis", "vintage-analysis", "loss-curve", "roll-rate", "static-pool-analysis", "non-performing-loan"],
+    "relatedTerms": [
+      "loan-tape",
+      "cohort-analysis",
+      "vintage-analysis",
+      "loss-curve",
+      "roll-rate",
+      "static-pool-analysis",
+      "non-performing-loan"
+    ],
     "publishedAt": "2026-09-12",
-    "updatedAt": "2026-09-12"
+    "updatedAt": "2026-09-12",
+    "sections": [
+      {
+        "heading": "Field completeness and what missing fields signal",
+        "paragraphs": [
+          "Before a credit committee tests any performance metric, it tests whether the loan tape is complete. Missing origination dates, absent FICO or equivalent risk scores, blank delinquency status fields — each gap is a data quality problem, but it is also a signal about the originator's own systems and reporting discipline.",
+          "A tape with scattered gaps across several fields reads differently from a tape with one field missing consistently across every record, because the latter usually indicates the field was never captured rather than lost in a data extract. Committees ask which explanation applies before proceeding, since the answer changes whether the gap is fixable.",
+          "Field completeness is checked first because every downstream analysis — cohort performance, loss curves, roll rates — depends on having enough clean data to run it. A tape that fails this check is returned to the originator before any of the more analytical work begins."
+        ]
+      },
+      {
+        "heading": "Cohort and vintage analysis — do recent originations behave like older ones",
+        "paragraphs": [
+          "Vintage analysis groups loans by the period in which they were originated and tracks each group's performance over time, which lets a committee compare how a loan originated eighteen months ago is performing at month twelve against how a loan originated this year is performing at the same point in its life.",
+          "The question this answers directly is whether underwriting standards have held steady, tightened or loosened over time. A recent vintage performing worse at an equivalent point in its life than an older vintage did is one of the clearest early warning signs a committee looks for, well before aggregate portfolio metrics would show any deterioration.",
+          "Cohort analysis, grouping loans by shared characteristics rather than purely by origination date, is used alongside vintage analysis to isolate whether a specific product, channel or underwriting change is driving a divergence rather than time alone."
+        ]
+      },
+      {
+        "heading": "Loss curve shape and where it should flatten",
+        "paragraphs": [
+          "A loss curve plots cumulative losses against loan age, and for a stable, well-underwritten portfolio it should flatten at a predictable point in the loan's life, after which further losses accrue slowly if at all. A committee's first question is not the level of the curve but its shape — does it flatten where the asset class and product would suggest it should.",
+          "A curve that continues rising well past the point where comparable products typically flatten suggests either that losses are being recognised late, that underwriting has changed partway through the observation period, or that the portfolio genuinely has a longer loss-emergence profile than assumed, and each explanation carries a different implication for pricing.",
+          "Where the tape does not yet have enough seasoning to show the flattening point, static pool analysis of the earliest, most seasoned cohorts is used as a proxy for how the rest of the book is likely to behave."
+        ]
+      },
+      {
+        "heading": "Roll rates between buckets as the leading indicator",
+        "paragraphs": [
+          "Roll rates measure the proportion of loans that move from one delinquency bucket to the next worse bucket over a given period — for example, what share of accounts thirty days past due become sixty days past due the following month. Because they measure a rate of transition rather than a stock of past losses, roll rates move before aggregate loss figures do.",
+          "A committee treats a deteriorating roll rate, particularly in the early buckets, as a leading indicator of future losses even where the current non-performing loan ratio still looks acceptable. By the time the headline loss ratio moves, the roll rate has usually already signalled the change several months earlier.",
+          "This is why roll rate trends, tracked monthly across at least the previous twelve months, are requested as a standard part of the tape rather than treated as a supplementary exhibit."
+        ]
+      },
+      {
+        "heading": "Reconciling underwriting policy against observed behaviour",
+        "paragraphs": [
+          "An originator's stated underwriting policy sets out criteria — minimum income thresholds, maximum debt-to-income ratios, required documentation — and a committee tests whether the loan tape's actual characteristics are consistent with that stated policy having been applied, rather than accepting the policy document as evidence of practice.",
+          "Where a meaningful share of originated loans sit outside the stated policy parameters, that gap is investigated directly with the originator. It may reflect a documented and approved exception process, in which case the exception rate itself becomes a metric to track, or it may indicate the policy is not being consistently enforced.",
+          "This reconciliation is one of the more time-consuming parts of the review, because it requires cross-referencing individual loan-level data against policy documents rather than relying on portfolio-level summaries, but it is also where the largest discrepancies between stated and actual practice tend to surface."
+        ]
+      },
+      {
+        "heading": "Static pool analysis and why lenders prefer it to portfolio averages",
+        "paragraphs": [
+          "Static pool analysis fixes a specific cohort of loans at origination and tracks its performance in isolation over time, without allowing new originations to dilute the picture. This differs from a portfolio average, which blends new and seasoned loans together and can mask deterioration in older vintages behind the appearance of a healthy blended metric.",
+          "A growing portfolio's blended delinquency rate can look stable or even improving purely because new, unseasoned originations dominate the denominator, while the older cohorts within that same portfolio are quietly deteriorating. Static pool analysis is the tool that isolates the older cohorts and shows their performance without that dilution effect.",
+          "Lenders prefer static pool analysis specifically because portfolio growth is the most common way underlying deterioration gets obscured, and a committee that relies only on blended metrics is, in a fast-growing originator's book, systematically looking at the wrong number."
+        ]
+      }
+    ]
   },
   {
     "slug": "second-tranche-priced-by-first-tranche-reporting",
     "title": "Why the second tranche is priced by the first tranche's reporting",
     "answerBlock": "Every clean monthly borrowing-base certificate is diligence for the next raise, completed in advance. A borrower with twelve months of on-time covenant compliance enters an upsize conversation with an evidenced track record; one without starts from scratch at a worse price.",
-    "service": ["fractional-cfo", "debt-placement"],
-    "sector": ["lending-and-fintech"],
+    "service": [
+      "fractional-cfo",
+      "debt-placement"
+    ],
+    "sector": [
+      "lending-and-fintech"
+    ],
     "outline": [
       "What a facility commits a borrower to after close",
       "Statutory finance function versus facility finance function",
@@ -73,16 +312,68 @@
       "How reporting history converts into pricing leverage",
       "What a missed certificate costs beyond the breach itself"
     ],
-    "relatedTerms": ["borrowing-base", "financial-covenant", "advance-rate", "eligibility-criteria", "amortisation-event"],
+    "relatedTerms": [
+      "borrowing-base",
+      "financial-covenant",
+      "advance-rate",
+      "eligibility-criteria",
+      "amortisation-event"
+    ],
     "publishedAt": "2026-09-26",
-    "updatedAt": "2026-09-26"
+    "updatedAt": "2026-09-26",
+    "sections": [
+      {
+        "heading": "What a facility commits a borrower to after close",
+        "paragraphs": [
+          "Closing a facility is the beginning of an operational commitment, not the end of a negotiation. A borrowing base facility typically requires a monthly or even more frequent borrowing base certificate, ongoing eligibility criteria testing, and financial covenant reporting, all of which have to be produced on a fixed schedule regardless of what else is happening in the business.",
+          "Borrowers who treat this reporting as a compliance afterthought, staffed reactively each time a deadline approaches, tend to produce inconsistent certificates and occasional late filings. Borrowers who treat it as a standing operational function tend to produce a clean, consistent record — and that record becomes an asset in its own right, well before any second raise is contemplated.",
+          "The commitment is easy to underestimate at the term sheet stage, when attention is on pricing and covenant levels rather than on the reporting infrastructure that will be needed to service the facility for the following two or three years."
+        ]
+      },
+      {
+        "heading": "Statutory finance function versus facility finance function",
+        "paragraphs": [
+          "A statutory finance function is built to close the books, prepare annual accounts and satisfy tax and audit obligations, on a timetable measured in months. A facility finance function has to produce accurate, granular reporting on a monthly or even weekly cycle, tied to specific eligibility criteria and covenant definitions that rarely map cleanly onto standard accounting categories.",
+          "These are different disciplines, and a finance team built only for statutory purposes will struggle to produce a borrowing base certificate on time without either overtime effort each month or errors that surface later. Building the facility-specific function — even as a lean, dedicated process within a small finance team — before the first drawdown avoids this being discovered under pressure.",
+          "This distinction is also where a fractional finance function is often most useful, because the facility reporting cycle is a defined, recurring task that does not require a full-time senior hire to run well, provided it is set up correctly from the start."
+        ]
+      },
+      {
+        "heading": "Covenant testing before it is tested externally",
+        "paragraphs": [
+          "Every facility with financial covenants specifies exactly how those covenants are calculated, and a borrower should be running that same calculation internally before the lender does, on the same schedule, so that a breach is identified internally with time to manage it rather than discovered for the first time in a certificate submitted to the lender.",
+          "Internal covenant testing also catches definitional drift — where the borrower's internal management accounts calculate a metric slightly differently from how the facility documentation defines it — before that drift produces a certificate that misstates compliance, which is a more serious problem than a genuine breach because it raises a question about the reliability of every prior certificate.",
+          "A borrower that can demonstrate it tested and flagged a covenant pressure point internally, ahead of any external testing, is in a materially different conversation with a lender than one that is responding to a breach the lender identified first."
+        ]
+      },
+      {
+        "heading": "How reporting history converts into pricing leverage",
+        "paragraphs": [
+          "When a borrower returns to the market for a second tranche or an upsize, the lender evaluating that request has access to the entire reporting history from the first facility — every borrowing base certificate, every covenant test, every amortisation event if one occurred. That history is, in effect, a live track record the lender does not have to construct from scratch through fresh diligence.",
+          "Twelve months of on-time, accurate reporting with no covenant breaches materially reduces the perceived execution risk in the borrower's own operations, independent of the credit quality of the underlying assets, and lenders price that reduced risk into the terms they offer on the next tranche.",
+          "This is a compounding effect. A borrower with two clean years of reporting across two facilities is a meaningfully easier credit to approve than one with two years and even a single unexplained late certificate, because the pattern, not the isolated incident, is what a new lender is actually assessing."
+        ]
+      },
+      {
+        "heading": "What a missed certificate costs beyond the breach itself",
+        "paragraphs": [
+          "A late or inaccurate borrowing base certificate has an immediate contractual consequence, which may or may not amount to a formal breach depending on the facility's cure provisions, but it also has a reputational consequence that outlasts the specific incident and attaches to every future conversation with that lender and, once known, with other lenders as well.",
+          "The direct costs — a step-down in advance rate, a temporary suspension of further drawdowns, or in a more serious case an amortisation event that begins repaying the facility ahead of schedule — are usually well understood by borrowers. The indirect cost, a lender's reduced willingness to extend favourable pricing on the next tranche, is less visible at the time but often larger over the life of the relationship.",
+          "This is the underlying logic connecting monthly reporting discipline to eventual pricing outcomes: the certificate submitted this month is effectively part of the diligence file the lender will read when the borrower asks for more capital next year."
+        ]
+      }
+    ]
   },
   {
     "slug": "financing-a-cross-border-lending-group-entity-by-entity",
     "title": "Financing a cross-border lending group entity by entity",
     "answerBlock": "A holding company and its operating subsidiaries are not one borrower. Each entity answers to a different regulatory perimeter, lender universe and pricing logic, which means a cross-border lending group has to be placed as several transactions rather than one.",
-    "service": ["debt-placement"],
-    "sector": ["lending-and-fintech"],
+    "service": [
+      "debt-placement"
+    ],
+    "sector": [
+      "lending-and-fintech"
+    ],
     "outline": [
       "Why a single group process with a single deck fails both sides",
       "Holdco senior: security over share pledges and intercompany loans",
@@ -90,16 +381,68 @@
       "Sequencing — which tranche should close first and why",
       "Managing two diligence packs without contradicting yourself"
     ],
-    "relatedTerms": ["external-commercial-borrowing", "nbfc", "senior-secured", "intercreditor-agreement", "club-deal"],
+    "relatedTerms": [
+      "external-commercial-borrowing",
+      "nbfc",
+      "senior-secured",
+      "intercreditor-agreement",
+      "club-deal"
+    ],
     "publishedAt": "2026-10-10",
-    "updatedAt": "2026-10-10"
+    "updatedAt": "2026-10-10",
+    "sections": [
+      {
+        "heading": "Why a single group process with a single deck fails both sides",
+        "paragraphs": [
+          "A cross-border lending group is often presented to the market as a single credit story, with one deck and one set of consolidated financials, because that is how the group thinks of itself internally. Lenders do not evaluate it that way, because each entity in the structure — the holding company and each operating subsidiary — sits behind a different regulatory perimeter and a different set of legal remedies.",
+          "A single process built around consolidated numbers forces every prospective lender to first disaggregate the group before they can even begin their own credit assessment, which adds friction and time to a process that is usually trying to move quickly, and it obscures entity-specific risks that a lender needs to see clearly to price correctly.",
+          "The practical fix is to treat the group financing as several linked but separately structured transactions from the outset, each with its own deck built around the entity's own financials and its own applicable lender universe, rather than retrofitting one consolidated pitch after the first lender asks for entity-level detail."
+        ]
+      },
+      {
+        "heading": "Holdco senior: security over share pledges and intercompany loans",
+        "paragraphs": [
+          "Financing raised at the holding company level is typically secured against share pledges over the operating subsidiaries and against intercompany loan receivables, rather than against the operating assets themselves, which sit at the subsidiary level and are usually already pledged or restricted under local facilities.",
+          "This structure has real limits. A share pledge is only as valuable as the enforceability of that pledge in the subsidiary's home jurisdiction, and an intercreditor agreement between the holdco lender and any operating-entity lenders determines what a holdco lender can actually do if it needs to enforce, which is often considerably less than the security description implies at first read.",
+          "Holdco senior lenders price this residual, structurally subordinated position accordingly, and a group that understands this in advance can set expectations correctly rather than being surprised by pricing that looks high relative to the group's consolidated credit quality."
+        ]
+      },
+      {
+        "heading": "Operating entity: local currency, ECB routes, and domestic lender appetite",
+        "paragraphs": [
+          "Each operating subsidiary in a cross-border lending group typically needs local-currency funding to match its local-currency lending book, which points towards domestic lenders who understand the local regulatory environment and are comfortable with local currency risk, rather than the international lenders more naturally suited to a holdco facility.",
+          "Where an operating entity is structured as an NBFC or equivalent regulated lender, external commercial borrowing routes may be available for cross-border funding into that entity, but these routes carry their own regulatory conditions on end-use, tenor and pricing that have to be checked against the specific jurisdiction before they are assumed to be usable.",
+          "Domestic lender appetite for a given operating entity also depends on that entity's own standalone track record and reporting history in that market, independent of the group's overall reputation, which means a strong parent does not automatically translate into strong terms at the subsidiary level."
+        ]
+      },
+      {
+        "heading": "Sequencing — which tranche should close first and why",
+        "paragraphs": [
+          "Sequencing matters because each tranche's terms can influence the next. Closing the holdco senior facility first, with clear terms on the share pledge and intercompany loan security, gives operating-entity lenders certainty about what sits above them in the structure, which generally makes the operating-entity process faster and cleaner.",
+          "Closing an operating entity facility first, without the holdco structure finalised, risks having to renegotiate security or intercreditor terms once the holdco facility is subsequently structured, particularly if the holdco lender wants security over the same intercompany loan the operating entity has already pledged or restricted in some way.",
+          "There is no universal answer, and the correct sequence depends on which tranche has the more time-sensitive funding need and which entity's lender universe is more sensitive to structural uncertainty elsewhere in the group, but the sequencing decision should be made deliberately rather than falling out of whichever process happens to move fastest."
+        ]
+      },
+      {
+        "heading": "Managing two diligence packs without contradicting yourself",
+        "paragraphs": [
+          "Running parallel diligence processes for the holdco and one or more operating entities means the same underlying group information — consolidated financials, group structure charts, intercompany agreements — appears in multiple diligence packs prepared for different lender audiences, and any inconsistency between those packs is the fastest way to lose credibility with both.",
+          "We maintain a single source document for group-level facts, referenced consistently across every pack, and update all packs simultaneously whenever a term changes in any one process, rather than allowing each workstream to be updated independently by whoever is managing that specific lender relationship.",
+          "This coordination is a project management discipline as much as a financial one, and groups that underinvest in it typically discover the inconsistency only when a lender in one process happens to compare notes with a lender in another, which is a more damaging discovery than catching it internally first."
+        ]
+      }
+    ]
   },
   {
     "slug": "rating-agency-flags-your-borrower-mid-process",
     "title": "What to do when a rating agency flags your borrower mid-process",
     "answerBlock": "An adverse rating action lands in every lender's first screen and reads as a governance signal whether or not the underlying credit has changed. The response is to explain it before it is discovered, evidence precisely what it does and does not mean, and keep the process moving while it resolves.",
-    "service": ["debt-placement"],
-    "sector": ["lending-and-fintech"],
+    "service": [
+      "debt-placement"
+    ],
+    "sector": [
+      "lending-and-fintech"
+    ],
     "outline": [
       "What designations like 'issuer not cooperating' actually indicate",
       "Why disclosure timing determines the damage",
@@ -107,16 +450,67 @@
       "Managing lenders already in diligence versus those not yet approached",
       "When to pause a process and when not to"
     ],
-    "relatedTerms": ["issuer-not-cooperating", "nbfc", "ddq", "material-adverse-change"],
+    "relatedTerms": [
+      "issuer-not-cooperating",
+      "nbfc",
+      "ddq",
+      "material-adverse-change"
+    ],
     "publishedAt": "2026-10-24",
-    "updatedAt": "2026-10-24"
+    "updatedAt": "2026-10-24",
+    "sections": [
+      {
+        "heading": "What designations like 'issuer not cooperating' actually indicate",
+        "paragraphs": [
+          "An issuer not cooperating designation is a statement about access, not a statement about credit quality. It means the rating agency could not obtain the information it needed to maintain surveillance, most commonly because the borrower stopped responding to requests, missed a covenant reporting deadline, or changed auditors without informing the agency in time. It says nothing directly about leverage, coverage or the borrower's ability to service debt, though a reader encountering it for the first time will often assume the opposite.",
+          "This distinction matters because lenders screen deals against rating actions before they read the credit memo. A flag of this kind sits in the same visual category as a downgrade in most systems, and the two are treated identically by anyone scanning a pipeline quickly. The borrower's actual financial position may be unchanged, but the designation behaves, in a lender's first pass, exactly like deterioration would.",
+          "For an nbfc raising in a market where rating surveillance is standard practice, this gap between what the flag says and what it is read to say is the entire problem to be managed. The work is not to dispute the agency's process. It is to make sure the first thing a lender sees is Zenith's explanation, not the flag standing alone."
+        ]
+      },
+      {
+        "heading": "Why disclosure timing determines the damage",
+        "paragraphs": [
+          "A rating flag that a lender discovers independently, after diligence has started, reads as something the borrower tried to hide. The same flag, disclosed by the borrower on day one with context attached, reads as a governance matter that has already been addressed. The information is identical. The sequence in which it reaches the lender is what determines whether it damages the relationship.",
+          "Lenders conducting a ddq will run their own checks on rating history as a matter of course, typically within the first week of engagement. If the borrower's disclosure lands after that check, every subsequent representation in the process is read with more scepticism, whether or not that scepticism is warranted by the underlying facts.",
+          "The practical rule is to disclose before the lender's own screening would surface it, with a short written explanation attached rather than a verbal aside. This converts a discovery into a disclosure, which is a materially different event in how a credit committee records it."
+        ]
+      },
+      {
+        "heading": "Building the evidence pack that separates process failure from credit deterioration",
+        "paragraphs": [
+          "The evidence pack has one job: to show, with primary documents rather than assertions, that the trigger for the flag was administrative rather than financial. This typically includes the correspondence with the agency showing what was requested and when, the borrower's internal timeline explaining the delay, and audited financials or management accounts covering the same period that the agency lacked when it made the designation.",
+          "Where the borrower has since resumed full cooperation, the pack should include the agency's acknowledgement of that resumption, even if a rating action has not yet been formally reversed. Lenders give considerable weight to evidence that the gap has been closed, independent of the agency's own timeline for updating its public record.",
+          "A material adverse change clause in an existing facility is often the reference point lenders use to test whether the flag itself constitutes a trigger event. The pack should address that question directly and early, because leaving it for the lender's counsel to raise unprompted extends the process by weeks."
+        ]
+      },
+      {
+        "heading": "Managing lenders already in diligence versus those not yet approached",
+        "paragraphs": [
+          "Lenders already inside a live process have sunk cost in the relationship and access to the borrower's team, which makes a direct conversation the right instrument. A scheduled call, ahead of any written notice requirement, in which the borrower's management walks through the evidence pack, generally holds the process together provided the explanation is credible and complete.",
+          "Lenders not yet approached have no such context and will encounter the flag through their own screening before they encounter Zenith's narrative. For this group, the disclosure needs to be built into the initial approach materials rather than addressed reactively, so that the explanation arrives at the same moment as the flag rather than after it."
+        ]
+      },
+      {
+        "heading": "When to pause a process and when not to",
+        "paragraphs": [
+          "A pause is warranted when the underlying cause of the flag is still open, for example when the agency's information request remains unanswered or when the auditor change that triggered the gap has not yet produced replacement financials. Continuing to solicit lenders while that gap is live risks a second, harder conversation once it closes.",
+          "A pause is not warranted once the evidence pack is complete and the borrower has demonstrably resumed cooperation with the agency, because at that point further delay only extends the borrower's exposure to being screened out by lenders relying on stale headline information rather than current fact.",
+          "The decision should be made once, explicitly, and documented, rather than left to drift. A process that continues without a decision on this point tends to accumulate lenders who were never properly briefed, which creates more remediation work later than a short deliberate pause would have."
+        ]
+      }
+    ]
   },
   {
     "slug": "getting-credit-for-equity-already-in-the-ground",
     "title": "Getting credit for equity already in the ground",
     "answerBlock": "When a sponsor has funded an acquisition or an earlier phase entirely from equity, standard ratio arithmetic applied to the remaining capex ignores that contribution — and calls for equity the project may not need. The fix is to have the prior contribution recognised as qualifying sponsor equity.",
-    "service": ["project-finance"],
-    "sector": ["industrials-and-materials", "infrastructure-and-energy"],
+    "service": [
+      "project-finance"
+    ],
+    "sector": [
+      "industrials-and-materials",
+      "infrastructure-and-energy"
+    ],
     "outline": [
       "How the standard ratio calculation goes wrong on staged projects",
       "Measuring equity against total project cost rather than remaining capex",
@@ -124,16 +518,68 @@
       "A worked example: 33.8% equity already contributed against a stated 70/30 target",
       "What this changes about the sponsor's negotiating position"
     ],
-    "relatedTerms": ["sponsor-equity", "equity-cure", "capacity-build-up-schedule", "dscr", "spv"],
+    "relatedTerms": [
+      "sponsor-equity",
+      "equity-cure",
+      "capacity-build-up-schedule",
+      "dscr",
+      "spv"
+    ],
     "publishedAt": "2026-11-07",
-    "updatedAt": "2026-11-07"
+    "updatedAt": "2026-11-07",
+    "sections": [
+      {
+        "heading": "How the standard ratio calculation goes wrong on staged projects",
+        "paragraphs": [
+          "A standard debt-to-equity ratio applied at financial close treats the project as if it starts from zero, dividing new debt by new equity across the remaining scope. On a project built in phases, where an earlier acquisition or an initial construction phase was funded entirely by the sponsor's own capital, this arithmetic simply omits the money already spent.",
+          "The result is that a lender's model calls for fresh equity against the remaining capex at the target ratio, without netting off the equity value already embedded in the asset. A sponsor who has, in effect, already over-equitised the project relative to its stated target ends up being asked to contribute more, because the calculation only ever looks forward from the current balance sheet date.",
+          "This is not a modelling error in the conventional sense. It is a scope error: the calculation answers the question 'what ratio applies to the remaining spend' when the sponsor needs it to answer 'what ratio applies to the project as a whole'."
+        ]
+      },
+      {
+        "heading": "Measuring equity against total project cost rather than remaining capex",
+        "paragraphs": [
+          "The correction is to define the denominator as total project cost from inception, including the phase or acquisition already completed, and to define sponsor equity as the full cash contribution made to reach the current stage, not merely the equity earmarked for the next tranche of spend.",
+          "This is a presentation change with real financial consequence. It does not alter the underlying cash flows or the credit quality of the project. It changes what the lender is asked to compare against what target, and in doing so it can materially reduce the fresh equity a sponsor is asked to inject at close.",
+          "The spv through which the project is held should carry accounting records that make this reconstruction straightforward, provided the prior phase's costs were capitalised rather than expensed. Where that bookkeeping was not done cleanly at the time, reconstructing it becomes the first task."
+        ]
+      },
+      {
+        "heading": "The analysis lenders need to accept a prior contribution",
+        "paragraphs": [
+          "Lenders will not take a sponsor's assertion of prior equity contribution at face value. They need a reconciliation showing the source of each dollar spent on the earlier phase, confirmation that none of it was debt-funded at the project level, and evidence that the asset value attributable to that phase is being carried on a basis consistent with the project's overall valuation methodology.",
+          "Where the earlier phase generates its own cash flow, for example an operating asset acquired ahead of a co-located expansion, lenders will also want to see how that cash flow interacts with the dscr calculation for the combined project, since double-counting an asset's contribution to both equity and debt capacity is the error reviewers are trained to look for.",
+          "The strongest version of this analysis ties the prior contribution to bank statements and audited accounts rather than to management schedules alone, because the credibility of the entire adjustment rests on the lender being able to verify the number independently."
+        ]
+      },
+      {
+        "heading": "A worked example: 33.8% equity already contributed against a stated 70/30 target",
+        "paragraphs": [
+          "Consider a project with a total cost, across both phases, of $500 million, against a stated target structure of 70% debt and 30% equity. The sponsor has already spent $169 million of its own cash completing the first phase, equivalent to 33.8% of total project cost, funded without any project-level debt.",
+          "Measured against remaining capex alone, a lender applying the 30% target to the $331 million left to spend would ask for a further $99.3 million of equity, on top of the $169 million already contributed, taking total sponsor equity to $268.3 million, or 53.7% of total project cost against a 30% target.",
+          "Measured correctly against total project cost, the sponsor has already exceeded the 30% target on a blended basis once the first phase is included, and the required additional contribution to reach exactly 30% of $500 million is $150 million minus $169 million, which is negative — meaning no further equity is required at all under the stated target, and the remaining $331 million can in principle be debt-funded in full."
+        ]
+      },
+      {
+        "heading": "What this changes about the sponsor's negotiating position",
+        "paragraphs": [
+          "Once the prior contribution is recognised, the conversation moves from how much fresh equity the sponsor must find to how much additional leverage the lender is prepared to extend against a project that is already over-equitised relative to its own stated target. That is a materially better negotiating position, and it typically also improves pricing, since spread is partly a function of the sponsor's demonstrated commitment.",
+          "It also gives the sponsor room to negotiate structural terms elsewhere in the facility, such as an equity cure mechanism with a longer cure period or fewer cure instances required, because the lender's baseline risk assessment has shifted in the sponsor's favour before those terms are even discussed."
+        ]
+      }
+    ]
   },
   {
     "slug": "debt-sculpting-and-what-it-costs-the-sponsor",
     "title": "Debt sculpting and what it costs the sponsor",
     "answerBlock": "Sculpting repayment to a target DSCR maximises debt capacity, which is usually what the sponsor wants. It also concentrates repayment in the years the model says cash flow is strongest, which transfers ramp-timing risk to the sponsor. The trade-off is worth making explicit before term sheets.",
-    "service": ["project-finance"],
-    "sector": ["infrastructure-and-energy", "industrials-and-materials"],
+    "service": [
+      "project-finance"
+    ],
+    "sector": [
+      "infrastructure-and-energy",
+      "industrials-and-materials"
+    ],
     "outline": [
       "Sculpted versus straight-line amortisation",
       "How a target DSCR translates into a repayment profile",
@@ -141,16 +587,67 @@
       "Covenant headroom at 15% versus 30% production shortfall",
       "When a lower leverage, flatter profile is the better deal"
     ],
-    "relatedTerms": ["debt-sculpting", "dscr", "llcr", "cash-flow-waterfall", "lock-up-test"],
+    "relatedTerms": [
+      "debt-sculpting",
+      "dscr",
+      "llcr",
+      "cash-flow-waterfall",
+      "lock-up-test"
+    ],
     "publishedAt": "2026-11-21",
-    "updatedAt": "2026-11-21"
+    "updatedAt": "2026-11-21",
+    "sections": [
+      {
+        "heading": "Sculpted versus straight-line amortisation",
+        "paragraphs": [
+          "Straight-line amortisation repays the same amount of principal each period regardless of how the project's cash flow is expected to move over time. Debt sculpting instead sizes each period's repayment to the cash flow the model projects for that period, holding a chosen dscr constant, so the repayment schedule mirrors the shape of projected cash generation rather than a fixed calendar.",
+          "Because sculpting extracts every dollar of projected surplus cash flow above the target coverage ratio in each period, it supports a larger initial debt quantum than a straight-line schedule at the same target ratio. This is the reason sponsors generally request it: for a given set of cash flow projections, sculpting maximises the debt a project can carry, which reduces the equity check required at close."
+        ]
+      },
+      {
+        "heading": "How a target DSCR translates into a repayment profile",
+        "paragraphs": [
+          "The mechanics run in the opposite direction to how they are usually described. The sponsor and lender do not set a repayment schedule and then check the resulting dscr; they set the target dscr first, and the model solves backward for the principal repayment in each period that leaves exactly that coverage ratio, given the projected cash flow available for debt service.",
+          "In periods where the model projects strong cash flow, this produces a large principal repayment. In periods where the model projects weaker cash flow, for example early in a ramp-up or during a planned maintenance outage, it produces a small one. The schedule is therefore entirely a function of the cash flow forecast on which it is built, which is the source of the risk sponsors need to understand before agreeing to it."
+        ]
+      },
+      {
+        "heading": "Where the sponsor absorbs timing risk",
+        "paragraphs": [
+          "Because sculpted repayment concentrates principal in the years the base case model identifies as strongest, the sponsor is exposed if actual performance in those years falls short of the forecast, since the debt service obligation in that period does not fall with it. A straight-line schedule, by contrast, asks for the same amount regardless of how any given year performs, spreading the exposure to forecast error more evenly across the life of the facility.",
+          "This is most visible in projects with a ramp-up period, where the model typically assumes output or utilisation reaches steady state on a defined timetable. If ramp-up is delayed, a sculpted schedule that assumed strong early cash flow leaves the sponsor with less headroom precisely when performance is already below plan, which is the scenario in which headroom is most needed.",
+          "The sponsor is, in effect, underwriting the accuracy of its own base case in the years the model calls strongest, in exchange for a larger debt quantum at close. That trade is not disclosed by the repayment schedule itself; it has to be identified separately and discussed with the sponsor's own board before the term sheet is signed."
+        ]
+      },
+      {
+        "heading": "Covenant headroom at 15% versus 30% production shortfall",
+        "paragraphs": [
+          "A useful way to size this risk is to test the sculpted schedule against a production shortfall relative to the base case, rather than against a single downside case in isolation. At a 15% shortfall in a given year, a sculpted schedule sized to a 1.30x target dscr in the base case might fall to roughly 1.10x in that year, which is within most standard lock-up test thresholds but leaves little further margin.",
+          "At a 30% shortfall in the same year, the same schedule can fall below 1.00x, meaning cash flow available for debt service is insufficient to meet the scheduled repayment without drawing on reserves or triggering a covenant breach. A straight-line schedule sized to the same base-case dscr typically retains more headroom at the 30% shortfall, because it did not concentrate repayment into the year now underperforming.",
+          "This comparison is what should be presented to the sponsor's board alongside the headline debt quantum, since the quantum alone does not communicate how much of the project's contingency has been spent in exchange for it."
+        ]
+      },
+      {
+        "heading": "When a lower leverage, flatter profile is the better deal",
+        "paragraphs": [
+          "A flatter, lower-leverage profile is generally the better deal where the underlying cash flow forecast carries meaningful uncertainty in its strongest projected years, for example where those years depend on a commodity price assumption, a regulatory tariff not yet finalised, or a ramp-up curve with no operating precedent at the relevant scale.",
+          "It is also the better deal where the sponsor's cost of equity is not materially higher than its cost of debt, since in that case the benefit of maximising leverage through sculpting is smaller than it would be for a sponsor facing a wide gap between the two, and the timing risk transferred is not adequately compensated by the reduction in equity required."
+        ]
+      }
+    ]
   },
   {
     "slug": "commodity-scenario-analysis-as-a-matrix",
     "title": "Commodity scenario analysis as a matrix, not a sensitivity",
     "answerBlock": "Testing price, volume and input cost one variable at a time produces three answers, none of which describes the actual downside. The variables correlate, and the combinations that break a covenant are usually not the ones a single-variable sensitivity finds.",
-    "service": ["project-finance", "transaction-advisory"],
-    "sector": ["industrials-and-materials", "infrastructure-and-energy"],
+    "service": [
+      "project-finance",
+      "transaction-advisory"
+    ],
+    "sector": [
+      "industrials-and-materials",
+      "infrastructure-and-energy"
+    ],
     "outline": [
       "Why single-variable sensitivities understate downside",
       "Correlation between price, availability and recovery",
@@ -158,16 +655,65 @@
       "Naming the breaking point rather than presenting a range",
       "How lenders read a matrix differently from a tornado chart"
     ],
-    "relatedTerms": ["dscr", "lock-up-test", "debt-sculpting", "capacity-build-up-schedule"],
+    "relatedTerms": [
+      "dscr",
+      "lock-up-test",
+      "debt-sculpting",
+      "capacity-build-up-schedule"
+    ],
     "publishedAt": "2026-12-05",
-    "updatedAt": "2026-12-05"
+    "updatedAt": "2026-12-05",
+    "sections": [
+      {
+        "heading": "Why single-variable sensitivities understate downside",
+        "paragraphs": [
+          "A single-variable sensitivity moves one input, typically price, volume or an input cost, while holding every other assumption at its base case value, and reports the resulting change in a coverage metric. This produces a clean, easily communicated number, but it also implicitly assumes that when price falls, volume and input costs stay exactly where the base case predicted, which is not how these variables behave in practice.",
+          "In most commodity-exposed projects, a fall in output price coincides with conditions that also affect volume and cost, whether through reduced demand, operational curtailment, or currency movements tied to the same macro driver. Testing price alone therefore describes a scenario that has a low probability of occurring in isolation, and it systematically misses the combinations that actually threaten a covenant.",
+          "Three separate single-variable results, run and reported side by side, give the appearance of thorough downside testing without ever describing what happens when two or three of those variables move together, which is the condition most likely to produce the coverage failure a lender is actually trying to identify."
+        ]
+      },
+      {
+        "heading": "Correlation between price, availability and recovery",
+        "paragraphs": [
+          "Price, plant or asset availability, and recovery or yield rates are rarely independent in a commodity project. A price decline driven by oversupply, for example, often coincides with operators across the sector deferring maintenance to preserve cash, which affects fleet-wide availability. A grade or ore quality shortfall that reduces recovery can simultaneously push processing costs up, compounding the effect on margin rather than acting alone.",
+          "Building the correlation structure between these variables requires going back to the historical data underlying each assumption, rather than assuming independence for modelling convenience. Even an approximate correlation, established through discussion with technical advisors and calibrated against historical periods of stress, is more informative than treating each variable as if it moves in its own sealed compartment."
+        ]
+      },
+      {
+        "heading": "Building the matrix and choosing the axes",
+        "paragraphs": [
+          "A scenario matrix tests combinations of two or more variables simultaneously, typically presented as a grid with one variable on each axis and the resulting dscr or another coverage metric populating each cell. The choice of axes matters: they should be the two or three variables the technical and market advisors have identified as most likely to move together and most material to cash flow, not simply the variables that are easiest to model.",
+          "For a mining or industrials project this is often price and recovery rate; for an energy project it is more often price and availability, with input cost as a third axis where the project has meaningful exposure to a specific feedstock. Reducing the matrix to the axes that matter, rather than including every variable in the model, keeps the output legible enough for a credit committee to use.",
+          "The matrix should span a wide enough range on each axis to include the historical extremes for that variable over a period comparable to the facility tenor, since a matrix built only around modest variation around the base case will not surface the combinations that matter."
+        ]
+      },
+      {
+        "heading": "Naming the breaking point rather than presenting a range",
+        "paragraphs": [
+          "The purpose of the matrix is to identify the specific combination of inputs at which coverage falls below the lock-up test or default threshold, and to name that combination explicitly rather than leaving the reader to infer it from a grid of numbers. A statement such as 'coverage breaches at an 18% price decline combined with a 6% recovery shortfall' is far more useful to a credit committee than a range of outcomes across the full matrix.",
+          "This also allows the borrower to test that specific combination against historical frequency, addressing directly whether the breaking point has occurred before in the relevant market and, if so, how often and for how long, which is the question a credit committee is actually trying to answer when it asks for downside analysis."
+        ]
+      },
+      {
+        "heading": "How lenders read a matrix differently from a tornado chart",
+        "paragraphs": [
+          "A tornado chart ranks variables by the size of their individual impact on a metric, holding all else constant, and is useful for identifying which assumptions deserve the most diligence attention. It does not, however, show what happens when those variables move together, and a credit committee reading only a tornado chart can reasonably conclude that no single variable is dangerous enough to threaten the facility.",
+          "A matrix forces the same committee to confront combined outcomes directly, and in Zenith's experience it changes the questions asked in credit committee meetings: away from 'how bad could price get' and toward 'what combination of conditions would actually cause a breach, and how plausible is that combination'. That is a more precise conversation, and it tends to produce covenant packages that are calibrated to genuine risk rather than to a single variable's isolated worst case."
+        ]
+      }
+    ]
   },
   {
     "slug": "when-eca-cover-is-structural-not-residual",
     "title": "When export credit agency cover is structural, not residual",
     "answerBlock": "ECA cover is usually considered after the senior debt is sized. On projects with significant imported equipment it should shape the structure from the start — it changes effective cost of capital, available tenor, and sometimes senior lenders' willingness to participate at all.",
-    "service": ["project-finance"],
-    "sector": ["infrastructure-and-energy", "industrials-and-materials"],
+    "service": [
+      "project-finance"
+    ],
+    "sector": [
+      "infrastructure-and-energy",
+      "industrials-and-materials"
+    ],
     "outline": [
       "What an ECA covers and what it doesn't",
       "How cover changes tenor and pricing",
@@ -175,16 +721,65 @@
       "Vendor financing as a parallel route on equipment",
       "Sequencing: why this belongs in the first model, not the third"
     ],
-    "relatedTerms": ["export-credit-agency", "eca-cover", "vendor-financing", "senior-secured", "epc-contract"],
+    "relatedTerms": [
+      "export-credit-agency",
+      "eca-cover",
+      "vendor-financing",
+      "senior-secured",
+      "epc-contract"
+    ],
     "publishedAt": "2026-12-19",
-    "updatedAt": "2026-12-19"
+    "updatedAt": "2026-12-19",
+    "sections": [
+      {
+        "heading": "What an ECA covers and what it doesn't",
+        "paragraphs": [
+          "An export credit agency provides cover, in the form of guarantees or direct lending support, tied to the export of goods and services from its home country, most commonly equipment, engineering services or construction content supplied by a national contractor. Cover typically applies to the portion of the project's capital cost attributable to that qualifying export content, not to the project as a whole.",
+          "It does not cover locally sourced construction costs, land, working capital, or contingency, and it does not replace the need for commercial senior debt to fund the remainder of the capital structure. On a project with significant imported equipment, an export credit agency's cover can nonetheless apply to a substantial share of total project cost, which is what makes it structurally significant rather than a marginal addition.",
+          "Eligibility also depends on the agency's own country and sector policies, which change over time and are not uniform across agencies, so the scope of available cover has to be confirmed for the specific equipment package and country pairing rather than assumed from a prior project."
+        ]
+      },
+      {
+        "heading": "How cover changes tenor and pricing",
+        "paragraphs": [
+          "Eca cover generally extends available tenor well beyond what commercial lenders will offer unsupported, often by several years, because the agency's guarantee substantially reduces the credit risk commercial lenders are being asked to carry on the covered portion. Longer tenor on a meaningful share of the debt stack lowers average annual debt service across the facility, which improves headroom on coverage covenants project-wide, not only on the covered tranche.",
+          "Pricing on the covered tranche is typically set with reference to the agency's minimum premium rules rather than to the project's own credit spread, and in many cases this produces an effective cost of capital on that portion below what the same project would achieve on a fully commercial basis. The blended effect on the project's overall cost of capital depends on what share of total debt the covered tranche represents, which is why sizing this early changes the entire capital structure discussion rather than adjusting it at the margin."
+        ]
+      },
+      {
+        "heading": "Interaction with commercial senior tranches",
+        "paragraphs": [
+          "Commercial senior lenders providing the uncovered portion of the debt stack need to understand, from the outset, how the eca-covered tranche ranks and how it interacts with intercreditor arrangements, security sharing and cash flow waterfall priority, since an agency-guaranteed tranche often carries specific requirements around its own priority that differ from standard senior secured terms.",
+          "In practice, commercial lenders are frequently more willing to participate at all once they see a meaningful ECA tranche in the structure, because the agency's due diligence and guarantee reduce perceived execution risk on the equipment side of the project, which is often the area commercial lenders are least equipped to assess independently. This is one of the reasons cover should be discussed with commercial lenders before terms are finalised, not disclosed to them afterward as a completed feature of the structure."
+        ]
+      },
+      {
+        "heading": "Vendor financing as a parallel route on equipment",
+        "paragraphs": [
+          "Vendor financing, offered directly by the equipment supplier or arranged through its relationship banks, can run alongside or instead of export credit agency cover on the same equipment package, and the two are not mutually exclusive on every project. Where both are available, comparing them requires looking beyond headline pricing to tenor, conditionality, and how each interacts with the senior facility's security package.",
+          "Vendor financing terms are often faster to negotiate because they involve fewer parties, but they typically carry shorter tenor and less standardised documentation than an eca-backed facility, which can create inconsistency with the senior lenders' own documentation if not addressed at the term sheet stage rather than left to be reconciled during long-form drafting."
+        ]
+      },
+      {
+        "heading": "Sequencing: why this belongs in the first model, not the third",
+        "paragraphs": [
+          "Sponsors commonly size senior commercial debt first, build the base case financial model around that structure, and only then approach export credit agencies to see what additional support might be layered on. Because cover changes tenor, pricing and, in some cases, whether commercial lenders participate at all, running the analysis in that order means the base case has to be substantially rebuilt once cover is confirmed, at a stage in the process when reworking the model is costly in both time and advisory fees.",
+          "Building eca-cover analysis into the first model, alongside an epc contract that identifies which portion of scope is eligible export content, means the capital structure presented to commercial lenders from the outset reflects the full range of financing available, rather than a structure that has to be renegotiated once the agency's terms are known. This sequencing typically shortens the overall time to financial close by several months on projects with substantial imported equipment content."
+        ]
+      }
+    ]
   },
   {
     "slug": "revenue-model-and-cash-model-answer-different-questions",
     "title": "The revenue model and the cash model answer different questions",
     "answerBlock": "A business can grow several-fold on the revenue model and run out of money on the cash model. In placed-instrument businesses the three drivers — instrument capex ahead of revenue, receivables build tracking the ramp, and one-time regulatory spend — routinely stack in the same period.",
-    "service": ["transaction-advisory", "fundraise-readiness"],
-    "sector": ["life-sciences-and-medtech"],
+    "service": [
+      "transaction-advisory",
+      "fundraise-readiness"
+    ],
+    "sector": [
+      "life-sciences-and-medtech"
+    ],
     "outline": [
       "Why growth models conceal cash walls",
       "Instrument capex funded ahead of the revenue it generates",
@@ -193,16 +788,75 @@
       "Reforecasting on a cash basis before the raise launches",
       "Entity structure issues that surface at the same time"
     ],
-    "relatedTerms": ["quality-of-earnings", "net-working-capital-adjustment", "ebitda-add-back", "cap-table"],
+    "relatedTerms": [
+      "quality-of-earnings",
+      "net-working-capital-adjustment",
+      "ebitda-add-back",
+      "cap-table"
+    ],
     "publishedAt": "2027-01-09",
-    "updatedAt": "2027-01-09"
+    "updatedAt": "2027-01-09",
+    "sections": [
+      {
+        "heading": "Why growth models conceal cash walls",
+        "paragraphs": [
+          "A revenue model answers one question: how large does the business become if the plan works. It says nothing about whether the business can fund the interval between committing to a customer and collecting from that customer. In placed-instrument businesses, growth itself creates the funding gap, because each new placement is a cash outflow before it becomes a cash inflow, and the model that shows revenue compounding can be the same model that shows the bank balance falling.",
+          "Boards reviewing a revenue-model forecast tend to focus on the top line and the resulting valuation trajectory, because that is what the model is built to show. The cash consequence of the same assumptions sits several tabs away, in a working-capital schedule that is often built later, with less scrutiny, and updated less frequently than the revenue assumptions that drive it.",
+          "The gap matters most at the point a company is raising, because investors read the revenue model for growth and the cash model for survival, and a founder who has only built the first is unprepared for the second conversation. Reconciling the two before the raise removes a predictable source of investor pushback in due diligence."
+        ]
+      },
+      {
+        "heading": "Instrument capex funded ahead of the revenue it generates",
+        "paragraphs": [
+          "In a placed-instrument model, the company typically owns or subsidises the hardware that sits in a customer's facility and earns revenue through consumables, service or a usage fee over the following years. The capital outlay for the instrument is incurred in full at placement, while the revenue it generates is recognised in instalments over the life of the relationship, often three to five years.",
+          "This creates a structural lag between spend and recovery that scales with the number of new placements, not with cumulative revenue. A quarter with an unusually strong placement number, which looks like the best quarter in the revenue model, can be the worst quarter in the cash model, because the capital outlay for those units lands immediately and the offsetting revenue has not yet begun.",
+          "Forecasting this correctly requires treating instrument capex as a separate line tied to unit placements, not as a percentage of revenue, and testing the forecast against the actual timing of past placement cohorts rather than an averaged assumption."
+        ]
+      },
+      {
+        "heading": "Receivables build as a function of the ramp, not a constant",
+        "paragraphs": [
+          "Receivables in a ramping placed-instrument business do not grow proportionally with revenue; they grow with the number and size of accounts still within their collection cycle, which is itself a function of how fast the company is adding customers. A business accelerating its placement rate will see receivables grow faster than revenue for a period, even with unchanged payment terms, simply because more accounts are mid-cycle at any given point.",
+          "A net working capital adjustment framework is useful here: the ramp should be modelled as changing the required working-capital investment period by period, not as a fixed days-sales-outstanding assumption applied to a growing revenue line. Modelling it as a constant systematically understates the cash requirement during the steepest part of the growth curve, which is exactly when the company can least afford to be wrong.",
+          "Regulatory or institutional customers often extend the collection cycle further than commercial ones, and a shift in customer mix towards these accounts should be reflected explicitly in the receivables assumption rather than absorbed into an average."
+        ]
+      },
+      {
+        "heading": "One-time regulatory spend and its timing",
+        "paragraphs": [
+          "Regulatory spend in life sciences and medtech businesses is lumpy by nature: clearance, labelling, post-market surveillance set-up and quality-system build-out arrive in defined windows tied to product and geographic milestones rather than to revenue. A revenue model that smooths this spend across periods, or omits it because it is treated as a one-off, misrepresents the cash the business needs to hold in reserve around those windows.",
+          "The risk is not the spend itself but its coincidence with the other two drivers. A regulatory milestone frequently falls in the same period as an acceleration in placements, because both are triggered by the same underlying commercial progress, and the three cash calls then stack rather than spread.",
+          "Treating regulatory spend as a scheduled, named line item, tied to a specific milestone date rather than a percentage-of-revenue assumption, is the only way to see this coincidence before it happens rather than after the cash has gone."
+        ]
+      },
+      {
+        "heading": "Reforecasting on a cash basis before the raise launches",
+        "paragraphs": [
+          "Before a fundraise, the practical step is to rebuild the forecast bottom-up on a cash basis, using the three drivers as explicit, separately timed line items rather than as derivatives of the revenue line. This produces a monthly cash trajectory that can differ meaningfully from the revenue trajectory even when the underlying commercial assumptions are unchanged.",
+          "This reforecast should feed directly into the sizing of the raise and the runway assumption presented to investors, because a runway figure derived only from the revenue model will be wrong in a predictable direction: it will overstate the runway during the steepest growth period. Investors performing quality of earnings work on a fundraise will rebuild this schedule themselves if the company has not already done so, and a mismatch discovered in diligence is more damaging than the same mismatch disclosed upfront.",
+          "A cash-basis reforecast also clarifies what the raise is actually for, separating growth capital from working-capital funding, which sharpens both the amount raised and the story told to investors about its use."
+        ]
+      },
+      {
+        "heading": "Entity structure issues that surface at the same time",
+        "paragraphs": [
+          "Placed-instrument businesses operating across several regulatory jurisdictions often hold instruments, contracts and receivables in different entities than the one raising capital, and the cash constraint described above tends to surface entity-level questions that a consolidated revenue model never raises. Which entity funds the instrument capex, which entity holds the receivable, and which entity carries the regulatory spend are questions with real cash-timing consequences, because cash trapped in one entity is not automatically available to fund a shortfall in another.",
+          "An ebitda add-back schedule prepared for a fundraise should be checked against this entity map, since add-backs recorded at group level can obscure which entity actually bears a cost, and an investor's cap table and consolidation questions during diligence often trace back to exactly this structure.",
+          "Resolving intercompany funding arrangements, transfer pricing and cash-pooling mechanics before the raise, rather than during diligence, keeps the entity question from becoming a second, unplanned negotiation on top of the primary one."
+        ]
+      }
+    ]
   },
   {
     "slug": "sizing-a-seed-round-to-a-milestone",
     "title": "Sizing a seed round to a milestone, not a roadmap",
     "answerBlock": "Most seed rounds that stall are not underpriced — they are under-specified. A raise sized to the ambition asks investors to believe the whole roadmap; one sized to a defined milestone asks them to believe the next eighteen months, which is a materially easier question.",
-    "service": ["fundraise-readiness"],
-    "sector": ["life-sciences-and-medtech"],
+    "service": [
+      "fundraise-readiness"
+    ],
+    "sector": [
+      "life-sciences-and-medtech"
+    ],
     "outline": [
       "What 'under-specified' looks like in practice",
       "Choosing the milestone that repricing depends on",
@@ -210,16 +864,70 @@
       "Why a smaller round can be the higher-valuation round",
       "The narrowing conversation with founders"
     ],
-    "relatedTerms": ["pre-money", "post-money", "bridge-round", "safe", "cap-table", "liquidation-preference"],
+    "relatedTerms": [
+      "pre-money",
+      "post-money",
+      "bridge-round",
+      "safe",
+      "cap-table",
+      "liquidation-preference"
+    ],
     "publishedAt": "2027-01-23",
-    "updatedAt": "2027-01-23"
+    "updatedAt": "2027-01-23",
+    "sections": [
+      {
+        "heading": "What 'under-specified' looks like in practice",
+        "paragraphs": [
+          "An under-specified seed round is one where the amount raised is derived from a runway target and a burn rate, without a corresponding statement of what the company will have proven by the time the money runs out. The deck describes a five-year vision and asks the investor to fund a slice of it, without specifying which slice, or what evidence of progress that slice will produce.",
+          "This is different from being dishonest or unprepared; many founders raise this way because the roadmap is genuinely the plan, and translating it into a milestone-and-evidence structure is an additional step that is easy to skip under time pressure. The result, however, is a round that investors evaluate against the entire roadmap rather than against a bounded, near-term question.",
+          "An investor asked to believe a five-year roadmap has many more places to find doubt than an investor asked to believe an eighteen-month milestone, and under-specification is what allows that doubt to spread across the whole story rather than being contained to a single, testable claim."
+        ]
+      },
+      {
+        "heading": "Choosing the milestone that repricing depends on",
+        "paragraphs": [
+          "The right milestone is the one that, once achieved, changes what a rational investor is willing to pay for the next round: a regulatory clearance, a signed commercial contract, a defined clinical readout, or a proof point that removes a specific, named risk from the pre-money valuation. A milestone that does not change the post-money case for the next round is not worth sizing a raise around, however important it feels operationally.",
+          "Founders sometimes choose a milestone because it is achievable rather than because it is repricing, and investors can tell the difference; a milestone chosen for repricing power is usually harder and closer to genuine commercial or clinical risk than one chosen for comfort.",
+          "Identifying this milestone requires working with the eventual buyer of the next round in mind, which is a different exercise from listing internal priorities, and it is usually best done before the raise is modelled rather than fitted retrospectively to a number that has already been decided."
+        ]
+      },
+      {
+        "heading": "Working backwards from the milestone to the number",
+        "paragraphs": [
+          "Once the milestone is fixed, the raise size follows from the cost and time required to reach it, plus a contingency, rather than from a target valuation or a comparable round size seen elsewhere in the market. This produces a number that is smaller in most cases than a roadmap-sized raise, because it excludes activity that does not bear directly on the milestone.",
+          "This calculation should be built bottom-up against the specific cost drivers of reaching the milestone, not against a generic monthly burn multiplied by a runway assumption, because the two approaches produce different numbers and only one of them is defensible to a diligent investor.",
+          "A pre-money valuation set against this smaller, sharper raise is easier to defend than one set against a large, vaguely justified number, because the investor can trace exactly what the capital buys and what it does not."
+        ]
+      },
+      {
+        "heading": "Why a smaller round can be the higher-valuation round",
+        "paragraphs": [
+          "A smaller round sized to a near-term, repricing milestone often achieves a higher effective valuation per unit of dilution than a larger round sized to a roadmap, because the investor is being asked to underwrite less uncertainty and can therefore pay more per point of risk removed. This is counterintuitive to founders who equate round size with progress, but the two are not the same measure.",
+          "The post-money reached at the milestone, assuming it is hit, then becomes the reference point for a bridge round or a priced Series A, and a milestone-sized seed round makes that future negotiation cleaner because the achievement is unambiguous rather than a matter of interpretation.",
+          "Investors who have seen the roadmap-sized alternative in the same sector tend to recognise a milestone-sized raise quickly, and this recognition itself speeds the process, because it removes one of the standard objections before it is raised."
+        ]
+      },
+      {
+        "heading": "The narrowing conversation with founders",
+        "paragraphs": [
+          "In practice, sizing a round to a milestone starts as a narrowing exercise: a long list of things the company could do with capital is reduced to the smaller set that bears directly on the chosen milestone, and everything else is deferred to a later round or a later conversation. This is often the more uncomfortable part of the process, because it requires founders to set aside genuinely good ideas that do not serve the immediate financing objective.",
+          "The output of this narrowing is a use-of-funds statement that maps every dollar to progress towards the milestone, which is a more defensible document in diligence than a use-of-funds statement organised by department or function.",
+          "A cap table modelled against this milestone-sized raise, together with the safe or priced-equity terms used to reach it, gives founders and existing investors a clear, shared view of dilution at the point the milestone is hit, rather than an open-ended trajectory tied to the full roadmap."
+        ]
+      }
+    ]
   },
   {
     "slug": "running-non-dilutive-debt-in-parallel-with-an-equity-round",
     "title": "Running non-dilutive debt in parallel with an equity round",
     "answerBlock": "Companies with cleared products and contracted revenue often have a working capital requirement better served by debt than equity. Running that conversation alongside the equity process changes the equity negotiation; running it afterwards changes nothing, because the round is already priced.",
-    "service": ["fundraise-readiness", "private-credit"],
-    "sector": ["life-sciences-and-medtech"],
+    "service": [
+      "fundraise-readiness",
+      "private-credit"
+    ],
+    "sector": [
+      "life-sciences-and-medtech"
+    ],
     "outline": [
       "Which part of the requirement is genuinely equity",
       "Venture debt, revenue-based and royalty structures compared",
@@ -227,16 +935,68 @@
       "Sequencing the two processes without confusing either",
       "What warrant coverage actually costs"
     ],
-    "relatedTerms": ["venture-debt", "revenue-based-financing", "warrant-coverage", "liquidation-preference", "senior-secured"],
+    "relatedTerms": [
+      "venture-debt",
+      "revenue-based-financing",
+      "warrant-coverage",
+      "liquidation-preference",
+      "senior-secured"
+    ],
     "publishedAt": "2027-02-06",
-    "updatedAt": "2027-02-06"
+    "updatedAt": "2027-02-06",
+    "sections": [
+      {
+        "heading": "Which part of the requirement is genuinely equity",
+        "paragraphs": [
+          "Not every dollar a growing company needs is equity-shaped. Companies with cleared products and contracted revenue frequently have a working-capital requirement, tied to inventory, receivables or instrument roll-out, that is better matched to debt because it is backed by an identifiable, collectable asset rather than by unproven future growth.",
+          "The equity requirement, by contrast, is the capital needed to fund activity that has no near-term collateral value: product development, market entry, regulatory work and the operating losses that accompany early commercial scaling. Conflating the two and raising the entire requirement as equity dilutes founders and early investors for a need that a lender would fund on better terms.",
+          "Separating the two requires a granular use-of-funds exercise before either process starts, so that the equity raise is sized to the genuinely equity-shaped portion of the plan and the debt conversation is scoped to the working-capital portion from the outset."
+        ]
+      },
+      {
+        "heading": "Venture debt, revenue-based and royalty structures compared",
+        "paragraphs": [
+          "Venture debt is typically the closest fit for a company that has raised an equity round recently and needs extended runway or growth capital without further dilution; it is usually senior secured, carries warrant coverage, and is underwritten against the company's cash position and investor support rather than against contracted revenue alone.",
+          "Revenue-based financing ties repayment to a percentage of monthly revenue rather than to a fixed schedule, which suits businesses with variable but growing top-line and no desire to add a fixed debt-service obligation during a period of uncertain cash flow; it typically costs more than venture debt on a like-for-like basis but carries less covenant risk.",
+          "Royalty structures, more specific to life sciences and medtech, exchange upfront capital for a percentage of future product revenue over a defined period or cap, and suit companies with a specific, identifiable revenue stream, such as a licensed or commercialised product, against which a lender can underwrite without needing security over the whole business."
+        ]
+      },
+      {
+        "heading": "What lenders need that equity investors don't",
+        "paragraphs": [
+          "Lenders underwrite repayment, not upside, and they need a clear, collectable path to getting their capital back on schedule: contracted revenue, a borrowing base of eligible receivables or inventory, and covenants that give them an early warning if the plan slips. This is a fundamentally different underwriting question from the growth-and-return question an equity investor asks.",
+          "A term sheet from a lender will typically specify a borrowing base formula, minimum liquidity or coverage covenants, and reporting obligations that are more frequent and more granular than anything an equity investor requires, and a company unprepared for this level of financial reporting discipline will find the debt process slower than expected.",
+          "Warrant coverage aside, the lender's core question throughout is whether the collateral and cash flow support repayment in a downside case, not whether the company achieves its base case, and preparing materials that answer the downside question directly shortens the process considerably."
+        ]
+      },
+      {
+        "heading": "Sequencing the two processes without confusing either",
+        "paragraphs": [
+          "Running the debt conversation alongside the equity process, rather than after it closes, allows the two to inform each other: a lender's willingness to fund working capital reduces the amount of equity capital required, which improves the terms achievable in the equity negotiation, because less capital is being asked for against the same business.",
+          "Running the debt conversation afterwards changes nothing, because by then the equity round is already priced and sized, and any subsequent debt facility simply extends runway rather than improving the terms the founders already accepted.",
+          "Sequencing correctly requires briefing both sets of counterparties on the existence of the other process, since lenders will ask about the equity round's structure and timing, and equity investors will want to understand any secured debt sitting ahead of them in the capital structure before they commit."
+        ]
+      },
+      {
+        "heading": "What warrant coverage actually costs",
+        "paragraphs": [
+          "Warrant coverage grants the lender the right to purchase equity at a set price, typically calculated as a percentage of the loan facility, and its cost to founders is dilution that is deferred and contingent rather than immediate and certain, which makes it easy to underweight in negotiation relative to its eventual value.",
+          "The effective cost of a facility with warrant coverage should be calculated by combining the cash interest rate with the expected value of the warrant dilution at a plausible future valuation, not by looking at the interest rate alone, because two facilities with identical stated rates can have materially different total costs depending on warrant coverage and strike price.",
+          "Negotiating warrant coverage down, or negotiating the strike price up, is usually a more productive use of time than negotiating the headline interest rate, because warrant terms are often set with more room to move than lenders initially indicate."
+        ]
+      }
+    ]
   },
   {
     "slug": "what-a-diligence-tracker-is-actually-for",
     "title": "What a diligence tracker is actually for",
     "answerBlock": "A data room stores documents. A diligence tracker states what evidence is expected for each item at this stage, what exists, and what is missing — which turns an unbounded preparation task into a finite list, most of which is not actually blocking.",
-    "service": ["fundraise-readiness"],
-    "sector": ["life-sciences-and-medtech"],
+    "service": [
+      "fundraise-readiness"
+    ],
+    "sector": [
+      "life-sciences-and-medtech"
+    ],
     "outline": [
       "Tracker versus data room versus DDQ",
       "Setting the evidence standard by stage rather than by ideal",
@@ -244,16 +1004,68 @@
       "The consolidation step — separating blocking from nice-to-have",
       "Mapping an investor FAQ to the room, item by item"
     ],
-    "relatedTerms": ["diligence-tracker", "data-room", "ddq", "quality-of-earnings", "buy-side-diligence"],
+    "relatedTerms": [
+      "diligence-tracker",
+      "data-room",
+      "ddq",
+      "quality-of-earnings",
+      "buy-side-diligence"
+    ],
     "publishedAt": "2027-02-20",
-    "updatedAt": "2027-02-20"
+    "updatedAt": "2027-02-20",
+    "sections": [
+      {
+        "heading": "Tracker versus data room versus DDQ",
+        "paragraphs": [
+          "A data room is a repository: it stores whatever documents have been uploaded, organised by folder, with no statement of what should be there or what stage of completeness it represents. A due diligence questionnaire, or DDQ, is a list of questions posed by a specific counterparty at a specific point, reflecting their priorities rather than a comprehensive view of the company's readiness.",
+          "A diligence tracker sits above both: it states, for every item a reasonable investor would expect, what evidence is required at the current stage, whether that evidence exists, where it lives, and who owns producing it if it does not. It is a status document, not a storage system, and its value comes from making gaps visible rather than from holding files.",
+          "Companies that treat the data room as the tracker discover its limits only when an investor's DDQ arrives and half the answers require documents that were never uploaded, at which point the preparation task becomes reactive rather than planned."
+        ]
+      },
+      {
+        "heading": "Setting the evidence standard by stage rather than by ideal",
+        "paragraphs": [
+          "A common error is building a tracker against an idealised, fully mature company, which produces a long list of gaps regardless of how prepared the company actually is for its current stage. A seed-stage company is not expected to have three years of audited financials, and a tracker that treats their absence as a gap in the same way as a missing cap table is not calibrated correctly.",
+          "The evidence standard should be set against what a diligent investor at this specific stage and sector would reasonably expect to see, which requires judgement informed by comparable transactions rather than a generic template applied uniformly across every company regardless of maturity.",
+          "Recalibrating the standard by stage also changes prioritisation: items that would be nice-to-have at a later stage but are genuinely blocking at the current one move to the top of the list, while items that will matter eventually but are not yet expected are noted and deferred rather than flagged as urgent."
+        ]
+      },
+      {
+        "heading": "Sectioning: twelve areas and what belongs in each",
+        "paragraphs": [
+          "A well-built tracker is sectioned by diligence area, typically covering corporate and cap table, financial statements and quality of earnings, commercial contracts, regulatory and quality, intellectual property, employment and key-person matters, insurance, litigation and disputes, tax, data protection, product and technical documentation, and customer and pipeline evidence, each with its own evidence standard and owner.",
+          "This sectioning matters because different functions within the company own different sections, and a single undifferentiated list makes it hard to assign responsibility or track progress; a sectioned tracker allows the finance lead, the general counsel and the head of regulatory affairs to each work their own section against a clear evidence standard.",
+          "Buy-side diligence teams organise their own questions along broadly similar lines, so a tracker built with matching sections translates directly into the diligence request list when it arrives, reducing the mapping work required on both sides."
+        ]
+      },
+      {
+        "heading": "The consolidation step — separating blocking from nice-to-have",
+        "paragraphs": [
+          "Once each section has been populated, the consolidation step reviews the full list and separates items that would genuinely stop a transaction from proceeding from items that an investor would prefer to see but would not walk away over. This distinction is the single most useful output of the tracker, because it tells the company where to spend its remaining preparation time.",
+          "Blocking items typically involve unresolved legal exposure, missing corporate authorisations, or financial records that cannot be reconciled; nice-to-have items typically involve documentation that improves the investor's confidence but does not change the underlying risk assessment, such as more granular customer analytics than the company currently produces.",
+          "Making this separation explicit, and reviewing it with whoever is managing the transaction, prevents the common failure mode where a team spends weeks perfecting a nice-to-have item while a blocking item sits unresolved because no one has flagged it as urgent."
+        ]
+      },
+      {
+        "heading": "Mapping an investor FAQ to the room, item by item",
+        "paragraphs": [
+          "As a DDQ or investor question list arrives, the practical discipline is to map each question directly to a specific item in the tracker and a specific document in the data room, rather than drafting a fresh narrative answer each time. This produces faster, more consistent responses and reveals immediately where a question has no corresponding evidence in the room.",
+          "Where a question exposes a genuine gap, the tracker's stage-and-owner structure means the gap is assigned and scheduled rather than answered with a placeholder response that will need revisiting later in the process.",
+          "Over the course of a transaction, this mapping exercise effectively converts the investor's DDQ into a second, independent audit of the tracker's completeness, and discrepancies between the two are usually the clearest signal of where the underlying preparation was thinner than assumed."
+        ]
+      }
+    ]
   },
   {
     "slug": "two-failure-modes-of-sub-scale-gp-fundraising",
     "title": "The two failure modes of sub-scale GP fundraising",
     "answerBlock": "Sub-scale managers fail either because they lack access to LP decision-makers, or because their materials don't survive an investment committee. The two are independent, and fixing one does nothing for the other — which is why generalist fundraising advice so often produces no result.",
-    "service": ["fund-placement"],
-    "sector": ["asset-managers-and-funds"],
+    "service": [
+      "fund-placement"
+    ],
+    "sector": [
+      "asset-managers-and-funds"
+    ],
     "outline": [
       "Diagnosing which failure mode a manager actually has",
       "What an LP investment committee tests beyond the deck",
@@ -261,8 +1073,59 @@
       "Key-person exposure and alignment terms",
       "Top-ups, co-invest sleeves and SMAs as alternatives to Fund II"
     ],
-    "relatedTerms": ["limited-partner", "general-partner", "co-investment", "separately-managed-account", "carried-interest", "hurdle-rate", "dpi", "tvpi"],
+    "relatedTerms": [
+      "limited-partner",
+      "general-partner",
+      "co-investment",
+      "separately-managed-account",
+      "carried-interest",
+      "hurdle-rate",
+      "dpi",
+      "tvpi"
+    ],
     "publishedAt": "2027-03-06",
-    "updatedAt": "2027-03-06"
+    "updatedAt": "2027-03-06",
+    "sections": [
+      {
+        "heading": "Diagnosing which failure mode a manager actually has",
+        "paragraphs": [
+          "Sub-scale general partners raising a new fund tend to attribute a slow process to the market environment, when the cause is usually one of two distinct problems: they cannot get in front of the limited partners who would actually write a cheque at this fund size, or they get the meeting and the materials do not survive the investment committee that follows it.",
+          "These are diagnosed differently. An access problem shows up as a low volume of first meetings relative to the target LP universe, often concentrated among smaller or less relevant investors; a materials problem shows up as a reasonable volume of first meetings that consistently fail to progress to a second meeting or a committee memo.",
+          "Mistaking one for the other wastes a fundraising cycle: a manager with an access problem who spends the cycle refining the deck gains nothing, and a manager with a materials problem who spends the cycle building introductions burns relationships on a pitch that was not ready to be seen."
+        ]
+      },
+      {
+        "heading": "What an LP investment committee tests beyond the deck",
+        "paragraphs": [
+          "An investment committee reviewing a sub-scale manager tests things the pitch deck typically asserts rather than proves: whether the stated track record survives attribution to the individuals still at the firm, whether the strategy described matches the deals actually done, and whether the terms on offer are consistent with what comparable managers at this fund size have accepted.",
+          "Committees at this stage are also explicitly testing organisational risk, because a sub-scale firm has fewer people and fewer redundancies than a larger platform, and the departure of one senior person can plausibly change the investment thesis the LP is being asked to fund.",
+          "A general partner preparing for this stage should assume the committee will independently verify claims rather than accept them, and should prepare the underlying evidence for attribution, terms and organisational structure before the committee asks for it rather than in response to the request."
+        ]
+      },
+      {
+        "heading": "Attribution and deal-level track record verification",
+        "paragraphs": [
+          "Track record attribution is the exercise of establishing, deal by deal, which individuals at the firm sourced, led, and were responsible for the outcome of each investment being cited, and it becomes a central question whenever a team has moved between firms or a fund's stated performance includes deals led by people no longer present.",
+          "LPs increasingly request this at the individual level rather than accepting a fund-level track record, because a strong fund-level number driven predominantly by one partner who has since left says little about the team now raising, and committees will often ask a manager to strip out deals attributable to departed individuals to see what remains.",
+          "Preparing a clean, verifiable attribution schedule before the fundraise begins, cross-referenced against deal documents and prior fund reporting, removes a question that would otherwise surface mid-process and stall a committee's decision while the manager scrambles to reconstruct the record."
+        ]
+      },
+      {
+        "heading": "Key-person exposure and alignment terms",
+        "paragraphs": [
+          "Sub-scale funds carry concentrated key-person risk almost by definition, since a small number of individuals typically account for sourcing, decision-making and portfolio management across the fund, and LPs will ask what happens to the fund and to their capital if one of those individuals departs during the investment period.",
+          "Alignment terms — the general partner's own commitment to the fund, the carried interest structure, the hurdle rate, and any co-investment rights offered to limited partners — are scrutinised more closely at sub-scale than at larger platforms, because a smaller commitment from the GP relative to fund size is read as a weaker signal of conviction.",
+          "A manager who has thought through succession, deputy authority and a credible GP commitment before these questions are asked presents a materially lower-risk proposition to a committee than one addressing them for the first time in response to a diligence question."
+        ]
+      },
+      {
+        "heading": "Top-ups, co-invest sleeves and SMAs as alternatives to Fund II",
+        "paragraphs": [
+          "When a full Fund II raise is not yet achievable, several structures allow a sub-scale manager to keep deploying and building track record without waiting for a traditional close: a top-up vehicle that extends an existing fund's capacity for late-stage opportunities, a co-investment sleeve that lets select LPs invest alongside the fund on a deal-by-deal basis, or a separately managed account that gives a single large investor a bespoke mandate run by the same team.",
+          "Each of these carries different implications for dpi and tvpi reporting, fee economics and the general partner's time allocation, and choosing among them should be driven by which specific LP relationships are available and what they are prepared to commit to, rather than by which structure is fashionable.",
+          "These structures are not a substitute for solving the underlying access or materials problem identified earlier; they are a way to sustain momentum and demonstrate continued execution while that underlying problem is being fixed, which in turn improves the manager's position when a full Fund II raise is eventually launched."
+        ]
+      }
+    ]
   }
 ]
