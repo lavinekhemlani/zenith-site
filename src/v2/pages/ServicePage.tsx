@@ -175,10 +175,13 @@ export default function ServicePage({ pillar }: { pillar: PillarSlug }) {
         />
       </Section>
 
-      <Section tone="band">
-        <SectionHead title="Selected transactions" support="Tagged to this service." />
-        <TombstoneGrid items={tombstonesByService(service.slug, 3)} empty="Transaction record" />
-      </Section>
+      {tombstonesByService(service.slug).length > 0 && (
+        <Section tone="band">
+          <SectionHead title="Selected transactions" support="Tagged to this service." />
+          <TombstoneGrid items={tombstonesByService(service.slug, 3)} />
+        </Section>
+      )}
+
 
       {insights.length > 0 && (
         <Section>
