@@ -60,11 +60,23 @@ export interface Case {
   updatedAt: string;
 }
 
+export interface Section {
+  heading: string;
+  paragraphs: string[];
+}
+
 export interface Insight {
   slug: string;
   title: string;
   answerBlock: string;
-  body: string;
+  /** Legacy single-string body. New records ship `outline` + `sections`. */
+  body?: string;
+  /** The article's H2 sequence. */
+  outline?: string[];
+  /** Expanded prose, one entry per outline heading. */
+  sections?: Section[];
+  /** A constraint that must be honoured by the prose. Editorial only. */
+  note?: string;
   sector: Industry[];
   service: Service[];
   publishedAt: string;
@@ -89,10 +101,38 @@ export interface CrossLink {
   weight: number;
 }
 
+export interface FAQ {
+  question: string;
+  answer: string;
+}
+
+export interface IndustryRecord {
+  slug: Industry;
+  name: string;
+  h1: string;
+  /** Literal substring of h1 that receives the single marker highlight. */
+  highlight: string;
+  lede: string;
+  answerBlock: string;
+  pov: { heading: string; body: string }[];
+  faq: FAQ[];
+  /** Which cross-link tiles to render, in this order. */
+  services: Service[];
+  updatedAt: string;
+}
+
 export const cases = casesJson as unknown as Case[];
 export const insights = insightsJson as unknown as Insight[];
 export const glossary = glossaryJson as unknown as GlossaryTerm[];
 export const crossLinks = crosslinksJson as unknown as CrossLink[];
+export const industries = industriesJson as unknown as IndustryRecord[];
+
+export const industryBySlug = (slug: string) => industries.find((i) => i.slug === slug);
+
+/** Reverse-chronological. Never backdated to make the archive look fuller. */
+export const insightsByDate = () =>
+  [...insights].sort((a, b) => (a.publishedAt < b.publishedAt ? 1 : -1));
+
 
 // ---------- query helpers ----------
 
