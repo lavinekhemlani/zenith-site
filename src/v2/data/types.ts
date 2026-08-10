@@ -78,12 +78,18 @@ export interface Insight {
   title: string;
   answer_block: string;
   body?: string;
+  /** The article's H2 sequence. */
+  outline?: string[];
+  /** Expanded prose, one entry per outline heading. */
+  sections?: BodySection[];
+  related_terms: string[];
   sector: IndustrySlug[];
   service: ServiceSlug[];
   author: string;
   published_at: string;
   updated_at: string;
 }
+
 
 export interface GlossaryTerm {
   slug: string;
