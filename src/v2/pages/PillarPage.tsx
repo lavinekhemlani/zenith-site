@@ -63,7 +63,7 @@ export default function PillarPage({ pillar }: { pillar: PillarSlug }) {
 
       <Section>
         <SectionHead title="Where this applies" support="Sectors where these mandates recur." />
-        <LinkRows items={industries.map((i) => ({ to: `/v2/industries/${i.slug}`, name: i.name, detail: i.lede }))} />
+        <LinkRows items={industries.map((i) => ({ to: `/industries/${i.slug}`, name: i.name, detail: i.lede }))} />
       </Section>
 
       <CTASection />
@@ -74,6 +74,6 @@ export default function PillarPage({ pillar }: { pillar: PillarSlug }) {
 export function ServicePillarRedirect() {
   const { slug } = useParams();
   const service = SERVICE_CONTENT.find((s) => s.slug === slug);
-  if (!service) return <Navigate to="/v2" replace />;
-  return <Navigate to={`/v2/${service.pillar}/${service.slug}`} replace />;
+  if (!service) return <Navigate to="/" replace />;
+  return <Navigate to={`/${service.pillar}/${service.slug}`} replace />;
 }

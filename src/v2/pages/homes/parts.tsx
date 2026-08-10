@@ -233,7 +233,7 @@ export function CTA() {
       <div style={{ display: "grid", gap: 32, gridTemplateColumns: "repeat(auto-fit, minmax(280px,1fr))", alignItems: "end" }}>
         <h2>Bring us a structure.</h2>
         <div>
-          <MonoLink to="/v2/contact">Start a conversation →</MonoLink>
+          <MonoLink to="/contact">Start a conversation →</MonoLink>
           <p className="mono" style={{ marginTop: 16 }}>{OFFICES.join(" · ")}</p>
         </div>
       </div>
@@ -265,7 +265,7 @@ export const AUDIENCES = [
     title: "For founders",
     line: "Growth capital and a finance function that survives diligence.",
     items: ["Growth-stage equity", "Debt advisory", "Office of the CFO"],
-    to: "/v2/advisory",
+    to: "/advisory",
     img: "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1400&q=80",
     alt: "Founders in a working session",
   },
@@ -274,7 +274,7 @@ export const AUDIENCES = [
     title: "For funds",
     line: "Placement, co-investment and structures that clear an IC.",
     items: ["Fund placement", "Co-investment", "Transaction advisory"],
-    to: "/v2/capital-markets",
+    to: "/capital-markets",
     img: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1400&q=80",
     alt: "Investment committee meeting",
   },
@@ -283,7 +283,7 @@ export const AUDIENCES = [
     title: "For financiers",
     line: "Warehouse lines, credit structuring and institutional backing.",
     items: ["Private credit", "Structured finance", "Institutional capital"],
-    to: "/v2/industries",
+    to: "/industries",
     img: "https://images.unsplash.com/photo-1444653614773-995cb1ef9efa?auto=format&fit=crop&w=1400&q=80",
     alt: "Financial data on screen",
   },

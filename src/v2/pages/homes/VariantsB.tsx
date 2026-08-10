@@ -15,7 +15,7 @@ export function Home6() {
               <p className="mono">Zenith · Capital markets</p>
               <h1 style={{ marginTop: 18, fontSize: "clamp(34px,4.2vw,58px)" }}>We place the money.</h1>
               <p className="lede" style={{ marginTop: 18 }}>Then we make it financeable.</p>
-              <div style={{ marginTop: 28 }}><MonoLink to="/v2/contact">Discuss a mandate →</MonoLink></div>
+              <div style={{ marginTop: 28 }}><MonoLink to="/contact">Discuss a mandate →</MonoLink></div>
             </div>
           </div>
           <div />
@@ -123,8 +123,8 @@ export function Home10() {
           <p className="mono">Zenith</p>
           <h1 style={{ marginTop: 16, fontSize: "clamp(32px,4vw,54px)" }}>Structure. Capital. Certainty.</h1>
           <div style={{ marginTop: 26, display: "flex", gap: 26, flexWrap: "wrap" }}>
-            <MonoLink to="/v2/work">Case studies →</MonoLink>
-            <MonoLink to="/v2/contact">Discuss a mandate →</MonoLink>
+            <MonoLink to="/work">Case studies →</MonoLink>
+            <MonoLink to="/contact">Discuss a mandate →</MonoLink>
           </div>
           <StatStrip />
         </HeroCard>

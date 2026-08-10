@@ -63,7 +63,7 @@ export default function Contact() {
         title="Start with the structure."
         lede="Tell us the transaction, the size and the timetable. If it is not a mandate we should run, we will say so and point you somewhere better."
         image={IMG.city}
-        crumbs={[{ to: "/v2", label: "Zenith" }]}
+        crumbs={[{ to: "/", label: "Zenith" }]}
       />
 
       <Section>

@@ -23,7 +23,7 @@ export default function GlossaryIndex() {
         ) : (
           <LinkRows
             items={glossary.map((g) => ({
-              to: `/v2/glossary/${g.slug}`,
+              to: `/glossary/${g.slug}`,
               name: g.term,
               detail: g.definition_sentence,
             }))}

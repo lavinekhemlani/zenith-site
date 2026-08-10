@@ -10,7 +10,7 @@ import { industryBySlug, serviceBySlug } from "@/v2/data/taxonomy";
 export default function WorkDetail() {
   const { slug = "" } = useParams();
   const item = tombstoneBySlug(slug);
-  if (!item) return <Navigate to="/v2/work" replace />;
+  if (!item) return <Navigate to="/work" replace />;
 
   const record = caseBySlug(slug);
   const glossaryUsed = new Set<string>();
@@ -42,8 +42,8 @@ export default function WorkDetail() {
         title={item.headline}
         lede={item.structure_line}
         crumbs={[
-          { to: "/v2", label: "Zenith" },
-          { to: "/v2/work", label: "Work" },
+          { to: "/", label: "Zenith" },
+          { to: "/work", label: "Work" },
         ]}
       />
 

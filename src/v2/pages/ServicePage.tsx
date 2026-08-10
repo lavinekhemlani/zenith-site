@@ -63,8 +63,8 @@ export default function ServicePage({ pillar }: { pillar: PillarSlug }) {
 
       <Section>
         <div style={{ display: "flex", gap: 28, flexWrap: "wrap", marginBottom: 40 }}>
-          <MonoLink to="/v2/contact">Discuss a mandate →</MonoLink>
-          <MonoLink to={`/v2/work?service=${service.slug}`}>See the case studies →</MonoLink>
+          <MonoLink to="/contact">Discuss a mandate →</MonoLink>
+          <MonoLink to={`/work?service=${service.slug}`}>See the case studies →</MonoLink>
         </div>
         <AnswerBlock>{service.answer_block}</AnswerBlock>
       </Section>
@@ -167,10 +167,10 @@ export default function ServicePage({ pillar }: { pillar: PillarSlug }) {
           items={links.map((l) => ({
             anchor: l.industry,
             name: industryBySlug(l.industry)?.name ?? l.industry,
-            to: `/v2/industries/${l.industry}#${service.slug}`,
+            to: `/industries/${l.industry}#${service.slug}`,
             copy: l.copy,
             count: caseCount(service.slug, l.industry),
-            countHref: `/v2/work?service=${service.slug}&industry=${l.industry}`,
+            countHref: `/work?service=${service.slug}&industry=${l.industry}`,
           }))}
         />
       </Section>
@@ -187,7 +187,7 @@ export default function ServicePage({ pillar }: { pillar: PillarSlug }) {
         <Section>
           <SectionHead title="Insights" support="Written out of this service." />
           <LinkRows
-            items={insights.map((i) => ({ to: `/v2/insights/${i.slug}`, name: i.title, detail: i.answer_block }))}
+            items={insights.map((i) => ({ to: `/insights/${i.slug}`, name: i.title, detail: i.answer_block }))}
           />
         </Section>
       )}

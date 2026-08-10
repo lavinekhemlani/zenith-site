@@ -9,7 +9,7 @@ import type { IndustrySlug, ServiceSlug } from "@/v2/data/types";
 import { IMG } from "@/v2/pages/homes/parts";
 import { lastReviewed } from "@/content";
 
-/** Filters compose and are crawlable: /v2/insights?service=x&industry=y */
+/** Filters compose and are crawlable: /insights?service=x&industry=y */
 export default function InsightsIndex() {
   const [params, setParams] = useSearchParams();
   const service = params.get("service");
@@ -39,7 +39,7 @@ export default function InsightsIndex() {
     >
       {/* Filtered views are canonicalised to the unfiltered parent. */}
       <Helmet>
-        <link rel="canonical" href="https://zenithglobal.io/v2/insights" />
+        <link rel="canonical" href="https://zenithglobal.io/insights" />
       </Helmet>
 
       <PageHero
@@ -69,7 +69,7 @@ export default function InsightsIndex() {
         {rows.length > 0 && (
           <LinkRows
             items={rows.map((i) => ({
-              to: `/v2/insights/${i.slug}`,
+              to: `/insights/${i.slug}`,
               name: i.title,
               detail: i.answer_block,
               index: lastReviewed(i.published_at)?.split(" ")[0].slice(0, 3) ?? "",

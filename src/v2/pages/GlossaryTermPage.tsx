@@ -7,7 +7,7 @@ import { serviceBySlug } from "@/v2/data/taxonomy";
 export default function GlossaryTermPage() {
   const { slug = "" } = useParams();
   const term = glossaryBySlug(slug);
-  if (!term) return <Navigate to="/v2/glossary" replace />;
+  if (!term) return <Navigate to="/glossary" replace />;
 
   const related = glossary.filter((g) => term.related_terms.includes(g.slug));
   const service = term.related_service ? serviceBySlug(term.related_service) : undefined;
@@ -18,8 +18,8 @@ export default function GlossaryTermPage() {
         eyebrow="Glossary"
         title={term.term}
         crumbs={[
-          { to: "/v2", label: "Zenith" },
-          { to: "/v2/glossary", label: "Glossary" },
+          { to: "/", label: "Zenith" },
+          { to: "/glossary", label: "Glossary" },
         ]}
       />
 
@@ -39,7 +39,7 @@ export default function GlossaryTermPage() {
           <SectionHead title="Related" />
           <LinkRows
             items={[
-              ...related.map((g) => ({ to: `/v2/glossary/${g.slug}`, name: g.term, detail: g.definition_sentence })),
+              ...related.map((g) => ({ to: `/glossary/${g.slug}`, name: g.term, detail: g.definition_sentence })),
               ...(service ? [{ to: service.path, name: service.name, detail: service.oneLine }] : []),
             ]}
           />

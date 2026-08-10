@@ -68,35 +68,38 @@ const staticRoutes: SitemapEntry[] = [
   ),
 ];
 
-const v2StaticRoutes: SitemapEntry[] = [
-  { path: "/v2", changefreq: "weekly", priority: "0.9" },
-  { path: "/v2/capital-markets", changefreq: "monthly", priority: "0.8" },
-  { path: "/v2/capital-markets/debt-placement", changefreq: "monthly", priority: "0.7" },
-  { path: "/v2/capital-markets/private-credit", changefreq: "monthly", priority: "0.7" },
-  { path: "/v2/capital-markets/project-finance", changefreq: "monthly", priority: "0.7" },
-  { path: "/v2/capital-markets/fund-placement", changefreq: "monthly", priority: "0.7" },
-  { path: "/v2/advisory", changefreq: "monthly", priority: "0.8" },
-  { path: "/v2/advisory/fractional-cfo", changefreq: "monthly", priority: "0.7" },
-  { path: "/v2/advisory/transaction-advisory", changefreq: "monthly", priority: "0.7" },
-  { path: "/v2/advisory/embedded-operators", changefreq: "monthly", priority: "0.7" },
-  { path: "/v2/advisory/fundraise-readiness", changefreq: "monthly", priority: "0.7" },
-  { path: "/v2/industries", changefreq: "monthly", priority: "0.8" },
-  { path: "/v2/industries/lending-and-fintech", changefreq: "monthly", priority: "0.7" },
-  { path: "/v2/industries/infrastructure-and-energy", changefreq: "monthly", priority: "0.7" },
-  { path: "/v2/industries/life-sciences-and-medtech", changefreq: "monthly", priority: "0.7" },
-  { path: "/v2/industries/real-assets-and-shipping", changefreq: "monthly", priority: "0.7" },
-  { path: "/v2/industries/asset-managers-and-funds", changefreq: "monthly", priority: "0.7" },
-  { path: "/v2/industries/industrials-and-materials", changefreq: "monthly", priority: "0.7" },
-  { path: "/v2/work", changefreq: "monthly", priority: "0.8" },
-  { path: "/v2/insights", changefreq: "monthly", priority: "0.8" },
-  { path: "/v2/glossary", changefreq: "monthly", priority: "0.8" },
-  { path: "/v2/firm/team", changefreq: "monthly", priority: "0.7" },
-  { path: "/v2/firm/offices", changefreq: "monthly", priority: "0.7" },
-  { path: "/v2/firm/careers", changefreq: "monthly", priority: "0.7" },
-  { path: "/v2/contact", changefreq: "monthly", priority: "0.8" },
+const mainRoutes: SitemapEntry[] = [
+  { path: "/", changefreq: "weekly", priority: "1.0" },
+  { path: "/capital-markets", changefreq: "monthly", priority: "0.8" },
+  { path: "/capital-markets/debt-placement", changefreq: "monthly", priority: "0.7" },
+  { path: "/capital-markets/private-credit", changefreq: "monthly", priority: "0.7" },
+  { path: "/capital-markets/project-finance", changefreq: "monthly", priority: "0.7" },
+  { path: "/capital-markets/fund-placement", changefreq: "monthly", priority: "0.7" },
+  { path: "/advisory", changefreq: "monthly", priority: "0.8" },
+  { path: "/advisory/fractional-cfo", changefreq: "monthly", priority: "0.7" },
+  { path: "/advisory/transaction-advisory", changefreq: "monthly", priority: "0.7" },
+  { path: "/advisory/embedded-operators", changefreq: "monthly", priority: "0.7" },
+  { path: "/advisory/fundraise-readiness", changefreq: "monthly", priority: "0.7" },
+  { path: "/industries", changefreq: "monthly", priority: "0.8" },
+  { path: "/industries/lending-and-fintech", changefreq: "monthly", priority: "0.7" },
+  { path: "/industries/infrastructure-and-energy", changefreq: "monthly", priority: "0.7" },
+  { path: "/industries/life-sciences-and-medtech", changefreq: "monthly", priority: "0.7" },
+  { path: "/industries/real-assets-and-shipping", changefreq: "monthly", priority: "0.7" },
+  { path: "/industries/asset-managers-and-funds", changefreq: "monthly", priority: "0.7" },
+  { path: "/industries/industrials-and-materials", changefreq: "monthly", priority: "0.7" },
+  { path: "/industries/ecommerce-and-dtc", changefreq: "monthly", priority: "0.7" },
+  { path: "/industries/consumer-and-cpg", changefreq: "monthly", priority: "0.7" },
+  { path: "/blog", changefreq: "weekly", priority: "0.8" },
+  { path: "/work", changefreq: "monthly", priority: "0.8" },
+  { path: "/insights", changefreq: "monthly", priority: "0.8" },
+  { path: "/glossary", changefreq: "monthly", priority: "0.8" },
+  { path: "/firm/team", changefreq: "monthly", priority: "0.7" },
+  { path: "/firm/offices", changefreq: "monthly", priority: "0.7" },
+  { path: "/firm/careers", changefreq: "monthly", priority: "0.7" },
+  { path: "/contact", changefreq: "monthly", priority: "0.8" },
   ...cases.map(
     (c): SitemapEntry => ({
-      path: `/v2/work/${c.slug}`,
+      path: `/work/${c.slug}`,
       lastmod: c.updated_at,
       changefreq: "monthly",
       priority: "0.7",
@@ -104,7 +107,7 @@ const v2StaticRoutes: SitemapEntry[] = [
   ),
   ...insightsJson.map(
     (i): SitemapEntry => ({
-      path: `/v2/insights/${i.slug}`,
+      path: `/insights/${i.slug}`,
       lastmod: i.updatedAt,
       changefreq: "monthly",
       priority: "0.7",
@@ -128,7 +131,7 @@ async function fetchBlogPosts(): Promise<SitemapEntry[]> {
     }
 
     return (data || []).map((post) => ({
-      path: `/blog/${post.slug}`,
+      path: `/v1/blog/${post.slug}`,
       lastmod: post.updated_at || post.published_at,
       changefreq: "monthly",
       priority: "0.6",
@@ -169,7 +172,10 @@ async function main() {
   }));
 
   const blogEntries = await fetchBlogPosts();
-  const entries = [...staticRoutes, ...serviceEntries, ...blogEntries, ...v2StaticRoutes];
+  // Legacy pages now live under /v1 and are intentionally excluded from the sitemap.
+  void staticRoutes;
+  void serviceEntries;
+  const entries = [...mainRoutes, ...blogEntries];
 
   writeFileSync(resolve("public/sitemap.xml"), generateSitemap(entries));
   console.log(`sitemap.xml written (${entries.length} entries)`);

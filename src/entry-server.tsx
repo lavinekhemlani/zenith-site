@@ -3,6 +3,7 @@ import { StaticRouter } from "react-router-dom/server";
 import { QueryClient } from "@tanstack/react-query";
 import AppProviders from "./AppProviders";
 import AppRoutes from "./AppRoutes";
+import V1Routes from "./V1Routes";
 
 export interface RenderResult {
   appHtml: string;
@@ -26,10 +27,12 @@ export function render(url: string, opts?: { blogPost?: { slug?: string } | null
     ssrData = { slug: bp.slug, post: bp };
   }
 
+  const isV1 = url === "/v1" || url.startsWith("/v1/");
+
   const appHtml = renderToString(
     <AppProviders helmetContext={helmetContext} queryClient={queryClient}>
-      <StaticRouter location={url}>
-        <AppRoutes />
+      <StaticRouter location={url} basename={isV1 ? "/v1" : undefined}>
+        {isV1 ? <V1Routes /> : <AppRoutes />}
       </StaticRouter>
     </AppProviders>
   );

@@ -6,39 +6,99 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://zenithglobal.io/about</loc>
+    <loc>https://zenithglobal.io/capital-markets</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://zenithglobal.io/services</loc>
+    <loc>https://zenithglobal.io/capital-markets/debt-placement</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/capital-markets/private-credit</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/capital-markets/project-finance</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/capital-markets/fund-placement</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/advisory</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://zenithglobal.io/pricing</loc>
+    <loc>https://zenithglobal.io/advisory/fractional-cfo</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/advisory/transaction-advisory</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/advisory/embedded-operators</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/advisory/fundraise-readiness</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/industries</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://zenithglobal.io/industry</loc>
+    <loc>https://zenithglobal.io/industries/lending-and-fintech</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://zenithglobal.io/contact</loc>
+    <loc>https://zenithglobal.io/industries/infrastructure-and-energy</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://zenithglobal.io/faq</loc>
+    <loc>https://zenithglobal.io/industries/life-sciences-and-medtech</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://zenithglobal.io/transaction-readiness-score</loc>
+    <loc>https://zenithglobal.io/industries/real-assets-and-shipping</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/industries/asset-managers-and-funds</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/industries/industrials-and-materials</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/industries/ecommerce-and-dtc</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/industries/consumer-and-cpg</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://zenithglobal.io/blog</loc>
@@ -46,759 +106,434 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://zenithglobal.io/investors</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/scale</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/exit-ready</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/capital-ready</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/finance-academy</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/financial-intelligence</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/ma-transaction-advisory</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/capital</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/life-sciences</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/transaction-advisory</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/debt</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/growth-stage-equity</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/ma-advisory</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/pre-ipo</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/healthcare</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/industrials</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/infrastructure</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/consumer</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/fintech</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/deep-tech</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/energy-power-products</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/financial-institutes</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/construction-projects-assets</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/cfo-for-saas</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/cfo-for-biotech</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/cfo-for-life-sciences</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/cfo-for-healthcare</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/cfo-for-medical-devices</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/cfo-for-ecommerce</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/cfo-for-fintech</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/cfo-for-logistics</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/cfo-for-manufacturing</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/cfo-for-professional-services</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/cfo-for-consumer-brands</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/cfo-for-real-estate</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/cfo-for-energy</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/cfo-for-hospitality</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/cfo-for-education</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/new-york-transaction-advisory</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/services/capital-raising</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/services/growth-finance</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/services/cash-runway</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/services/ma-support</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/services/tax-planning</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/services/turnaround-restructuring</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/services/strategic-cfo</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/services/investor-relations</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/blog/how-to-engineer-a-biotech-exit-before-you-raise</loc>
-    <lastmod>2026-07-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/blog/transaction-readiness-life-sciences</loc>
-    <lastmod>2026-07-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/blog/earnout-structures-revenue-vs-ebitda-trap</loc>
-    <lastmod>2026-07-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/blog/investor-due-diligence-checklist</loc>
-    <lastmod>2026-07-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/blog/business-valuation-multiples-by-industry-2026</loc>
-    <lastmod>2026-07-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/blog/what-is-a-cim-confidential-information-memorandum</loc>
-    <lastmod>2026-07-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/blog/cure-pricing-economics-casgevy</loc>
-    <lastmod>2026-07-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/blog/what-biotech-founders-should-outsource</loc>
-    <lastmod>2026-07-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/blog/ai-finance-operations-pe-portcos</loc>
-    <lastmod>2026-04-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/blog/fractional-cfo-services-three-tiers</loc>
-    <lastmod>2026-04-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/blog/financial-infrastructure-startup-build-order</loc>
-    <lastmod>2026-04-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/blog/fractional-cfo-for-clinics</loc>
-    <lastmod>2026-04-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/blog/ai-for-medical-practices-2026</loc>
-    <lastmod>2026-04-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/blog/ai-finance-operations-2026</loc>
-    <lastmod>2026-04-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/blog/cfo-for-small-business-when-it-pays</loc>
-    <lastmod>2026-04-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/blog/startup-cfo-services-stage-by-stage</loc>
-    <lastmod>2026-04-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/blog/fractional-executive-services-default</loc>
-    <lastmod>2026-04-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/blog/fractional-cfo-new-york-noisy-market</loc>
-    <lastmod>2026-04-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/blog/fractional-cfo-dubai-2023-tax-regime</loc>
-    <lastmod>2026-04-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/blog/fractional-cfo-hong-kong-2026</loc>
-    <lastmod>2026-04-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/blog/part-time-cfo-right-amount</loc>
-    <lastmod>2026-04-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/blog/outsourced-cfo-what-youre-really-buying</loc>
-    <lastmod>2026-04-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/blog/fractional-cfo-for-startups-when-to-hire</loc>
-    <lastmod>2026-04-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/blog/fractional-cfos-drive-startup-valuation</loc>
-    <lastmod>2026-04-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/blog/middle-east-conflict-us-short-term-credit-markets</loc>
-    <lastmod>2026-04-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/blog/spacex-75-billion-ipo-black-hole-listings-2026</loc>
-    <lastmod>2026-04-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/blog/resilience-adaptability-founders-2</loc>
-    <lastmod>2026-04-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/blog/refinancing-startup-debt-growth-playbook</loc>
-    <lastmod>2026-04-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/blog/navigating-turbulence-dubai-instability-sales-and-startup-runway-strategies</loc>
-    <lastmod>2026-04-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/blog/how-to-build-a-financial-model-that-actually-raises-capital</loc>
-    <lastmod>2026-04-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/blog/financial-infrastructure-is-a-growth-engine-not-a-back-office-task</loc>
-    <lastmod>2026-02-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/blog/revenue-is-up-so-why-is-cash-tight</loc>
-    <lastmod>2026-02-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/blog/unit-economics-for-non-finance-founders-the-numbers-that-actually-matter</loc>
-    <lastmod>2026-02-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/blog/-what-investors-actually-look-at-in-your-financial-model-and-what-they-ignore</loc>
-    <lastmod>2026-02-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/blog/how-we-helped-bloxley-raise-25m-a-fractional-cfo-case-study</loc>
-    <lastmod>2026-02-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/blog/the-8-financial-metrics-that-actually-drive-growth-decisions</loc>
-    <lastmod>2026-02-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/blog/investment-research-in-ma-why-financial-due-diligence-makes-or-breaks-your-exit</loc>
-    <lastmod>2026-02-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/blog/running-out-of-runway-how-to-extend-your-cash-before-its-too-late</loc>
-    <lastmod>2026-02-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/blog/what-is-a-fractional-cfo-a-complete-guide-for-founders</loc>
-    <lastmod>2026-02-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/v2</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/v2/capital-markets</loc>
+    <loc>https://zenithglobal.io/work</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://zenithglobal.io/v2/capital-markets/debt-placement</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/v2/capital-markets/private-credit</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/v2/capital-markets/project-finance</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/v2/capital-markets/fund-placement</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/v2/advisory</loc>
+    <loc>https://zenithglobal.io/insights</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://zenithglobal.io/v2/advisory/fractional-cfo</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/v2/advisory/transaction-advisory</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/v2/advisory/embedded-operators</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/v2/advisory/fundraise-readiness</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/v2/industries</loc>
+    <loc>https://zenithglobal.io/glossary</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://zenithglobal.io/v2/industries/lending-and-fintech</loc>
+    <loc>https://zenithglobal.io/firm/team</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://zenithglobal.io/v2/industries/infrastructure-and-energy</loc>
+    <loc>https://zenithglobal.io/firm/offices</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://zenithglobal.io/v2/industries/life-sciences-and-medtech</loc>
+    <loc>https://zenithglobal.io/firm/careers</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://zenithglobal.io/v2/industries/real-assets-and-shipping</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/v2/industries/asset-managers-and-funds</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/v2/industries/industrials-and-materials</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/v2/work</loc>
+    <loc>https://zenithglobal.io/contact</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://zenithglobal.io/v2/insights</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/v2/glossary</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/v2/firm/team</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/v2/firm/offices</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/v2/firm/careers</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/v2/contact</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/v2/work/west-africa-integrated-steel-complex</loc>
+    <loc>https://zenithglobal.io/work/west-africa-integrated-steel-complex</loc>
     <lastmod>2026-08-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://zenithglobal.io/v2/work/southeast-asia-consumer-lending-debt-programme</loc>
+    <loc>https://zenithglobal.io/work/southeast-asia-consumer-lending-debt-programme</loc>
     <lastmod>2026-08-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://zenithglobal.io/v2/work/mena-green-hydrogen-ammonia-programme</loc>
+    <loc>https://zenithglobal.io/work/mena-green-hydrogen-ammonia-programme</loc>
     <lastmod>2026-08-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://zenithglobal.io/v2/work/west-africa-tin-smelting-facility</loc>
+    <loc>https://zenithglobal.io/work/west-africa-tin-smelting-facility</loc>
     <lastmod>2026-08-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://zenithglobal.io/v2/work/asia-pacific-battery-materials-plant</loc>
+    <loc>https://zenithglobal.io/work/asia-pacific-battery-materials-plant</loc>
     <lastmod>2026-08-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://zenithglobal.io/v2/work/facility-reporting-as-a-service</loc>
+    <loc>https://zenithglobal.io/work/facility-reporting-as-a-service</loc>
     <lastmod>2026-08-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://zenithglobal.io/v2/work/clinical-ai-series-a-extension</loc>
+    <loc>https://zenithglobal.io/work/clinical-ai-series-a-extension</loc>
     <lastmod>2026-08-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://zenithglobal.io/v2/work/seed-diagnostics-data-room-raise-resizing</loc>
+    <loc>https://zenithglobal.io/work/seed-diagnostics-data-room-raise-resizing</loc>
     <lastmod>2026-08-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://zenithglobal.io/v2/work/diagnostics-analyser-fundraise-readiness-review</loc>
+    <loc>https://zenithglobal.io/work/diagnostics-analyser-fundraise-readiness-review</loc>
     <lastmod>2026-08-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://zenithglobal.io/v2/work/flex-office-operator-debt-diligence</loc>
+    <loc>https://zenithglobal.io/work/flex-office-operator-debt-diligence</loc>
     <lastmod>2026-08-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://zenithglobal.io/v2/work/greater-china-trade-finance-receivables-platforms</loc>
+    <loc>https://zenithglobal.io/work/greater-china-trade-finance-receivables-platforms</loc>
     <lastmod>2026-08-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://zenithglobal.io/v2/work/gp-placement-private-funds</loc>
+    <loc>https://zenithglobal.io/work/gp-placement-private-funds</loc>
     <lastmod>2026-08-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://zenithglobal.io/v2/insights/checks-before-taking-a-convertible-note-to-lenders</loc>
+    <loc>https://zenithglobal.io/insights/checks-before-taking-a-convertible-note-to-lenders</loc>
     <lastmod>2026-08-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://zenithglobal.io/v2/insights/how-lenders-size-a-warehouse-facility</loc>
+    <loc>https://zenithglobal.io/insights/how-lenders-size-a-warehouse-facility</loc>
     <lastmod>2026-08-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://zenithglobal.io/v2/insights/what-a-credit-committee-looks-for-in-a-loan-tape</loc>
+    <loc>https://zenithglobal.io/insights/what-a-credit-committee-looks-for-in-a-loan-tape</loc>
     <lastmod>2026-09-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://zenithglobal.io/v2/insights/second-tranche-priced-by-first-tranche-reporting</loc>
+    <loc>https://zenithglobal.io/insights/second-tranche-priced-by-first-tranche-reporting</loc>
     <lastmod>2026-09-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://zenithglobal.io/v2/insights/financing-a-cross-border-lending-group-entity-by-entity</loc>
+    <loc>https://zenithglobal.io/insights/financing-a-cross-border-lending-group-entity-by-entity</loc>
     <lastmod>2026-10-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://zenithglobal.io/v2/insights/rating-agency-flags-your-borrower-mid-process</loc>
+    <loc>https://zenithglobal.io/insights/rating-agency-flags-your-borrower-mid-process</loc>
     <lastmod>2026-10-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://zenithglobal.io/v2/insights/getting-credit-for-equity-already-in-the-ground</loc>
+    <loc>https://zenithglobal.io/insights/getting-credit-for-equity-already-in-the-ground</loc>
     <lastmod>2026-11-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://zenithglobal.io/v2/insights/debt-sculpting-and-what-it-costs-the-sponsor</loc>
+    <loc>https://zenithglobal.io/insights/debt-sculpting-and-what-it-costs-the-sponsor</loc>
     <lastmod>2026-11-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://zenithglobal.io/v2/insights/commodity-scenario-analysis-as-a-matrix</loc>
+    <loc>https://zenithglobal.io/insights/commodity-scenario-analysis-as-a-matrix</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://zenithglobal.io/v2/insights/when-eca-cover-is-structural-not-residual</loc>
+    <loc>https://zenithglobal.io/insights/when-eca-cover-is-structural-not-residual</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://zenithglobal.io/v2/insights/revenue-model-and-cash-model-answer-different-questions</loc>
+    <loc>https://zenithglobal.io/insights/revenue-model-and-cash-model-answer-different-questions</loc>
     <lastmod>2027-01-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://zenithglobal.io/v2/insights/sizing-a-seed-round-to-a-milestone</loc>
+    <loc>https://zenithglobal.io/insights/sizing-a-seed-round-to-a-milestone</loc>
     <lastmod>2027-01-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://zenithglobal.io/v2/insights/running-non-dilutive-debt-in-parallel-with-an-equity-round</loc>
+    <loc>https://zenithglobal.io/insights/running-non-dilutive-debt-in-parallel-with-an-equity-round</loc>
     <lastmod>2027-02-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://zenithglobal.io/v2/insights/what-a-diligence-tracker-is-actually-for</loc>
+    <loc>https://zenithglobal.io/insights/what-a-diligence-tracker-is-actually-for</loc>
     <lastmod>2027-02-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://zenithglobal.io/v2/insights/two-failure-modes-of-sub-scale-gp-fundraising</loc>
+    <loc>https://zenithglobal.io/insights/two-failure-modes-of-sub-scale-gp-fundraising</loc>
     <lastmod>2027-03-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/v1/blog/how-to-engineer-a-biotech-exit-before-you-raise</loc>
+    <lastmod>2026-07-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/v1/blog/transaction-readiness-life-sciences</loc>
+    <lastmod>2026-07-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/v1/blog/earnout-structures-revenue-vs-ebitda-trap</loc>
+    <lastmod>2026-07-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/v1/blog/investor-due-diligence-checklist</loc>
+    <lastmod>2026-07-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/v1/blog/business-valuation-multiples-by-industry-2026</loc>
+    <lastmod>2026-07-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/v1/blog/what-is-a-cim-confidential-information-memorandum</loc>
+    <lastmod>2026-07-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/v1/blog/cure-pricing-economics-casgevy</loc>
+    <lastmod>2026-07-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/v1/blog/what-biotech-founders-should-outsource</loc>
+    <lastmod>2026-07-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/v1/blog/ai-finance-operations-pe-portcos</loc>
+    <lastmod>2026-04-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/v1/blog/fractional-cfo-services-three-tiers</loc>
+    <lastmod>2026-04-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/v1/blog/financial-infrastructure-startup-build-order</loc>
+    <lastmod>2026-04-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/v1/blog/fractional-cfo-for-clinics</loc>
+    <lastmod>2026-04-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/v1/blog/ai-for-medical-practices-2026</loc>
+    <lastmod>2026-04-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/v1/blog/ai-finance-operations-2026</loc>
+    <lastmod>2026-04-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/v1/blog/cfo-for-small-business-when-it-pays</loc>
+    <lastmod>2026-04-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/v1/blog/startup-cfo-services-stage-by-stage</loc>
+    <lastmod>2026-04-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/v1/blog/fractional-executive-services-default</loc>
+    <lastmod>2026-04-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/v1/blog/fractional-cfo-new-york-noisy-market</loc>
+    <lastmod>2026-04-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/v1/blog/fractional-cfo-dubai-2023-tax-regime</loc>
+    <lastmod>2026-04-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/v1/blog/fractional-cfo-hong-kong-2026</loc>
+    <lastmod>2026-04-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/v1/blog/part-time-cfo-right-amount</loc>
+    <lastmod>2026-04-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/v1/blog/outsourced-cfo-what-youre-really-buying</loc>
+    <lastmod>2026-04-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/v1/blog/fractional-cfo-for-startups-when-to-hire</loc>
+    <lastmod>2026-04-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/v1/blog/fractional-cfos-drive-startup-valuation</loc>
+    <lastmod>2026-04-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/v1/blog/middle-east-conflict-us-short-term-credit-markets</loc>
+    <lastmod>2026-04-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/v1/blog/spacex-75-billion-ipo-black-hole-listings-2026</loc>
+    <lastmod>2026-04-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/v1/blog/resilience-adaptability-founders-2</loc>
+    <lastmod>2026-04-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/v1/blog/refinancing-startup-debt-growth-playbook</loc>
+    <lastmod>2026-04-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/v1/blog/navigating-turbulence-dubai-instability-sales-and-startup-runway-strategies</loc>
+    <lastmod>2026-04-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/v1/blog/how-to-build-a-financial-model-that-actually-raises-capital</loc>
+    <lastmod>2026-04-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/v1/blog/financial-infrastructure-is-a-growth-engine-not-a-back-office-task</loc>
+    <lastmod>2026-02-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/v1/blog/revenue-is-up-so-why-is-cash-tight</loc>
+    <lastmod>2026-02-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/v1/blog/unit-economics-for-non-finance-founders-the-numbers-that-actually-matter</loc>
+    <lastmod>2026-02-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/v1/blog/-what-investors-actually-look-at-in-your-financial-model-and-what-they-ignore</loc>
+    <lastmod>2026-02-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/v1/blog/how-we-helped-bloxley-raise-25m-a-fractional-cfo-case-study</loc>
+    <lastmod>2026-02-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/v1/blog/the-8-financial-metrics-that-actually-drive-growth-decisions</loc>
+    <lastmod>2026-02-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/v1/blog/investment-research-in-ma-why-financial-due-diligence-makes-or-breaks-your-exit</loc>
+    <lastmod>2026-02-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/v1/blog/running-out-of-runway-how-to-extend-your-cash-before-its-too-late</loc>
+    <lastmod>2026-02-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/v1/blog/what-is-a-fractional-cfo-a-complete-guide-for-founders</loc>
+    <lastmod>2026-02-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
 </urlset>
