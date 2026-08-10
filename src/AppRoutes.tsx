@@ -57,8 +57,11 @@ import V2Contact from "./v2/pages/Contact";
 
 
 import NotFound from "./pages/NotFound";
+import { ScrollToTop } from "./components/ScrollToTop";
 
 const AppRoutes = () => (
+  <>
+  <ScrollToTop />
   <Routes>
     <Route path="/" element={<Index />} />
     <Route path="/about" element={<About />} />
