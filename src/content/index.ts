@@ -10,6 +10,8 @@ import casesJson from "./cases.json";
 import insightsJson from "./insights.json";
 import glossaryJson from "./glossary.json";
 import crosslinksJson from "./crosslinks.json";
+import industriesJson from "./industries.json";
+
 
 export type Service =
   | "debt-placement"
