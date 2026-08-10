@@ -63,7 +63,7 @@ export default function PillarPage({ pillar }: { pillar: PillarSlug }) {
 
       <Section>
         <SectionHead title="Where this applies" support="Sectors where these mandates recur." />
-        <LinkRows items={industries.map((i) => ({ to: `/v2/industries/${i.slug}`, name: i.name, detail: i.thesis }))} />
+        <LinkRows items={industries.map((i) => ({ to: `/v2/industries/${i.slug}`, name: i.name, detail: i.lede }))} />
       </Section>
 
       <CTASection />
