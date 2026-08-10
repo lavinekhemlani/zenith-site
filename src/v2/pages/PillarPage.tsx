@@ -12,7 +12,7 @@ const COPY: Record<PillarSlug, { lede: string; image: string; body: string[] }> 
     lede: "Placing debt and equity for companies, platforms and funds — structured first, marketed second.",
     image: IMG.towers,
     body: [
-      "Capital markets work at Zenith starts with the structure. Before a lender or an investor sees anything, we establish what can be underwritten: the collateral, the cash flows, the contracts and the downside case.",
+      "Capital markets work at Zenith starts with the structure. Before a lender or an investor sees anything, we establish what a lender or an investor can underwrite: the collateral, the cash flows, the contracts and the downside case.",
       "The process that follows is deliberately narrow. A targeted list of counterparties whose mandate already fits the transaction beats a broad circulation every time, and it protects the company's position in the market.",
     ],
   },

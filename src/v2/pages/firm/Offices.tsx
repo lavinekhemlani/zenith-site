@@ -5,19 +5,19 @@ import { IMG } from "@/v2/pages/homes/parts";
 const OFFICES = [
   {
     city: "Hong Kong",
-    role: "Asia coverage",
+    role: "12B Wing Cheong Commercial Building, Jervois Street, Hong Kong",
     detail: "Lending platforms, shipping and real assets, and fund managers raising into Asian capital.",
     image: IMG.harbour,
   },
   {
     city: "Dubai",
-    role: "Middle East coverage",
+    role: "[Address — TO BE SUPPLIED]",
     detail: "Infrastructure, energy and project finance, and family-office and institutional capital in the Gulf.",
     image: IMG.towers,
   },
   {
     city: "New York",
-    role: "Americas coverage",
+    role: "235 West 48th Street, New York",
     detail: "Private credit, transaction advisory and fund placement into North American institutions.",
     image: IMG.skyline,
   },
@@ -60,9 +60,6 @@ export default function Offices() {
             </article>
           ))}
         </div>
-        <p className="mono" style={{ marginTop: 40 }}>
-          [Registered addresses and licensing detail — TO BE SUPPLIED]
-        </p>
       </Section>
 
       <CTASection />

@@ -87,7 +87,7 @@ const handler = async (req: Request): Promise<Response> => {
 
     const emailResponse = await resend.emails.send({
       from: "Zenith Contact Form <onboarding@resend.dev>",
-      to: ["shreyas@zenith-grp.co"],
+      to: ["lavine@zenith-grp.co", "shreyas@zenith-grp.co"],
       subject: `New Contact Form Submission from ${esc(firstName)} ${esc(lastName)}`,
       html: `
         <h2>New Contact Form Submission</h2>
