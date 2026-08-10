@@ -31,8 +31,9 @@ export default function PillarPage({ pillar }: { pillar: PillarSlug }) {
   const copy = COPY[pillar];
   const services = SERVICES.filter((s) => s.pillar === pillar);
   const industries = INDUSTRY_CONTENT.filter((i) =>
-    i.service_routes.some((r) => services.some((s) => s.slug === r.service)),
+    i.services.some((r) => services.some((s) => s.slug === r)),
   );
+
 
   return (
     <V2Page title={`${meta.name} | Zenith`} description={copy.lede}>
