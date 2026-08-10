@@ -1,7 +1,4 @@
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
-import Blog from "./pages/Blog";
-import BlogPost from "./pages/BlogPost";
-import Admin from "./pages/Admin";
 import V2Home from "./v2/pages/Home";
 import { HomeVariant, HomeVariantsIndex, PromotedHome } from "./v2/pages/homes";
 import PillarPage, { ServicePillarRedirect } from "./v2/pages/PillarPage";
@@ -26,6 +23,15 @@ const V2PrefixRedirect = () => {
   const { pathname, search } = useLocation();
   const stripped = pathname.replace(/^\/v2/, "") || "/";
   return <Navigate to={`${stripped}${search}`} replace />;
+};
+
+/** Pages that still live on the legacy chrome under /v1. */
+const LegacyRedirect = () => {
+  const { pathname, search } = useLocation();
+  if (typeof window !== "undefined") {
+    window.location.replace(`/v1${pathname}${search}`);
+  }
+  return null;
 };
 
 const AppRoutes = () => (
@@ -60,10 +66,10 @@ const AppRoutes = () => (
       <Route path="/firm/careers" element={<V2Careers />} />
       <Route path="/contact" element={<V2Contact />} />
 
-      {/* Resources + admin carry over unchanged */}
-      <Route path="/blog" element={<Blog />} />
-      <Route path="/blog/:slug" element={<BlogPost />} />
-      <Route path="/admin" element={<Admin />} />
+      {/* Resources + admin still run on the legacy chrome */}
+      <Route path="/blog" element={<LegacyRedirect />} />
+      <Route path="/blog/*" element={<LegacyRedirect />} />
+      <Route path="/admin" element={<LegacyRedirect />} />
 
       {/* Legacy prefix */}
       <Route path="/v2" element={<Navigate to="/" replace />} />
