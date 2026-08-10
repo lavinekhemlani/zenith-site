@@ -3,6 +3,7 @@ import { StaticRouter } from "react-router-dom/server";
 import { QueryClient } from "@tanstack/react-query";
 import AppProviders from "./AppProviders";
 import AppRoutes from "./AppRoutes";
+import V1Routes from "./V1Routes";
 
 export interface RenderResult {
   appHtml: string;
