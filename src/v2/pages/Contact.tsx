@@ -6,9 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { IMG } from "@/v2/pages/homes/parts";
 
 const OFFICE_ADDRESSES: { city: string; address: string }[] = [
-  { city: "Hong Kong", address: "12B Wing Cheong Commercial Building, Jervois Street, Hong Kong" },
-  { city: "Dubai", address: "[Address — TO BE SUPPLIED]" },
-  { city: "New York", address: "235 West 48th Street, New York" },
+  { city: "Dubai", address: "Dubai, United Arab Emirates" },
 ];
 
 const field: React.CSSProperties = {
@@ -56,7 +54,7 @@ export default function Contact() {
   return (
     <V2Page
       title="Contact | Zenith"
-      description="Tell us the transaction and the timetable. Zenith replies within one business day from Hong Kong, Dubai or New York."
+      description="Tell us the transaction and the timetable. Zenith replies within one business day from Dubai."
     >
       <PageHero
         eyebrow="Contact"

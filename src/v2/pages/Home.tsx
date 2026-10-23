@@ -24,7 +24,7 @@ const V2Home = () => {
         <title>Zenith — Capital markets and advisory for private companies and funds</title>
         <meta
           name="description"
-          content="Zenith places debt and equity for private companies and funds, and runs the office of the CFO around the transaction. Hong Kong, Dubai and New York."
+          content="Zenith places debt and equity for private companies and funds, and runs the office of the CFO around the transaction. Dubai, United Arab Emirates."
         />
       </Helmet>
 
@@ -96,7 +96,7 @@ const V2Home = () => {
           Zenith is a capital markets and advisory firm that arranges debt and equity for private
           companies and funds and provides the CFO-level work around it. Mandates cover debt
           placement, private credit, project finance and fund placement, supported by fractional CFO,
-          transaction advisory and fundraise readiness teams across Hong Kong, Dubai and New York.
+          transaction advisory and fundraise readiness teams from Dubai.
         </AnswerBlock>
       </Section>
 
