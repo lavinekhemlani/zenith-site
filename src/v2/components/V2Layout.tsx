@@ -91,7 +91,7 @@ function Footer() {
       </div>
       <div className="container" style={{ marginTop: 48 }}>
         <p className="mono">
-          Zenith · Delaware incorporated · 12B Wing Cheong Commercial Building, Jervois Street, Hong Kong · Dubai · 235 West 48th Street, New York
+          Zenith · Delaware incorporated · Dubai, United Arab Emirates
         </p>
       </div>
     </footer>

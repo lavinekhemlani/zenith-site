@@ -6,7 +6,7 @@ export default function Careers() {
   return (
     <V2Page
       title="Careers | Zenith"
-      description="Zenith hires operators and transaction professionals who have run the process before, across Hong Kong, Dubai and New York."
+      description="Zenith hires operators and transaction professionals who have run the process before, from Dubai."
     >
       <PageHero
         eyebrow="Firm"
@@ -49,7 +49,7 @@ export default function Careers() {
             },
             {
               question: "Where are roles based?",
-              answer: "Hong Kong, Dubai and New York. Mandates travel; people are anchored to one office.",
+              answer: "Dubai. Mandates travel; people are anchored to one office.",
             },
             {
               question: "Is the work remote?",

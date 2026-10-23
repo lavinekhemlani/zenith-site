@@ -72,7 +72,7 @@ export default function Team() {
   return (
     <V2Page
       title="Team | Zenith"
-      description="The people who run Zenith mandates across Hong Kong, Dubai and New York."
+      description="The people who run Zenith mandates from Dubai."
     >
       <PageHero
         eyebrow="Firm"

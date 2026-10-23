@@ -9,7 +9,7 @@ export const STATS: [string, string][] = [
   ["15+", "Global markets"],
 ];
 
-export const OFFICES = ["Hong Kong", "Dubai", "New York"];
+export const OFFICES = ["Dubai"];
 
 export const CAPITAL = SERVICES.filter((s) => s.pillar === "capital-markets");
 export const ADVISORY = SERVICES.filter((s) => s.pillar === "advisory");
