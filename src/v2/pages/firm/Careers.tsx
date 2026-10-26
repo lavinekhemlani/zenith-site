@@ -48,8 +48,8 @@ export default function Careers() {
                 "Rarely. The model depends on people who can hold a lender or investor conversation unsupervised from the first month.",
             },
             {
-              question: "Where are roles based?",
-              answer: "Dubai. Mandates travel; people are anchored to one office.",
+              question: "Do you need to relocate?",
+              answer: "No. Mandates travel; people are anchored to one desk.",
             },
             {
               question: "Is the work remote?",

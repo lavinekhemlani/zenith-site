@@ -1,6 +1,6 @@
 import { MonoLink, Section, SectionHead } from "@/v2/components/kit";
 import { Body, CTA, HeroCard, HeroMedia, IMG, ImageBand, IndustryRow, ServiceIndex, ServiceRows, StatBar, StatStrip, line, rule } from "./parts";
-import { OFFICES, STATS } from "./shared";
+import { STATS } from "./shared";
 
 /* ---------- 6. FULL BLEED — HALF PLATE ---------- */
 
@@ -96,7 +96,7 @@ export function Home9() {
           <img src={IMG.stair} alt="Architectural staircase" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
           <div style={{ position: "absolute", inset: 0, background: "linear-gradient(0deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0) 58%)" }} />
           <div style={{ position: "relative", padding: "clamp(24px,3vw,48px)", maxWidth: 760 }}>
-            <p className="mono">Est. mandate desk · {OFFICES.join(" · ")}</p>
+            <p className="mono">Est. mandate desk</p>
             <h1 style={{ marginTop: 16, fontSize: "clamp(32px,4.4vw,60px)" }}>Financeable, then financed.</h1>
           </div>
         </div>

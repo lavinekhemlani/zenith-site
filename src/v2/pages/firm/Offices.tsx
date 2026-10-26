@@ -4,7 +4,6 @@ import { IMG } from "@/v2/pages/homes/parts";
 
 const OFFICE = {
   city: "Dubai",
-  address: "Dubai, United Arab Emirates",
   detail:
     "Infrastructure, energy and project finance, and family-office and institutional capital in the Gulf. Mandates run across Asia, the Middle East and the Americas from this desk.",
   image: IMG.towers,
@@ -14,12 +13,12 @@ export default function Offices() {
   return (
     <V2Page
       title="Offices | Zenith"
-      description="Zenith operates from Dubai, United Arab Emirates, covering Asia, the Middle East and the Americas."
+      description="Zenith runs mandates across Asia, the Middle East and the Americas with one team on each mandate."
     >
       <PageHero
         eyebrow="Firm"
         title="One office, one process."
-        lede="Delaware incorporated. Mandates run across Asia, the Gulf and the Americas from Dubai, with one team on each mandate regardless of where it sits."
+        lede="Mandates run across Asia, the Gulf and the Americas, with one team on each mandate regardless of where it sits."
         image={IMG.bridge}
         crumbs={[{ to: "/", label: "Zenith" }]}
       />
@@ -44,9 +43,6 @@ export default function Offices() {
           </div>
           <div style={{ borderTop: "2px solid var(--ink)", paddingTop: 22 }}>
             <h3 style={{ fontSize: 30, margin: 0 }}>{OFFICE.city}</h3>
-            <p className="mono" style={{ marginTop: 10 }}>
-              {OFFICE.address}
-            </p>
             <p className="small" style={{ color: "var(--ink-80)", marginTop: 16, maxWidth: "46ch" }}>
               {OFFICE.detail}
             </p>
