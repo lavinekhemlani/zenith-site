@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { MonoLink, Section, SectionHead } from "@/v2/components/kit";
-import { INDUSTRIES, OFFICES, PILLAR_LIST, STATS } from "./shared";
+import { INDUSTRIES, PILLAR_LIST, STATS } from "./shared";
 
 export const ink = "var(--ink)";
 export const line = "1px solid var(--line)";
@@ -234,7 +234,6 @@ export function CTA() {
         <h2>Bring us a structure.</h2>
         <div>
           <MonoLink to="/contact">Start a conversation →</MonoLink>
-          <p className="mono" style={{ marginTop: 16 }}>{OFFICES.join(" · ")}</p>
         </div>
       </div>
     </Section>

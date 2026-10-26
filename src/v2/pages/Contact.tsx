@@ -5,9 +5,6 @@ import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { IMG } from "@/v2/pages/homes/parts";
 
-const OFFICE_ADDRESSES: { city: string; address: string }[] = [
-  { city: "Dubai", address: "Dubai, United Arab Emirates" },
-];
 
 const field: React.CSSProperties = {
   width: "100%",
@@ -124,18 +121,7 @@ export default function Contact() {
           </form>
 
           <div>
-            <SectionHead title="Offices" />
-            <div style={{ borderTop: "2px solid var(--ink)" }}>
-              {OFFICE_ADDRESSES.map((o) => (
-                <div key={o.city} style={{ borderBottom: "1px solid var(--line)", padding: "18px 0" }}>
-                  <p style={{ fontSize: 19, fontWeight: 600, margin: 0 }}>{o.city}</p>
-                  <p className="mono" style={{ marginTop: 6 }}>
-                    {o.address}
-                  </p>
-                </div>
-              ))}
-            </div>
-            <p className="small" style={{ marginTop: 28, color: "var(--ink-80)", maxWidth: "44ch" }}>
+            <p className="small" style={{ marginTop: 0, color: "var(--ink-80)", maxWidth: "44ch" }}>
               Zenith acts as adviser and arranger. We do not lend our own balance sheet and we do not hold client
               money.
             </p>

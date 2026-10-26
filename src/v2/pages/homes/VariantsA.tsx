@@ -60,8 +60,7 @@ export function Home3() {
         overlay="linear-gradient(0deg, rgba(255,255,255,0.94) 6%, rgba(255,255,255,0.55) 40%, rgba(255,255,255,0.1) 100%)"
       >
         <div style={{ paddingBottom: 56, maxWidth: 900 }}>
-          <p className="mono">Dubai · United Arab Emirates</p>
-          <h1 style={{ marginTop: 18, fontSize: "clamp(38px,6vw,86px)", lineHeight: 1 }}>We arrange financeable transactions.</h1>
+          <h1 style={{ marginTop: 0, fontSize: "clamp(38px,6vw,86px)", lineHeight: 1 }}>We arrange financeable transactions.</h1>
           <div style={{ marginTop: 30 }}><MonoLink to="/work">Case studies →</MonoLink></div>
         </div>
       </HeroMedia>

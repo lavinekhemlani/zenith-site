@@ -126,7 +126,7 @@ export function PromotedHome() {
         <title>Zenith — Capital markets and advisory</title>
         <meta
           name="description"
-          content="Zenith arranges financeable transactions for founders, funds and financiers. Dubai, United Arab Emirates."
+          content="Zenith arranges financeable transactions for founders, funds and financiers."
         />
       </Helmet>
       <Home3 />

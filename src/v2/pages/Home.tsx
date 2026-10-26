@@ -24,7 +24,7 @@ const V2Home = () => {
         <title>Zenith — Capital markets and advisory for private companies and funds</title>
         <meta
           name="description"
-          content="Zenith places debt and equity for private companies and funds, and runs the office of the CFO around the transaction. Dubai, United Arab Emirates."
+          content="Zenith places debt and equity for private companies and funds, and runs the office of the CFO around the transaction."
         />
       </Helmet>
 

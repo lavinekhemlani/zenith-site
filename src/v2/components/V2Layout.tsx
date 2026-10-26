@@ -90,9 +90,7 @@ function Footer() {
         ])}
       </div>
       <div className="container" style={{ marginTop: 48 }}>
-        <p className="mono">
-          Zenith · Delaware incorporated · Dubai, United Arab Emirates
-        </p>
+        <p className="mono">Zenith</p>
       </div>
     </footer>
   );
