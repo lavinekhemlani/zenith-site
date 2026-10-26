@@ -1,6 +1,6 @@
 import { MonoLink, Section, SectionHead } from "@/v2/components/kit";
 import { Body, CTA, HeroCard, HeroMedia, IMG, ImageBand, IndustryRow, ServiceIndex, ServiceRows, StatBar, StatStrip, line, rule } from "./parts";
-import { OFFICES, STATS } from "./shared";
+import { STATS } from "./shared";
 
 /* ---------- 6. FULL BLEED — HALF PLATE ---------- */
 
