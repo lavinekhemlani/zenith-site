@@ -98,7 +98,7 @@ const faqs = [
   },
   {
     q: "Do you work with practices outside the US?",
-    a: "Yes. We operate across the US, Middle East, and Asia with teams in New York, Dubai, and Hong Kong.",
+    a: "Yes. We operate across the US, Middle East, and Asia.",
   },
 ];
 
@@ -527,10 +527,9 @@ const Scale = () => {
               We've done this before.
             </h2>
           </motion.div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+          <div className="grid gap-6 text-center">
             {[
               { stat: "50+", label: "Practices supported across the US, Middle East & Asia" },
-              { stat: "3 HQs", label: "Operating across New York, Dubai & Hong Kong" },
             ].map((item, i) => (
               <motion.div
                 key={i}
