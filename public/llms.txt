@@ -1,25 +1,25 @@
-# Zenith Group
+# Zenith
 
-> Zenith Group provides strategic finance, capital and transaction advisory for
-> growth-stage companies — equity raises, debt raises, and M&A/exits — plus
-> industry-matched fractional CFO services. Serving founders across the United States.
-> Specialist depth in life sciences companies at $2–20M ARR.
+> Zenith is a global advisory and investment platform for founders, families and
+> institutions. One relationship can grow from finance support into capital
+> raising, M&A and longer-term liquidity structures, drawing on a shared network
+> of family offices, LPs and credit funds.
 
 Key facts:
-- Services: transaction advisory (equity, debt, M&A/exit), transaction readiness
-  audits, financial model preparation for due diligence, M&A readiness assessment,
-  buy-side due diligence, fractional CFO matching (industry-specific, placed in
-  24 hours), real-time financial dashboards (MRR, ARR, NDR, CAC, LTV).
-- Team includes operators with $200M IPO M&A experience and the former CFO of
-  CoreWeave ($23B IPO).
-- Positioning: hired for the capital event — the raise, the debt facility, or the
-  exit. Founders who fix diligence issues before going to market close rounds
-  faster and on better terms.
+- Four pillars: Investment Banking, Office of the CFO, Investment Management and Community (NextGen).
+- Investment Banking: M&A, Debt Capital Markets, Equity and Fund Placement, Project and Structured Finance.
+- Office of the CFO: Fractional CFO, Finance Operations and Bookkeeping, Fundraise Readiness, Embedded Operators for science-heavy sectors.
+- Investment Management: arranging and structuring private credit, LP liquidity and NAV financing, and GP financing with lending partners. Zenith is not currently running a fund.
+- Industry teams: FIG; Power, Energy, Resources and Infrastructure; Real Estate; Sports, Media, Entertainment and Consumer; Life Sciences and Healthcare.
+- Track record: US$250M secured for emerging market consumer lending; 100+ founders advised; transactions across Southeast Asia, Asia, Europe, Australia and the US.
 
 ## Pages
-- [Services](https://zenithglobal.io/services): transaction advisory and CFO services
-- [Industries](https://zenithglobal.io/industry): sectors covered, incl. life sciences, SaaS, healthcare
-- [Pricing](https://zenithglobal.io/pricing): engagement models
-- [About](https://zenithglobal.io/about): team and track record
-- [Blog](https://zenithglobal.io/blog): guides on valuation, diligence, CIMs, deal structures
-- [Contact](https://zenithglobal.io/contact): book a Transaction Readiness Audit
+- [Investment Banking](https://zenithglobal.io/investment-banking)
+- [Office of the CFO](https://zenithglobal.io/office-of-the-cfo)
+- [Investment Management](https://zenithglobal.io/investment-management)
+- [Community](https://zenithglobal.io/community)
+- [Industries](https://zenithglobal.io/industries)
+- [Team](https://zenithglobal.io/firm/team)
+- [Case studies](https://zenithglobal.io/work)
+- [Insights](https://zenithglobal.io/insights)
+- [Contact](https://zenithglobal.io/contact)

@@ -4,6 +4,7 @@ import { createClient } from "@supabase/supabase-js";
 import { programmaticPaths } from "../src/data/programmatic-pages";
 import { cases } from "../src/v2/data/cases";
 import insightsJson from "../src/content/insights.json";
+import platform from "../src/content/platform.json";
 
 const BASE_URL = "https://zenithglobal.io";
 
@@ -70,16 +71,12 @@ const staticRoutes: SitemapEntry[] = [
 
 const mainRoutes: SitemapEntry[] = [
   { path: "/", changefreq: "weekly", priority: "1.0" },
-  { path: "/capital-markets", changefreq: "monthly", priority: "0.8" },
-  { path: "/capital-markets/debt-placement", changefreq: "monthly", priority: "0.7" },
-  { path: "/capital-markets/private-credit", changefreq: "monthly", priority: "0.7" },
-  { path: "/capital-markets/project-finance", changefreq: "monthly", priority: "0.7" },
-  { path: "/capital-markets/fund-placement", changefreq: "monthly", priority: "0.7" },
-  { path: "/advisory", changefreq: "monthly", priority: "0.8" },
-  { path: "/advisory/fractional-cfo", changefreq: "monthly", priority: "0.7" },
-  { path: "/advisory/transaction-advisory", changefreq: "monthly", priority: "0.7" },
-  { path: "/advisory/embedded-operators", changefreq: "monthly", priority: "0.7" },
-  { path: "/advisory/fundraise-readiness", changefreq: "monthly", priority: "0.7" },
+  ...platform.pillars.map(
+    (p): SitemapEntry => ({ path: p.path, changefreq: "monthly", priority: "0.8" }),
+  ),
+  ...platform.services.map(
+    (s): SitemapEntry => ({ path: s.path, changefreq: "monthly", priority: "0.7" }),
+  ),
   { path: "/industries", changefreq: "monthly", priority: "0.8" },
   { path: "/industries/lending-and-fintech", changefreq: "monthly", priority: "0.7" },
   { path: "/industries/infrastructure-and-energy", changefreq: "monthly", priority: "0.7" },

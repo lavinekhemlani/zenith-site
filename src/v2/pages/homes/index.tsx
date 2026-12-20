@@ -5,6 +5,7 @@ import { Section, SectionHead } from "@/v2/components/kit";
 import { VARIANTS } from "./shared";
 import { Home1, Home2, Home3, Home4, Home5 } from "./VariantsA";
 import { Home6, Home7, Home8, Home9, Home10 } from "./VariantsB";
+import PlatformHome from "./PlatformHome";
 
 const MAP: Record<string, () => JSX.Element> = {
   "1": Home1,
@@ -118,18 +119,7 @@ export function HomeVariant() {
   );
 }
 
-/** Promoted homepage; full-bleed "Type on Image" direction. */
+/** Promoted homepage; four-pillar platform positioning (content in platform.json). */
 export function PromotedHome() {
-  return (
-    <V2Layout>
-      <Helmet>
-        <title>Zenith; Capital markets and advisory</title>
-        <meta
-          name="description"
-          content="Zenith arranges financeable transactions for founders, funds and financiers."
-        />
-      </Helmet>
-      <Home3 />
-    </V2Layout>
-  );
+  return <PlatformHome />;
 }
