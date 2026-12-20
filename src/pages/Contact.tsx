@@ -1,4 +1,5 @@
 import { Layout } from "@/components/Layout";
+import { sendContact } from "@/lib/sendContact";
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
@@ -9,7 +10,6 @@ import { useToast } from "@/hooks/use-toast";
 import { useState } from "react";
 import { Clock, Mail, Calendar, MapPin, Phone, ArrowRight } from "lucide-react";
 import { InlineWidget, useCalendlyEventListener } from "react-calendly";
-import { supabase } from "@/integrations/supabase/client";
 
 // Image imports
 import abstractGrowthImg from "@/assets/contact/abstract-growth.jpg";
@@ -46,11 +46,7 @@ export default function Contact() {
     };
 
     try {
-      const { data: response, error } = await supabase.functions.invoke('send-contact-email', {
-        body: data,
-      });
-
-      if (error) throw error;
+      await sendContact(data);
 
       if (typeof window !== 'undefined' && (window as any).fbq) {
         (window as any).fbq('track', 'Lead');

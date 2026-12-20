@@ -1,8 +1,8 @@
 import { useState } from "react";
+import { sendContact } from "@/lib/sendContact";
 import { Section, SectionHead } from "@/v2/components/kit";
 import { PageHero, V2Page } from "@/v2/components/pagekit";
 import { useToast } from "@/hooks/use-toast";
-import { supabase } from "@/integrations/supabase/client";
 import { IMG } from "@/v2/pages/homes/parts";
 
 
@@ -24,7 +24,8 @@ export default function Contact() {
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setSubmitting(true);
-    const fd = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    const fd = new FormData(form);
     const data = {
       firstName: (fd.get("firstName") as string) ?? "",
       lastName: (fd.get("lastName") as string) ?? "",
@@ -33,10 +34,9 @@ export default function Contact() {
       message: `[${fd.get("mandate")}] ${fd.get("message")}`,
     };
     try {
-      const { error } = await supabase.functions.invoke("send-contact-email", { body: data });
-      if (error) throw error;
+      await sendContact(data);
       toast({ title: "Message sent", description: "We reply within one business day." });
-      e.currentTarget.reset();
+      form.reset();
     } catch {
       toast({
         title: "Could not send",

@@ -1,0 +1,36 @@
+// Contact form delivery (20 Dec 2026). Replaces the Lovable/Supabase "send-contact-email" function so the
+// site has no Lovable dependency. Posts to FormSubmit, which emails lavine@ and shreyas@zenith-grp.co.
+// The first submission sends a one-time activation email to lavine@zenith-grp.co; click it once.
+export type ContactPayload = {
+  firstName?: string;
+  lastName?: string;
+  email: string;
+  company?: string;
+  message: string;
+};
+
+const ENDPOINT = "https://formsubmit.co/ajax/lavine@zenith-grp.co";
+
+export async function sendContact(p: ContactPayload): Promise<void> {
+  const name = [p.firstName, p.lastName].filter(Boolean).join(" ").trim();
+  const res = await fetch(ENDPOINT, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({
+      name: name || p.email,
+      email: p.email,
+      company: p.company ?? "",
+      message: p.message,
+      _subject: `New enquiry from ${name || p.email}${p.company ? ` (${p.company})` : ""}`,
+      _cc: "shreyas@zenith-grp.co",
+      _replyto: p.email,
+      _template: "table",
+      _captcha: "false",
+      _honey: "",
+    }),
+  });
+  const out = await res.json().catch(() => ({}));
+  if (!res.ok || String((out as { success?: unknown }).success) !== "true") {
+    throw new Error("contact form send failed");
+  }
+}

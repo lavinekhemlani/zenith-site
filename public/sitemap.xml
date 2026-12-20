@@ -6,52 +6,82 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://zenithglobal.io/capital-markets</loc>
+    <loc>https://zenithglobal.io/investment-banking</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://zenithglobal.io/capital-markets/debt-placement</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/capital-markets/private-credit</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/capital-markets/project-finance</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/capital-markets/fund-placement</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/advisory</loc>
+    <loc>https://zenithglobal.io/office-of-the-cfo</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://zenithglobal.io/advisory/fractional-cfo</loc>
+    <loc>https://zenithglobal.io/investment-management</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/community</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/investment-banking/transaction-advisory</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://zenithglobal.io/advisory/transaction-advisory</loc>
+    <loc>https://zenithglobal.io/investment-banking/debt-placement</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://zenithglobal.io/advisory/embedded-operators</loc>
+    <loc>https://zenithglobal.io/investment-banking/fund-placement</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://zenithglobal.io/advisory/fundraise-readiness</loc>
+    <loc>https://zenithglobal.io/investment-banking/project-finance</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/office-of-the-cfo/fractional-cfo</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/office-of-the-cfo/finance-operations-and-bookkeeping</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/office-of-the-cfo/fundraise-readiness</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/office-of-the-cfo/embedded-operators</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/investment-management/private-credit</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/investment-management/lp-liquidity-and-nav-financing</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/investment-management/gp-financing</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/investment-management/platform-acquisitions</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
