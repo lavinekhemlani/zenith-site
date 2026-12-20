@@ -139,7 +139,7 @@ const engagements = [
     caption: "Structured debt financing for a non-banking financial institution's lending operations",
   },
   {
-    image: "https://bvvrmgiqvemyomylbhqo.supabase.co/storage/v1/object/public/blog-images/blog/1767590138266-nkl6f.jpg",
+    image: "/media/blog-images/blog/1767590138266-nkl6f.jpg",
     caption: "How We Helped Bloxley Raise $2.5M: A Fractional CFO Case Study",
     link: "/blog/how-we-helped-bloxley-raise-25m-a-fractional-cfo-case-study",
   },

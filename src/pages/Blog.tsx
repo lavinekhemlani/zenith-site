@@ -1,8 +1,8 @@
 import { Layout } from "@/components/Layout";
+import blogPosts from "@/data/blogPosts.json";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { supabase } from "@/integrations/supabase/client";
 import { Skeleton } from "@/components/ui/skeleton";
 import { format } from "date-fns";
 import { ArrowRight } from "lucide-react";
@@ -24,16 +24,7 @@ interface BlogPost {
 export default function Blog() {
   const { data: posts, isLoading } = useQuery({
     queryKey: ["blog-posts"],
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from("blog_posts")
-        .select("id, title, slug, description, featured_image, author_name, author_role, author_image, published_at, created_at")
-        .eq("published", true)
-        .order("published_at", { ascending: false });
-
-      if (error) throw error;
-      return data as BlogPost[];
-    },
+    queryFn: async () => blogPosts as unknown as BlogPost[],
   });
 
   return (

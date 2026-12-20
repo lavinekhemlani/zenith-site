@@ -1,4 +1,5 @@
 import { Layout } from "@/components/Layout";
+import blogPosts from "@/data/blogPosts.json";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
@@ -6,7 +7,6 @@ import { CTASection } from "@/components/sections/CTASection";
 import { ArrowRight, Star } from "lucide-react";
 import { services } from "@/data/services";
 import { useQuery } from "@tanstack/react-query";
-import { supabase } from "@/integrations/supabase/client";
 import { format } from "date-fns";
 import { Helmet } from "react-helmet-async";
 
@@ -36,17 +36,7 @@ interface BlogPost {
 export default function Services() {
   const { data: posts } = useQuery({
     queryKey: ["featured-blog-posts"],
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from("blog_posts")
-        .select("id, title, slug, description, featured_image, author_name, published_at, created_at")
-        .eq("published", true)
-        .order("published_at", { ascending: false })
-        .limit(3);
-
-      if (error) throw error;
-      return data as BlogPost[];
-    },
+    queryFn: async () => (blogPosts as unknown as BlogPost[]).slice(0, 3),
   });
 
   return (

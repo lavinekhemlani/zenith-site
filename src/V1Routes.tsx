@@ -9,7 +9,6 @@ import IndustryOverviewDraft from "./pages/IndustryOverviewDraft";
 import Contact from "./pages/Contact";
 import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
-import Admin from "./pages/Admin";
 import Investors from "./pages/Investors";
 import Scale from "./pages/Scale";
 import ExitReady from "./pages/ExitReady";
@@ -69,7 +68,6 @@ const V1Routes = () => (
       <Route path="/finance-academy" element={<FinanceAcademy />} />
       <Route path="/financial-intelligence" element={<FinancialIntelligence />} />
       <Route path="/ma-transaction-advisory" element={<MATransactionAdvisory />} />
-      <Route path="/admin" element={<Admin />} />
       <Route path="/capital" element={<Capital />} />
       <Route path="/industry/life-sciences" element={<Navigate to="/life-sciences" replace />} />
       <Route path="/life-sciences" element={<LifeSciences />} />

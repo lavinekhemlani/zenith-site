@@ -1,8 +1,8 @@
 import { Layout } from "@/components/Layout";
+import blogPosts from "@/data/blogPosts.json";
 import { motion } from "framer-motion";
 import { Link, useParams, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { supabase } from "@/integrations/supabase/client";
 import { Skeleton } from "@/components/ui/skeleton";
 import { format } from "date-fns";
 import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
@@ -37,17 +37,7 @@ export default function BlogPost() {
 
   const { data: post, isLoading, error } = useQuery({
     queryKey: ["blog-post", slug],
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from("blog_posts")
-        .select("*")
-        .eq("slug", slug)
-        .eq("published", true)
-        .maybeSingle();
-
-      if (error) throw error;
-      return data as BlogPost | null;
-    },
+    queryFn: async () => ((blogPosts as unknown as BlogPost[]).find((p) => p.slug === slug) ?? null),
   });
 
   useEffect(() => {

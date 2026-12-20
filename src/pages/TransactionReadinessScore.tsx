@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { sendScoreLead } from "@/lib/sendContact";
 import { Layout } from "@/components/Layout";
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
@@ -247,18 +248,6 @@ export default function TransactionReadinessScore() {
     }
     setEmailError(false);
 
-    /* ======================================================================
-       TODO (wire-up): send this lead to Supabase / ESP.
-       The Supabase client is available (import { supabase } from
-       "@/integrations/supabase/client") but no leads/contacts table exists
-       yet — only blog_posts. Once a `trs_leads` table (or ESP webhook) is
-       created, replace the `void payload` below with e.g.:
-
-         await supabase.from("trs_leads").insert(payload);
-
-       The per-dimension scores are strong segmentation data — low cap-table
-       scores should get the cap-table follow-up sequence.
-       ====================================================================== */
     const payload = {
       email: trimmed,
       score: finalScore,
@@ -267,7 +256,7 @@ export default function TransactionReadinessScore() {
       source: "transaction-readiness-score",
       ts: new Date().toISOString(),
     };
-    void payload; // placeholder — remove once the insert above is wired
+    sendScoreLead(payload);
 
     setUnlocked(true);
   };

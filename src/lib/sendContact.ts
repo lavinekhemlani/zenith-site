@@ -34,3 +34,28 @@ export async function sendContact(p: ContactPayload): Promise<void> {
     throw new Error("contact form send failed");
   }
 }
+
+// Transaction Readiness Score leads (20 Dec 2026): email each unlocked score to the team. Fire and forget so the
+// visitor's result never waits on the email.
+export function sendScoreLead(lead: {
+  email: string;
+  score: number;
+  tier: string;
+  dimensions: unknown;
+}): void {
+  fetch(ENDPOINT, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({
+      email: lead.email,
+      score: `${lead.score}/100`,
+      tier: lead.tier,
+      dimensions: JSON.stringify(lead.dimensions),
+      _subject: `Readiness score lead: ${lead.email} scored ${lead.score}/100`,
+      _cc: "shreyas@zenith-grp.co",
+      _replyto: lead.email,
+      _template: "table",
+      _captcha: "false",
+    }),
+  }).catch(() => {});
+}

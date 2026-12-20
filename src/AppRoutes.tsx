@@ -80,7 +80,6 @@ const AppRoutes = () => (
       {/* Resources + admin still run on the legacy chrome */}
       <Route path="/blog" element={<LegacyRedirect />} />
       <Route path="/blog/*" element={<LegacyRedirect />} />
-      <Route path="/admin" element={<LegacyRedirect />} />
 
       {/* Legacy prefix */}
       <Route path="/v2" element={<Navigate to="/" replace />} />
