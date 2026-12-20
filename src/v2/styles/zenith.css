@@ -605,3 +605,7 @@
 .zen .team-platform-person img { width:100%; height:380px; object-fit:cover; object-position:center 25%; margin-bottom:24px; }
 @media(max-width:1000px) { .zen .platform-desktop { display:none; } .zen .platform-toggle { display:block; } }
 @media(max-width:640px) { .zen .platform-card-grid,.zen .featured-insight-grid,.zen .team-platform-grid { grid-template-columns:1fr; } .zen .platform-secondary { justify-content:space-between; gap:12px; } .zen .platform-secondary a { font-size:11px; } .zen .team-platform-person img { height:340px; } }
+.zen .team-board-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:36px; }
+.zen .team-board-grid .team-platform-person img { height:auto; aspect-ratio:1/1; object-position:center 20%; }
+@media(max-width:900px) { .zen .team-board-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:640px) { .zen .team-board-grid { grid-template-columns:1fr; } }

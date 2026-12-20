@@ -1,6 +1,6 @@
 {
   "title": "Team | Zenith",
-  "description": "Leadership, board, industry leads and coverage bankers across Zenith’s global advisory and investment platform.",
+  "description": "Leadership, board and industry leads across Zenith’s global advisory and investment platform.",
   "h1": "One platform. Sector experience.",
   "lede": "Leadership, industry knowledge and capital relationships brought together around the client.",
   "sections": [
@@ -11,7 +11,7 @@
           "name": "Lavine Hemlani",
           "role": "Co-Founder and CEO",
           "image": "lavine",
-          "bio": "Exited founder, formerly in M&A at Lazard. Deep relationships with family offices and capital pools from the Middle East to the US."
+          "bio": "Exited founder. Led Xccelerate Global HK, scaled it to hundreds of thousands of students and sold it to a private equity buyer. Formerly in M&A at Lazard. Deep relationships with family offices and capital pools from the Middle East to the US."
         },
         {
           "name": "Shreyas Manchanda",
@@ -25,8 +25,33 @@
       "title": "Board",
       "people": [
         {
+          "name": "Evan Meagher",
+          "role": "Board Member",
+          "image": "evan"
+        },
+        {
+          "name": "Jimmy Ku",
+          "role": "Board Member",
+          "image": "jimmy"
+        },
+        {
+          "name": "Nikhil Arora",
+          "role": "Board Member",
+          "image": "nikhil"
+        },
+        {
+          "name": "Richard Pattle",
+          "role": "Board Member",
+          "image": "richard"
+        },
+        {
+          "name": "Matt Singer",
+          "role": "Board Member",
+          "image": "matt"
+        },
+        {
           "name": "Raymond O'Leary",
-          "role": "____________",
+          "role": "Board Member",
           "bio": "Has raised US$20B+, mostly EM Eurobonds and structured loans across public and private credit, with deep sovereign and family office relationships across the Middle East, Europe and Africa. Career: Strand Hanson, KingsRock, Deutsche Bank, VTB, Frontera, Solent, BNY Mellon."
         }
       ]
@@ -70,18 +95,6 @@
           "coverage": "Life Sciences and Healthcare",
           "bio": "Dr. Kriesel is a seasoned healthcare executive, investor, and strategic advisor with more than 20 years of experience advising companies across healthcare, life sciences, medical technology, pharmaceuticals, and healthcare services. Throughout his career, he has led and advised on capital raises, strategic financings, mergers and acquisitions, licensing transactions, and commercial partnerships, representing clients ranging from emerging growth companies to established industry leaders. He has advised companies on and executed more than $500 million in completed equity and debt transactions and brings extensive experience connecting healthcare innovators with strategic investors, operators, and capital partners across North America, Europe, and the Middle East.\n\nDr. Kriesel has served as a founder, CEO, board director, venture capital investor, and strategic advisor, providing clients with a unique perspective that combines investment banking expertise with hands-on operating and governance experience. His background spans pharmaceuticals, biotechnology, medical devices, diagnostics, healthcare technology, and AI-enabled healthcare platforms. He holds a Ph.D. in Chemistry from the University of California, Berkeley and is a named inventor on more than 35 issued patents.",
           "image": "josh"
-        }
-      ]
-    },
-    {
-      "title": "Coverage Bankers",
-      "people": [
-        {
-          "name": "Richard Pattle",
-          "role": "____________",
-          "coverage": "India, Middle East and Europe",
-          "image": "richard",
-          "bio": ""
         }
       ]
     }
