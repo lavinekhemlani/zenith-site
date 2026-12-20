@@ -44,7 +44,7 @@ export default function ServicePage({ pillar }: { pillar: PillarSlug }) {
   const siblings = SERVICES.filter((s) => s.pillar === pillar && s.slug !== service.slug);
   const links = crossLinksForService(service.slug);
   const insights = insightsByService(service.slug, 3);
-  const isCapital = pillar === "capital-markets";
+  const isCapital = pillar === "investment-banking";
 
   return (
     <V2Page
@@ -58,7 +58,7 @@ export default function ServicePage({ pillar }: { pillar: PillarSlug }) {
         title={service.h1 ?? service.name}
         mark={service.h1_mark}
         lede={service.lede}
-        image={SERVICE_IMAGE[service.slug]}
+        image={SERVICE_IMAGE[service.slug] ?? IMG.desk}
       />
 
       <Section>

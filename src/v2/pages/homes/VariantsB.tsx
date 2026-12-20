@@ -2,7 +2,7 @@ import { MonoLink, Section, SectionHead } from "@/v2/components/kit";
 import { Body, CTA, HeroCard, HeroMedia, IMG, ImageBand, IndustryRow, ServiceIndex, ServiceRows, StatBar, StatStrip, line, rule } from "./parts";
 import { STATS } from "./shared";
 
-/* ---------- 6. FULL BLEED — HALF PLATE ---------- */
+/* ---------- 6. FULL BLEED; HALF PLATE ---------- */
 
 export function Home6() {
   return (
@@ -27,7 +27,7 @@ export function Home6() {
   );
 }
 
-/* ---------- 7. FULL BLEED — BOTTOM BAR ---------- */
+/* ---------- 7. FULL BLEED; BOTTOM BAR ---------- */
 
 export function Home7() {
   return (
@@ -58,7 +58,7 @@ export function Home7() {
   );
 }
 
-/* ---------- 8. FULL BLEED — DARK OVERLAY ---------- */
+/* ---------- 8. FULL BLEED; DARK OVERLAY ---------- */
 
 export function Home8() {
   return (
@@ -86,7 +86,7 @@ export function Home8() {
   );
 }
 
-/* ---------- 9. FULL BLEED — FRAMED ---------- */
+/* ---------- 9. FULL BLEED; FRAMED ---------- */
 
 export function Home9() {
   return (
@@ -109,7 +109,7 @@ export function Home9() {
   );
 }
 
-/* ---------- 10. FULL BLEED — OVERLAP CARD ---------- */
+/* ---------- 10. FULL BLEED; OVERLAP CARD ---------- */
 
 export function Home10() {
   return (

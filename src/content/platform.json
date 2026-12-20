@@ -1,0 +1,252 @@
+{
+  "pillars": [
+    {
+      "slug": "investment-banking",
+      "name": "Investment Banking",
+      "path": "/investment-banking",
+      "blurb": "M&A, debt, equity and project finance through one relationship.",
+      "lede": "Advice and execution for the transactions that shape a business.",
+      "image": "towers",
+      "body": [
+        "Zenith advises founders, families and institutions on M&A, debt capital markets, equity and fund placement, and project and structured finance. Each mandate begins with the business, its capital needs and the counterparties best suited to the transaction.",
+        "The same relationship connects finance preparation, capital raising and exit support. Family offices, LPs and credit funds form a shared network across the platform, so each engagement informs the next."
+      ],
+      "faq": [
+        {
+          "question": "What does Zenith Investment Banking cover?",
+          "answer": "Zenith Investment Banking covers M&A, Debt Capital Markets, Equity and Fund Placement, and Project and Structured Finance. Mandates are scoped around the transaction, the capital requirement and the client’s timetable."
+        },
+        {
+          "question": "How does Investment Banking connect to the Office of the CFO?",
+          "answer": "The Office of the CFO prepares financial reporting, models and transaction materials. Investment Banking uses that foundation to support capital raises, acquisitions and exits, with one continuing client relationship."
+        }
+      ]
+    },
+    {
+      "slug": "office-of-the-cfo",
+      "name": "Office of the CFO",
+      "path": "/office-of-the-cfo",
+      "blurb": "A finance function today, with capital raising and exit support later.",
+      "lede": "The entry point to a platform you can grow with.",
+      "image": "atrium",
+      "body": [
+        "Zenith builds and runs the finance function through fractional CFO support, finance operations and bookkeeping, fundraise readiness and embedded operators in science-heavy sectors. The work starts with reliable numbers, clear cash visibility and decisions grounded in the financial model.",
+        "As the business develops, the same relationship can support a capital raise, an acquisition or an exit. Knowledge built inside the finance function carries into the transaction, rather than starting again with a new team."
+      ],
+      "examples": [
+        {
+          "title": "Healthcare technology · United States",
+          "body": "Finance cleanup, a consolidated model and diligence preparation for a healthcare technology business preparing an equity raise."
+        },
+        {
+          "title": "Lending platform · Asia",
+          "body": "Borrowing-base calculations, covenant monitoring and monthly reporting for a lending platform managing institutional facilities."
+        }
+      ],
+      "faq": [
+        {
+          "question": "What is the Office of the CFO?",
+          "answer": "Zenith’s Office of the CFO provides fractional CFO leadership, finance operations and bookkeeping, fundraise readiness and embedded operators. It is an entry point to the platform, with finance work that can later support capital raises, M&A and exit preparation."
+        },
+        {
+          "question": "Can a finance engagement develop into transaction support?",
+          "answer": "Yes. A client can begin with financial reporting and cash planning, then work with Investment Banking when a capital raise, acquisition or exit becomes relevant. Each subsequent mandate has its own scope."
+        }
+      ]
+    },
+    {
+      "slug": "investment-management",
+      "name": "Investment Management",
+      "path": "/investment-management",
+      "blurb": "Liquidity and private credit structures arranged with lending partners.",
+      "lede": "Structuring liquidity around private assets and long-term commitments.",
+      "image": "glass",
+      "body": [
+        "Zenith arranges and structures liquidity against illiquid fund positions in private equity, venture capital, credit and alternative investment funds. The work includes LP liquidity and NAV financing, GP commitment financing and private credit, delivered with lending partners.",
+        "Focus markets are India, Dubai, Singapore, Hong Kong, London and Abu Dhabi. Each opportunity is assessed against the underlying assets, fund documentation, cash flows and the lending partner’s requirements.",
+        "Zenith is not currently running a fund. This pillar describes arranging and structuring with lending partners, not a pooled investment product or a promise of financing. Availability depends on transaction-specific diligence, permissions and partner requirements."
+      ],
+      "acquisitions": {
+        "title": "Platform acquisitions",
+        "body": "Zenith explores the acquisition and scaling of underperforming lending businesses. The focus is on operating performance, credit discipline, funding structure and a practical improvement plan. Opportunities are assessed individually."
+      },
+      "faq": [
+        {
+          "question": "Does Zenith run an investment fund?",
+          "answer": "No. Zenith is not currently running a fund. Its Investment Management pillar focuses on arranging and structuring liquidity and private credit with lending partners."
+        },
+        {
+          "question": "What is LP liquidity and NAV financing?",
+          "answer": "LP liquidity can provide financing against an illiquid fund interest. NAV financing is assessed against a portfolio’s underlying value and expected distributions. Zenith structures opportunities with lending partners, subject to diligence, fund documents and transaction-specific requirements."
+        },
+        {
+          "question": "What does GP commitment financing support?",
+          "answer": "GP commitment financing can help a general partner meet a commitment to a fund. Zenith evaluates the commitment, expected cash flows and relevant documentation with lending partners. Financing is not guaranteed."
+        }
+      ]
+    },
+    {
+      "slug": "community",
+      "name": "Community",
+      "path": "/community",
+      "blurb": "NextGen connections for family office successors, founders and LPs.",
+      "lede": "NextGen. Relationships that compound over time.",
+      "image": "desk",
+      "body": [
+        "NextGen is a curated network of family office successors, founders and LPs. It brings people together through closed-door dinners, deal previews and insights.",
+        "The focus is a continuing relationship across generations, businesses and capital. Participation and each conversation are curated; access does not imply an investment recommendation or a commitment to a transaction."
+      ],
+      "format": "____________",
+      "faq": [
+        {
+          "question": "What is Zenith NextGen?",
+          "answer": "NextGen is Zenith’s curated network of family office successors, founders and LPs. It connects participants through closed-door dinners, deal previews and insights."
+        },
+        {
+          "question": "What is the format and cadence?",
+          "answer": "The format and cadence are not yet confirmed. Contact Zenith to express interest in NextGen."
+        }
+      ]
+    }
+  ],
+  "services": [
+    {
+      "slug": "transaction-advisory",
+      "name": "M&A",
+      "pillar": "investment-banking",
+      "path": "/investment-banking/transaction-advisory",
+      "oneLine": "Acquisitions, divestments and exits, supported by a finance team that knows the business."
+    },
+    {
+      "slug": "debt-placement",
+      "name": "Debt Capital Markets",
+      "pillar": "investment-banking",
+      "path": "/investment-banking/debt-placement",
+      "oneLine": "Lending businesses live and die by their facilities. Zenith structures the debt, builds what credit funds actually diligence, and runs the reporting the facility requires; so the first tranche is never the last."
+    },
+    {
+      "slug": "fund-placement",
+      "name": "Equity and Fund Placement",
+      "pillar": "investment-banking",
+      "path": "/investment-banking/fund-placement",
+      "oneLine": "Equity capital for businesses and LP access for funds, through a targeted investor process."
+    },
+    {
+      "slug": "project-finance",
+      "name": "Project and Structured Finance",
+      "pillar": "investment-banking",
+      "path": "/investment-banking/project-finance",
+      "oneLine": "Limited-recourse debt for energy, infrastructure and contracted-revenue assets; sized against a model a lender's technical adviser can take apart and still agree with."
+    },
+    {
+      "slug": "fractional-cfo",
+      "name": "Fractional CFO",
+      "pillar": "office-of-the-cfo",
+      "path": "/office-of-the-cfo/fractional-cfo",
+      "oneLine": "A statutory finance function tells you what happened. A facility finance function answers a lender on the sixth working day, every month, without drama."
+    },
+    {
+      "slug": "finance-operations-and-bookkeeping",
+      "name": "Finance Operations and Bookkeeping",
+      "pillar": "office-of-the-cfo",
+      "path": "/office-of-the-cfo/finance-operations-and-bookkeeping",
+      "oneLine": "Reliable records, a consistent close and finance operations that support decisions."
+    },
+    {
+      "slug": "fundraise-readiness",
+      "name": "Fundraise Readiness",
+      "pillar": "office-of-the-cfo",
+      "path": "/office-of-the-cfo/fundraise-readiness",
+      "oneLine": "Model, materials, data room and target list, finished before outreach; because a process that starts unprepared is a process that gets priced for it."
+    },
+    {
+      "slug": "embedded-operators",
+      "name": "Embedded Operators",
+      "pillar": "office-of-the-cfo",
+      "path": "/office-of-the-cfo/embedded-operators",
+      "oneLine": "One operator, one named outcome, one timetable, inside the company's own cadence; with a handover written into the scope from the start."
+    },
+    {
+      "slug": "private-credit",
+      "name": "Private Credit",
+      "pillar": "investment-management",
+      "path": "/investment-management/private-credit",
+      "oneLine": "Private credit arranged with lending partners around cash flows, assets and repayment capacity."
+    },
+    {
+      "slug": "lp-liquidity-and-nav-financing",
+      "name": "LP Liquidity and NAV Financing",
+      "pillar": "investment-management",
+      "path": "/investment-management/lp-liquidity-and-nav-financing",
+      "oneLine": "Liquidity against illiquid fund interests and portfolio value, with lending partners."
+    },
+    {
+      "slug": "gp-financing",
+      "name": "GP Financing",
+      "pillar": "investment-management",
+      "path": "/investment-management/gp-financing",
+      "oneLine": "Commitment financing assessed around the general partner’s obligations and cash flows."
+    },
+    {
+      "slug": "platform-acquisitions",
+      "name": "Platform Acquisitions",
+      "pillar": "investment-management",
+      "path": "/investment-management/platform-acquisitions",
+      "oneLine": "Assessing underperforming lending businesses for acquisition and scaling."
+    }
+  ],
+  "secondary": [
+    {
+      "path": "/industries",
+      "name": "Industries"
+    },
+    {
+      "path": "/firm/team",
+      "name": "Team"
+    },
+    {
+      "path": "/insights",
+      "name": "Insights"
+    },
+    {
+      "path": "/contact",
+      "name": "Contact"
+    }
+  ],
+  "home": {
+    "title": "Zenith | Global Advisory and Investment Platform",
+    "description": "One global advisory and investment platform for founders, families and institutions. Relationships that compound across finance, capital and transactions.",
+    "headline": "A global advisory and investment platform that grows with founders, families and institutions.",
+    "highlight": "grows with",
+    "subline": "Finance today. Capital and transactions tomorrow. Relationships that compound over time.",
+    "proof": [
+      [
+        "US$250M",
+        "Secured for emerging market consumer lending"
+      ],
+      [
+        "100+",
+        "Founders advised"
+      ],
+      [
+        "Global",
+        "Transactions across Southeast Asia, Asia, Europe, Australia and the US"
+      ]
+    ],
+    "pillarTitle": "One platform. Four connected pillars.",
+    "pillarSupport": "The same family offices, LPs and credit funds connect each vertical. One relationship can develop from finance support into capital, transactions and longer-term liquidity needs.",
+    "insightsTitle": "Featured insights",
+    "cta": "A relationship for what comes next.",
+    "faq": [
+      {
+        "question": "What is Zenith?",
+        "answer": "Zenith is a global advisory and investment platform for founders, families and institutions. It connects Investment Banking, the Office of the CFO, Investment Management and Community through a continuing client relationship."
+      },
+      {
+        "question": "How can a client grow with the platform?",
+        "answer": "A client can start with fractional CFO support, then work with Zenith on capital raises, M&A or liquidity structures as needs develop. Each mandate is scoped separately, drawing on relationships with family offices, LPs and credit funds."
+      }
+    ],
+    "officeCities": []
+  }
+}

@@ -44,7 +44,7 @@ export default function WorkIndex() {
         eyebrow="Experience"
         title="The mandates are confidential. The results aren't."
         mark="The results aren't."
-        lede="Mandates are anonymised where the client requires it. Every figure on this page comes from a real engagement — nothing here is illustrative — and we will walk qualified counterparties through the detail on a call."
+        lede="Mandates are anonymised where the client requires it. Every figure on this page comes from a real engagement; nothing here is illustrative; and we will walk qualified counterparties through the detail on a call."
         image={IMG.city}
       />
 

@@ -31,7 +31,7 @@ export default function Careers() {
 
       <Section tone="band">
         <SectionHead title="Open roles" />
-        <p className="mono">[Open roles — TO BE SUPPLIED]</p>
+        <p className="mono">[Open roles; TO BE SUPPLIED]</p>
         <p className="small" style={{ marginTop: 16, maxWidth: "56ch", color: "var(--ink-80)" }}>
           We read speculative applications from people with transaction or operating experience in our coverage
           sectors. Send a note explaining the deals you have run.

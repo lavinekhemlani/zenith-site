@@ -2,7 +2,7 @@ import { MonoLink, Section, SectionHead } from "@/v2/components/kit";
 import { Audiences, Body, CTA, HeroCard, HeroMedia, IMG, ImageBand, IndustryRow, ServiceIndex, ServiceRows, StatBar, StatStrip, line, rule } from "./parts";
 import { STATS } from "./shared";
 
-/* ---------- 1. FULL BLEED — CLASSIC ---------- */
+/* ---------- 1. FULL BLEED; CLASSIC ---------- */
 
 export function Home1() {
   return (
@@ -20,7 +20,7 @@ export function Home1() {
   );
 }
 
-/* ---------- 2. FULL BLEED — CENTRED PLATE ---------- */
+/* ---------- 2. FULL BLEED; CENTRED PLATE ---------- */
 
 export function Home2() {
   return (
@@ -37,8 +37,8 @@ export function Home2() {
           <p className="mono">Zenith</p>
           <h1 style={{ marginTop: 18, fontSize: "clamp(34px,4.4vw,60px)" }}>Capital. Structure. Execution.</h1>
           <div style={{ marginTop: 26, display: "flex", gap: 24, justifyContent: "center", flexWrap: "wrap" }}>
-            <MonoLink to="/capital-markets">Capital markets →</MonoLink>
-            <MonoLink to="/advisory">Advisory →</MonoLink>
+            <MonoLink to="/investment-banking">Capital markets →</MonoLink>
+            <MonoLink to="/office-of-the-cfo">Advisory →</MonoLink>
           </div>
         </HeroCard>
       </HeroMedia>
@@ -48,7 +48,7 @@ export function Home2() {
   );
 }
 
-/* ---------- 3. FULL BLEED — TYPE ON IMAGE ---------- */
+/* ---------- 3. FULL BLEED; TYPE ON IMAGE ---------- */
 
 export function Home3() {
   return (
@@ -77,7 +77,7 @@ export function Home3() {
   );
 }
 
-/* ---------- 4. FULL BLEED — RIGHT CARD ---------- */
+/* ---------- 4. FULL BLEED; RIGHT CARD ---------- */
 
 export function Home4() {
   return (
@@ -106,7 +106,7 @@ export function Home4() {
   );
 }
 
-/* ---------- 5. FULL BLEED — CARD WITH STATS ---------- */
+/* ---------- 5. FULL BLEED; CARD WITH STATS ---------- */
 
 export function Home5() {
   return (

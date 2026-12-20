@@ -63,7 +63,7 @@ export function ToBeSupplied({ label }: { label: string }) {
         background: "var(--paper-2)",
       }}
     >
-      [{label} — TO BE SUPPLIED]
+      [{label}; TO BE SUPPLIED]
     </div>
   );
 }
@@ -368,7 +368,7 @@ export function PullQuote({ children, attribution }: { children: ReactNode; attr
 export function LastReviewed({ date }: { date: string | null }) {
   return (
     <p className="mono" style={{ marginTop: 40 }}>
-      {date ? `Last reviewed ${date}` : "[Last reviewed date — TO BE SUPPLIED]"}
+      {date ? `Last reviewed ${date}` : "[Last reviewed date; TO BE SUPPLIED]"}
     </p>
   );
 }

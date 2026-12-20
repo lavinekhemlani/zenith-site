@@ -1,7 +1,7 @@
 // Zenith v2 content model (PART 7). Tags on Tombstone and Insight power every
-// filtered view on the site — service[] and industry[] use these slugs.
+// filtered view on the site; service[] and industry[] use these slugs.
 
-export type PillarSlug = "capital-markets" | "advisory";
+export type PillarSlug = "investment-banking" | "office-of-the-cfo" | "investment-management" | "community";
 
 export type ServiceSlug =
   | "debt-placement"
@@ -11,7 +11,11 @@ export type ServiceSlug =
   | "fractional-cfo"
   | "transaction-advisory"
   | "embedded-operators"
-  | "fundraise-readiness";
+  | "fundraise-readiness"
+  | "finance-operations-and-bookkeeping"
+  | "lp-liquidity-and-nav-financing"
+  | "gp-financing"
+  | "platform-acquisitions";
 
 export type IndustrySlug =
   | "lending-and-fintech"
@@ -26,7 +30,7 @@ export type IndustrySlug =
 export type OfficeSlug = "hong-kong" | "dubai" | "new-york";
 
 /**
- * Fixed role vocabulary — these words carry regulatory weight in HK and the DIFC.
+ * Fixed role vocabulary; these words carry regulatory weight in HK and the DIFC.
  * Do not add to this set without counsel review.
  */
 export type MandateRole =
@@ -41,7 +45,7 @@ export type MandateRole =
   | "Buy-side diligence"
   | "Sole external consultant";
 
-export type MandateStatus = "live" | "closed" | "advised" | "ongoing";
+export type MandateStatus = "secured" | "live" | "closed" | "advised" | "ongoing";
 
 export interface BodySection {
   heading: string;
@@ -164,7 +168,7 @@ export interface Industry {
   /** 40–60 words. The block AI engines quote. */
   answer_block?: string;
   lede?: string;
-  /** Real sector POV. Empty array renders a visible [SECTOR POV — TO BE SUPPLIED] block. */
+  /** Real sector POV. Empty array renders a visible [SECTOR POV; TO BE SUPPLIED] block. */
   pov_body: string[];
   service_routes: ServiceRoute[];
   faq: FAQ[];

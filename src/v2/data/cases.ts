@@ -2,16 +2,17 @@ import type { BodySection, MandateRole, Tombstone } from "./types";
 import { cases as jsonCases, lastReviewed, type Case } from "@/content";
 
 /**
- * The published case library lives in /src/content/cases.json — never inline
+ * The published case library lives in /src/content/cases.json; never inline
  * here. This module only adapts the JSON records into the `Tombstone` shape
  * the v2 templates render.
  */
 
 const STATUS_LABEL: Record<Case["status"], string> = {
-  live: "Live",
-  closed: "Closed",
+  secured: "Secured",
+  live: "Current mandate",
+  closed: "Completed",
   advised: "Advised",
-  ongoing: "Ongoing",
+  ongoing: "Current mandate",
 };
 
 /** Fixed section order. A missing section is skipped, never placeholdered. */

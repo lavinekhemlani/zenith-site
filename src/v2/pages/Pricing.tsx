@@ -104,7 +104,7 @@ const comparisonRows: string[][] = [
   ["Monthly cost", "$5K–$10K", "$25K–$50K", "$3K–$15K"],
   ["Industry expertise", "Yes", "Varies", "Rarely"],
   ["Fundraising support", "Yes", "Sometimes", "Extra cost"],
-  ["Investor network", "Yes", "—", "—"],
+  ["Investor network", "Yes", ";", ";"],
   ["M&A experience", "Yes", "Varies", "Rarely"],
   ["Onboarding time", "48 hours", "3–6 months", "2–4 weeks"],
   ["Flexibility", "Month-to-month", "Salary commitment", "Varies"],
@@ -163,7 +163,7 @@ const faqs: FAQ[] = [
   {
     question: "How is this different from hiring a full-time CFO?",
     answer:
-      "You get senior CFO expertise at 70-90% lower cost, with the added benefit of our team's collective experience across 100+ companies. Plus, you're not limited to one person's expertise — you get access to our entire network.",
+      "You get senior CFO expertise at 70-90% lower cost, with the added benefit of our team's collective experience across 100+ companies. Plus, you're not limited to one person's expertise; you get access to our entire network.",
   },
 ];
 
@@ -296,7 +296,7 @@ export default function Pricing() {
           ))}
         </div>
         <p className="mono" style={{ marginTop: 36 }}>
-          Not sure which tier fits — book a discovery call and we will tell you straight.
+          Not sure which tier fits; book a discovery call and we will tell you straight.
         </p>
       </Section>
 
@@ -354,7 +354,7 @@ export default function Pricing() {
               <p className="mono" style={{ margin: 0 }}>
                 {t.stat}
               </p>
-              <PullQuote attribution={`${t.author} — ${t.role}`}>{t.quote}</PullQuote>
+              <PullQuote attribution={`${t.author}; ${t.role}`}>{t.quote}</PullQuote>
             </div>
           ))}
         </div>

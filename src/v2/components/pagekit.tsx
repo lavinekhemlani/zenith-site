@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Helmet } from "react-helmet-async";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { V2Layout } from "@/v2/components/V2Layout";
 import { MonoLink, Section } from "@/v2/components/kit";
 import type { FAQ } from "@/v2/data/types";
@@ -14,6 +14,8 @@ export function V2Page({
   description: string;
   children: ReactNode;
 }) {
+  const { pathname } = useLocation();
+  const canonical = `https://zenithglobal.io${pathname}`;
   return (
     <V2Layout>
       <Helmet>
@@ -22,6 +24,10 @@ export function V2Page({
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
         <meta property="og:type" content="website" />
+        <meta property="og:url" content={canonical} />
+        <link rel="canonical" href={canonical} />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
         <meta name="twitter:card" content="summary_large_image" />
       </Helmet>
       {children}
@@ -201,7 +207,7 @@ export function CTASection({
 }
 
 /**
- * PROMPT 5 — cross-link tile. One string, two renders.
+ * PROMPT 5; cross-link tile. One string, two renders.
  * On a service page the heading is the industry; on an industry page it is the
  * service. The copy is the same string in both places. No icons.
  */

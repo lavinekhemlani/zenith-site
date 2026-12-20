@@ -1,0 +1,88 @@
+{
+  "title": "Team | Zenith",
+  "description": "Leadership, board, industry leads and coverage bankers across Zenith’s global advisory and investment platform.",
+  "h1": "One platform. Sector experience.",
+  "lede": "Leadership, industry knowledge and capital relationships brought together around the client.",
+  "sections": [
+    {
+      "title": "Leadership",
+      "people": [
+        {
+          "name": "Lavine Hemlani",
+          "role": "Co-Founder and CEO",
+          "image": "lavine",
+          "bio": "Exited founder, formerly in M&A at Lazard. Deep relationships with family offices and capital pools from the Middle East to the US."
+        },
+        {
+          "name": "Shreyas Manchanda",
+          "role": "Co-Founder and Chief Growth Officer",
+          "image": "shreyas",
+          "bio": "Leads FIG and Debt Capital Markets. Has worked with 100+ founders on finance and led a US$250M emerging market consumer lending raise. Started in a Hong Kong family office and worked on raising a Greater Bay Area venture fund alongside former KKR, Google and US DoD executives."
+        }
+      ]
+    },
+    {
+      "title": "Board",
+      "people": [
+        {
+          "name": "Raymond O'Leary",
+          "role": "____________",
+          "bio": "Has raised US$20B+, mostly EM Eurobonds and structured loans across public and private credit, with deep sovereign and family office relationships across the Middle East, Europe and Africa. Career: Strand Hanson, KingsRock, Deutsche Bank, VTB, Frontera, Solent, BNY Mellon."
+        }
+      ]
+    },
+    {
+      "title": "Industry Leads",
+      "people": [
+        {
+          "name": "Shreyas Manchanda",
+          "role": "____________",
+          "coverage": "FIG",
+          "bio": "Covers non-bank and fintech lenders, trade and supply-chain finance, specialty finance, asset and fund managers, insurance and reinsurance, digital assets."
+        },
+        {
+          "name": "Shalen Shivpuri",
+          "role": "____________",
+          "coverage": "PERI: Power, Energy, Resources, Infrastructure",
+          "bio": "30+ years in Asia-Pacific financial markets, 16 at BNP Paribas, most recently Head of Real Assets APAC and Head of Energy, Resources and Infrastructure APAC. Previously co-led the bank's Low Carbon Transition Group, Loans and Specialised Finance, and Investment Banking for Energy, Natural Resources, Project and Exports. Earlier CRO and CCO APAC at Fortis Bank and Chief Credit Manager South Asia at Crédit Agricole CIB. University of Cambridge."
+        },
+        {
+          "name": "Thierry Olive",
+          "role": "____________",
+          "coverage": "PERI: Power, Energy, Resources, Infrastructure",
+          "bio": "36 years at BNP Paribas across Paris, London and Hong Kong. Head of Global Capital Markets APAC (2021 to 2025), Co-Head of Investment Banking APAC (2017 to 2021), and led the bank's global ECM business for nearly 13 years. Ecole Polytechnique."
+        },
+        {
+          "name": "Elle Xu, CFA",
+          "role": "____________",
+          "coverage": "Real Estate",
+          "bio": "Two decades in real estate investment and corporate finance across Europe and the US. As Investment Director at Qatari Diar (2014 to 2023) she led US$7B+ of acquisitions, JVs, divestments and debt financings, sat on the Board of QD Europe and its Europe and Americas Investment Committee, and oversaw a US$10B+ portfolio. Then led pan-European acquisitions at Lendlease. Earlier, originated US$660M+ of student accommodation at Campus Living Villages, after roles at Sanford C. Bernstein and Rabobank M&A. Based in New York."
+        },
+        {
+          "name": "Sanjeet Sahni",
+          "role": "____________",
+          "coverage": "Sports, Media, Entertainment and Consumer",
+          "bio": "Founder and Managing Partner of Swing Capital, a sports-focused investment firm; Forbes 30 Under 30. Founded Magna Ventures, a hybrid fund across public equities, debt and crypto, after building and exiting an e-commerce portfolio. Earlier co-founded an e-learning platform that was sold to one of its investors. AlphaSights; founded the VC and PE Society at Imperial College London. Based in Dubai."
+        },
+        {
+          "name": "Josh Kriesel, Ph.D.",
+          "role": "____________",
+          "coverage": "Life Sciences and Healthcare",
+          "bio": "is a seasoned healthcare executive, investor, and strategic advisor with more than 20 years of experience advising companies across healthcare, life sciences, medical technology, pharmaceuticals, and healthcare services. Throughout his career, he has led and advised on capital raises, strategic financings, mergers and acquisitions, licensing transactions, and commercial partnerships, representing clients ranging from emerging growth companies to established industry leaders. He has advised companies on and executed more than $500 million in completed equity and debt transactions and brings extensive experience connecting healthcare innovators with strategic investors, operators, and capital partners across North America, Europe, and the Middle East.\n\nDr. Kriesel has served as a founder, CEO, board director, venture capital investor, and strategic advisor, providing clients with a unique perspective that combines investment banking expertise with hands-on operating and governance experience. His background spans pharmaceuticals, biotechnology, medical devices, diagnostics, healthcare technology, and AI-enabled healthcare platforms. He holds a Ph.D. in Chemistry from the University of California, Berkeley and is a named inventor on more than 35 issued patents."
+        }
+      ]
+    },
+    {
+      "title": "Coverage Bankers",
+      "people": [
+        {
+          "name": "Richard Pattle",
+          "role": "____________",
+          "coverage": "India, Middle East and Europe",
+          "image": "richard",
+          "bio": "Coverage across India, the Middle East and Europe."
+        }
+      ]
+    }
+  ]
+}

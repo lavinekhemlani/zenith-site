@@ -15,20 +15,20 @@ import { insights, ndaMandateCount, tombstones } from "@/v2/data/content";
 
 const V2Home = () => {
   const featured = tombstones.slice(0, 3);
-  const capital = SERVICES.filter((s) => s.pillar === "capital-markets");
-  const advisory = SERVICES.filter((s) => s.pillar === "advisory");
+  const capital = SERVICES.filter((s) => s.pillar === "investment-banking");
+  const advisory = SERVICES.filter((s) => s.pillar === "office-of-the-cfo");
 
   return (
     <V2Layout>
       <Helmet>
-        <title>Zenith — Capital markets and advisory for private companies and funds</title>
+        <title>Zenith; Capital markets and advisory for private companies and funds</title>
         <meta
           name="description"
           content="Zenith places debt and equity for private companies and funds, and runs the office of the CFO around the transaction."
         />
       </Helmet>
 
-      {/* HERO — full-bleed photograph with light overlay card */}
+      {/* HERO; full-bleed photograph with light overlay card */}
       <section className="hero-media">
         <img
           src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2400&q=80"
@@ -44,7 +44,7 @@ const V2Home = () => {
               </h1>
               <p className="lede" style={{ marginTop: 22 }}>
                 Zenith arranges debt and equity for private companies and funds, and runs the office
-                of the CFO around the transaction — from first model to signed facility.
+                of the CFO around the transaction; from first model to signed facility.
               </p>
               <div style={{ display: "flex", gap: 24, marginTop: 30, flexWrap: "wrap" }}>
                 <MonoLink to="/work">See the case studies →</MonoLink>
@@ -114,8 +114,8 @@ const V2Home = () => {
           }}
         >
           {[
-            { pillar: PILLARS["capital-markets"], list: capital },
-            { pillar: PILLARS.advisory, list: advisory },
+            { pillar: PILLARS["investment-banking"], list: capital },
+            { pillar: PILLARS["office-of-the-cfo"], list: advisory },
           ].map(({ pillar, list }) => (
             <div key={pillar.path} className="rule-top-strong" style={{ paddingTop: 18 }}>
               <h3>{pillar.name}</h3>
@@ -153,7 +153,7 @@ const V2Home = () => {
           <MonoLink to="/work">All transactions →</MonoLink>
           <span className="mono">
             {ndaMandateCount === null
-              ? "[NDA mandate count — TO BE SUPPLIED]"
+              ? "[NDA mandate count; TO BE SUPPLIED]"
               : `Plus ${ndaMandateCount} mandates under NDA`}
           </span>
         </div>
@@ -211,7 +211,7 @@ const V2Home = () => {
         )}
       </Section>
 
-      {/* CONTACT — dark CTA cell */}
+      {/* CONTACT; dark CTA cell */}
       <Section tone="dark">
         <div
           style={{

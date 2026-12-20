@@ -46,7 +46,7 @@ export function HomeVariantsIndex() {
   return (
     <V2Layout>
       <Helmet>
-        <title>Zenith — Homepage variants</title>
+        <title>Zenith; Homepage variants</title>
         <meta name="description" content="Ten fully populated homepage directions for the Zenith v2 rebuild." />
       </Helmet>
       <Switcher />
@@ -109,7 +109,7 @@ export function HomeVariant() {
   return (
     <V2Layout>
       <Helmet>
-        <title>{`Zenith — Homepage variant ${id}: ${meta?.name ?? ""}`}</title>
+        <title>{`Zenith; Homepage variant ${id}: ${meta?.name ?? ""}`}</title>
         <meta name="description" content={meta?.note ?? "Zenith homepage design direction."} />
       </Helmet>
       <Switcher current={id} />
@@ -118,12 +118,12 @@ export function HomeVariant() {
   );
 }
 
-/** Promoted homepage — full-bleed "Type on Image" direction. */
+/** Promoted homepage; full-bleed "Type on Image" direction. */
 export function PromotedHome() {
   return (
     <V2Layout>
       <Helmet>
-        <title>Zenith — Capital markets and advisory</title>
+        <title>Zenith; Capital markets and advisory</title>
         <meta
           name="description"
           content="Zenith arranges financeable transactions for founders, funds and financiers."

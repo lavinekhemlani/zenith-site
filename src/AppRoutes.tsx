@@ -1,7 +1,7 @@
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import V2Home from "./v2/pages/Home";
 import { HomeVariant, HomeVariantsIndex, PromotedHome } from "./v2/pages/homes";
-import PillarPage, { ServicePillarRedirect } from "./v2/pages/PillarPage";
+import PillarPage, { ServicePillarRedirect, OldPillarRedirect } from "./v2/pages/PillarPage";
 import V2ServicePage from "./v2/pages/ServicePage";
 import IndustriesIndex from "./v2/pages/IndustriesIndex";
 import V2IndustryPage from "./v2/pages/IndustryPage";
@@ -44,10 +44,19 @@ const AppRoutes = () => (
       <Route path="/home/:id" element={<HomeVariant />} />
       <Route path="/legacy-home" element={<V2Home />} />
 
-      <Route path="/capital-markets" element={<PillarPage pillar="capital-markets" />} />
-      <Route path="/capital-markets/:slug" element={<V2ServicePage pillar="capital-markets" />} />
-      <Route path="/advisory" element={<PillarPage pillar="advisory" />} />
-      <Route path="/advisory/:slug" element={<V2ServicePage pillar="advisory" />} />
+      <Route path="/investment-banking" element={<PillarPage pillar="investment-banking" />} />
+      <Route path="/investment-banking/:slug" element={<V2ServicePage pillar="investment-banking" />} />
+      <Route path="/office-of-the-cfo" element={<PillarPage pillar="office-of-the-cfo" />} />
+      <Route path="/office-of-the-cfo/:slug" element={<V2ServicePage pillar="office-of-the-cfo" />} />
+      <Route path="/investment-management" element={<PillarPage pillar="investment-management" />} />
+      <Route path="/investment-management/:slug" element={<V2ServicePage pillar="investment-management" />} />
+      <Route path="/community" element={<PillarPage pillar="community" />} />
+      <Route path="/capital-markets" element={<OldPillarRedirect pillar="investment-banking" />} />
+      <Route path="/capital-markets/:slug" element={<OldPillarRedirect pillar="investment-banking" />} />
+      <Route path="/advisory" element={<OldPillarRedirect pillar="office-of-the-cfo" />} />
+      <Route path="/advisory/:slug" element={<OldPillarRedirect pillar="office-of-the-cfo" />} />
+      <Route path="/capital-raising" element={<OldPillarRedirect pillar="investment-banking" />} />
+      <Route path="/consulting" element={<OldPillarRedirect pillar="office-of-the-cfo" />} />
       <Route path="/services/:slug" element={<ServicePillarRedirect />} />
 
       <Route path="/industries" element={<IndustriesIndex />} />

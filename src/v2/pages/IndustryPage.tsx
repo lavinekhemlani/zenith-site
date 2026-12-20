@@ -24,7 +24,7 @@ import { Prose } from "@/v2/components/autolink";
 import { lastReviewed } from "@/content";
 
 /**
- * Industries are routers, not services. Nothing here describes a new offering —
+ * Industries are routers, not services. Nothing here describes a new offering ;
  * it re-presents the same eight services in one sector's language and routes to
  * the canonical service pages.
  *

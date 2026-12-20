@@ -3,7 +3,7 @@ import { cases } from "./cases";
 import { glossary as glossaryJson, insights as insightsJson } from "@/content";
 
 /**
- * Real transaction records only. Nothing here is invented — the content
+ * Real transaction records only. Nothing here is invented; the content
  * library lives in /src/content/*.json and every record is anonymised to the
  * published rules. This module only adapts JSON into the v2 render shapes.
  */
@@ -79,7 +79,7 @@ export const glossaryBySlug = (slug: string) => glossary.find((g) => g.slug === 
 
 /**
  * Number of published mandates tagged to both a service and an industry.
- * The UI renders nothing when this is zero — never "0 mandates".
+ * The UI renders nothing when this is zero; never "0 mandates".
  */
 export function caseCount(service: ServiceSlug, industry: IndustrySlug) {
   return tombstones.filter((t) => t.service.includes(service) && t.sector.includes(industry)).length;

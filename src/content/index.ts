@@ -1,7 +1,7 @@
 /**
  * The content system.
  *
- * All substantive content ships as JSON in this folder — never inline in
+ * All substantive content ships as JSON in this folder; never inline in
  * components. Everything below is a typed reader over those files plus the
  * query helpers every template uses. Nothing is duplicated onto a second
  * page; it is only filtered onto it.
@@ -21,7 +21,11 @@ export type Service =
   | "fractional-cfo"
   | "transaction-advisory"
   | "embedded-operators"
-  | "fundraise-readiness";
+  | "fundraise-readiness"
+  | "finance-operations-and-bookkeeping"
+  | "lp-liquidity-and-nav-financing"
+  | "gp-financing"
+  | "platform-acquisitions";
 
 export type Industry =
   | "lending-and-fintech"
@@ -29,9 +33,11 @@ export type Industry =
   | "life-sciences-and-medtech"
   | "real-assets-and-shipping"
   | "asset-managers-and-funds"
-  | "industrials-and-materials";
+  | "industrials-and-materials"
+  | "ecommerce-and-dtc"
+  | "consumer-and-cpg";
 
-export type CaseStatus = "live" | "closed" | "advised" | "ongoing";
+export type CaseStatus = "secured" | "live" | "closed" | "advised" | "ongoing";
 
 export interface CaseBody {
   situation: string;
@@ -144,14 +150,14 @@ export const casesByBoth = (s: Service, i: Industry) =>
 export const insightsByService = (s: Service) => insights.filter((x) => x.service.includes(s));
 export const insightsByIndustry = (i: Industry) => insights.filter((x) => x.sector.includes(i));
 
-/** Ordered by weight, descending — never alphabetically. */
+/** Ordered by weight, descending; never alphabetically. */
 export const crossLinksForService = (s: Service) =>
   crossLinks.filter((c) => c.service === s).sort((a, b) => b.weight - a.weight);
 
 export const crossLinksForIndustry = (i: Industry) =>
   crossLinks.filter((c) => c.industry === i).sort((a, b) => b.weight - a.weight);
 
-/** Zero renders nothing at all — never the string "0 mandates". */
+/** Zero renders nothing at all; never the string "0 mandates". */
 export const caseCount = (s: Service, i: Industry) => casesByBoth(s, i).length;
 
 export const caseBySlug = (slug: string) => cases.find((c) => c.slug === slug);
@@ -169,7 +175,7 @@ export function relatedCases(c: Case, limit = 3) {
     .slice(0, limit);
 }
 
-/** "Last reviewed August 2026" — driven by updatedAt, never by build time. */
+/** "Last reviewed August 2026"; driven by updatedAt, never by build time. */
 export function lastReviewed(iso?: string | null) {
   if (!iso) return null;
   const d = new Date(iso);

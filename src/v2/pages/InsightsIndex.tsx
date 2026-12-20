@@ -35,7 +35,7 @@ export default function InsightsIndex() {
   return (
     <V2Page
       title="Insights | Zenith"
-      description="Notes on structuring, financing and running the office of the CFO — written by the people who run the mandates."
+      description="Notes on structuring, financing and running the office of the CFO; written by the people who run the mandates."
     >
       {/* Filtered views are canonicalised to the unfiltered parent. */}
       <Helmet>
