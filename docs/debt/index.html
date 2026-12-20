@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Zenith — Your Debt Team</title>
+<style>
+  :root{
+    --ink:#131F1A;
+    --ink-soft:#22312A;
+    --paper:#F5F6F3;
+    --paper-dim:#EBEEE8;
+    --pine:#1D5C41;
+    --sage:#87988E;
+    --rust:#A4522F;
+    --hairline:rgba(19,31,26,.16);
+    --hairline-dark:rgba(245,246,243,.18);
+    --display:'Palatino','Palatino Linotype','Book Antiqua',Georgia,serif;
+    --body:'Avenir Next','Avenir','Helvetica Neue',Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,'SF Mono',SFMono-Regular,Menlo,monospace;
+  }
+  html,body{margin:0;padding:0;background:var(--paper);}
+  body{font-family:var(--body);color:var(--ink);font-size:16px;line-height:1.55;}
+  .page{max-width:880px;margin:0 auto;padding:0 40px;}
+  @media(max-width:700px){.page{padding:0 22px}}
+
+  /* ---- masthead (dark) ---- */
+  .mast{background:var(--ink);color:var(--paper);}
+  .mast .page{padding-top:64px;padding-bottom:56px;}
+  .brand{display:flex;justify-content:space-between;align-items:baseline;
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--sage);}
+  .brand .z{color:#9FC3AF;font-weight:600;}
+  .eyebrow{font-weight:600;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#9FC3AF;margin:52px 0 22px;}
+  h1{font-family:var(--display);font-weight:400;font-size:clamp(38px,6vw,60px);line-height:1.06;letter-spacing:-.01em;margin:0;text-wrap:balance;}
+  .mast .lede{max-width:36em;font-size:clamp(16px,1.4vw,19px);color:rgba(245,246,243,.82);margin:24px 0 0;}
+
+  /* ---- shared ---- */
+  section{padding:56px 0 8px;}
+  .k-eyebrow{font-weight:600;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--pine);margin:0 0 18px;}
+  h2{font-family:var(--display);font-weight:400;font-size:clamp(26px,3.4vw,36px);line-height:1.12;margin:0;text-wrap:balance;}
+  .lede{max-width:36em;font-size:16.5px;color:var(--ink-soft);}
+
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--hairline);margin-top:36px;}
+  .stat{padding:20px 24px 4px 0;border-right:1px solid var(--hairline);margin-right:24px;}
+  .stat:last-child{border-right:none;margin-right:0;}
+  .stat .n{font-family:var(--display);font-size:clamp(28px,3.2vw,40px);line-height:1;font-variant-numeric:tabular-nums;}
+  .stat .n.bad{color:var(--rust);}
+  .stat .n.good{color:var(--pine);}
+  .stat p{font-size:12.5px;color:var(--sage);margin:10px 0 0;line-height:1.5;}
+  @media(max-width:700px){.stats{grid-template-columns:1fr}.stat{border-right:none;border-bottom:1px solid var(--hairline);padding-bottom:16px}}
+
+  /* ---- flywheel (dark band) ---- */
+  .band{background:var(--ink);color:var(--paper);margin-top:56px;}
+  .band .page{padding-top:56px;padding-bottom:64px;}
+  .band .k-eyebrow{color:#9FC3AF;}
+  .band .lede{color:rgba(245,246,243,.82);}
+  .seq{margin-top:42px;display:grid;grid-template-columns:repeat(4,1fr);}
+  .seq .step{border-left:1px solid var(--hairline-dark);padding:6px 20px 0 16px;}
+  .seq .k{font-family:var(--mono);font-size:11px;color:#9FC3AF;letter-spacing:.14em;}
+  .seq h3{font-family:var(--display);font-weight:400;font-size:20px;margin:10px 0 8px;}
+  .seq p{font-size:13px;color:rgba(245,246,243,.66);margin:0;line-height:1.55;}
+  @media(max-width:700px){.seq{grid-template-columns:1fr 1fr;row-gap:28px}}
+
+  /* ---- pillars ---- */
+  .pillars{display:grid;grid-template-columns:1fr 1fr;margin-top:38px;border-top:1px solid var(--hairline);}
+  .pillar{padding:24px 28px 24px 0;border-bottom:1px solid var(--hairline);}
+  .pillar:nth-child(odd){border-right:1px solid var(--hairline);padding-right:32px;}
+  .pillar:nth-child(even){padding-left:32px;padding-right:0;}
+  .pillar .k{font-family:var(--mono);font-size:11px;color:var(--pine);letter-spacing:.14em;}
+  .pillar h3{font-family:var(--display);font-weight:400;font-size:21px;margin:10px 0 8px;}
+  .pillar p{font-size:14px;color:var(--ink-soft);margin:0;max-width:30em;}
+  @media(max-width:700px){.pillars{grid-template-columns:1fr}.pillar{border-right:none!important;padding-left:0!important}}
+
+  /* ---- phases ---- */
+  .phases{margin-top:38px;border-top:1px solid var(--hairline);}
+  .phase{display:grid;grid-template-columns:150px minmax(0,4fr) minmax(0,6fr);gap:3vw;
+    padding:18px 0;border-bottom:1px solid var(--hairline);align-items:baseline;}
+  .phase .d{font-family:var(--mono);font-size:12px;color:var(--pine);letter-spacing:.06em;font-variant-numeric:tabular-nums;}
+  .phase h3{font-family:var(--display);font-weight:400;font-size:19px;margin:0;}
+  .phase p{font-size:13.5px;color:var(--ink-soft);margin:0;font-style:italic;font-family:var(--display);}
+  @media(max-width:700px){.phase{grid-template-columns:1fr;gap:6px}}
+
+  /* ---- engagement table ---- */
+  table{width:100%;border-collapse:collapse;margin-top:36px;font-size:14.5px;}
+  th{font-weight:600;font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--sage);text-align:left;padding:0 0 12px;border-bottom:1px solid var(--ink);}
+  th:last-child,td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono);font-size:13.5px;}
+  td{padding:13px 0;border-bottom:1px solid var(--hairline);vertical-align:top;}
+  td .sub{display:block;font-size:12.5px;color:var(--sage);margin-top:3px;}
+  tr.price td{font-family:var(--display);font-size:20px;border-bottom:none;color:var(--pine);padding-top:18px;}
+
+  .proof{margin-top:44px;border-left:2px solid var(--pine);padding:4px 0 4px 26px;}
+  .proof p{font-family:var(--display);font-style:italic;font-size:18px;line-height:1.5;margin:0;max-width:34em;}
+  .proof .src{font-family:var(--mono);font-style:normal;font-size:11px;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--sage);margin-top:12px;display:block;}
+
+  /* ---- footer (dark) ---- */
+  .foot{background:var(--ink);color:var(--paper);margin-top:64px;}
+  .foot .page{padding-top:56px;padding-bottom:56px;}
+  .foot .k-eyebrow{color:#9FC3AF;}
+  .foot h2{color:var(--paper);}
+  .foot .lede{color:rgba(245,246,243,.82);}
+  .foot .contact{margin-top:34px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;
+    text-transform:uppercase;color:#9FC3AF;}
+  .foot .contact span{color:var(--sage);}
+  .footline{display:flex;justify-content:space-between;margin-top:48px;padding-top:18px;
+    border-top:1px solid var(--hairline-dark);font-family:var(--mono);font-size:10.5px;
+    letter-spacing:.08em;color:var(--sage);text-transform:uppercase;}
+
+  @media print{
+    body{font-size:13px;}
+    .mast .page{padding-top:36px;padding-bottom:32px;}
+    section{padding:30px 0 4px;}
+    .band .page,.foot .page{padding-top:32px;padding-bottom:36px;}
+    .band,.foot,.mast{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  }
+</style>
+</head>
+<body>
+
+<div class="mast">
+  <div class="page">
+    <div class="brand"><span class="z">ZENITH</span><span>Debt Capital Desk</span></div>
+    <p class="eyebrow">For lenders funding a loan book</p>
+    <h1>Your debt team.</h1>
+    <p class="lede">The in&#8209;house debt-capital-markets desk you have not hired yet. Zenith sources, structures, places, and reports your facilities on a standing basis, so your book never outgrows your capital.</p>
+  </div>
+</div>
+
+<div class="page">
+  <section>
+    <p class="k-eyebrow">The problem</p>
+    <h2>Banks do not fund loan books. So every facility becomes a founder-led scramble.</h2>
+    <p class="lede" style="margin-top:18px">A lending business lives or dies on its cost and continuity of capital. Yet most scaling lenders raise each facility from a standing start: the founder runs the process, the packaging is rebuilt under pressure, and the institutions that actually fund books are hard to reach cold. When the facility runs out, origination stops.</p>
+    <div class="stats">
+      <div class="stat"><div class="n bad">6–12 mo</div><p>Typical founder-led facility raise, from first outreach to close.</p></div>
+      <div class="stat"><div class="n">$2.3T</div><p>Private credit and asset-backed capital actively seeking lending books it can underwrite.</p></div>
+      <div class="stat"><div class="n good">6–12 wks</div><p>Time to be institutionally packaged and in market with a standing desk.</p></div>
+    </div>
+  </section>
+</div>
+
+<div class="band">
+  <div class="page">
+    <p class="k-eyebrow">The mechanism</p>
+    <h2 style="color:var(--paper)">The Raise-Ready Flywheel</h2>
+    <p class="lede" style="margin-top:18px">We package you once to institutional standard, then keep you permanently in market. Each facility closes faster, cheaper, and larger than the last, because the work compounds instead of restarting.</p>
+    <div class="seq">
+      <div class="step"><div class="k">01 · PACKAGE</div><h3>Institutional grade</h3><p>Data room, credit memo, borrowing-base and covenant models built to the standard funds and DFIs require.</p></div>
+      <div class="step"><div class="k">02 · PLACE</div><h3>Warm capital</h3><p>Introductions into our standing network of credit funds, family offices, and development-finance institutions.</p></div>
+      <div class="step"><div class="k">03 · REPORT</div><h3>Clean facilities</h3><p>Monthly borrowing-base, covenant, and portfolio reporting, produced and filed by our desk on cadence.</p></div>
+      <div class="step"><div class="k">04 · RE-RAISE</div><h3>Always fundable</h3><p>The next tranche starts from a standing position. Upsizes and new facilities on your growth calendar, not a restart.</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="page">
+  <section>
+    <p class="k-eyebrow">What the desk runs</p>
+    <h2>Everything a head of capital markets would own. Without the hire.</h2>
+    <div class="pillars">
+      <div class="pillar"><div class="k">PILLAR I</div><h3>Institutional packaging</h3><p>Credit memo, lender-grade financial model, borrowing-base build, data room. Rebuilt once, maintained continuously.</p></div>
+      <div class="pillar"><div class="k">PILLAR II</div><h3>Capital network &amp; placement</h3><p>Direct access to institutional lenders that fund books: warehouse lines, forward flow, and structured facilities.</p></div>
+      <div class="pillar"><div class="k">PILLAR III</div><h3>Structuring &amp; negotiation</h3><p>Term-sheet strategy, pricing, covenants, and closing support. We negotiate alongside you on every facility.</p></div>
+      <div class="pillar"><div class="k">PILLAR IV</div><h3>Lender reporting &amp; covenant management</h3><p>Monthly reporting produced by our desk. Covenant-headroom monitoring that flags a breach before it reprices your line.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="k-eyebrow">How an engagement runs</p>
+    <h2>In market within six weeks.</h2>
+    <div class="phases">
+      <div class="phase"><div class="d">WEEKS 1–4</div><h3>Packaging</h3><p>Credit memo, model, borrowing base, data room to institutional standard.</p></div>
+      <div class="phase"><div class="d">WEEKS 4–6</div><h3>In market</h3><p>Curated lender introductions begin. Process run by Zenith, decisions stay with you.</p></div>
+      <div class="phase"><div class="d">WEEKS 6–16</div><h3>Term sheets to close</h3><p>Structuring, negotiation, diligence management, closing.</p></div>
+      <div class="phase"><div class="d">ONGOING</div><h3>Raise-ready</h3><p>Reporting, covenant management, and the next facility, on a calendar we can both see.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="k-eyebrow">Engagement structure</p>
+    <h2>Aligned to capital closed.</h2>
+    <table>
+      <thead><tr><th>Component</th><th>Structure</th></tr></thead>
+      <tbody>
+        <tr><td>Desk retainer<span class="sub">The standing team: packaging, reporting, lender management, covenant monitoring.</span></td><td>$10,000 / month</td></tr>
+        <tr><td>Placement fee<span class="sub">Charged only on debt capital that closes.</span></td><td>2% of facilities closed</td></tr>
+        <tr class="price"><td>We earn when you close.</td><td>&nbsp;</td></tr>
+      </tbody>
+    </table>
+
+    <div class="proof">
+      <p>Zenith operates the standing debt desk for a global consumer-lending platform active across five emerging markets, from packaging through placement and monthly lender reporting.</p>
+      <span class="src">Current mandate · reference available on request</span>
+    </div>
+  </section>
+</div>
+
+<div class="foot">
+  <div class="page">
+    <p class="k-eyebrow">Next step</p>
+    <h2>A 30-minute facility review.</h2>
+    <p class="lede" style="margin-top:18px">Bring your current facility terms and growth plan. We will tell you what institutional capital would require, what it would likely cost, and whether a desk mandate makes sense. If it does not, you will know why.</p>
+    <div class="contact">Lavine Hemlani &nbsp;<span>·</span>&nbsp; lavine@zenith-grp.co &nbsp;<span>·</span>&nbsp; calendly.com/hemlani-lavine</div>
+    <div class="footline"><span>Zenith · Debt Capital Desk</span><span>July 2026</span></div>
+  </div>
+</div>
+
+</body>
+</html>

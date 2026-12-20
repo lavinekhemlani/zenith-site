@@ -1,0 +1,25 @@
+# Zenith
+
+> Zenith is a global advisory and investment platform for founders, families and
+> institutions. One relationship can grow from finance support into capital
+> raising, M&A and longer-term liquidity structures, drawing on a shared network
+> of family offices, LPs and credit funds.
+
+Key facts:
+- Four pillars: Investment Banking, Office of the CFO, Investment Management and Community (NextGen).
+- Investment Banking: M&A, Debt Capital Markets, Equity and Fund Placement, Project and Structured Finance.
+- Office of the CFO: Fractional CFO, Finance Operations and Bookkeeping, Fundraise Readiness, Embedded Operators for science-heavy sectors.
+- Investment Management: arranging and structuring private credit, LP liquidity and NAV financing, and GP financing with lending partners. Zenith is not currently running a fund.
+- Industry teams: FIG; Power, Energy, Resources and Infrastructure; Real Estate; Sports, Media, Entertainment and Consumer; Life Sciences and Healthcare.
+- Track record: US$250M secured for emerging market consumer lending; 100+ founders advised; transactions across Southeast Asia, Asia, Europe, Australia and the US.
+
+## Pages
+- [Investment Banking](https://zenithglobal.io/investment-banking)
+- [Office of the CFO](https://zenithglobal.io/office-of-the-cfo)
+- [Investment Management](https://zenithglobal.io/investment-management)
+- [Community](https://zenithglobal.io/community)
+- [Industries](https://zenithglobal.io/industries)
+- [Team](https://zenithglobal.io/firm/team)
+- [Case studies](https://zenithglobal.io/work)
+- [Insights](https://zenithglobal.io/insights)
+- [Contact](https://zenithglobal.io/contact)
