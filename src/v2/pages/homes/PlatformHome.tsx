@@ -119,10 +119,27 @@ export default function PlatformHome() {
               <p className="home-row-line">{home.impact.line}</p>
               <p className="mono home-row-cta">Explore →</p>
             </div>
-            <div className="home-row-visual home-row-proof">
-              <p className="mono">{proof.name}</p>
-              <span className="home-row-num">{proof.num}</span>
-              <p className="mono">{proof.numLabel}</p>
+            {/* Three causes, one panel each (Lavine, 21 Dec 2026: "partnering with family offices ... to create impact in
+                healthcare, education, energy"; the old single ink tile "needs better"). Only Education carries a number,
+                the existing Xccelerate proof; Healthcare and Energy get no claims. */}
+            <div className="home-row-visual home-row-impact">
+              <div className="impact-panel is-ink">
+                <ImpactIcon kind="education" />
+                <div className="impact-proof">
+                  <span className="impact-num">{proof.num}</span>
+                  <span className="impact-num-label">{proof.numLabel}</span>
+                  <span className="impact-src">{proof.name}</span>
+                </div>
+                <p className="mono impact-label">Education</p>
+              </div>
+              <div className="impact-panel">
+                <ImpactIcon kind="healthcare" />
+                <p className="mono impact-label">Healthcare</p>
+              </div>
+              <div className="impact-panel">
+                <ImpactIcon kind="energy" />
+                <p className="mono impact-label">Energy</p>
+              </div>
             </div>
           </Link>
         </div>
@@ -156,5 +173,41 @@ export default function PlatformHome() {
         body="Tell us where the business is today and what it needs next. We will say where Zenith can help."
       />
     </V2Page>
+  );
+}
+
+/* Monoline cause icons for the home Impact row: 1.25px strokes at any size, no fills. */
+function ImpactIcon({ kind }: { kind: "education" | "healthcare" | "energy" }) {
+  const rays = [180, 150, 120, 90, 60, 30, 0].map((a) => {
+    const r = (a * Math.PI) / 180;
+    const c = Math.cos(r), s = Math.sin(r);
+    return `M${(24 + 13 * c).toFixed(2)} ${(31 - 13 * s).toFixed(2)}L${(24 + 17 * c).toFixed(2)} ${(31 - 17 * s).toFixed(2)}`;
+  });
+  return (
+    <svg className="impact-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+      {kind === "education" && (
+        <>
+          <path d="M24 10 44 18 24 26 4 18Z" />
+          <path d="M12 21.4v8.1c0 2.6 5.4 5 12 5s12-2.4 12-5v-8.1" />
+          <path d="M44 18v11" />
+          <circle cx="44" cy="30.5" r="1.5" />
+        </>
+      )}
+      {kind === "healthcare" && (
+        <>
+          <path d="M24 39.5S8 30.6 8 19.6A8 8 0 0 1 24 15a8 8 0 0 1 16 4.6c0 11-16 19.9-16 19.9Z" />
+          <path d="M12 25h7l2.5-5 5 10 2.5-5h7" />
+        </>
+      )}
+      {kind === "energy" && (
+        <>
+          <path d="M14 31a10 10 0 0 1 20 0" />
+          <path d="M5 31h38" />
+          {rays.map((d) => <path key={d} d={d} />)}
+          <path d="M12 37h24" />
+          <path d="M18 42h12" />
+        </>
+      )}
+    </svg>
   );
 }
