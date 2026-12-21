@@ -21,5 +21,6 @@ Key facts:
 - [Industries](https://zenithglobal.io/industries)
 - [Team](https://zenithglobal.io/firm/team)
 - [Case studies](https://zenithglobal.io/work)
+- [NAV Financing Eligibility Check](https://zenithglobal.io/nav-financing-check): eligibility read, indicative facility size and next steps for GPs and LPs; Zenith arranges with lending partners and is not currently running a fund.
 - [Insights](https://zenithglobal.io/insights)
 - [Contact](https://zenithglobal.io/contact)

@@ -96,6 +96,7 @@ const CRUMB_LABELS = {
   contact: "Contact",
   industry: "Industries",
   investors: "Investors",
+  "nav-financing-check": "NAV Financing Eligibility Check",
   scale: "Scale",
   capital: "Capital",
   "transaction-readiness-score": "Transaction Readiness Score",

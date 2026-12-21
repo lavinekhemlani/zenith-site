@@ -993,6 +993,7 @@
   },
   {
     "slug": "lp-liquidity-and-nav-financing",
+    "tool": { "path": "/nav-financing-check", "label": "NAV financing eligibility check" },
     "pillar": "investment-management",
     "name": "LP Liquidity and NAV Financing",
     "h1": "LP Liquidity and NAV Financing",
