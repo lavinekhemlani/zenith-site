@@ -96,14 +96,14 @@ export default function PlatformHome() {
 
       {/* Impact: one short line, Iconiq-style partnering (Lavine, 21 Dec 2026: "dont talk so much about billion in credit", "just impact", "partnering like iconiq"). */}
       <Section>
-        <div className="community-band">
+        <Link to="/community#impact" className="community-band">
           <div>
             <p className="mono">{home.impact.label}</p>
             <h3>{home.impact.name}</h3>
           </div>
           <p>{home.impact.line}</p>
-          <p className="mono" aria-hidden="true"></p>
-        </div>
+          <p className="mono">Explore →</p>
+        </Link>
       </Section>
 
       {featured.length > 0 && (

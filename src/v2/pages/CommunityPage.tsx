@@ -7,10 +7,12 @@ import { MeetMap } from "@/v2/components/MeetMap";
 /**
  * Community (NextGen) as a visual story (Lavine, 21 Dec 2026: "Every page needs a story", "Community looks very dull").
  * Why, who, what happens, where we meet (map), the rule, where Zenith fits, join. All copy lives in platform.json (pillars.community.story).
- * The photo band shows a real NextGen photo only. Until one is supplied (story.photo.src empty) it shows a marked slot.
+ * The photo band shows a real NextGen photo only. Until one is supplied (story.photo.src empty) it is hidden.
+ * Zenith Impact sits after "Where Zenith fits" and before the questions.
  */
 const copy = platform.pillars.find((p) => p.slug === "community")!;
 const s = copy.story;
+const impact = { ...platform.home.impact, proof: s.impact.proof };
 
 /** Member mix: three overlapping rings, NextGen where they meet. No numbers: none are sourced. */
 function MemberRings({ labels }: { labels: string[] }) {
@@ -128,19 +130,16 @@ export default function CommunityPage() {
         </div>
       </section>
 
-      {/* Photo band: a real NextGen gathering only, in black and white. Never a stock photo. */}
-      <section className="cm-photo" id="nextgen" aria-label="NextGen gathering">
-        {s.photo.src ? (
+      {/* Photo band: a real NextGen gathering only, in black and white. Never a stock photo, never a placeholder.
+          Until the real photo is supplied (story.photo.src empty) the band is not rendered at all. */}
+      {s.photo.src && (
+        <section className="cm-photo" id="nextgen" aria-label="NextGen gathering">
           <figure>
             <img src={s.photo.src} alt={s.photo.alt} className="bw" loading="eager" />
             <figcaption className="container">{s.photo.caption}</figcaption>
           </figure>
-        ) : (
-          <div className="cm-photo-slot">
-            <p className="mono">{s.photo.slot}</p>
-          </div>
-        )}
-      </section>
+        </section>
+      )}
 
       <Section>
         <div className="cm-why">
@@ -208,7 +207,20 @@ export default function CommunityPage() {
         </div>
       </Section>
 
-      <Section tone="band">
+      {/* Zenith Impact (Lavine, 21 Dec 2026): approved wording only, from home.impact and his live team bio. */}
+      <Section tone="band" id="impact">
+        <div className="cm-split">
+          <Chapter label={impact.label} title={impact.name} body={impact.line} />
+          <div className="st-tile cm-impact-tile">
+            <p className="mono">{impact.proof.name}</p>
+            <span className="st-tile-num">{impact.proof.num}</span>
+            <p className="mono">{impact.proof.numLabel}</p>
+            <p className="st-tile-head">{impact.proof.line}</p>
+          </div>
+        </div>
+      </Section>
+
+      <Section>
         <div className="cm-faq">
           <h2>Questions we are asked</h2>
           <FaqList faq={copy.faq} />
