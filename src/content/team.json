@@ -113,12 +113,6 @@
           "coverage": "Sports, Media and Entertainment",
           "bio": "Founder and Managing Partner of Swing Capital, a sports-focused investment firm; Forbes 30 Under 30. Founded Magna Ventures, a hybrid fund across public equities, credit and crypto, after building and exiting an e-commerce portfolio. Earlier co-founded an e-learning platform that was sold to one of its investors. Based in Dubai.",
           "image": "sanjeet"
-        },
-        {
-          "name": "Shreyansh Pincha",
-          "role": "Head of E-commerce, Consumer & Retail",
-          "coverage": "Consumer and Retail",
-          "image": "shreyansh"
         }
       ]
     }
@@ -140,11 +134,9 @@
       "Elle Xu, CFA"
     ],
     "consumer-and-cpg": [
-      "Kate Boyer",
-      "Shreyansh Pincha"
+      "Kate Boyer"
     ],
     "ecommerce-and-dtc": [
-      "Shreyansh Pincha",
       "Kate Boyer"
     ],
     "lending-and-fintech": [
