@@ -69,9 +69,11 @@ export default function PlatformHome() {
 
       <LogoMarquee />
 
-      <Section>
-        <StatBar />
-      </Section>
+      <section className="section dark proof-section">
+        <div className="container">
+          <StatBar />
+        </div>
+      </section>
 
       <Section>
         <SectionHead title={home.pillarTitle} />
