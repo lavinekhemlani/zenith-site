@@ -28,33 +28,37 @@
           "name": "Evan Meagher",
           "role": "Board Member",
           "image": "evan",
-          "bio": "Former CFO of CoreWeave ($23B IPO)."
+          "bio": "Former CFO of CoreWeave ($23B IPO). He led its financial strategy through hypergrowth to a valuation above US$30B, raised and returned billions of dollars for investors, and led several M&A deals and strategic partnerships before stepping down in March 2024.\n\nEarlier he was VP of Finance at Logikcull and VP of Operations at SigFig. He is a seed investor with FOG Ventures, and as a case writer and researcher at Kellogg School of Management he has 20+ published cases and academic works."
         },
         {
           "name": "Jimmy Ku",
           "role": "Board Member",
-          "image": "jimmy"
+          "image": "jimmy",
+          "bio": "Joined Flutterwave in August 2021 as Head of US Growth to lead its US expansion, and later became Head of Growth for Developed Markets. Before that he was COO of MixerBox, a mobile media platform.\n\nA Silicon Valley and venture capital veteran with 17+ years across consulting, start-ups and investments, he has founded or co-founded five start-ups, served as a venture scout for 10X Capital and Grishin Robotics, and helped raise more than US$340M of venture funding in the three years before he joined Flutterwave."
         },
         {
           "name": "Nikhil Arora",
           "role": "Board Member",
-          "image": "nikhil"
+          "image": "nikhil",
+          "bio": "From 2017 Vice President and Managing Director for India at GoDaddy, where he ran strategy, business growth, operations and customer care. Before GoDaddy he led WeWork's Asia and India operations, and from 2011 he was Vice President and Managing Director of Intuit India, responsible for its India business strategy and go-to-market for small business and consumer products.\n\nEarlier he was Vice President and Head of Operations at Laureate Education and worked at ADP, Delphi Automotive, Microsoft and CBS Television, across corporate strategy, business development, marketing, finance and operations. He has worked across five countries and holds an MBA from Thunderbird."
         },
         {
           "name": "Richard Pattle",
           "role": "Board Member",
-          "image": "richard"
+          "image": "richard",
+          "bio": "Co-founder and CEO of True Beacon, the asset manager he started in 2019 with Nikhil and Nithin Kamath, and Senior Adviser to Zerodha. From 2014 he was Vice Chairman of Standard Chartered Private Bank, covering about 250 ultra-high-net-worth families on co-investment, next-generation programmes, philanthropy and Commonwealth connectivity, and in 2019 he returned as Senior Adviser to the private bank in Dubai.\n\nHe began as a Royal Air Force pilot in 1989, flying battlefield helicopters, with a year-long exchange posting with the Indian Armed Forces. He joined the Royal Household in 2004 as Equerry to The Prince of Wales and The Duchess of Cornwall and returned in 2008 as Master of the Household, running its domestic and global operations until 2014."
         },
         {
           "name": "Matt Singer",
           "role": "Board Member",
-          "image": "matt"
+          "image": "matt",
+          "bio": "Led strategy and investor relations at Double River, a quantitative investment manager, from February 2024, covering investment strategy and fundraising, and helped launch Double River Ventures, its venture arm investing in the global south.\n\nEarlier he was at Citi from 2019 to 2022 in institutional equity sales and securitized products sales. MBA, BYU."
         },
         {
           "name": "Raymond O'Leary",
           "role": "Board Member",
           "image": "raymond",
-          "bio": "Has raised US$20B+, mostly EM Eurobonds and structured loans across public and private credit, with deep sovereign and family office relationships across the Middle East, Europe and Africa. Career: Strand Hanson, KingsRock, Deutsche Bank, VTB, Frontera, Solent, BNY Mellon."
+          "bio": "Has raised US$20B+, mostly EM Eurobonds and structured loans across public and private credit, with deep sovereign and family office relationships across the Middle East, Europe and Africa. Career: Strand Hanson, KingsRock, Deutsche Bank, VTB, Frontera, Solent, BNY Mellon.\n\nAt Deutsche Bank (2010 to 2017) he was Managing Director and Head of the Africa Region, Head of Middle East Sovereign Wealth Coverage and Co-Head of Turkey and Israel. He was a partner at Solent Capital Partners, a UK credit-focused hedge fund and asset manager, and Head of Africa at VTB Capital in London. He started at Citibank and held senior coverage roles at Bankers Trust, UBS Warburg and BNY Mellon. Bachelor of Commerce, University College Cork; MBA, La Salle Graduate School of Business."
         }
       ]
     },

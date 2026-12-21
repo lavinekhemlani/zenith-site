@@ -52,7 +52,7 @@ export default function Team() {
       const isBoard = section.title === "Board";
       return <Section key={section.title} tone={section.title === "Division Heads" ? "band" : undefined}>
         <SectionHead title={section.title} />
-        <div className={isBoard ? "team-platform-grid team-board-grid" : "team-platform-grid"}>{(section.people as Person[]).map((p) => <article className="team-platform-person" key={p.name}>
+        <div className="team-platform-grid team-board-grid">{(section.people as Person[]).map((p) => <article className="team-platform-person" key={p.name}>
           <Portrait person={p} />
           {!isBoard && p.coverage && <p className="mono" style={{ marginBottom: 12 }}>{p.coverage}</p>}
           <h3>{p.name}</h3><p className="small" style={{ color:"var(--muted)", marginTop: 8 }}>{p.role}</p>
