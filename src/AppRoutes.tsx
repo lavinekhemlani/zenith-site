@@ -1,6 +1,7 @@
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import V2Home from "./v2/pages/Home";
 import { HomeVariant, HomeVariantsIndex, PromotedHome } from "./v2/pages/homes";
+import CommunityPage from "./v2/pages/CommunityPage";
 import PillarPage, { ServicePillarRedirect, OldPillarRedirect } from "./v2/pages/PillarPage";
 import V2ServicePage from "./v2/pages/ServicePage";
 import IndustriesIndex from "./v2/pages/IndustriesIndex";
@@ -51,7 +52,7 @@ const AppRoutes = () => (
       <Route path="/office-of-the-cfo/:slug" element={<V2ServicePage pillar="office-of-the-cfo" />} />
       <Route path="/investment-management" element={<PillarPage pillar="investment-management" />} />
       <Route path="/investment-management/:slug" element={<V2ServicePage pillar="investment-management" />} />
-      <Route path="/community" element={<PillarPage pillar="community" />} />
+      <Route path="/community" element={<CommunityPage />} />
       <Route path="/capital-markets" element={<OldPillarRedirect pillar="investment-banking" />} />
       <Route path="/capital-markets/:slug" element={<OldPillarRedirect pillar="investment-banking" />} />
       <Route path="/advisory" element={<OldPillarRedirect pillar="office-of-the-cfo" />} />

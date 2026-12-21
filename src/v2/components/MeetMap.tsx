@@ -1,0 +1,84 @@
+import { useState } from "react";
+import world from "@/v2/data/worldDots.json";
+
+/**
+ * "Where we meet" (Lavine, 21 Dec 2026: "show a map like we did for the ZAR one").
+ * A dotted world map, built once offline from world-atlas land-110m (equirectangular, bounds in worldDots.json),
+ * inlined as one SVG path: no map service at runtime. Chapters that exist are solid ink dots; cities we have not
+ * met in yet are outlined ("Coming next"), so the map never claims a meetup that has not happened.
+ * Hover, focus or tap a city to see its name. The city list sits under the map at every width.
+ */
+export type City = { name: string; lat: number; lon: number; chapter: boolean };
+
+const [LON0, LON1, LAT0, LAT1] = world.bounds;
+const W = world.width, H = world.height;
+const K = W / (LON1 - LON0);
+// Abu Dhabi sits ~3px from Dubai at this scale; nudge it so both dots stay tappable (display only).
+const NUDGE: Record<string, [number, number]> = { "Abu Dhabi": [-6, 5] };
+const xy = (c: City): [number, number] => {
+  const [dx, dy] = NUDGE[c.name] ?? [0, 0];
+  return [(c.lon - LON0) * K + dx, (LAT1 - c.lat) * K + dy];
+};
+
+export function MeetMap({ cities, legend }: { cities: City[]; legend: { chapter: string; next: string } }) {
+  const [active, setActive] = useState<string | null>(null);
+  const on = cities.find((c) => c.name === active);
+  const groups = [
+    { key: "chapter", label: legend.chapter, items: cities.filter((c) => c.chapter) },
+    { key: "next", label: legend.next, items: cities.filter((c) => !c.chapter) },
+  ];
+  return (
+    <div className="mm">
+      <div className="mm-stage" onMouseLeave={() => setActive(null)}>
+        <svg viewBox={`0 0 ${W} ${H}`} className="mm-svg" role="img" aria-label={`Map: ${legend.chapter} ${groups[0].items.map((c) => c.name).join(", ")}; ${legend.next} ${groups[1].items.map((c) => c.name).join(", ")}`}>
+          <path d={world.path} className="mm-land" />
+          {cities.map((c) => {
+            const [x, y] = xy(c);
+            return (
+              <g
+                key={c.name}
+                className={`mm-city${c.chapter ? " is-chapter" : ""}${active === c.name ? " is-on" : ""}`}
+                tabIndex={0}
+                role="button"
+                aria-label={`${c.name}, ${c.chapter ? legend.chapter : legend.next}`}
+                onMouseEnter={() => setActive(c.name)}
+                onFocus={() => setActive(c.name)}
+                onBlur={() => setActive(null)}
+                onClick={() => setActive(active === c.name ? null : c.name)}
+              >
+                <circle cx={x} cy={y} r={16} className="mm-hit" />
+                {c.chapter && <circle cx={x} cy={y} r={11} className="mm-halo" />}
+                <circle cx={x} cy={y} r={5.5} className="mm-dot" />
+              </g>
+            );
+          })}
+        </svg>
+        {on && (
+          <div className="mm-tip" style={{ left: `${(xy(on)[0] / W) * 100}%`, top: `${(xy(on)[1] / H) * 100}%` }} role="status">
+            {on.name}
+            <span>{on.chapter ? legend.chapter : legend.next}</span>
+          </div>
+        )}
+      </div>
+      <div className="mm-list">
+        {groups.map((g) => (
+          <div key={g.key} className="mm-group">
+            <p className="mono mm-key">
+              <i className={`mm-swatch${g.key === "chapter" ? " is-chapter" : ""}`} aria-hidden="true" />
+              {g.label}
+            </p>
+            <ul>
+              {g.items.map((c) => (
+                <li key={c.name}>
+                  <button type="button" className={active === c.name ? "is-on" : ""} onMouseEnter={() => setActive(c.name)} onFocus={() => setActive(c.name)} onClick={() => setActive(c.name)}>
+                    {c.name}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}

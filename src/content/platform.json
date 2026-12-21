@@ -106,7 +106,164 @@
           "question": "What is the format and cadence?",
           "answer": "The format and cadence are not yet confirmed. Contact Zenith to express interest in NextGen."
         }
-      ]
+      ],
+      "story": {
+        "hero": {
+          "eyebrow": "Community",
+          "title": "NextGen. Relationships that compound over time.",
+          "mark": "NextGen."
+        },
+        "photo": {
+          "src": "",
+          "alt": "NextGen members at a lunch in Dubai",
+          "caption": "NextGen lunch, Dubai, June 2026.",
+          "slot": "Photo to come: the NextGen group photo from the first lunch, Carine, Emirates Hills, Dubai, 2 June 2026. Shown in black and white."
+        },
+        "why": {
+          "label": "01 / Why",
+          "title": "Meet each other before you need each other.",
+          "body": "The focus is a continuing relationship across generations, businesses and capital. Trust built early is worth more later."
+        },
+        "who": {
+          "label": "02 / Who",
+          "title": "The next owners and builders of capital.",
+          "body": "NextGen is a curated community of family office successors, founders and LPs.",
+          "rings": [
+            "Family office successors",
+            "Founders",
+            "LPs"
+          ],
+          "chaptersLabel": "Chapters",
+          "chapters": [
+            "Dubai",
+            "Abu Dhabi",
+            "Hong Kong"
+          ]
+        },
+        "what": {
+          "label": "03 / What happens",
+          "title": "Small rooms. Real introductions.",
+          "body": "It brings people together through closed-door dinners, deal previews and insights.",
+          "items": [
+            {
+              "n": "01",
+              "name": "Closed-door dinners",
+              "line": "Lunches and dinners kept small enough to talk."
+            },
+            {
+              "n": "02",
+              "name": "Deal previews",
+              "line": "An early look, shared with the room first."
+            },
+            {
+              "n": "03",
+              "name": "Introductions",
+              "line": "One introduction can change a career."
+            }
+          ]
+        },
+        "where": {
+          "label": "04 / Chapters",
+          "title": "Where we meet",
+          "body": "Meetups in person, city by city.",
+          "legend": {
+            "chapter": "Chapters",
+            "next": "Coming next"
+          },
+          "cities": [
+            {
+              "name": "Dubai",
+              "lat": 25.2,
+              "lon": 55.27,
+              "chapter": true
+            },
+            {
+              "name": "Abu Dhabi",
+              "lat": 24.45,
+              "lon": 54.38,
+              "chapter": true
+            },
+            {
+              "name": "Hong Kong",
+              "lat": 22.32,
+              "lon": 114.17,
+              "chapter": true
+            },
+            {
+              "name": "Riyadh",
+              "lat": 24.71,
+              "lon": 46.68,
+              "chapter": false
+            },
+            {
+              "name": "London",
+              "lat": 51.51,
+              "lon": -0.13,
+              "chapter": false
+            },
+            {
+              "name": "New York",
+              "lat": 40.71,
+              "lon": -74.0,
+              "chapter": false
+            },
+            {
+              "name": "Miami",
+              "lat": 25.76,
+              "lon": -80.19,
+              "chapter": false
+            },
+            {
+              "name": "San Francisco",
+              "lat": 37.77,
+              "lon": -122.42,
+              "chapter": false
+            },
+            {
+              "name": "Singapore",
+              "lat": 1.35,
+              "lon": 103.82,
+              "chapter": false
+            }
+          ]
+        },
+        "rule": {
+          "label": "05 / The rule",
+          "title": "We never pay a speaker.",
+          "body": "The room is the draw. Members come to give more than they take.",
+          "principles": [
+            {
+              "n": "01",
+              "line": "Give first. Never shill."
+            },
+            {
+              "n": "02",
+              "line": "Build every form of capital together: financial, intellectual, human, cultural."
+            },
+            {
+              "n": "03",
+              "line": "Quality over quantity, in members and in rooms."
+            }
+          ]
+        },
+        "zenith": {
+          "label": "06 / Where Zenith fits",
+          "title": "Relationships first. The work follows.",
+          "body": "In time, some relationships become mandates and co-investments with Zenith. Participation and each conversation are curated; access does not imply an investment recommendation or a commitment to a transaction.",
+          "wheel": [
+            "Members",
+            "Introductions",
+            "Trust",
+            "Mandates and co-investments"
+          ],
+          "hub": "NextGen"
+        },
+        "join": {
+          "title": "Join NextGen.",
+          "body": "Members join by introduction. Contact Zenith to express interest in NextGen.",
+          "cta": "Contact Zenith"
+        }
+      }
     }
   ],
   "services": [
