@@ -1,22 +1,90 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
 import "@/v2/styles/zenith.css";
 import { INDUSTRIES, SERVICES } from "@/v2/data/taxonomy";
 import platform from "@/content/platform.json";
 import { Wordmark } from "@/components/Wordmark";
 
-// Right-hand nav: Community first, then the secondary links without Industries (Industries moved left).
+// Right-hand nav (Lavine 21 Dec 2026: "there should just be like a drop down on the header ... so it looks less cluttered"):
+// one "Firm" dropdown + Contact. One list feeds the desktop dropdown and the mobile menu.
 const CASE_STUDIES = { path: "/work", name: "Case studies" };
 const COMMUNITY = platform.pillars.find((p) => p.slug === "community");
+// Lavine 21 Dec 2026: "where is the impact ... on the header". Zenith Impact lives on /community#impact.
 const IMPACT = { path: "/community#impact", name: "Impact" };
-const RIGHT = [
+const CONTACT = platform.secondary.find((s) => s.path === "/contact") ?? { path: "/contact", name: "Contact" };
+const FIRM = [
   ...(COMMUNITY ? [{ path: COMMUNITY.path, name: COMMUNITY.name }] : []),
-  // Lavine 21 Dec 2026: "where is the impact ... on the header". Zenith Impact lives on /community#impact.
   IMPACT,
-  // Lavine 21 Dec 2026: "We need a case studies btw". One list feeds the desktop and mobile nav.
   CASE_STUDIES,
-  ...platform.secondary.filter((s) => s.path !== "/industries"),
+  ...platform.secondary.filter((s) => s.path !== "/industries" && s.path !== "/contact"),
 ];
+
+let firmFollowed = false;
+
+/** "Firm" dropdown: opens on hover, focus or click; Escape and click outside close it; links reachable by Tab. */
+function FirmMenu({ current }: { current: (to: string) => "page" | "location" | undefined }) {
+  const [open, setOpen] = useState(false);
+  const [hush, setHush] = useState(false); // Escape closes it even while hovered or focused
+  const ref = useRef<HTMLDivElement>(null);
+  const btn = useRef<HTMLButtonElement>(null);
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    // After a link in the menu is followed, keep it closed even though the pointer is still over it
+    // (the header re-mounts with each page, so the flag lives outside the component).
+    if (firmFollowed) setHush(true);
+    firmFollowed = false;
+    setOpen(false);
+  }, [pathname, hash]);
+  useEffect(() => {
+    const down = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("mousedown", down);
+    return () => document.removeEventListener("mousedown", down);
+  }, []);
+  const active = FIRM.some((l) => current(l.path));
+  return (
+    <div
+      ref={ref}
+      className={`iq-item iq-firm${open ? " is-open" : ""}${hush ? " is-hushed" : ""}`}
+      onMouseLeave={() => setHush(false)}
+      onKeyDown={(e) => {
+        if (e.key === "Escape") {
+          setOpen(false);
+          setHush(true);
+          btn.current?.focus();
+        }
+      }}
+      onBlur={(e) => {
+        if (!ref.current?.contains(e.relatedTarget as Node)) {
+          setOpen(false);
+          setHush(false);
+        }
+      }}
+    >
+      <button
+        ref={btn}
+        type="button"
+        className={`iq-firm-btn${active ? " is-current" : ""}`}
+        aria-expanded={open && !hush}
+        aria-controls="iq-firm-drop"
+        onClick={() => {
+          setHush(false);
+          setOpen(!open);
+        }}
+      >
+        Firm
+      </button>
+      <div className="iq-drop" id="iq-firm-drop">
+        {FIRM.map((l) => (
+          <Link key={l.path} to={l.path} aria-current={current(l.path)} onClick={() => { firmFollowed = true; setHush(true); }}>
+            {l.name}
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 /* Design only: the iconiq header and footer look, with main's nav items in main's order. */
 
@@ -79,11 +147,10 @@ function Header() {
           </div>
         </nav>
         <nav className="iq-right" aria-label="Secondary">
-          {RIGHT.map((s) => (
-            <Link key={s.path} to={s.path} aria-current={current(s.path)}>
-              {s.name}
-            </Link>
-          ))}
+          <FirmMenu current={current} />
+          <Link className="iq-contact" to={CONTACT.path} aria-current={current(CONTACT.path)}>
+            {CONTACT.name}
+          </Link>
         </nav>
         <button className="iq-toggle" aria-expanded={open} aria-controls="iq-mobile" onClick={() => setOpen(!open)}>
           {open ? "Close menu" : "Open menu"}
@@ -119,11 +186,15 @@ function Header() {
               </Link>
             ))}
           </div>
-          {RIGHT.map((s) => (
-            <Link key={s.path} to={s.path}>
-              {s.name}
-            </Link>
-          ))}
+          <div>
+            <div className="iq-mobile-label mono">Firm</div>
+            {FIRM.map((l) => (
+              <Link className="sub" key={l.path} to={l.path}>
+                {l.name}
+              </Link>
+            ))}
+          </div>
+          <Link to={CONTACT.path}>{CONTACT.name}</Link>
         </nav>
       )}
     </header>

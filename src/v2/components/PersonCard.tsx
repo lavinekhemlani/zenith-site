@@ -44,6 +44,40 @@ export function Portrait({ person, eager = false }: { person: Person; eager?: bo
 
 const paragraphsOf = (bio?: string) => (bio ? bio.split(/\n\n/) : []);
 
+// Abbreviations that end in a full stop but never end a sentence in these bios.
+const NO_END = /(?:\b(?:Ph\.D|Inc|Ltd|Co|Corp|Dr|Mr|Mrs|Ms|St|Jr|Sr|vs|e\.g|i\.e|No|U\.S|U\.K|M\.B\.A|B\.A|B\.Sc|M\.Sc)|\b[A-Z])$/;
+
+/** Sentences of a bio, word for word: split on . ! ? followed by a space and a capital or a digit, skipping abbreviations. */
+export function sentencesOf(bio?: string): string[] {
+  const text = (bio ?? "").replace(/\s+/g, " ").trim();
+  if (!text) return [];
+  const out: string[] = [];
+  let start = 0;
+  const re = /[.!?](?=\s+[A-Z0-9"\u201c(])/g;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(text))) {
+    const before = text.slice(start, m.index);
+    if (NO_END.test(before)) continue;
+    out.push(text.slice(start, m.index + 1).trim());
+    start = m.index + 1;
+  }
+  const rest = text.slice(start).trim();
+  if (rest) out.push(rest);
+  return out;
+}
+
+/**
+ * Short visible bio (Lavine, 21 Dec 2026: "Everyone should have bio, just not so lengthy, but also not so short"):
+ * the first 2 sentences verbatim, or 3 when 2 come to under 25 words. Never cut mid-sentence.
+ */
+export function shortBio(bio?: string): string {
+  const s = sentencesOf(bio);
+  const words = (xs: string[]) => xs.join(" ").split(" ").length;
+  let n = Math.min(2, s.length);
+  if (words(s.slice(0, n)) < 25 && s.length > n) n = 3;
+  return s.slice(0, n).join(" ");
+}
+
 /**
  * Compact card (Lavine, 21 Dec 2026: "the photos feel a lot larger than they should be"): photo, name, role,
  * coverage. The full bio stays in the DOM (prerendered, for search and AI answers) and the drawer reveals it.
@@ -67,7 +101,8 @@ export function PersonCard({ person, showCoverage = false, onOpen }: { person: P
       </h3>
       <p className="pc-role">{person.role}</p>
       {showCoverage && person.coverage && <p className="pc-cov">{person.coverage}</p>}
-      {paragraphs.length > 0 && <p className="pc-more" aria-hidden="true">Read bio</p>}
+      {paragraphs.length > 0 && <p className="pc-short">{shortBio(person.bio)}</p>}
+      {paragraphs.length > 0 && <p className="pc-more" aria-hidden="true">Read full bio</p>}
       {paragraphs.length > 0 && (
         <div className="pc-bio">
           {paragraphs.map((p) => <p key={p}>{p}</p>)}

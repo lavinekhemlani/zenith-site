@@ -7,7 +7,7 @@ import team from "@/content/team.json";
 // Compact equal grid, bios in a drawer (Lavine, 21 Dec 2026). Every bio is still in the prerendered HTML.
 export default function Team() {
   return <V2Page title={team.title} description={team.description}>
-    <PageHero eyebrow="Team" title={team.h1} lede={team.lede} image={IMG.glass} />
+    <PageHero compact eyebrow="Team" title={team.h1} lede={team.lede} image={IMG.glass} />
     <div className="team-page">
       {team.sections.map((section) => (
         <Section key={section.title} tone={section.title === "Industry Partners" ? "band" : undefined}>

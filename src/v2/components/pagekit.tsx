@@ -58,7 +58,9 @@ export function PageHero({
   lede,
   image,
   crumbs,
+  compact,
 }: {
+  compact?: boolean;
   eyebrow: string;
   title: string;
   mark?: string;
@@ -71,7 +73,8 @@ export function PageHero({
       style={{
         position: "relative",
         borderBottom: "1px solid var(--line)",
-        minHeight: image ? "52vh" : undefined,
+        // compact (team page, Lavine 21 Dec 2026): 56vh but never under 420px or over 640px, so people show in the first screen.
+        minHeight: image ? (compact ? "clamp(420px, 56vh, 640px)" : "52vh") : undefined,
         display: "flex",
         alignItems: "flex-end",
         overflow: "hidden",
