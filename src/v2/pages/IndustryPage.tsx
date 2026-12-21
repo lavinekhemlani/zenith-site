@@ -1,21 +1,6 @@
 import { Navigate, useParams } from "react-router-dom";
-import {
-  AnswerBlock,
-  LastReviewed,
-  MonoLink,
-  Section,
-  SectionHead,
-  TombstoneGrid,
-} from "@/v2/components/kit";
-import {
-  CTASection,
-  CrossLinkTiles,
-  FaqAccordion,
-  FaqSchema,
-  LinkRows,
-  PageHero,
-  V2Page,
-} from "@/v2/components/pagekit";
+import { LastReviewed } from "@/v2/components/kit";
+import { CTASection, FaqAccordion, FaqSchema, V2Page } from "@/v2/components/pagekit";
 import { INDUSTRY_IMAGE, industryContentBySlug } from "@/v2/data/industries-content";
 import { crossLinksForIndustry } from "@/v2/data/crosslinks";
 import { serviceBySlug } from "@/v2/data/taxonomy";
@@ -23,20 +8,30 @@ import { caseCount, insightsByIndustry, tombstonesByIndustry } from "@/v2/data/c
 import { Prose } from "@/v2/components/autolink";
 import { lastReviewed } from "@/content";
 import { PeopleGrid, headsForIndustry } from "@/v2/components/PersonCard";
+import stories from "@/content/stories.json";
+import {
+  ProofTiles,
+  ReadMore,
+  StoryHero,
+  StoryProblem,
+  StorySection,
+  StorySteps,
+  type StoryRecord,
+} from "@/v2/components/story";
+import { Link } from "react-router-dom";
 
 /**
- * Industries are routers, not services. Nothing here describes a new offering ;
- * it re-presents the same eight services in one sector's language and routes to
- * the canonical service pages.
- *
- * Where a filtered block returns nothing, it renders nothing. No empty state.
+ * Industry pages tell one story (Lavine, 21 Dec 2026): thesis, the problem with a chart or diagram,
+ * three steps, proof, who leads it, then the questions. Industries are still routers, not services:
+ * the eight services are re-presented in the sector's language and route to the canonical pages.
+ * All the long text from industries.json stays on the page, collapsed. A block with no data renders nothing.
  */
 export default function IndustryPage() {
   const { slug = "" } = useParams();
   const industry = industryContentBySlug(slug);
   if (!industry) return <Navigate to="/industries" replace />;
+  const story = (stories.industries as Record<string, StoryRecord>)[industry.slug];
 
-  // Ordered by the record's `services` array, not by weight.
   const all = crossLinksForIndustry(industry.slug);
   const links = industry.services
     .map((s) => all.find((l) => l.service === s))
@@ -46,13 +41,10 @@ export default function IndustryPage() {
   const heads = headsForIndustry(industry.slug);
 
   return (
-    <V2Page
-      title={`${industry.name} | Zenith`}
-      description={industry.answerBlock.slice(0, 155)}
-    >
+    <V2Page title={`${industry.name} | Zenith`} description={industry.answerBlock.slice(0, 155)}>
       <FaqSchema faq={industry.faq} />
 
-      <PageHero
+      <StoryHero
         eyebrow={`Sector / ${industry.name}`}
         title={industry.h1}
         mark={industry.highlight}
@@ -60,80 +52,83 @@ export default function IndustryPage() {
         image={INDUSTRY_IMAGE[industry.slug]}
       />
 
-      <Section>
-        <div style={{ display: "flex", gap: 28, flexWrap: "wrap", marginBottom: 40 }}>
-          <MonoLink to="/contact">Discuss a mandate →</MonoLink>
-          <MonoLink to={`/work?industry=${industry.slug}`}>See the case studies →</MonoLink>
-        </div>
-        {heads.length > 0 && (
-          <div style={{ marginBottom: 56 }}>
-            <SectionHead title={heads.length > 1 ? "Division heads" : "Division head"} />
-            <PeopleGrid people={heads} showCoverage firstParagraphOnly />
-          </div>
-        )}
-        <AnswerBlock>{industry.answerBlock}</AnswerBlock>
-      </Section>
-
-      <Section tone="band">
-        <SectionHead
-          title="The capital problem in this sector"
-          support="Where financings in this sector are won, and where they stall."
-        />
-        <div style={{ display: "grid", gap: 44, maxWidth: "68ch" }}>
-          {industry.pov.map((p) => (
-            <div key={p.heading}>
-              <h2 style={{ fontSize: 24, margin: 0 }}>{p.heading}</h2>
-              <Prose text={p.body} />
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      {links.length > 0 && (
-        <Section>
-          <SectionHead
-            title="Where Zenith fits"
-            support="The same services, in this sector's terms. Each routes to the canonical page."
-          />
-          <CrossLinkTiles
-            mode="industry"
-            items={links.map((l) => ({
-              anchor: l.service,
-              name: serviceBySlug(l.service)?.name ?? l.service,
-              to: `${serviceBySlug(l.service)?.path ?? "/"}#${industry.slug}`,
-              copy: l.copy,
-              count: caseCount(l.service, industry.slug),
-              countHref: `/work?service=${l.service}&industry=${industry.slug}`,
-            }))}
-          />
-        </Section>
+      {story && (
+        <StorySection label="The problem">
+          <StoryProblem story={story} />
+        </StorySection>
       )}
 
+      <StorySection label="How Zenith helps" tone="band">
+        {story?.steps && <StorySteps steps={story.steps} />}
+        <div className="st-more-stack">
+          <ReadMore summary="In short">
+            <p className="small">{industry.answerBlock}</p>
+          </ReadMore>
+          <ReadMore summary="The full view: where financings in this sector are won, and where they stall">
+            {industry.pov.map((p) => (
+              <div key={p.heading} className="st-pov">
+                <h3>{p.heading}</h3>
+                <Prose text={p.body} />
+              </div>
+            ))}
+          </ReadMore>
+          {links.length > 0 && (
+            <ReadMore summary={`Where Zenith fits: ${links.length} services`}>
+              <div className="st-fits">
+                {links.map((l) => {
+                  const svc = serviceBySlug(l.service);
+                  const count = caseCount(l.service, industry.slug);
+                  return (
+                    <div key={l.service} id={l.service} className="st-fit">
+                      <h3>
+                        <Link to={`${svc?.path ?? "/"}#${industry.slug}`}>{svc?.name ?? l.service} →</Link>
+                      </h3>
+                      <p className="small">{l.copy}</p>
+                      {count > 0 && (
+                        <p className="small">
+                          <Link className="mlink" to={`/work?service=${l.service}&industry=${industry.slug}`}>
+                            {count} {count === 1 ? "mandate" : "mandates"}
+                          </Link>
+                        </p>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </ReadMore>
+          )}
+        </div>
+      </StorySection>
+
       {cases.length > 0 && (
-        <Section tone="band">
-          <SectionHead title="Selected transactions" support="Tagged to this sector." />
-          <TombstoneGrid items={cases} />
-        </Section>
+        <StorySection label="Proof">
+          <ProofTiles items={cases} />
+        </StorySection>
+      )}
+
+      {heads.length > 0 && (
+        <StorySection label="Who leads it" tone="band">
+          <PeopleGrid people={heads} showCoverage firstParagraphOnly />
+        </StorySection>
       )}
 
       {insights.length > 0 && (
-        <Section>
-          <SectionHead title="Insights" support="Written for this sector." />
-          <LinkRows
-            items={insights.map((i) => ({
-              to: `/insights/${i.slug}`,
-              name: i.title,
-              detail: i.answer_block,
-            }))}
-          />
-        </Section>
+        <StorySection label="Insights">
+          <div className="st-insights">
+            {insights.map((i) => (
+              <Link key={i.slug} to={`/insights/${i.slug}`} className="st-insight">
+                <span>{i.title}</span>
+                <span className="mono">→</span>
+              </Link>
+            ))}
+          </div>
+        </StorySection>
       )}
 
-      <Section tone={insights.length > 0 ? "band" : undefined}>
-        <SectionHead title="Questions we are asked" />
+      <StorySection label="Common questions" tone={insights.length > 0 ? "band" : undefined}>
         <FaqAccordion faq={industry.faq} />
         <LastReviewed date={lastReviewed(industry.updatedAt)} />
-      </Section>
+      </StorySection>
 
       <CTASection />
     </V2Page>

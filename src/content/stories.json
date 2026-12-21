@@ -1,0 +1,452 @@
+{
+  "_note": "Story layer for industry and pillar pages (Lavine, 21 Dec 2026: 'a story on each single page'). Lines are selected word for word from industries.json, cases.json and platform.json; the long text stays on the page in collapsed blocks. New lines (labels, chart titles) are listed in the branch's copy table. Every number here appears in the source content.",
+  "industries": {
+    "lending-and-fintech": {
+      "problem": {
+        "heading": "Why a cross-border group has to be financed entity by entity",
+        "lines": [
+          "A holding company in Singapore and an operating NBFC in India are not one borrower with two addresses.",
+          "Run as a single process with a single deck, both fail."
+        ]
+      },
+      "visual": {
+        "type": "split",
+        "title": "One group, two credits",
+        "columns": [
+          {
+            "kicker": "Holdco · Singapore",
+            "title": "USD senior facility",
+            "rows": [
+              "International credit funds",
+              "English or Singapore law",
+              "Share pledges and intercompany loans"
+            ]
+          },
+          {
+            "kicker": "Operating NBFC · India",
+            "title": "Local-currency or ECB facility",
+            "rows": [
+              "A different regulatory perimeter",
+              "A different lender universe",
+              "Different pricing logic"
+            ]
+          }
+        ]
+      },
+      "steps": [
+        {
+          "label": "Place entity by entity",
+          "line": "The placement has to be built entity by entity, with a separate lender universe, a separate diligence pack, and a separate negotiation for each."
+        },
+        {
+          "label": "Prove the loan tape",
+          "line": "Every loan, every field, every month."
+        },
+        {
+          "label": "Run the facility reporting",
+          "line": "Every clean monthly report is diligence for the next raise, done in advance."
+        }
+      ]
+    },
+    "infrastructure-and-energy": {
+      "problem": {
+        "heading": "Credit sizing is where emerging-technology projects stop",
+        "lines": [
+          "Credit is where it stalls, because lenders size against contracted cash flows and emerging-technology projects rarely have a full offtake book at a bankable price."
+        ]
+      },
+      "stat": {
+        "value": "USD 100m–600m",
+        "label": "Programmes across MENA, West Africa and Asia"
+      },
+      "visual": {
+        "type": "bars",
+        "title": "Where the covenant breaks",
+        "axis": "Production shortfall",
+        "max": 40,
+        "items": [
+          {
+            "label": "Sculpted profile A",
+            "value": 15,
+            "valueLabel": "15%"
+          },
+          {
+            "label": "Sculpted profile B",
+            "value": 30,
+            "valueLabel": "30%"
+          }
+        ],
+        "caption": "A sculpted profile with a covenant that breaks at a 15% production shortfall is a different instrument from one that breaks at 30%, even at the same headline leverage."
+      },
+      "steps": [
+        {
+          "label": "Test scenarios as a matrix",
+          "line": "The covenant headroom has to be tested scenario by scenario, with the breaking point named."
+        },
+        {
+          "label": "Build in ECA cover early",
+          "line": "From the start of structuring, not after senior credit is sized."
+        },
+        {
+          "label": "Make sculpting explicit",
+          "line": "The trade-off is real and worth making explicit before term sheets rather than after."
+        }
+      ]
+    },
+    "life-sciences-and-medtech": {
+      "problem": {
+        "heading": "The two calendars don't sync",
+        "lines": [
+          "A clearance, a trial readout, or a reimbursement decision moves on a regulatory calendar the company doesn't control.",
+          "Cash moves on a burn schedule it does."
+        ]
+      },
+      "visual": {
+        "type": "timeline",
+        "title": "Out of phase",
+        "tracks": [
+          {
+            "label": "Regulatory calendar",
+            "marker": "Milestone that prices the round",
+            "at": 0.82
+          },
+          {
+            "label": "Burn schedule",
+            "marker": "Money needed",
+            "at": 0.42
+          }
+        ],
+        "gap": "Six months"
+      },
+      "steps": [
+        {
+          "label": "Size to the milestone",
+          "line": "The financing plan has to be built backwards from the milestone, with the bridge to it explicitly funded."
+        },
+        {
+          "label": "Narrow the indication",
+          "line": "Most seed rounds that stall aren't underpriced; they're under-specified."
+        },
+        {
+          "label": "Run credit in parallel",
+          "line": "Running the credit conversation in parallel with the equity round changes the equity negotiation."
+        }
+      ]
+    },
+    "real-assets-and-shipping": {
+      "problem": {
+        "heading": "What security actually attaches",
+        "lines": [
+          "In both cases the headline asset base overstates the recovery."
+        ]
+      },
+      "visual": {
+        "type": "split",
+        "title": "The asset base, and what a lender can enforce",
+        "columns": [
+          {
+            "kicker": "Flexible workspace",
+            "title": "Holds long leases, sells short occupancy",
+            "rows": [
+              "Security over an operating company and leasehold interests",
+              "Enforcing means stepping into leases"
+            ]
+          },
+          {
+            "kicker": "Shipping",
+            "title": "Owned, valuable, and it moves",
+            "rows": [
+              "Valuations swing with charter rates",
+              "Enforceability depends on where the vessel is"
+            ]
+          }
+        ]
+      },
+      "steps": [
+        {
+          "label": "Covenant on utilisation",
+          "line": "A covenant package built on LTV will pass right up until the business fails. One built on utilisation gives both sides warning."
+        },
+        {
+          "label": "Report by site and asset",
+          "line": "Financials disaggregated to site or asset level rather than consolidated into invisibility."
+        },
+        {
+          "label": "Answer the first request fast",
+          "line": "What a borrower can produce in two weeks; and in what form; says more about operational control than the audited accounts do."
+        }
+      ]
+    },
+    "asset-managers-and-funds": {
+      "problem": {
+        "heading": "The two failure modes are independent",
+        "lines": [
+          "These are different problems with different fixes, and solving one does nothing for the other."
+        ]
+      },
+      "visual": {
+        "type": "split",
+        "title": "Two gaps, two fixes",
+        "columns": [
+          {
+            "kicker": "Failure mode 1",
+            "title": "The relationships, not the materials",
+            "rows": [
+              "A deck that doesn't survive an investment committee"
+            ]
+          },
+          {
+            "kicker": "Failure mode 2",
+            "title": "The materials, not the relationships",
+            "rows": [
+              "No way into the rooms where allocations get decided"
+            ]
+          }
+        ]
+      },
+      "steps": [
+        {
+          "label": "Diagnose the real gap",
+          "line": "Diagnosing which one a manager actually has is the first piece of work, and it is frequently not the one they think."
+        },
+        {
+          "label": "Prepare for the second meeting",
+          "line": "Almost none of this is in a standard pitch deck, and all of it arrives in the second meeting."
+        },
+        {
+          "label": "Consider a top-up first",
+          "line": "It is a less impressive answer than a new fund close, and frequently a better one."
+        }
+      ]
+    },
+    "industrials-and-materials": {
+      "problem": {
+        "heading": "Getting credit for equity already in the ground",
+        "lines": [
+          "When the credit process starts, the ratio arithmetic gets applied to the remaining capex in isolation."
+        ]
+      },
+      "visual": {
+        "type": "stack",
+        "title": "USD 553m total project cost",
+        "total": 553,
+        "segments": [
+          {
+            "label": "Acquisition, funded from equity",
+            "value": 187,
+            "valueLabel": "USD 187m",
+            "tone": "ink"
+          },
+          {
+            "label": "Remaining capex",
+            "value": 366,
+            "valueLabel": "USD 366m",
+            "tone": "light"
+          }
+        ],
+        "marker": {
+          "at": 0.3,
+          "label": "30% equity target (70/30)"
+        },
+        "callout": {
+          "value": "33.8%",
+          "label": "Equity already in"
+        },
+        "caption": "The project was already 33.8% equity, while the model was calling for another USD 151.65m."
+      },
+      "steps": [
+        {
+          "label": "Count the equity already in",
+          "line": "Reframing that question was worth more than any point of margin."
+        },
+        {
+          "label": "Run commodities as a matrix",
+          "line": "The output of that work is a named breaking point rather than a range."
+        },
+        {
+          "label": "Do pre-bankability work first",
+          "line": "Pre-bankability work is cheaper than a failed process."
+        }
+      ]
+    },
+    "ecommerce-and-dtc": {
+      "problem": {
+        "heading": "Working capital facilities beat dilutive rounds for stock",
+        "lines": [
+          "E-commerce and direct-to-consumer businesses carry working capital cycles that equity is an expensive way to fund.",
+          "Stock that turns predictably is financeable collateral."
+        ]
+      },
+      "stat": {
+        "value": "USD 3m–30m",
+        "label": "Revenue at which to bring in a fractional CFO"
+      },
+      "visual": {
+        "type": "flow",
+        "title": "Making the asset legible",
+        "nodes": [
+          {
+            "title": "Stock",
+            "sub": "SKUs, ageing, turns"
+          },
+          {
+            "title": "Sell-through",
+            "sub": "A stable returns profile"
+          },
+          {
+            "title": "Settlement",
+            "sub": "Marketplace settlement timing"
+          },
+          {
+            "title": "Facility",
+            "sub": "An inventory or receivables line"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "label": "Report contribution margin",
+          "line": "Contribution margin after all variable costs, cut by channel and by cohort, rebuilt from order-level data."
+        },
+        {
+          "label": "Measure returns by cohort",
+          "line": "Cleaning this up takes quarters, which is why it should start well before a raise or a sale is live."
+        },
+        {
+          "label": "Finance the stock",
+          "line": "An inventory or receivables line funds growth at a fraction of the cost of equity."
+        }
+      ]
+    },
+    "consumer-and-cpg": {
+      "problem": {
+        "heading": "Trade spend booked as marketing is a restatement waiting to happen",
+        "lines": [
+          "Slotting fees, promotional allowances and deductions belong against revenue."
+        ]
+      },
+      "stat": {
+        "value": "12–18 months",
+        "label": "Before a process: when quality of earnings work starts"
+      },
+      "visual": {
+        "type": "flow",
+        "title": "The working capital gap",
+        "nodes": [
+          {
+            "title": "Pay the co-packer",
+            "sub": "Minimum order quantities, lead times"
+          },
+          {
+            "title": "Stock on shelf",
+            "sub": "Velocity per door per week"
+          },
+          {
+            "title": "Retailer pays",
+            "sub": "Retailer payment terms"
+          }
+        ],
+        "gap": "The facility size",
+        "caption": "The gap between paying a co-packer and being paid by a retailer is the facility size, and it is measurable well in advance."
+      },
+      "steps": [
+        {
+          "label": "Book trade spend against revenue",
+          "line": "Rebuilding the accounting properly takes quarters of clean data, not a schedule prepared in the fortnight before a data room opens."
+        },
+        {
+          "label": "Evidence velocity by door",
+          "line": "Velocity by door is the only growth number that travels."
+        },
+        {
+          "label": "Fund the gap with a facility",
+          "line": "Sized properly, that gap is funded with a receivables or inventory line rather than with equity raised at the wrong point in the cycle."
+        }
+      ]
+    }
+  },
+  "pillars": {
+    "investment-banking": {
+      "thesis": "M&A, credit, equity and project finance through one relationship.",
+      "problem": {
+        "heading": "One relationship",
+        "lines": [
+          "The same relationship connects finance preparation, capital raising and exit support."
+        ]
+      },
+      "visual": {
+        "type": "flow",
+        "title": "One relationship, every stage",
+        "nodes": [
+          {
+            "title": "Finance preparation",
+            "sub": "Office of the CFO"
+          },
+          {
+            "title": "Capital raising",
+            "sub": "Credit, equity and fund placement"
+          },
+          {
+            "title": "Exit support",
+            "sub": "M&A"
+          }
+        ]
+      },
+      "stepsTitle": "Four services"
+    },
+    "office-of-the-cfo": {
+      "thesis": "A finance function today, with capital raising and exit support later.",
+      "problem": {
+        "heading": "The entry point",
+        "lines": [
+          "The work starts with reliable numbers, clear cash visibility and decisions grounded in the financial model."
+        ]
+      },
+      "visual": {
+        "type": "flow",
+        "title": "The same relationship, as the business develops",
+        "nodes": [
+          {
+            "title": "Finance function",
+            "sub": "Reliable numbers, cash visibility"
+          },
+          {
+            "title": "Capital raise",
+            "sub": "Investment Banking"
+          },
+          {
+            "title": "Acquisition",
+            "sub": "Investment Banking"
+          },
+          {
+            "title": "Exit",
+            "sub": "Investment Banking"
+          }
+        ]
+      },
+      "stepsTitle": "Four services"
+    },
+    "investment-management": {
+      "thesis": "Liquidity and private credit structures arranged with lending partners.",
+      "problem": {
+        "heading": "Liquidity against private assets",
+        "lines": [
+          "Zenith arranges and structures liquidity against illiquid fund positions in private equity, venture capital, credit and alternative investment funds."
+        ]
+      },
+      "visual": {
+        "type": "markets",
+        "title": "Focus markets",
+        "items": [
+          "India",
+          "Dubai",
+          "Singapore",
+          "Hong Kong",
+          "London",
+          "Abu Dhabi"
+        ]
+      },
+      "stepsTitle": "Four services"
+    }
+  }
+}
