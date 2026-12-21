@@ -1450,6 +1450,8 @@
 .zen .impact-num { font-size: 56px; font-weight: 300; letter-spacing: -0.04em; line-height: 0.9; font-variant-numeric: tabular-nums; }
 .zen .impact-num-label { font-size: 15px; font-weight: 400; line-height: 1.35; color: rgba(255,255,255,0.86); }
 .zen .impact-src { font-size: 13px; font-weight: 400; line-height: 1.35; color: rgba(255,255,255,0.56); }
+.zen .impact-line { margin: auto 0 0; font-size: 20px; font-weight: 300; line-height: 1.3; letter-spacing: -0.01em; color: var(--ink); }
+.zen .impact-line + .impact-label { margin-top: 18px; }
 .zen .impact-panel .impact-label { margin: auto 0 0; padding-top: 16px; border-top: 1px solid rgba(17,18,20,0.14); white-space: nowrap; }
 .zen .impact-panel.is-ink .impact-proof + .impact-label { margin-top: 18px; }
 .zen .impact-panel.is-ink .impact-label { color: rgba(255,255,255,0.72) !important; border-top-color: rgba(255,255,255,0.18); }
@@ -1458,6 +1460,8 @@
   .zen .impact-panel { padding: 18px 14px 16px; }
   .zen .impact-icon { width: 40px; height: 40px; }
   .zen .impact-num { font-size: 32px; }
+  .zen .impact-line { font-size: 13px; }
+  .zen .impact-line + .impact-label { margin-top: 14px; }
   .zen .impact-num-label { font-size: 13px; }
   .zen .impact-src { font-size: 11px; }
   .zen .impact-panel .impact-label { font-size: 11px; letter-spacing: 0.08em; padding-top: 12px; }

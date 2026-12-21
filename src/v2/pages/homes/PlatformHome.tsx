@@ -121,7 +121,7 @@ export default function PlatformHome() {
             </div>
             {/* Three causes, one panel each (Lavine, 21 Dec 2026: "partnering with family offices ... to create impact in
                 healthcare, education, energy"; the old single ink tile "needs better"). Only Education carries a number,
-                the existing Xccelerate proof; Healthcare and Energy get no claims. */}
+                the existing Xccelerate proof; Healthcare and Energy carry Lavine's own lines (21 Dec 2026), no numbers. */}
             <div className="home-row-visual home-row-impact">
               <div className="impact-panel is-ink">
                 <ImpactIcon kind="education" />
@@ -134,10 +134,12 @@ export default function PlatformHome() {
               </div>
               <div className="impact-panel">
                 <ImpactIcon kind="healthcare" />
+                <p className="impact-line">Securing funding for healthcare providers</p>
                 <p className="mono impact-label">Healthcare</p>
               </div>
               <div className="impact-panel">
                 <ImpactIcon kind="energy" />
+                <p className="impact-line">Capital for affordable energy</p>
                 <p className="mono impact-label">Energy</p>
               </div>
             </div>
