@@ -1023,6 +1023,68 @@
 }
 @media (prefers-reduced-motion: reduce) { .zen .pnet-lines line, .zen .pnet::before, .zen .pnet-node::before { transition: none !important; } }
 
+/* ---------- Pillars v2: one ring (21 Dec 2026) ---------- */
+.zen .pring { position: relative; padding: 24px 0 8px; background-image: radial-gradient(rgba(22,22,22,0.05) 1px, transparent 1.2px); background-size: 22px 22px; }
+.zen .pring-stage { position: relative; width: min(640px, 100%); aspect-ratio: 1; margin: 0 auto; }
+.zen .pring-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.zen .pring-svg circle, .zen .pring-svg path, .zen .pring-svg line { fill: none; stroke: var(--ink); stroke-width: 1; }
+.zen .pring-circle { opacity: 0.18; }
+.zen .pring-arc, .zen .pring-spoke { opacity: 0.55; transition: opacity 250ms ease, stroke-width 250ms ease; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.zen .pring-spoke { opacity: 0.35; }
+.zen .pring-svg .pring-dotnode { fill: var(--paper); stroke: var(--ink); stroke-width: 1.2; }
+.zen .pring-svg .pring-halo { fill: var(--ink); stroke: none; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.zen .pring-mark .pring-halo { animation: pring-pulse 9s ease-out infinite; animation-delay: inherit; }
+@keyframes pring-pulse { 0% { opacity: 0.14; transform: scale(0.6); } 9% { opacity: 0; transform: scale(1.5); } 100% { opacity: 0; transform: scale(1.5); } }
+.zen .pring-svg .pring-traveller { fill: var(--ink); stroke: none; }
+.zen .pring-centre { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: var(--ink); padding: 12px 22px; }
+.zen .pring-centre span { color: var(--paper); font-size: 22px; font-weight: 400; letter-spacing: -0.025em; line-height: 1; }
+.zen .pring-node { position: absolute; width: 0; height: 0; }
+.zen .pring-label { position: absolute; display: flex; flex-direction: column; gap: 6px; white-space: nowrap; color: var(--ink); text-decoration: none; padding: 6px 2px; }
+.zen .pring-node.k-0 .pring-label { left: 22px; top: -44px; }
+.zen .pring-node.k-1 .pring-label { left: 22px; top: -6px; }
+.zen .pring-node.k-2 .pring-label { right: 22px; top: -6px; align-items: flex-end; }
+.zen .pring-num { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; color: var(--mute); }
+.zen .pring-name { font-size: 21px; font-weight: 400; letter-spacing: -0.01em; line-height: 1.1; }
+.zen .pring-services { position: absolute; list-style: none; margin: 0; padding: 0; opacity: 0; pointer-events: none; transform: translateY(-4px); transition: opacity 250ms ease, transform 250ms ease; }
+.zen .pring-node.k-0 .pring-services { left: 22px; top: 20px; }
+.zen .pring-node.k-1 .pring-services { left: 22px; top: 62px; }
+.zen .pring-node.k-2 .pring-services { right: 22px; top: 62px; text-align: right; }
+.zen .pring-services li { padding: 5px 0; }
+.zen .pring-services a { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-80); text-decoration: none; white-space: nowrap; }
+.zen .pring-services a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.zen .pring-below { display: none; }
+/* active pillar: its arc (to the next step) and spoke darken, the rest fade, its services fan out */
+.zen .pring.on-0 .pring-svg .pring-arc, .zen .pring.on-0 .pring-svg .pring-spoke, .zen .pring.on-1 .pring-svg .pring-arc, .zen .pring.on-1 .pring-svg .pring-spoke, .zen .pring.on-2 .pring-svg .pring-arc, .zen .pring.on-2 .pring-svg .pring-spoke { opacity: 0.12; }
+.zen .pring.on-0 .pring-svg .k-0, .zen .pring.on-1 .pring-svg .k-1, .zen .pring.on-2 .pring-svg .k-2 { opacity: 1; stroke-width: 1.6; }
+.zen .pring.on-0 .pring-node:not(.k-0) .pring-label, .zen .pring.on-1 .pring-node:not(.k-1) .pring-label, .zen .pring.on-2 .pring-node:not(.k-2) .pring-label { opacity: 0.35; }
+.zen .pring.on-0 .pring-node.k-0 .pring-services, .zen .pring.on-1 .pring-node.k-1 .pring-services, .zen .pring.on-2 .pring-node.k-2 .pring-services { opacity: 1; pointer-events: auto; transform: none; }
+.zen .pring-label { transition: opacity 250ms ease; }
+/* draw-in, armed only when the section starts off screen; prerendered HTML is drawn */
+.zen .pring.armed .pring-arc, .zen .pring.armed .pring-spoke { stroke-dashoffset: 1; }
+.zen .pring.in .pring-arc { stroke-dashoffset: 0; transition: stroke-dashoffset 1100ms cubic-bezier(.2,.7,.2,1), opacity 250ms ease, stroke-width 250ms ease; }
+.zen .pring.in .pring-spoke { stroke-dashoffset: 0; transition: stroke-dashoffset 800ms cubic-bezier(.2,.7,.2,1) 500ms, opacity 250ms ease, stroke-width 250ms ease; }
+@media (prefers-reduced-motion: reduce) { .zen .pring-traveller { display: none; } .zen .pring-mark .pring-halo { animation: none; } .zen .pring-arc, .zen .pring-spoke { transition: none !important; } }
+/* phone: the ring scales down, centred; tap a pillar to show its services below */
+@media (max-width: 760px) {
+  .zen .pring-stage { width: min(300px, 74vw); margin-top: 40px; margin-bottom: 40px; }
+  .zen .pring-svg circle, .zen .pring-svg path, .zen .pring-svg line { stroke-width: 1.8; }
+  .zen .pring.on-0 .pring-svg .k-0, .zen .pring.on-1 .pring-svg .k-1, .zen .pring.on-2 .pring-svg .k-2 { stroke-width: 2.6; }
+  .zen .pring-name { font-size: 15px; white-space: normal; width: 9em; }
+  .zen .pring-num { font-size: 10px; }
+  .zen .pring-node.k-0 .pring-label { left: 50%; top: -64px; transform: translateX(-50%); align-items: center; text-align: center; }
+  .zen .pring-node.k-1 .pring-label { left: -40px; top: 14px; }
+  .zen .pring-node.k-2 .pring-label { right: -40px; top: 14px; text-align: right; }
+  .zen .pring-centre { padding: 9px 14px; }
+  .zen .pring-centre span { font-size: 17px; }
+  .zen .pring-services { display: none; }
+  .zen .pring-below { display: block; min-height: 24px; margin-top: 56px; }
+  .zen .pring-below-head { display: flex; gap: 12px; align-items: baseline; border-top: 2px solid var(--ink); padding-top: 16px; }
+  .zen .pring-below-head a { font-size: 20px; color: var(--ink); text-decoration: none; }
+  .zen .pring-below ul { list-style: none; margin: 10px 0 0; padding: 0; }
+  .zen .pring-below li { border-top: 1px solid var(--rule); padding: 10px 0; }
+  .zen .pring-below li a { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-80); text-decoration: none; }
+}
+
 /* ---------- Logo: Shreyas's form in Lavine's deck style (21 Dec 2026) ----------
    The word "Zenith" in title case with tight tracking, as on main's header (text-2xl, tracking-tight),
    set in the deck's Inter at regular weight. No letter-spaced capitals; replaces the mono wordmark above. */

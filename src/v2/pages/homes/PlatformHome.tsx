@@ -5,7 +5,7 @@ import { HeroMedia, IMG, StatBar } from "./parts";
 import platform from "@/content/platform.json";
 import { insightsByDate } from "@/content";
 import { LogoMarquee } from "@/v2/components/LogoMarquee";
-import { PillarCore } from "@/v2/components/PillarCore";
+import { PillarRing } from "@/v2/components/PillarRing";
 
 const home = platform.home;
 const community = platform.pillars.find((p) => p.slug === "community");
@@ -63,7 +63,7 @@ export default function PlatformHome() {
 
       <Section>
         <SectionHead title={home.pillarTitle} />
-        <PillarCore pillars={platform.pillars.filter((p) => p.slug !== "community")} />
+        <PillarRing pillars={platform.pillars.filter((p) => p.slug !== "community")} />
       </Section>
 
       {community && (
