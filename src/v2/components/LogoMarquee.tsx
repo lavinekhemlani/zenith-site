@@ -12,7 +12,7 @@ import flutterwaveLogo from "@/assets/logos/flutterwave.png";
 
 /**
  * Main's AssociatesSection logos, as a slow looping marquee under the hero
- * (Lavine, 21 Dec 2026, like xccelerate.co and levellup.co). Heading per Lavine: "Background" (21 Dec 2026, one word).
+ * (Lavine, 21 Dec 2026, like xccelerate.co and levellup.co). Heading per Lavine: "Where we have worked" (21 Dec 2026).
  * Past employers of named team and board members ONLY, never clients (Lavine, 21 Dec 2026). Every firm here is backed
  * by a cited source naming the person: zenith-geo/team-employers-2026-12-21.md in the cockpit repo.
  * `h` is the image height in px, tuned to each file's padding and ink density so every mark reads at the same visual weight.
@@ -50,9 +50,9 @@ export function LogoMarquee() {
       </span>
     ));
   return (
-    <section className="logo-marquee" aria-label="Background">
+    <section className="logo-marquee" aria-label="Where we have worked">
       <div className="container">
-        <h3>Background</h3>
+        <h3>Where we have worked</h3>
       </div>
       <div className="lm-mask">
         <div className="lm-track">
