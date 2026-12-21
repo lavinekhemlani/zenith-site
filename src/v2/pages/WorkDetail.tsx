@@ -27,8 +27,10 @@ export default function WorkDetail() {
         ] as [string, string][])
       : []),
     ["Role", item.role],
-    ["Sector", item.sector.map((s) => industryBySlug(s)?.name ?? s).join(" · ")],
-    ["Service", item.service.map((s) => serviceBySlug(s)?.name ?? s).join(" · ")],
+    ["Sector", item.tag ?? item.sector.map((s) => industryBySlug(s)?.name ?? s).join(" · ")],
+    ...(item.service.length
+      ? ([["Service", item.service.map((s) => serviceBySlug(s)?.name ?? s).join(" · ")]] as [string, string][])
+      : []),
     ["Geography", item.geography],
     ["Counterparty", item.counterparty_type],
     ["Status", item.status_label],
@@ -61,6 +63,7 @@ export default function WorkDetail() {
               <ToBeSupplied label="Case narrative" />
             )}
 
+            {item.service.length + item.sector.length > 0 && (
             <div className="rule-top-strong" style={{ paddingTop: 16, marginTop: 8 }}>
               <p className="mono" style={{ margin: 0 }}>
                 Related
@@ -84,13 +87,14 @@ export default function WorkDetail() {
                 })}
               </div>
             </div>
+            )}
 
             {record?.pullQuote ? <PullQuote>{record.pullQuote}</PullQuote> : null}
 
             <LastReviewed date={lastReviewed(item.updated_at)} />
           </div>
 
-          <FactsRail facts={facts} />
+          <FactsRail facts={facts.filter(([, v]) => Boolean(v && v.trim()))} />
         </div>
       </Section>
 

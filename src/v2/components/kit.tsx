@@ -89,7 +89,7 @@ function formatAmount(amount: number | null, currency: string) {
 
 export function TombstoneCard({ item, href }: { item: Tombstone; href?: string }) {
   const rows: [string, string][] = [
-    ["Sector", item.sector.map((s) => industryBySlug(s)?.name ?? s).join(" · ")],
+    ["Sector", item.tag ?? item.sector.map((s) => industryBySlug(s)?.name ?? s).join(" · ")],
     ["Geography", item.geography],
     ["Role", item.role],
     ["Counterparty", item.counterparty_type],

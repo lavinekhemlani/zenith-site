@@ -20,7 +20,7 @@ function sections(c: Case): BodySection[] {
   const out: [string, string | undefined][] = [
     ["The situation", c.body.situation],
     ["The constraint", c.body.constraint],
-    ["What Zenith built", c.body.whatWeBuilt],
+    [c.builtHeading ?? "What Zenith built", c.body.whatWeBuilt],
     ["Where it landed", c.body.outcome],
     ["The transferable point", c.body.transferablePoint],
   ];
@@ -41,6 +41,7 @@ export const cases: Tombstone[] = jsonCases.map((c) => ({
   structure_line: c.structureLine,
   sector: c.sector,
   service: c.service,
+  tag: c.tag,
   geography: c.geography,
   role: c.role as MandateRole,
   counterparty_type: c.counterpartyType ?? "",

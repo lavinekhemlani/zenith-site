@@ -56,6 +56,10 @@ export interface Case {
   structureLine: string;
   sector: Industry[];
   service: Service[];
+  /** Shown in place of the sector list when a case sits outside the industries, e.g. "Impact · Education". */
+  tag?: string;
+  /** Heading for whatWeBuilt when the work was not a Zenith mandate (default "What Zenith built"). */
+  builtHeading?: string;
   geography: string;
   role: string;
   counterpartyType?: string;

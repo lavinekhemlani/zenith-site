@@ -375,5 +375,26 @@
     ],
     "publishedAt": "2026-08-01",
     "updatedAt": "2026-08-01"
+  },
+  {
+    "slug": "xccelerate-global-tech-skills-academy",
+    "headline": "A tech-skills academy that trained 100K students",
+    "structureLine": "Xccelerate Global, Hong Kong: led by Lavine Hemlani and sold to a private equity buyer",
+    "sector": [],
+    "service": [],
+    "tag": "Impact · Education",
+    "builtHeading": "What was built",
+    "geography": "Hong Kong",
+    "role": "Led by Lavine Hemlani",
+    "status": "closed",
+    "body": {
+      "situation": "Xccelerate Global, a tech-skills academy in Hong Kong, was led by Lavine Hemlani, Zenith's Managing Partner.",
+      "constraint": "",
+      "whatWeBuilt": "An academy for tech skills, which trained 100K students.",
+      "outcome": "Xccelerate Global was sold to a private equity buyer.",
+      "transferablePoint": "An education business can create impact and still reach an exit. That is the lens Zenith Impact brings when partnering with family offices on impact and education."
+    },
+    "publishedAt": "2026-12-21",
+    "updatedAt": "2026-12-21"
   }
 ]

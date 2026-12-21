@@ -65,6 +65,8 @@ export interface Tombstone {
   structure_line: string;
   sector: IndustrySlug[];
   service: ServiceSlug[];
+  /** Shown in place of the sector list when a case sits outside the industries, e.g. "Impact · Education". */
+  tag?: string;
   geography: string;
   role: MandateRole;
   counterparty_type: string;
