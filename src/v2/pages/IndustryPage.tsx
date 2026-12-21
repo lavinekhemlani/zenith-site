@@ -67,8 +67,8 @@ export default function IndustryPage() {
         </div>
         {heads.length > 0 && (
           <div style={{ marginBottom: 56 }}>
-            <SectionHead title={heads.length > 1 ? "Division heads" : "Division head"} />
-            <PeopleGrid people={heads} showCoverage firstParagraphOnly />
+            <SectionHead title="Industry Partners" />
+            <PeopleGrid people={heads} showCoverage />
           </div>
         )}
         <AnswerBlock>{industry.answerBlock}</AnswerBlock>

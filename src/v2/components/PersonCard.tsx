@@ -1,4 +1,7 @@
+import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import team from "@/content/team.json";
+import "@/v2/styles/team.css";
 import lavine from "@/assets/team/lavine-ceo.jpeg";
 import shreyas from "@/assets/team/shreyas-manchanda.png";
 import richard from "@/assets/founders/richard-pattle.jpg";
@@ -24,36 +27,125 @@ export const photos: Record<string, string> = { lavine, shreyas, richard, josh, 
 
 export type Person = { name: string; role: string; image?: string; bio?: string; coverage?: string };
 
-/** One crop and one black and white filter for every photo; same size as the board cards. */
-export function Portrait({ person }: { person: Person }) {
+/** URL slug for a person: "Josh Kriesel, Ph.D." -> "josh-kriesel", "Raymond O'Leary" -> "raymond-oleary". Used for /firm/team#slug. */
+export const personSlug = (name: string) =>
+  name.split(",")[0].toLowerCase().replace(/['\u2019.]/g, "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+/** One crop and one black and white filter for every photo; same size for everyone. */
+export function Portrait({ person, eager = false }: { person: Person; eager?: boolean }) {
   const src = person.image ? photos[person.image] : undefined;
   if (!src) return null;
   return (
     <div className="portrait team-portrait">
-      <img src={src} alt={person.name} loading="lazy" />
+      <img src={src} alt={person.name} loading={eager ? "eager" : "lazy"} />
     </div>
   );
 }
 
-export function PersonCard({ person, showCoverage = false, firstParagraphOnly = false }: { person: Person; showCoverage?: boolean; firstParagraphOnly?: boolean }) {
-  const paragraphs = person.bio ? person.bio.split(/\n\n/) : [];
+const paragraphsOf = (bio?: string) => (bio ? bio.split(/\n\n/) : []);
+
+/**
+ * Compact card (Lavine, 21 Dec 2026: "the photos feel a lot larger than they should be"): photo, name, role,
+ * coverage. The full bio stays in the DOM (prerendered, for search and AI answers) and the drawer reveals it.
+ */
+export function PersonCard({ person, showCoverage = false, onOpen }: { person: Person; showCoverage?: boolean; onOpen?: (p: Person) => void }) {
+  const slug = personSlug(person.name);
+  const paragraphs = paragraphsOf(person.bio);
   return (
-    <article className="team-platform-person">
-      <Portrait person={person} />
-      {showCoverage && person.coverage && <p className="mono" style={{ marginBottom: 12 }}>{person.coverage}</p>}
-      <h3>{person.name}</h3>
-      <p className="small" style={{ color: "var(--muted)", marginTop: 8 }}>{person.role}</p>
-      {(firstParagraphOnly ? paragraphs.slice(0, 1) : paragraphs).map((p) => <p className="small" style={{ marginTop: 18 }} key={p}>{p}</p>)}
+    <article className="pc" id={slug}>
+      <div className="pc-photo">
+        <Portrait person={person} />
+        {paragraphs.length > 0 && <span className="pc-plus" aria-hidden="true">+</span>}
+      </div>
+      <h3 className="pc-name">
+        {paragraphs.length > 0 ? (
+          <a className="pc-open" href={`/firm/team#${slug}`} aria-haspopup="dialog"
+            onClick={(e) => { if (onOpen && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); onOpen(person); } }}>
+            {person.name}
+          </a>
+        ) : person.name}
+      </h3>
+      <p className="pc-role">{person.role}</p>
+      {showCoverage && person.coverage && <p className="pc-cov">{person.coverage}</p>}
+      {paragraphs.length > 0 && <p className="pc-more" aria-hidden="true">Read bio</p>}
+      {paragraphs.length > 0 && (
+        <div className="pc-bio">
+          {paragraphs.map((p) => <p key={p}>{p}</p>)}
+        </div>
+      )}
     </article>
   );
 }
 
-/** Same grid as the board, so every portrait on the site is one size. */
-export function PeopleGrid({ people, showCoverage = false, firstParagraphOnly = false }: { people: Person[]; showCoverage?: boolean; firstParagraphOnly?: boolean }) {
+const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+/** Side panel on desktop, full-screen sheet on phone. Esc, the X or a click outside closes it; focus is trapped inside. */
+export function BioDrawer({ person, showCoverage, onClose }: { person: Person; showCoverage: boolean; onClose: () => void }) {
+  const panel = useRef<HTMLDivElement>(null);
+  const closeBtn = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    const back = document.activeElement as HTMLElement | null;
+    const html = document.documentElement;
+    const prev = html.style.overflow;
+    html.style.overflow = "hidden";
+    closeBtn.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") { e.preventDefault(); onClose(); return; }
+      if (e.key !== "Tab" || !panel.current) return;
+      const items = [...panel.current.querySelectorAll<HTMLElement>(FOCUSABLE)];
+      if (!items.length) return;
+      const first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => { document.removeEventListener("keydown", onKey); html.style.overflow = prev; back?.focus?.(); };
+  }, [onClose]);
+  const titleId = `bio-title-${personSlug(person.name)}`;
   return (
-    <div className="team-platform-grid team-board-grid">
-      {people.map((p) => <PersonCard key={p.name} person={p} showCoverage={showCoverage} firstParagraphOnly={firstParagraphOnly} />)}
+    <div className="bio-layer" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+      <div className="bio-drawer" role="dialog" aria-modal="true" aria-labelledby={titleId} ref={panel}>
+        <button type="button" className="bio-close" onClick={onClose} ref={closeBtn} aria-label="Close">
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" strokeWidth="1.25" fill="none" /></svg>
+        </button>
+        <div className="bio-body">
+          <div className="bio-photo"><Portrait person={person} eager /></div>
+          {showCoverage && person.coverage && <p className="bio-cov">{person.coverage}</p>}
+          <h2 className="bio-name" id={titleId}>{person.name}</h2>
+          <p className="bio-role">{person.role}</p>
+          <div className="bio-text">{paragraphsOf(person.bio).map((p) => <p key={p}>{p}</p>)}</div>
+        </div>
+      </div>
     </div>
+  );
+}
+
+/** Compact equal grid; clicking a card opens its bio in the drawer. /firm/team#slug opens that person. */
+export function PeopleGrid({ people, showCoverage = false, variant }: { people: Person[]; showCoverage?: boolean; variant?: "lead" }) {
+  const [open, setOpen] = useState<Person | null>(null);
+  const bySlug = (slug: string) => people.find((p) => personSlug(p.name) === slug && p.bio);
+  useEffect(() => {
+    const sync = () => setOpen(bySlug(decodeURIComponent(window.location.hash.slice(1))) ?? null);
+    sync();
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [people]);
+  const openPerson = useCallback((p: Person) => {
+    window.history.replaceState(window.history.state, "", `#${personSlug(p.name)}`);
+    setOpen(p);
+  }, []);
+  const close = useCallback(() => {
+    window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
+    setOpen(null);
+  }, []);
+  return (
+    <>
+      <div className={`pc-grid${variant === "lead" ? " pc-grid-lead" : ""}`}>
+        {people.map((p) => <PersonCard key={p.name} person={p} showCoverage={showCoverage} onOpen={openPerson} />)}
+      </div>
+      {open && createPortal(<BioDrawer person={open} showCoverage={showCoverage} onClose={close} />, document.querySelector(".zen") ?? document.body)}
+    </>
   );
 }
 

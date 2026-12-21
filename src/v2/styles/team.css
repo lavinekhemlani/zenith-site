@@ -1,0 +1,76 @@
+/* ---------- Team: compact equal grid, bios in a drawer (Lavine, 21 Dec 2026) ----------
+   Photos one size for everyone (4:5, black and white). The bio stays in the DOM (.pc-bio, hidden) for search;
+   the drawer shows it. Used on /firm/team and the industry pages. Type on the deck scale, Inter only. */
+.zen .team-page .section { padding: 56px 0; }
+@media (min-width: 821px) { .zen .team-page .section { padding: 80px 0; } }
+.zen .team-page .section + .section:not(.band) { padding-top: 0; }
+.zen .team-row { border-top: 1px solid var(--ink); padding-top: 24px; }
+.zen .team-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 32px; }
+@media (min-width: 1101px) {
+  .zen .team-row { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 48px; }
+  .zen .team-head { flex-direction: column; gap: 8px; margin: 0; align-self: start; position: sticky; top: 104px; }
+  .zen .team-page .pc-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 48px 32px; }
+  .zen .team-page .pc-grid-lead { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 616px; }
+}
+.zen .team-head h2 { font-size: 32px; font-weight: 300; letter-spacing: -0.02em; line-height: 1.1; margin: 0; }
+.zen .team-count { font-size: 13px; font-weight: 500; letter-spacing: 0.08em; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.zen .pc-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 232px)); gap: 48px 40px; justify-content: start; }
+.zen .pc-grid-lead { grid-template-columns: repeat(2, minmax(0, 280px)); gap: 48px 56px; }
+@media (max-width: 1100px) { .zen .pc-grid { grid-template-columns: repeat(3, minmax(0, 232px)); } .zen .team-page .pc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .zen .team-page .pc-grid-lead { grid-template-columns: repeat(2, minmax(0, 280px)); } }
+@media (max-width: 760px) {
+  .zen .pc-grid, .zen .pc-grid-lead { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; }
+}
+
+.zen .pc { position: relative; display: flex; flex-direction: column; height: 100%; }
+.zen .pc-photo { position: relative; margin-bottom: 16px; }
+.zen .pc-photo .portrait { aspect-ratio: 4 / 5; margin: 0; background: #efefec; }
+.zen .pc-photo .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; filter: grayscale(1) contrast(1.04); transition: transform 500ms cubic-bezier(.2,.7,.2,1); }
+.zen .pc-plus { position: absolute; right: 10px; bottom: 10px; width: 32px; height: 32px; border-radius: 50%; background: var(--paper); color: var(--ink);
+  display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 300; line-height: 1; opacity: 0; transform: translateY(4px);
+  transition: opacity 200ms ease, transform 200ms ease; pointer-events: none; }
+.zen .pc-name { font-size: 17px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.3; margin: 0; }
+.zen .pc-open { color: inherit; text-decoration: none; }
+.zen .pc-open::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.zen .pc-open:focus-visible { outline: none; }
+.zen .pc:has(.pc-open:focus-visible) { outline: 2px solid var(--ink); outline-offset: 6px; }
+.zen .pc-role { font-size: 13px; line-height: 1.45; color: var(--muted); margin: 6px 0 0; }
+.zen .pc-cov { font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; line-height: 1.45; color: var(--ink-80); margin: 10px 0 0; }
+.zen .pc-more { margin: auto 0 0; padding-top: 12px; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); transition: color 200ms ease; }
+.zen .pc-bio { display: none; }
+.zen .pc:hover .pc-plus, .zen .pc:focus-within .pc-plus { opacity: 1; transform: none; }
+.zen .pc:hover .pc-photo .portrait img { transform: scale(1.02); }
+.zen .pc:hover .pc-more, .zen .pc:focus-within .pc-more { color: var(--ink); }
+.zen .pc:hover .pc-name { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+@media (hover: none) { .zen .pc-plus { opacity: 1; transform: none; width: 28px; height: 28px; font-size: 17px; } }
+@media (max-width: 760px) { .zen .pc-name { font-size: 15px; } .zen .pc-cov { letter-spacing: 0.08em; } }
+
+/* the drawer */
+.zen .bio-layer { position: fixed; inset: 0; z-index: 9999; background: rgba(17,18,20,0.36); display: flex; justify-content: flex-end; animation: bio-fade 200ms ease; }
+.zen .bio-drawer { position: relative; width: min(600px, 100%); height: 100%; background: var(--paper); overflow-y: auto; overscroll-behavior: contain;
+  box-shadow: -24px 0 64px rgba(0,0,0,0.12); animation: bio-in 320ms cubic-bezier(.2,.7,.2,1); }
+.zen .bio-close { position: sticky; top: 0; float: right; margin: 16px 16px 0 0; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--paper);
+  color: var(--ink); display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 2; }
+.zen .bio-close:hover { background: #efefec; }
+.zen .bio-close:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.zen .bio-body { padding: 64px 56px 72px; }
+.zen .bio-photo { width: 240px; margin-bottom: 32px; }
+.zen .bio-photo .portrait { aspect-ratio: 4 / 5; background: #efefec; }
+.zen .bio-photo .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; filter: grayscale(1) contrast(1.04); }
+.zen .bio-cov { font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-80); margin: 0 0 12px; }
+.zen .bio-name { font-size: 32px; font-weight: 300; letter-spacing: -0.02em; line-height: 1.15; margin: 0; max-width: none; }
+.zen .bio-role { font-size: 15px; color: var(--muted); line-height: 1.45; margin: 8px 0 0; }
+.zen .bio-text { margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--line); }
+.zen .bio-text p { font-size: 17px; font-weight: 300; line-height: 1.6; color: var(--ink-80); margin: 0 0 16px; max-width: 60ch; }
+@keyframes bio-in { from { transform: translateX(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes bio-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 760px) {
+  .zen .bio-layer { background: var(--paper); }
+  .zen .bio-drawer { width: 100%; box-shadow: none; animation: bio-up 280ms cubic-bezier(.2,.7,.2,1); }
+  .zen .bio-body { padding: 24px 24px 56px; }
+  .zen .bio-photo { width: 160px; margin-bottom: 24px; }
+  .zen .bio-name { font-size: 24px; }
+  .zen .bio-text p { font-size: 15px; }
+  @keyframes bio-up { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+}
+@media (prefers-reduced-motion: reduce) { .zen .bio-layer, .zen .bio-drawer { animation: none; } .zen .pc-photo .portrait img { transition: none; } }
