@@ -149,7 +149,11 @@ export interface Service {
   parameters_table: ParameterRow[];
   commercial_model: string;
   industries: IndustrySlug[];
+  /** Further free tools linked from the service page. */
+  tools?: { path: string; label: string }[];
   faq: FAQ[];
+  /** Optional free tool linked from the top of the service page. */
+  tool?: { path: string; label: string };
 }
 
 export interface ServiceRoute {

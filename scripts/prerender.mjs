@@ -73,6 +73,7 @@ const CRUMB_LABELS = {
   fintech: "Fintech",
   "deep-tech": "Deep Tech",
   industrials: "Industrials",
+  "term-sheet-decoder": "Term Sheet Decoder",
   infrastructure: "Infrastructure",
   consumer: "Consumer",
   "energy-power-products": "Energy & Power Products",

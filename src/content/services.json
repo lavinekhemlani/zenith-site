@@ -3,6 +3,7 @@
     "slug": "debt-placement",
     "pillar": "investment-banking",
     "name": "Debt Capital Markets",
+    "tools": [{ "path": "/term-sheet-decoder", "label": "Decode a private credit term sheet" }],
     "h1": "Debt for companies that lend.",
     "h1_mark": "that lend.",
     "answer_block": "Debt placement is the process of structuring a credit facility and taking it to the lenders most likely to fund it. It applies to lending businesses and asset-backed originators that have outgrown their existing funding. Zenith structures warehouse, onward-lending and corporate facilities from USD 10m to USD 150m and runs the placement process across banks, private credit funds and development finance institutions.",
