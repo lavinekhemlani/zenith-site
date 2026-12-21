@@ -1,3 +1,4 @@
+import { Wordmark } from "@/components/Wordmark";
 import { MonoLink, Section, SectionHead } from "@/v2/components/kit";
 import { Audiences, Body, CTA, HeroCard, HeroMedia, IMG, ImageBand, IndustryRow, ServiceIndex, ServiceRows, StatBar, StatStrip, line, rule } from "./parts";
 import { STATS } from "./shared";
@@ -34,7 +35,7 @@ export function Home2() {
         overlay="linear-gradient(180deg, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.75) 100%)"
       >
         <HeroCard style={{ maxWidth: 680, margin: "0 auto", textAlign: "center", borderTop: "3px solid var(--ink)" }}>
-          <p className="mono">Zenith</p>
+          <p><Wordmark size={20} /></p>
           <h1 style={{ marginTop: 18, fontSize: "clamp(32px,4.4vw,64px)" }}>Capital. Structure. Execution.</h1>
           <div style={{ marginTop: 26, display: "flex", gap: 24, justifyContent: "center", flexWrap: "wrap" }}>
             <MonoLink to="/investment-banking">Capital markets →</MonoLink>

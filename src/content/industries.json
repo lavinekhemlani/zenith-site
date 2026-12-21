@@ -92,7 +92,7 @@
         "answer": "They size against contracted cash flow, not installed capacity or sponsor equity. Where the offtake book is partial, credit capacity is constrained to the portion of revenue that is genuinely contracted at a bankable price, with uncontracted volumes stress-tested rather than credited. The practical response is to make the uncertainty legible; a scenario matrix showing exactly which assumption breaks the covenant and by how much; rather than to argue the discount rate."
       },
       {
-        "question": "What is credit sculpting and what does it cost the sponsor?",
+        "question": "What is repayment sculpting and what does it cost the sponsor?",
         "answer": "Sculpting shapes the repayment profile to a target DSCR rather than a flat amortisation schedule, which maximises credit capacity by concentrating repayment in the years the model projects strongest cash flow. The cost is timing risk: if the production ramp is slower than modelled, the sponsor carries that shortfall. A sculpted profile breaking at a 15% shortfall is materially riskier than one breaking at 30%, even at identical headline leverage."
       },
       {

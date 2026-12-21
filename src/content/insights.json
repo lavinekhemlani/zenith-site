@@ -279,7 +279,7 @@
       {
         "heading": "Reconciling underwriting policy against observed behaviour",
         "paragraphs": [
-          "An originator's stated underwriting policy sets out criteria; minimum income thresholds, maximum loan-to-income ratios, required documentation; and a committee tests whether the loan tape's actual characteristics are consistent with that stated policy having been applied, rather than accepting the policy document as evidence of practice.",
+          "An originator's stated underwriting policy sets out criteria; minimum income thresholds, maximum repayment-to-income ratios, required documentation; and a committee tests whether the loan tape's actual characteristics are consistent with that stated policy having been applied, rather than accepting the policy document as evidence of practice.",
           "Where a meaningful share of originated loans sit outside the stated policy parameters, that gap is investigated directly with the originator. It may reflect a documented and approved exception process, in which case the exception rate itself becomes a metric to track, or it may indicate the policy is not being consistently enforced.",
           "This reconciliation is one of the more time-consuming parts of the review, because it requires cross-referencing individual loan-level data against policy documents rather than relying on portfolio-level summaries, but it is also where the largest discrepancies between stated and actual practice tend to surface."
         ]
@@ -531,7 +531,7 @@
       {
         "heading": "How the standard ratio calculation goes wrong on staged projects",
         "paragraphs": [
-          "A standard leverage ratio applied at financial close treats the project as if it starts from zero, dividing new credit by new equity across the remaining scope. On a project built in phases, where an earlier acquisition or an initial construction phase was funded entirely by the sponsor's own capital, this arithmetic simply omits the money already spent.",
+          "A standard leverage ratio applied at financial close treats the project as if it starts from zero, dividing new borrowing by new equity across the remaining scope. On a project built in phases, where an earlier acquisition or an initial construction phase was funded entirely by the sponsor's own capital, this arithmetic simply omits the money already spent.",
           "The result is that a lender's model calls for fresh equity against the remaining capex at the target ratio, without netting off the equity value already embedded in the asset. A sponsor who has, in effect, already over-equitised the project relative to its stated target ends up being asked to contribute more, because the calculation only ever looks forward from the current balance sheet date.",
           "This is not a modelling error in the conventional sense. It is a scope error: the calculation answers the question 'what ratio applies to the remaining spend' when the sponsor needs it to answer 'what ratio applies to the project as a whole'."
         ]
@@ -547,7 +547,7 @@
       {
         "heading": "The analysis lenders need to accept a prior contribution",
         "paragraphs": [
-          "Lenders will not take a sponsor's assertion of prior equity contribution at face value. They need a reconciliation showing the source of each dollar spent on the earlier phase, confirmation that none of it was credit-funded at the project level, and evidence that the asset value attributable to that phase is being carried on a basis consistent with the project's overall valuation methodology.",
+          "Lenders will not take a sponsor's assertion of prior equity contribution at face value. They need a reconciliation showing the source of each dollar spent on the earlier phase, confirmation that none of it was loan-funded at the project level, and evidence that the asset value attributable to that phase is being carried on a basis consistent with the project's overall valuation methodology.",
           "Where the earlier phase generates its own cash flow, for example an operating asset acquired ahead of a co-located expansion, lenders will also want to see how that cash flow interacts with the dscr calculation for the combined project, since double-counting an asset's contribution to both equity and credit capacity is the error reviewers are trained to look for.",
           "The strongest version of this analysis ties the prior contribution to bank statements and audited accounts rather than to management schedules alone, because the credibility of the entire adjustment rests on the lender being able to verify the number independently."
         ]
@@ -555,9 +555,9 @@
       {
         "heading": "A worked example: 33.8% equity already contributed against a stated 70/30 target",
         "paragraphs": [
-          "Consider a project with a total cost, across both phases, of $500 million, against a stated target structure of 70% credit and 30% equity. The sponsor has already spent $169 million of its own cash completing the first phase, equivalent to 33.8% of total project cost, funded without any project-level credit.",
+          "Consider a project with a total cost, across both phases, of $500 million, against a stated target structure of 70% loans and 30% equity. The sponsor has already spent $169 million of its own cash completing the first phase, equivalent to 33.8% of total project cost, funded without any project-level borrowing.",
           "Measured against remaining capex alone, a lender applying the 30% target to the $331 million left to spend would ask for a further $99.3 million of equity, on top of the $169 million already contributed, taking total sponsor equity to $268.3 million, or 53.7% of total project cost against a 30% target.",
-          "Measured correctly against total project cost, the sponsor has already exceeded the 30% target on a blended basis once the first phase is included, and the required additional contribution to reach exactly 30% of $500 million is $150 million minus $169 million, which is negative; meaning no further equity is required at all under the stated target, and the remaining $331 million can in principle be credit-funded in full."
+          "Measured correctly against total project cost, the sponsor has already exceeded the 30% target on a blended basis once the first phase is included, and the required additional contribution to reach exactly 30% of $500 million is $150 million minus $169 million, which is negative; meaning no further equity is required at all under the stated target, and the remaining $331 million can in principle be loan-funded in full."
         ]
       },
       {
@@ -571,7 +571,7 @@
   },
   {
     "slug": "debt-sculpting-and-what-it-costs-the-sponsor",
-    "title": "Credit sculpting and what it costs the sponsor",
+    "title": "Repayment sculpting and what it costs the sponsor",
     "answerBlock": "Sculpting repayment to a target DSCR maximises credit capacity, which is usually what the sponsor wants. It also concentrates repayment in the years the model says cash flow is strongest, which transfers ramp-timing risk to the sponsor. The trade-off is worth making explicit before term sheets.",
     "service": [
       "project-finance"
@@ -600,8 +600,8 @@
       {
         "heading": "Sculpted versus straight-line amortisation",
         "paragraphs": [
-          "Straight-line amortisation repays the same amount of principal each period regardless of how the project's cash flow is expected to move over time. Credit sculpting instead sizes each period's repayment to the cash flow the model projects for that period, holding a chosen dscr constant, so the repayment schedule mirrors the shape of projected cash generation rather than a fixed calendar.",
-          "Because sculpting extracts every dollar of projected surplus cash flow above the target coverage ratio in each period, it supports a larger initial credit quantum than a straight-line schedule at the same target ratio. This is the reason sponsors generally request it: for a given set of cash flow projections, sculpting maximises the credit a project can carry, which reduces the equity check required at close."
+          "Straight-line amortisation repays the same amount of principal each period regardless of how the project's cash flow is expected to move over time. Sculpting instead sizes each period's repayment to the cash flow the model projects for that period, holding a chosen dscr constant, so the repayment schedule mirrors the shape of projected cash generation rather than a fixed calendar.",
+          "Because sculpting extracts every dollar of projected surplus cash flow above the target coverage ratio in each period, it supports a larger initial loan than a straight-line schedule at the same target ratio. This is the reason sponsors generally request it: for a given set of cash flow projections, sculpting maximises the credit a project can carry, which reduces the equity check required at close."
         ]
       },
       {
@@ -616,7 +616,7 @@
         "paragraphs": [
           "Because sculpted repayment concentrates principal in the years the base case model identifies as strongest, the sponsor is exposed if actual performance in those years falls short of the forecast, since the repayment obligation in that period does not fall with it. A straight-line schedule, by contrast, asks for the same amount regardless of how any given year performs, spreading the exposure to forecast error more evenly across the life of the facility.",
           "This is most visible in projects with a ramp-up period, where the model typically assumes output or utilisation reaches steady state on a defined timetable. If ramp-up is delayed, a sculpted schedule that assumed strong early cash flow leaves the sponsor with less headroom precisely when performance is already below plan, which is the scenario in which headroom is most needed.",
-          "The sponsor is, in effect, underwriting the accuracy of its own base case in the years the model calls strongest, in exchange for a larger credit quantum at close. That trade is not disclosed by the repayment schedule itself; it has to be identified separately and discussed with the sponsor's own board before the term sheet is signed."
+          "The sponsor is, in effect, underwriting the accuracy of its own base case in the years the model calls strongest, in exchange for a larger loan at close. That trade is not disclosed by the repayment schedule itself; it has to be identified separately and discussed with the sponsor's own board before the term sheet is signed."
         ]
       },
       {
@@ -624,14 +624,14 @@
         "paragraphs": [
           "A useful way to size this risk is to test the sculpted schedule against a production shortfall relative to the base case, rather than against a single downside case in isolation. At a 15% shortfall in a given year, a sculpted schedule sized to a 1.30x target dscr in the base case might fall to roughly 1.10x in that year, which is within most standard lock-up test thresholds but leaves little further margin.",
           "At a 30% shortfall in the same year, the same schedule can fall below 1.00x, meaning cash flow available for repayments is insufficient to meet the scheduled repayment without drawing on reserves or triggering a covenant breach. A straight-line schedule sized to the same base-case dscr typically retains more headroom at the 30% shortfall, because it did not concentrate repayment into the year now underperforming.",
-          "This comparison is what should be presented to the sponsor's board alongside the headline credit quantum, since the quantum alone does not communicate how much of the project's contingency has been spent in exchange for it."
+          "This comparison is what should be presented to the sponsor's board alongside the headline loan amount, since the amount alone does not communicate how much of the project's contingency has been spent in exchange for it."
         ]
       },
       {
         "heading": "When a lower leverage, flatter profile is the better deal",
         "paragraphs": [
           "A flatter, lower-leverage profile is generally the better deal where the underlying cash flow forecast carries meaningful uncertainty in its strongest projected years, for example where those years depend on a commodity price assumption, a regulatory tariff not yet finalised, or a ramp-up curve with no operating precedent at the relevant scale.",
-          "It is also the better deal where the sponsor's cost of equity is not materially higher than its cost of credit, since in that case the benefit of maximising leverage through sculpting is smaller than it would be for a sponsor facing a wide gap between the two, and the timing risk transferred is not adequately compensated by the reduction in equity required."
+          "It is also the better deal where the sponsor's cost of equity is not materially higher than its cost of borrowing, since in that case the benefit of maximising leverage through sculpting is smaller than it would be for a sponsor facing a wide gap between the two, and the timing risk transferred is not adequately compensated by the reduction in equity required."
         ]
       }
     ]

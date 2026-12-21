@@ -8,13 +8,13 @@
       "lede": "Advice and execution for the transactions that shape a business.",
       "image": "towers",
       "body": [
-        "Zenith advises founders, families and institutions on M&A, credit capital markets, equity and fund placement, and project and structured finance. Each mandate begins with the business, its capital needs and the counterparties best suited to the transaction.",
+        "Zenith advises founders, families and institutions on M&A, credit placement, equity and fund placement, and project and structured finance. Each mandate begins with the business, its capital needs and the counterparties best suited to the transaction.",
         "The same relationship connects finance preparation, capital raising and exit support. Family offices, LPs and credit funds form a shared network across the platform, so each engagement informs the next."
       ],
       "faq": [
         {
           "question": "What does Zenith Investment Banking cover?",
-          "answer": "Zenith Investment Banking covers M&A, Credit Capital Markets, Equity and Fund Placement, and Project and Structured Finance. Mandates are scoped around the transaction, the capital requirement and the client’s timetable."
+          "answer": "Zenith Investment Banking covers M&A, Credit Placement, Equity and Fund Placement, and Project and Structured Finance. Mandates are scoped around the transaction, the capital requirement and the client’s timetable."
         },
         {
           "question": "How does Investment Banking connect to the Office of the CFO?",
@@ -89,18 +89,18 @@
       "slug": "community",
       "name": "Community",
       "path": "/community",
-      "blurb": "NextGen connections for family office successors, founders and LPs.",
+      "blurb": "NextGen, a community we believe in, for family office successors, founders and LPs.",
       "lede": "NextGen. Relationships that compound over time.",
       "image": "desk",
       "body": [
-        "NextGen is a curated network of family office successors, founders and LPs. It brings people together through closed-door dinners, deal previews and insights.",
+        "NextGen is a curated community of family office successors, founders and LPs. It brings people together through closed-door dinners, deal previews and insights.",
         "The focus is a continuing relationship across generations, businesses and capital. Participation and each conversation are curated; access does not imply an investment recommendation or a commitment to a transaction."
       ],
       "format": "____________",
       "faq": [
         {
           "question": "What is Zenith NextGen?",
-          "answer": "NextGen is Zenith’s curated network of family office successors, founders and LPs. It connects participants through closed-door dinners, deal previews and insights."
+          "answer": "NextGen is Zenith’s curated community of family office successors, founders and LPs. It brings participants together through closed-door dinners, deal previews and insights."
         },
         {
           "question": "What is the format and cadence?",
@@ -119,10 +119,10 @@
     },
     {
       "slug": "debt-placement",
-      "name": "Credit Capital Markets",
+      "name": "Credit Placement",
       "pillar": "investment-banking",
       "path": "/investment-banking/debt-placement",
-      "oneLine": "Lending businesses live and die by their facilities. Zenith structures the credit, builds what credit funds actually diligence, and runs the reporting the facility requires; so the first tranche is never the last."
+      "oneLine": "Lending businesses live and die by their facilities. Zenith structures the facility, builds what credit funds actually diligence, and runs the reporting it requires, so the first tranche is never the last."
     },
     {
       "slug": "fund-placement",
@@ -216,9 +216,9 @@
   "home": {
     "title": "Zenith | Global Advisory and Investment Platform",
     "description": "One global advisory and investment platform for founders, families and institutions. Relationships that compound across finance, capital and transactions.",
-    "headline": "Finance today. Capital tomorrow. Relationships that compound.",
+    "headline": "Advisory and capital, built to compound.",
     "highlight": "",
-    "subline": "Advisory and capital, built to compound.",
+    "subline": "One relationship. Every stage of growth.",
     "proof": [
       [
         "US$250M",
@@ -234,7 +234,6 @@
       ]
     ],
     "pillarTitle": "One platform. Three connected pillars.",
-    "pillarSupport": "The same family offices, LPs and credit funds connect each vertical. One relationship can develop from finance support into capital, transactions and longer-term liquidity needs.",
     "insightsTitle": "Featured insights",
     "cta": "A relationship for what comes next.",
     "faq": [
@@ -247,6 +246,14 @@
         "answer": "A client can start with fractional CFO support, then work with Zenith on capital raises, M&A or liquidity structures as needs develop. Each mandate is scoped separately, drawing on relationships with family offices, LPs and credit funds."
       }
     ],
-    "officeCities": []
+    "officeCities": [],
+    "community": {
+      "label": "Community",
+      "name": "NextGen"
+    },
+    "impact": {
+      "label": "Impact",
+      "line": "Credit unlocks a better life. We want to unlock credit for a billion people."
+    }
   }
 }

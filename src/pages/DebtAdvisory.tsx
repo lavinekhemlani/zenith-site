@@ -49,7 +49,7 @@ const whatWeDo = [
   "Structure credit raises for companies across industrials, fintech, and consumer sectors",
   "Arrange project finance for large-scale capital needs",
   "Negotiate terms suited to the company's actual cash flow and growth plans",
-  "Support non-banking financial institutions with credit financing structured around their lending model",
+  "Support non-banking financial institutions with credit facilities structured around their lending model",
   "Advise on credit restructuring when terms need to change",
 ];
 
@@ -67,8 +67,8 @@ const capabilities = [
     desc: "Negotiate terms suited to the company's actual cash flow and growth plans.",
   },
   {
-    title: "NBFI Credit Financing",
-    desc: "Support non-banking financial institutions with credit financing structured around their lending model.",
+    title: "NBFI Credit Facilities",
+    desc: "Support non-banking financial institutions with credit facilities structured around their lending model.",
   },
   {
     title: "Credit Restructuring",
@@ -94,7 +94,7 @@ export default function DebtAdvisory() {
         <title>Credit Advisory | Zenith</title>
         <meta
           name="description"
-          content="Zenith helps companies structure, raise, and restructure credit — from project finance and term loans to non-banking financial institution financing."
+          content="Zenith helps companies structure, raise, and restructure credit, from project finance and term loans to non-banking financial institution financing."
         />
       </Helmet>
 
@@ -113,7 +113,7 @@ export default function DebtAdvisory() {
               Credit Advisory
             </h1>
             <p className="text-foreground/80 mt-6 max-w-2xl text-lg leading-relaxed">
-              We help companies structure, raise, and restructure credit — from project finance and term loans to non-banking financial institution financing.
+              We help companies structure, raise, and restructure credit, from project finance and term loans to non-banking financial institution financing.
             </p>
           </motion.div>
           <motion.div
@@ -284,7 +284,7 @@ export default function DebtAdvisory() {
           {
             metric: "AI Infra",
             description:
-              "Structured credit financing for an AI infrastructure and data center project in Virginia, USA",
+              "Structured a credit facility for an AI infrastructure and data center project in Virginia, USA",
           },
           {
             metric: "100M",
@@ -294,7 +294,7 @@ export default function DebtAdvisory() {
           {
             metric: "Onward Lending",
             description:
-              "Structured credit financing for a non-banking financial institution's lending operations",
+              "Structured a credit facility for a non-banking financial institution's lending operations",
           },
         ]}
       />

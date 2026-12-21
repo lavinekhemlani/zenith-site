@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { Wordmark } from "@/components/Wordmark";
 
 const quickLinks = [
   { name: "About Us", href: "/about" },
@@ -45,8 +46,8 @@ export function Footer({ description }: FooterProps) {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12">
           {/* Brand */}
           <div className="lg:col-span-2">
-            <Link to="/" className="font-serif text-2xl font-medium">
-              Zenith
+            <Link to="/" aria-label="Zenith home">
+              <Wordmark size={24} />
             </Link>
             <p className="body-md text-muted-foreground mt-4 max-w-md">
               {description || "Zenith Group: strategic finance, capital and transaction advisory for growth-stage companies in the US & globally."}

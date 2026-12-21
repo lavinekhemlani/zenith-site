@@ -136,7 +136,7 @@ const engagements = [
   },
   {
     image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80",
-    caption: "Structured credit financing for a non-banking financial institution's lending operations",
+    caption: "Structured a credit facility for a non-banking financial institution's lending operations",
   },
   {
     image: "/media/blog-images/blog/1767590138266-nkl6f.jpg",

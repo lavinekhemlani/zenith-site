@@ -78,15 +78,26 @@ export default function PlatformHome() {
         <PillarRing pillars={platform.pillars.filter((p) => p.slug !== "community")} />
       </Section>
 
+      {/* Community and Impact: two separate sections, not pillars (Lavine, 21 Dec 2026). */}
       {community && (
         <Section>
           <Link to={community.path} className="community-band">
-            <h3>{community.name}</h3>
+            <div>
+              <p className="mono">{home.community.label}</p>
+              <h3>{home.community.name}</h3>
+            </div>
             <p>{community.blurb}</p>
             <p className="mono">Explore →</p>
           </Link>
         </Section>
       )}
+
+      <Section tone="band">
+        <div className="impact-band">
+          <p className="mono">{home.impact.label}</p>
+          <p className="impact-line">{home.impact.line}</p>
+        </div>
+      </Section>
 
       {featured.length > 0 && (
         <Section>

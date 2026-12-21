@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import "@/v2/styles/zenith.css";
 import { INDUSTRIES, SERVICES } from "@/v2/data/taxonomy";
 import platform from "@/content/platform.json";
+import { Wordmark } from "@/components/Wordmark";
 
 /* Design only: the iconiq header and footer look, with main's nav items in main's order. */
 
@@ -15,7 +16,7 @@ function Header() {
     <header className="iq-header">
       <div className="container iq-bar">
         <Link to="/" className="iq-logo" aria-label="Zenith home">
-          <span>Zenith</span>
+          <Wordmark size={24} />
         </Link>
         <nav className="iq-nav" aria-label="Pillars">
           {platform.pillars.map((p) => (
@@ -107,9 +108,9 @@ function Footer() {
           {col("Explore", [...platform.secondary, { path: "/work", name: "Case studies" }, { path: "/pricing", name: "Pricing" }])}
         </div>
         <div className="iq-footer-base">
-          <p className="iq-wordmark">
-            <span>Zenith</span>
-          </p>
+          <Link to="/" className="iq-wordmark" aria-label="Zenith home">
+            <Wordmark size={24} />
+          </Link>
         </div>
       </div>
     </footer>

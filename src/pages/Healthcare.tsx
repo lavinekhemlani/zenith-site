@@ -10,7 +10,7 @@ import FoundersDealWith from "@/components/FoundersDealWith";
 const healthcarePains = [
   { problem: "Practice owners are excellent clinically but have no formal financial structure to support a raise or sale", help: "We build financial models and reporting structures suited to multi-location practices" },
   { problem: "Valuation gets left to chance because there's no financial story built ahead of time", help: "We prepare valuation-ready materials well before a sale or raise begins" },
-  { problem: "Owners don't know whether to raise, take on credit, or bring in a partner", help: "We structure the right capital path based on the practice's actual financials" },
+  { problem: "Owners don't know whether to raise, take on a loan, or bring in a partner", help: "We structure the right capital path based on the practice's actual financials" },
   { problem: "Growth stalls because reinvestment decisions aren't backed by real financial modeling", help: "We build the models that make reinvestment decisions clear, not guesswork" },
 ];
 

@@ -141,7 +141,7 @@ const transactions = [
   {
     image:
       "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80",
-    caption: "Raised 110M in equity and 400M in credit financing for a steel plant",
+    caption: "Raised 110M in equity and 400M in credit for a steel plant",
   },
   {
     image:
@@ -373,7 +373,7 @@ export default function EPP() {
                 header: "Growth Stage",
                 bullets: [
                   "Commercialization Financial Model",
-                  "Structured Credit Arrangement",
+                  "Credit Facility Arrangement",
                   "Offtake & Revenue Contract Negotiation Support",
                   "Equity Structuring for Growth Capital",
                 ],
@@ -382,7 +382,7 @@ export default function EPP() {
                 header: "Project Finance / Maturity",
                 bullets: [
                   "Multi-Year Concession Model",
-                  "Structured Credit & Lender Syndication Support",
+                  "Credit Structuring & Lender Syndication Support",
                   "Risk & Sensitivity Analysis",
                   "Financial Close & Refinancing Support",
                 ],

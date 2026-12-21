@@ -1,3 +1,4 @@
+import { Wordmark } from "@/components/Wordmark";
 import { MonoLink, Section, SectionHead } from "@/v2/components/kit";
 import { Body, CTA, HeroCard, HeroMedia, IMG, ImageBand, IndustryRow, ServiceIndex, ServiceRows, StatBar, StatStrip, line, rule } from "./parts";
 import { STATS } from "./shared";
@@ -120,7 +121,7 @@ export function Home10() {
       </section>
       <div className="container" style={{ position: "relative", marginTop: "clamp(-120px,-8vw,-60px)" }}>
         <HeroCard style={{ maxWidth: 820, border: line, borderTop: "3px solid var(--ink)" }}>
-          <p className="mono">Zenith</p>
+          <p><Wordmark size={20} /></p>
           <h1 style={{ marginTop: 16, fontSize: "clamp(32px,4vw,56px)" }}>Structure. Capital. Certainty.</h1>
           <div style={{ marginTop: 26, display: "flex", gap: 26, flexWrap: "wrap" }}>
             <MonoLink to="/work">Case studies →</MonoLink>

@@ -49,6 +49,7 @@ export function HeroMedia({
         src={src}
         alt={alt}
         loading="eager"
+        className="bw"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}
       />
       <div style={{ position: "absolute", inset: 0, background: overlay }} />

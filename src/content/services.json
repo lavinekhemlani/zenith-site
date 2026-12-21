@@ -2,11 +2,11 @@
   {
     "slug": "debt-placement",
     "pillar": "investment-banking",
-    "name": "Credit Capital Markets",
+    "name": "Credit Placement",
     "h1": "Credit for companies that lend.",
     "h1_mark": "that lend.",
     "answer_block": "Credit placement is the process of structuring a credit facility and taking it to the lenders most likely to fund it. It applies to lending businesses and asset-backed originators that have outgrown their existing funding. Zenith structures warehouse, onward-lending and corporate facilities from USD 10m to USD 150m and runs the placement process across banks, private credit funds and development finance institutions.",
-    "lede": "Lending businesses live and die by their facilities. Zenith structures the credit, builds what credit funds actually diligence, and runs the reporting the facility requires; so the first tranche is never the last.",
+    "lede": "Lending businesses live and die by their facilities. Zenith structures the facility, builds what credit funds actually diligence, and runs the reporting it requires, so the first tranche is never the last.",
     "audience": [
       {
         "label": "Consumer and embedded lenders",
@@ -83,7 +83,7 @@
         "range": "12 – 20 weeks from mandate to first close"
       }
     ],
-    "commercial_model": "A monthly retainer covers the desk; facility strategy, lender relationships, and the diligence pack maintained live. A success fee is paid on closed tranches. Banks staff a credit capital markets desk; lenders at this scale rent one.",
+    "commercial_model": "A monthly retainer covers the desk; facility strategy, lender relationships, and the diligence pack maintained live. A success fee is paid on closed tranches. Banks staff a credit desk; lenders at this scale rent one.",
     "industries": [
       "lending-and-fintech",
       "real-assets-and-shipping",
@@ -212,7 +212,7 @@
         "answer": "When the timetable is short, the structure is unusual, or the earnings profile does not fit a bank credit box. The trade is price against certainty and flexibility, and it is worth making explicitly rather than by default."
       },
       {
-        "question": "How much more expensive is it than bank credit?",
+        "question": "How much more expensive is it than a bank loan?",
         "answer": "Materially, and the all-in number matters more than the margin: arrangement fees, undrawn fees, exit fees and any PIK element belong in the same calculation. We compare offers on cost to the company over the expected life, not on the coupon."
       },
       {
@@ -252,7 +252,7 @@
       },
       {
         "label": "Operating asset owners",
-        "detail": "Owners refinancing construction credit into long-term facilities or releasing equity from a performing asset."
+        "detail": "Owners refinancing construction loans into long-term facilities or releasing equity from a performing asset."
       },
       {
         "label": "Industrial off-takers",
@@ -265,7 +265,7 @@
         "title": "Bankability",
         "items": [
           "Contract review: offtake, EPC, O&M, fuel and grid",
-          "Financial model, base case and sculpted credit profile",
+          "Financial model, base case and sculpted repayment profile",
           "Credit sizing against DSCR and lender sensitivities",
           "Risk allocation map with the gaps named, not smoothed"
         ]
@@ -306,7 +306,7 @@
       },
       {
         "parameter": "Gearing",
-        "range": "60 – 80% credit, technology and contract dependent"
+        "range": "60 – 80% gearing, technology and contract dependent"
       },
       {
         "parameter": "DSCR",
@@ -415,7 +415,7 @@
       },
       {
         "parameter": "Tenor",
-        "range": "Fund life, not applicable as a credit tenor"
+        "range": "Fund life, not applicable as a loan tenor"
       },
       {
         "parameter": "Structures",
@@ -613,7 +613,7 @@
         "items": [
           "Normalised EBITDA bridge with every add-back evidenced",
           "Revenue, cohort and margin analysis",
-          "Working capital, net borrowings and borrowing-like items",
+          "Working capital, net borrowings and items treated as borrowings",
           "Issue list produced early, with remediation owners"
         ]
       },

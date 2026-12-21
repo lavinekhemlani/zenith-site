@@ -9,6 +9,12 @@ import { SCALE, WEIGHTS } from "./type_scale.mjs";
 const ROOT = path.resolve(process.argv[2] ?? "docs");
 const ALLOWED = new Set(["inter", "ibm plex mono"]);
 const KEYWORDS = new Set(["inherit", "initial", "unset", "revert"]);
+// System fallbacks are allowed only after Inter / IBM Plex Mono in the same stack, never as the first family.
+const FALLBACKS = new Set([
+  "system-ui", "-apple-system", "blinkmacsystemfont", "ui-sans-serif", "ui-monospace", "sans-serif", "monospace",
+  "segoe ui", "roboto", "helvetica neue", "helvetica", "arial", "noto sans", "sfmono-regular", "menlo", "monaco",
+  "consolas", "liberation mono", "courier new", "apple color emoji", "segoe ui emoji", "segoe ui symbol", "noto color emoji",
+]);
 const found = new Map(); // family -> Set(files)
 const bad = [];
 const offScale = new Map(); // "size" -> count
@@ -22,23 +28,24 @@ const sizeNote = (v, file) => {
 };
 
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
-const note = (fam, file, ctx) => {
+const note = (fam, file, ctx, idx = 0) => {
   const f = fam.trim().replace(/^['"]|['"]$/g, "").trim();
   if (!f || f.startsWith("var(") || KEYWORDS.has(f.toLowerCase())) return;
+  if (idx > 0 && FALLBACKS.has(f.toLowerCase())) return;
   if (!found.has(f)) found.set(f, new Set());
   found.get(f).add(path.relative(ROOT, file));
   if (!ALLOWED.has(f.toLowerCase())) bad.push(`${path.relative(ROOT, file)}: "${f}" in ${ctx.slice(0, 120)}`);
 };
 const families = (value) => value.split(",").map((x) => x.trim()).filter(Boolean);
 const scanCss = (css, file) => {
-  for (const m of css.matchAll(/font-family\s*:\s*([^;}{]+)/gi)) families(m[1].replace(/!important/, "")).forEach((f) => note(f, file, m[0]));
+  for (const m of css.matchAll(/font-family\s*:\s*([^;}{]+)/gi)) families(m[1].replace(/!important/, "")).forEach((f, i) => note(f, file, m[0], i));
   for (const m of css.matchAll(/(?<![-\w])font\s*:\s*([^;}{]+)/gi)) {
     // shorthand: the family list follows the size (e.g. "500 13px/1.4 Inter")
     const v = m[1].replace(/!important/, "").trim();
     const fm = v.match(/\d(?:px|rem|em|%)(?:\s*\/\s*[\d.]+\w*)?\s+(.+)$/);
-    if (fm) families(fm[1]).forEach((f) => note(f, file, m[0]));
+    if (fm) families(fm[1]).forEach((f, i) => note(f, file, m[0], i));
   }
-  for (const m of css.matchAll(/--[\w-]*(?:font|display|body|mono|serif|sans|heading|type)[\w-]*\s*:\s*([^;}{]+)/gi)) families(m[1]).forEach((f) => note(f, file, m[0]));
+  for (const m of css.matchAll(/--[\w-]*(?:font|display|body|mono|serif|sans|heading|type)[\w-]*\s*:\s*([^;}{]+)/gi)) families(m[1]).forEach((f, i) => note(f, file, m[0], i));
   for (const m of css.matchAll(/font-size\s*:\s*([^;}{]+)/gi)) sizeNote(m[1], file);
   for (const m of css.matchAll(/font-weight\s*:\s*(\d{3})/gi)) if (!WEIGHTS.includes(+m[1])) offScale.set(`weight ${m[1]} (${path.relative(ROOT, file)})`, 1);
   for (const m of css.matchAll(/@font-face\s*{[^}]*font-family\s*:\s*["']?([^;"']+)/gi)) loaded.add(m[1].toLowerCase());
@@ -58,7 +65,7 @@ for (const file of walk(ROOT)) {
       }
   } else if (file.endsWith(".js")) {
     const js = fs.readFileSync(file, "utf8");
-    for (const m of js.matchAll(/fontFamily\s*:\s*["'`]([^"'`]+)["'`]/g)) families(m[1]).forEach((f) => note(f, file, m[0]));
+    for (const m of js.matchAll(/fontFamily\s*:\s*["'`]([^"'`]+)["'`]/g)) families(m[1]).forEach((f, i) => note(f, file, m[0], i));
   }
 }
 

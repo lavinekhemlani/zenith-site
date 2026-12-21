@@ -9,6 +9,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Menu, X, ChevronDown } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { Wordmark } from "@/components/Wordmark";
 
 const navigation = [
   { name: "About us", href: "/about" },
@@ -53,8 +54,8 @@ export function Header() {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border/50">
       <nav className="container-wide flex items-center justify-between py-4">
-        <Link to="/" className="font-serif text-2xl font-medium tracking-tight">
-          Zenith
+        <Link to="/" aria-label="Zenith home">
+          <Wordmark size={24} />
         </Link>
 
         {/* Desktop navigation */}

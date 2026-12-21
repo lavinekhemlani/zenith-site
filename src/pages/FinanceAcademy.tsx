@@ -38,7 +38,7 @@ export default function FinanceAcademy() {
           quotes: [
             "I made a big hiring decision based on nothing.",
             "I've been pricing on instinct for 10 years. I'm probably undercharging.",
-            "I took on credit without really understanding the cost of it.",
+            "I took on a loan without really understanding the cost of it.",
             "I have no idea what my business is worth. I've never calculated it.",
           ],
         },
