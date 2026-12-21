@@ -83,7 +83,7 @@ export default function WorkIndex() {
             style={{
               fontFamily: "var(--font-display)",
               fontSize: 32,
-              fontWeight: 800,
+              fontWeight: 500,
               letterSpacing: "-0.035em",
               lineHeight: 1.15,
               margin: "10px 0 12px",

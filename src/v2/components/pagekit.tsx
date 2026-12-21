@@ -144,7 +144,7 @@ export function LinkRows({
         >
           <span className="mono">{i.index ?? ""}</span>
           <span>
-            <span style={{ fontSize: 20, fontWeight: 600 }}>{i.name}</span>
+            <span style={{ fontSize: 20, fontWeight: 500 }}>{i.name}</span>
             {i.detail && (
               <span className="small" style={{ display: "block", color: "var(--muted)", marginTop: 4 }}>
                 {i.detail}
@@ -172,7 +172,7 @@ export function FaqList({ faq }: { faq: FAQ[] }) {
             borderBottom: "1px solid var(--line)",
           }}
         >
-          <h3 style={{ fontSize: 18, margin: 0 }}>{f.question}</h3>
+          <h3 style={{ fontSize: 17, margin: 0 }}>{f.question}</h3>
           <p className="small" style={{ margin: 0, color: "var(--ink-80)", maxWidth: "62ch" }}>
             {f.answer}
           </p>
@@ -226,7 +226,7 @@ export function CrossLinkTiles({
           id={t.anchor}
           style={{ borderTop: "1px solid var(--line)", paddingTop: 16, scrollMarginTop: 96 }}
         >
-          <h3 style={{ fontSize: 17, fontWeight: 600, margin: 0, letterSpacing: "-0.01em" }}>{t.name}</h3>
+          <h3 style={{ fontSize: 17, fontWeight: 500, margin: 0, letterSpacing: "-0.01em" }}>{t.name}</h3>
           <p className="small" style={{ color: "var(--muted)", margin: "10px 0 0", maxWidth: "46ch" }}>
             {t.copy}
           </p>
@@ -266,7 +266,7 @@ export function FaqAccordion({ faq }: { faq: FAQ[] }) {
               justifyContent: "space-between",
             }}
           >
-            <h3 style={{ fontSize: 19, margin: 0, maxWidth: "52ch" }}>{f.question}</h3>
+            <h3 style={{ fontSize: 20, margin: 0, maxWidth: "52ch" }}>{f.question}</h3>
             <span className="mono" aria-hidden>
               +
             </span>

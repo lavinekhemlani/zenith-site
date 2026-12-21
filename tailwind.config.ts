@@ -14,8 +14,38 @@ export default {
     },
     extend: {
       fontFamily: {
-        serif: ["'Inter'", "Arial", "sans-serif"], // deck style everywhere (Lavine, 21 Dec 2026): no serif left
-        sans: ["'Inter'", "system-ui", "sans-serif"],
+        // Deck type everywhere (Lavine, 21 Dec 2026): only Inter and IBM Plex Mono, no fallbacks.
+        serif: ["'Inter'"],
+        sans: ["'Inter'"],
+        mono: ["'IBM Plex Mono'"],
+      },
+      // One type scale, deck-style: Tailwind's 30/36/60/72/96px steps move onto it.
+      fontSize: {
+        xs: ["12px", { lineHeight: "1.5" }],
+        sm: ["13px", { lineHeight: "1.55" }],
+        base: ["15px", { lineHeight: "1.6" }],
+        lg: ["17px", { lineHeight: "1.55" }],
+        xl: ["20px", { lineHeight: "1.4" }],
+        "2xl": ["24px", { lineHeight: "1.3" }],
+        "3xl": ["32px", { lineHeight: "1.15" }],
+        "4xl": ["40px", { lineHeight: "1.1" }],
+        "5xl": ["48px", { lineHeight: "1.05" }],
+        "6xl": ["56px", { lineHeight: "1.05" }],
+        "7xl": ["64px", { lineHeight: "1.05" }],
+        "8xl": ["76px", { lineHeight: "1.05" }],
+        "9xl": ["88px", { lineHeight: "1" }],
+      },
+      fontWeight: {
+        // deck weights: light headings, regular text; medium/semibold/bold step down to the deck's 400/500
+        thin: "300",
+        extralight: "300",
+        light: "300",
+        normal: "400",
+        medium: "400",
+        semibold: "500",
+        bold: "500",
+        extrabold: "500",
+        black: "500",
       },
       colors: {
         border: "hsl(var(--border))",

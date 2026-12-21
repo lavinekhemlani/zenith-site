@@ -490,7 +490,7 @@ const Scale = () => {
             </div>
             <div className="p-8 md:p-12 lg:p-16 flex flex-col justify-center">
               <div className="text-6xl text-muted-foreground/15 font-serif leading-none mb-4">"</div>
-              <p className="text-xl md:text-2xl lg:text-[1.65rem] text-foreground/90 leading-relaxed font-light">
+              <p className="text-xl md:text-2xl lg:text-[24px] text-foreground/90 leading-relaxed font-light">
                 Zenith were hands-on with figuring out our pricing model and unit economics. They didn't just hand us a spreadsheet — they sat with us, pressure-tested the numbers, and helped us land on a structure we actually felt confident scaling with.
               </p>
               <div className="mt-8 pt-6 border-t border-border/40">

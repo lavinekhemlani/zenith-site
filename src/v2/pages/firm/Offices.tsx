@@ -42,7 +42,7 @@ export default function Offices() {
             />
           </div>
           <div style={{ borderTop: "2px solid var(--ink)", paddingTop: 22 }}>
-            <h3 style={{ fontSize: 30, margin: 0 }}>{OFFICE.city}</h3>
+            <h3 style={{ fontSize: 32, margin: 0 }}>{OFFICE.city}</h3>
             <p className="small" style={{ color: "var(--ink-80)", marginTop: 16, maxWidth: "46ch" }}>
               {OFFICE.detail}
             </p>

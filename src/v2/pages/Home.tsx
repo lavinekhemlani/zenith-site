@@ -39,7 +39,7 @@ const V2Home = () => {
           <div className="container">
             <div className="hero-card">
               <p className="mono">Capital markets · Advisory</p>
-              <h1 style={{ marginTop: 18, fontSize: "clamp(36px, 4.6vw, 64px)" }}>
+              <h1 style={{ marginTop: 18, fontSize: "clamp(40px, 4.6vw, 64px)" }}>
                 Capital raised against <span className="hl">structure</span>, not story.
               </h1>
               <p className="lede" style={{ marginTop: 22 }}>
@@ -69,8 +69,8 @@ const V2Home = () => {
                 className="stat-value"
                 style={{
                   fontFamily: "var(--font-display)",
-                  fontSize: "clamp(30px, 3.6vw, 48px)",
-                  fontWeight: 700,
+                  fontSize: "clamp(32px, 3.6vw, 48px)",
+                  fontWeight: 500,
                   letterSpacing: "-0.02em",
                   lineHeight: 1,
                   margin: 0,
@@ -126,7 +126,7 @@ const V2Home = () => {
                 {list.map((s) => (
                   <li key={s.slug} style={{ borderTop: "1px solid var(--line)", padding: "14px 0" }}>
                     <Link to={s.path} style={{ color: "var(--ink)", textDecoration: "none" }}>
-                      <span style={{ fontWeight: 600 }}>{s.name}</span>
+                      <span style={{ fontWeight: 500 }}>{s.name}</span>
                       <span className="small" style={{ display: "block", color: "var(--muted)" }}>
                         {s.oneLine}
                       </span>
@@ -184,7 +184,7 @@ const V2Home = () => {
                 marginRight: 32,
               }}
             >
-              <span style={{ fontWeight: 600 }}>{i.name}</span>
+              <span style={{ fontWeight: 500 }}>{i.name}</span>
             </Link>
           ))}
         </div>
@@ -203,7 +203,7 @@ const V2Home = () => {
             {insights.slice(0, 4).map((a) => (
               <li key={a.slug} className="rule-top" style={{ padding: "18px 0" }}>
                 <Link to={`/insights/${a.slug}`} style={{ color: "var(--ink)", textDecoration: "none" }}>
-                  <span style={{ fontWeight: 600 }}>{a.title}</span>
+                  <span style={{ fontWeight: 500 }}>{a.title}</span>
                 </Link>
               </li>
             ))}

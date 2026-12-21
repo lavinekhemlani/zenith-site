@@ -1,8 +1,6 @@
-@import "@fontsource/inter/200.css";
 @import '@fontsource/inter/300.css';
 @import '@fontsource/inter/400.css';
 @import '@fontsource/inter/500.css';
-@import '@fontsource/inter/600.css';
 
 @tailwind base;
 @tailwind components;
@@ -48,8 +46,8 @@
     --zenith-copper: 22 62% 58%;
 
     /* Typography */
-    --font-serif: 'Inter', Arial, sans-serif;
-    --font-sans: 'Inter', system-ui, sans-serif;
+    --font-serif: 'Inter';
+    --font-sans: 'Inter';
   }
 
   .dark {
@@ -102,7 +100,18 @@
 
   h1, h2, h3, h4, h5, h6 {
     @apply font-serif tracking-tight;
+    font-weight: 300;
   }
+
+  /* Deck type everywhere (Lavine, 21 Dec 2026: "the font needs to be consistent everywhere"):
+     only Inter and IBM Plex Mono. Form controls and code would otherwise fall back to system fonts. */
+  button, input, select, textarea, optgroup { font-family: 'Inter'; }
+  code, kbd, samp, pre { font-family: 'IBM Plex Mono'; }
+  body { font-size: 17px; }
+  b, strong, th, dt { font-weight: 500; }
+
+  /* Every photograph black and white, one treatment site-wide (same as the team photos). */
+  img, .photo-bw { filter: grayscale(1) contrast(1.04) !important; }
 }
 
 @layer components {

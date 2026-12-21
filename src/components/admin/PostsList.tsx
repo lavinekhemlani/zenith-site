@@ -59,14 +59,14 @@ export function PostsList({ posts, selectedId, onSelect, onTogglePublish, onDele
               </p>
               <div className="flex items-center gap-2 mt-1.5">
                 <span className={cn(
-                  "inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium",
+                  "inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-medium",
                   post.published 
                     ? "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400" 
                     : "bg-muted text-muted-foreground"
                 )}>
                   {post.published ? "Published" : "Draft"}
                 </span>
-                <span className="text-[10px] text-muted-foreground">
+                <span className="text-[11px] text-muted-foreground">
                   {format(new Date(post.updated_at || post.created_at), "MMM d")}
                 </span>
               </div>

@@ -45,7 +45,7 @@ export default function InsightDetail() {
             <div style={{ display: "grid", gap: 40, marginTop: 44 }}>
               {post.sections.map((s) => (
                 <div key={s.heading}>
-                  <h2 style={{ fontSize: 26, margin: 0 }}>{s.heading}</h2>
+                  <h2 style={{ fontSize: 24, margin: 0 }}>{s.heading}</h2>
                   {s.paragraphs.map((p) => (
                     <Prose key={p.slice(0, 40)} text={p} used={used} />
                   ))}

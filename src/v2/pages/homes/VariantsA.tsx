@@ -10,7 +10,7 @@ export function Home1() {
       <HeroMedia src={IMG.city} alt="Financial district at night" minHeight="80vh">
         <HeroCard>
           <p className="mono">Capital markets · Advisory</p>
-          <h1 style={{ marginTop: 16, fontSize: "clamp(32px,4vw,54px)" }}>Private capital. Public discipline.</h1>
+          <h1 style={{ marginTop: 16, fontSize: "clamp(32px,4vw,56px)" }}>Private capital. Public discipline.</h1>
           <div style={{ marginTop: 26 }}><MonoLink to="/contact">Discuss a mandate →</MonoLink></div>
         </HeroCard>
       </HeroMedia>
@@ -35,7 +35,7 @@ export function Home2() {
       >
         <HeroCard style={{ maxWidth: 680, margin: "0 auto", textAlign: "center", borderTop: "3px solid var(--ink)" }}>
           <p className="mono">Zenith</p>
-          <h1 style={{ marginTop: 18, fontSize: "clamp(34px,4.4vw,60px)" }}>Capital. Structure. Execution.</h1>
+          <h1 style={{ marginTop: 18, fontSize: "clamp(32px,4.4vw,64px)" }}>Capital. Structure. Execution.</h1>
           <div style={{ marginTop: 26, display: "flex", gap: 24, justifyContent: "center", flexWrap: "wrap" }}>
             <MonoLink to="/investment-banking">Capital markets →</MonoLink>
             <MonoLink to="/office-of-the-cfo">Advisory →</MonoLink>
@@ -60,7 +60,7 @@ export function Home3() {
         overlay="linear-gradient(0deg, rgba(255,255,255,0.94) 6%, rgba(255,255,255,0.55) 40%, rgba(255,255,255,0.1) 100%)"
       >
         <div style={{ paddingBottom: 56, maxWidth: 900 }}>
-          <h1 style={{ marginTop: 0, fontSize: "clamp(38px,6vw,86px)", lineHeight: 1 }}>We arrange financeable transactions.</h1>
+          <h1 style={{ marginTop: 0, fontSize: "clamp(40px,6vw,88px)", lineHeight: 1 }}>We arrange financeable transactions.</h1>
           <div style={{ marginTop: 30 }}><MonoLink to="/work">Case studies →</MonoLink></div>
         </div>
       </HeroMedia>
@@ -93,7 +93,7 @@ export function Home4() {
         <div style={{ display: "flex", justifyContent: "flex-end" }}>
           <HeroCard style={{ maxWidth: 500 }}>
             <p className="mono">Mandate desk</p>
-            <h1 style={{ marginTop: 16, fontSize: "clamp(30px,3.6vw,48px)" }}>Credit and equity, priced on evidence.</h1>
+            <h1 style={{ marginTop: 16, fontSize: "clamp(32px,3.6vw,48px)" }}>Credit and equity, priced on evidence.</h1>
             <StatStrip />
           </HeroCard>
         </div>
@@ -113,7 +113,7 @@ export function Home5() {
     <>
       <HeroMedia src={IMG.glass} alt="Glass facade" minHeight="90vh">
         <HeroCard style={{ maxWidth: 720 }}>
-          <h1 style={{ fontSize: "clamp(32px,4vw,54px)", maxWidth: "16ch" }}>Structure before story.</h1>
+          <h1 style={{ fontSize: "clamp(32px,4vw,56px)", maxWidth: "16ch" }}>Structure before story.</h1>
           <p className="lede" style={{ marginTop: 18 }}>Private credit, project finance and fund placement.</p>
           <StatStrip />
         </HeroCard>

@@ -369,7 +369,7 @@ export default function IndustryOverviewDraft() {
                   >
                     <img src={img.src} alt="Team member" className="w-full h-full object-cover" />
                     <div className="absolute inset-0 flex items-end justify-center p-2">
-                      <span className="bg-amber-500/90 text-white text-[9px] font-bold px-2 py-1 rounded uppercase tracking-wide">
+                      <span className="bg-amber-500/90 text-white text-[11px] font-bold px-2 py-1 rounded uppercase tracking-wide">
                         [PLACEHOLDER - CONFIRM BEFORE LAUNCH]
                       </span>
                     </div>

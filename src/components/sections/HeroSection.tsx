@@ -135,9 +135,9 @@ export function HeroSection() {
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: 0.3 + i * 0.1 }}
                     >
-                      <p className="text-[10px] text-slate-400">{metric.label}</p>
+                      <p className="text-[11px] text-slate-400">{metric.label}</p>
                       <p className="text-sm font-bold text-white">{metric.value}</p>
-                      {metric.change && <p className="text-[10px] text-emerald-400">{metric.change}</p>}
+                      {metric.change && <p className="text-[11px] text-emerald-400">{metric.change}</p>}
                     </motion.div>
                   ))}
                 </div>
@@ -146,7 +146,7 @@ export function HeroSection() {
                 <div className="grid grid-cols-2 gap-3 mb-4">
                   {/* Revenue chart */}
                   <div className="bg-slate-800/60 rounded-lg p-3">
-                    <p className="text-[10px] text-slate-400 mb-2">Revenue vs EV/Revenue</p>
+                    <p className="text-[11px] text-slate-400 mb-2">Revenue vs EV/Revenue</p>
                     <div className="h-20 flex items-end gap-1">
                       {[30, 38, 42, 48, 55, 62, 70, 78, 85, 92].map((h, i) => (
                         <motion.div
@@ -159,14 +159,14 @@ export function HeroSection() {
                       ))}
                     </div>
                     <div className="flex justify-between mt-1">
-                      <span className="text-[8px] text-slate-500">2019</span>
-                      <span className="text-[8px] text-slate-500">2028</span>
+                      <span className="text-[11px] text-slate-500">2019</span>
+                      <span className="text-[11px] text-slate-500">2028</span>
                     </div>
                   </div>
 
                   {/* EBITDA chart */}
                   <div className="bg-slate-800/60 rounded-lg p-3">
-                    <p className="text-[10px] text-slate-400 mb-2">EBITDA Growth</p>
+                    <p className="text-[11px] text-slate-400 mb-2">EBITDA Growth</p>
                     <div className="h-20 flex items-end gap-1">
                       {[20, 25, 32, 40, 52, 58, 68, 75, 82, 90].map((h, i) => (
                         <motion.div
@@ -179,14 +179,14 @@ export function HeroSection() {
                       ))}
                     </div>
                     <div className="flex justify-between mt-1">
-                      <span className="text-[8px] text-slate-500">2019</span>
-                      <span className="text-[8px] text-slate-500">2028</span>
+                      <span className="text-[11px] text-slate-500">2019</span>
+                      <span className="text-[11px] text-slate-500">2028</span>
                     </div>
                   </div>
                 </div>
 
                 {/* Data table */}
-                <div className="bg-slate-800/40 rounded-lg p-2 text-[9px]">
+                <div className="bg-slate-800/40 rounded-lg p-2 text-[11px]">
                   <div className="grid grid-cols-5 gap-2 text-slate-400 border-b border-slate-700 pb-1 mb-1">
                     <span>Metric</span>
                     <span className="text-right">2024</span>

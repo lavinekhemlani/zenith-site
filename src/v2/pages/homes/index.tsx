@@ -73,8 +73,8 @@ export function HomeVariantsIndex() {
               <span
                 style={{
                   fontFamily: "var(--font-display)",
-                  fontSize: "clamp(20px,2.2vw,30px)",
-                  fontWeight: 700,
+                  fontSize: "clamp(20px,2.2vw,32px)",
+                  fontWeight: 500,
                   letterSpacing: "-0.02em",
                 }}
               >

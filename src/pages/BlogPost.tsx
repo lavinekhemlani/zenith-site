@@ -109,7 +109,7 @@ export default function BlogPost() {
             </div>
 
             {/* Title */}
-            <h1 className="font-serif text-3xl md:text-4xl lg:text-[2.75rem] font-normal leading-tight tracking-tight mb-6">
+            <h1 className="font-serif text-3xl md:text-4xl lg:text-[48px] font-normal leading-tight tracking-tight mb-6">
               {post.title}
             </h1>
 

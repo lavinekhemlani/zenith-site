@@ -11,7 +11,7 @@
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "preview": "vite preview",
-    "build:pages": "bun run build && node scripts/pages.mjs"
+    "build:pages": "bun run build && node scripts/pages.mjs && node scripts/font_check.mjs docs"
   },
   "dependencies": {
     "@fontsource/inter": "^5.2.8",

@@ -111,7 +111,7 @@ export function TombstoneCard({ item, href }: { item: Tombstone; href?: string }
         style={{
           fontFamily: "var(--font-display)",
           fontSize: amount ? 48 : 32,
-          fontWeight: 800,
+          fontWeight: 500,
           letterSpacing: "-0.035em",
           lineHeight: amount ? 1.02 : 1.15,
           margin: "10px 0 12px",
@@ -124,7 +124,7 @@ export function TombstoneCard({ item, href }: { item: Tombstone; href?: string }
           {item.amount_label}
         </p>
       )}
-      {amount && <p style={{ fontSize: 17, fontWeight: 600 }}>{item.headline}</p>}
+      {amount && <p style={{ fontSize: 17, fontWeight: 500 }}>{item.headline}</p>}
       <p className="small" style={{ color: "var(--muted)", marginTop: 6 }}>
         {item.structure_line}
       </p>
@@ -214,7 +214,7 @@ export function TrancheBar({ tranches, currency = "USD" }: { tranches: Tranche[]
             <p className="mono" style={{ margin: 0 }}>
               {t.label}
             </p>
-            <p className="num small" style={{ margin: 0, fontWeight: 600 }}>
+            <p className="num small" style={{ margin: 0, fontWeight: 500 }}>
               {currency} {t.amount.toLocaleString("en-US")}
             </p>
           </div>
@@ -235,7 +235,7 @@ export function FactsRail({ facts }: { facts: [string, string][] }) {
             <dt className="mono" style={{ margin: 0 }}>
               {k}
             </dt>
-            <dd className="small" style={{ margin: 0, fontWeight: 600 }}>
+            <dd className="small" style={{ margin: 0, fontWeight: 500 }}>
               {v}
             </dd>
           </div>

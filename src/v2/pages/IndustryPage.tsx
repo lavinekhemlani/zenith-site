@@ -74,7 +74,7 @@ export default function IndustryPage() {
         <div style={{ display: "grid", gap: 44, maxWidth: "68ch" }}>
           {industry.pov.map((p) => (
             <div key={p.heading}>
-              <h2 style={{ fontSize: 26, margin: 0 }}>{p.heading}</h2>
+              <h2 style={{ fontSize: 24, margin: 0 }}>{p.heading}</h2>
               <Prose text={p.body} />
             </div>
           ))}

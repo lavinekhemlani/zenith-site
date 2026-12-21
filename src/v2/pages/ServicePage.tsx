@@ -74,7 +74,7 @@ export default function ServicePage({ pillar }: { pillar: PillarSlug }) {
         <div style={{ display: "grid", gap: 32, gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))" }}>
           {service.audience.map((a) => (
             <div key={a.label} className="rule-top-strong" style={{ paddingTop: 16 }}>
-              <h3 style={{ fontSize: 19, margin: 0 }}>{a.label}</h3>
+              <h3 style={{ fontSize: 20, margin: 0 }}>{a.label}</h3>
               <p className="small" style={{ color: "var(--muted)", marginTop: 8 }}>
                 {a.detail}
               </p>

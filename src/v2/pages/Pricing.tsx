@@ -206,7 +206,7 @@ export default function Pricing() {
                 style={{
                   fontFamily: "var(--font-display)",
                   fontSize: 40,
-                  fontWeight: 800,
+                  fontWeight: 500,
                   letterSpacing: "-0.035em",
                   margin: 0,
                 }}
@@ -252,7 +252,7 @@ export default function Pricing() {
                 style={{
                   fontFamily: "var(--font-display)",
                   fontSize: 48,
-                  fontWeight: 800,
+                  fontWeight: 500,
                   letterSpacing: "-0.035em",
                   lineHeight: 1.02,
                   margin: "14px 0 6px",
@@ -265,7 +265,7 @@ export default function Pricing() {
                   </span>
                 )}
               </p>
-              <p style={{ fontSize: 17, fontWeight: 600, margin: "10px 0 4px" }}>{plan.name}</p>
+              <p style={{ fontSize: 17, fontWeight: 500, margin: "10px 0 4px" }}>{plan.name}</p>
               <p className="small" style={{ color: "var(--muted)", margin: 0 }}>
                 {plan.description}
               </p>

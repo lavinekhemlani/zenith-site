@@ -89,22 +89,13 @@ export function HeroCard({ children, style }: { children: ReactNode; style?: CSS
 /* ---------- shared body sections ---------- */
 
 export function StatBar({ compact }: { compact?: boolean }) {
+  // Deck style (21 Dec 2026): Inter Light numerals, tight tracking, one baseline; Plex Mono labels; equal columns.
   return (
-    <div style={{ borderTop: rule, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(170px,1fr))" }}>
+    <div className={`proof-band${compact ? " compact" : ""}`}>
       {STATS.map(([v, l]) => (
-        <div key={l} style={{ borderRight: line, padding: compact ? "20px 20px 22px 0" : "26px 24px 30px 0" }}>
-          <p
-            style={{
-              fontFamily: "var(--font-display)",
-              fontSize: compact ? 34 : "clamp(32px,3.4vw,50px)",
-              fontWeight: 700,
-              lineHeight: 1,
-              letterSpacing: "-0.03em",
-            }}
-          >
-            {v}
-          </p>
-          <p className="mono" style={{ marginTop: 12 }}>{l}</p>
+        <div key={l} className="proof-cell">
+          <p className="proof-num">{v}</p>
+          <p className="proof-label">{l}</p>
         </div>
       ))}
     </div>
@@ -125,7 +116,7 @@ export function StatStrip() {
     >
       {STATS.map(([v, l]) => (
         <div key={l}>
-          <p style={{ fontFamily: "var(--font-display)", fontSize: 28, fontWeight: 700, lineHeight: 1 }}>{v}</p>
+          <p style={{ fontFamily: "var(--font-display)", fontSize: 32, fontWeight: 500, lineHeight: 1 }}>{v}</p>
           <p className="mono" style={{ marginTop: 8 }}>{l}</p>
         </div>
       ))}
@@ -142,7 +133,7 @@ export function ServiceRows() {
           <ul style={{ listStyle: "none", padding: 0, margin: "18px 0 0" }}>
             {list.map((s) => (
               <li key={s.slug} style={{ borderTop: line, padding: "13px 0" }}>
-                <Link to={s.path} style={{ color: ink, textDecoration: "none", fontWeight: 600 }}>
+                <Link to={s.path} style={{ color: ink, textDecoration: "none", fontWeight: 500 }}>
                   {s.name}
                 </Link>
               </li>
@@ -164,8 +155,8 @@ export function ServiceIndex() {
             <h3
               style={{
                 fontFamily: "var(--font-display)",
-                fontSize: "clamp(22px,2.2vw,30px)",
-                fontWeight: 700,
+                fontSize: "clamp(24px,2.2vw,32px)",
+                fontWeight: 500,
                 letterSpacing: "-0.02em",
                 margin: "10px 0 6px",
               }}

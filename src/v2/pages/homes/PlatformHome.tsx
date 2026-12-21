@@ -13,7 +13,19 @@ const community = platform.pillars.find((p) => p.slug === "community");
 /** Headline with the single marker highlight, driven by platform.json. */
 function Headline() {
   const { headline, highlight } = home;
-  if (!highlight || !headline.includes(highlight)) return <>{headline}</>;
+  if (!highlight || !headline.includes(highlight)) {
+    // Three short beats, one per line on desktop (Lavine, 21 Dec 2026).
+    const beats = headline.match(/[^.]+\.(\s|$)/g) ?? [headline];
+    return (
+      <>
+        {beats.map((b) => (
+          <span key={b} className="hero-beat">
+            {b.trim()}{" "}
+          </span>
+        ))}
+      </>
+    );
+  }
   const [before, ...rest] = headline.split(highlight);
   return (
     <>
@@ -44,7 +56,7 @@ export default function PlatformHome() {
         overlay="linear-gradient(0deg, rgba(255,255,255,0.95) 8%, rgba(255,255,255,0.6) 42%, rgba(255,255,255,0.12) 100%)"
       >
         <div style={{ paddingBottom: 56, maxWidth: 980 }}>
-          <h1 style={{ marginTop: 0, fontSize: "clamp(36px,5.2vw,76px)", lineHeight: 1.02 }}>
+          <h1 style={{ marginTop: 0, fontSize: "clamp(40px,5.2vw,76px)", lineHeight: 1.02 }}>
             <Headline />
           </h1>
           <p className="lede" style={{ marginTop: 26, maxWidth: "52ch" }}>{home.subline}</p>
