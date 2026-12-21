@@ -8,8 +8,11 @@ import { Wordmark } from "@/components/Wordmark";
 // Right-hand nav: Community first, then the secondary links without Industries (Industries moved left).
 const CASE_STUDIES = { path: "/work", name: "Case studies" };
 const COMMUNITY = platform.pillars.find((p) => p.slug === "community");
+const IMPACT = { path: "/community#impact", name: "Impact" };
 const RIGHT = [
   ...(COMMUNITY ? [{ path: COMMUNITY.path, name: COMMUNITY.name }] : []),
+  // Lavine 21 Dec 2026: "where is the impact ... on the header". Zenith Impact lives on /community#impact.
+  IMPACT,
   // Lavine 21 Dec 2026: "We need a case studies btw". One list feeds the desktop and mobile nav.
   CASE_STUDIES,
   ...platform.secondary.filter((s) => s.path !== "/industries"),
@@ -19,9 +22,13 @@ const RIGHT = [
 
 function Header() {
   const [open, setOpen] = useState(false);
-  const { pathname } = useLocation();
-  useEffect(() => setOpen(false), [pathname]);
-  const current = (path: string) => (pathname === path || pathname.startsWith(`${path}/`) ? ("page" as const) : undefined);
+  const { pathname, hash } = useLocation();
+  useEffect(() => setOpen(false), [pathname, hash]);
+  const current = (to: string) => {
+    const [path, frag] = to.split("#");
+    if (frag) return pathname === path && hash === `#${frag}` ? ("location" as const) : undefined;
+    return pathname === path || pathname.startsWith(`${path}/`) ? ("page" as const) : undefined;
+  };
   return (
     <header className="iq-header">
       <div className="container iq-bar">
@@ -155,6 +162,7 @@ function Footer() {
           {col("Firm", [
             { path: "/community", name: "Community" },
             { path: "/community#nextgen", name: "NextGen" },
+            IMPACT,
             CASE_STUDIES,
             ...platform.secondary.filter((s) => s.path !== "/industries"),
           ])}

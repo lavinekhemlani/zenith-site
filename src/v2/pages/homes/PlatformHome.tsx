@@ -6,9 +6,12 @@ import platform from "@/content/platform.json";
 import { insightsByDate } from "@/content";
 import { LogoMarquee } from "@/v2/components/LogoMarquee";
 import { PillarRing } from "@/v2/components/PillarRing";
+import { MeetMapCompact } from "@/v2/components/MeetMap";
 
 const home = platform.home;
 const community = platform.pillars.find((p) => p.slug === "community");
+const where = platform.pillars.find((p) => p.slug === "community")!.story!.where;
+const proof = platform.pillars.find((p) => p.slug === "community")!.story!.impact.proof;
 
 /** Headline with the single marker highlight, driven by platform.json. */
 function Headline() {
@@ -80,30 +83,41 @@ export default function PlatformHome() {
         <PillarRing pillars={platform.pillars.filter((p) => p.slug !== "community")} />
       </Section>
 
-      {/* Community and Impact: two separate sections, not pillars (Lavine, 21 Dec 2026). */}
-      {community && (
-        <Section>
-          <Link to={community.path} className="community-band">
-            <div>
-              <p className="mono">{home.community.label}</p>
-              <h3>{home.community.name}</h3>
-            </div>
-            <p>{community.blurb}</p>
-            <p className="mono">Explore →</p>
-          </Link>
-        </Section>
-      )}
-
-      {/* Impact: one short line, Iconiq-style partnering (Lavine, 21 Dec 2026: "dont talk so much about billion in credit", "just impact", "partnering like iconiq"). */}
+      {/* Community and Impact: two separate sections, not pillars (Lavine, 21 Dec 2026).
+          Visual-led rows (Lavine, 21 Dec 2026: "Photos or diagram this looks too word heavy"): text on one side,
+          the meetup map / the 100K proof tile on the other. Same words as before; the tile reuses the Community
+          page's impact proof (pillars.community.story.impact.proof), so no new claims. */}
       <Section>
-        <Link to="/community#impact" className="community-band">
-          <div>
-            <p className="mono">{home.impact.label}</p>
-            <h3>{home.impact.name}</h3>
-          </div>
-          <p>{home.impact.line}</p>
-          <p className="mono">Explore →</p>
-        </Link>
+        <div className="home-rows">
+          {community && (
+            <Link to={community.path} className="home-row">
+              <div className="home-row-text">
+                <p className="mono">{home.community.label}</p>
+                <h3>{home.community.name}</h3>
+                <p className="home-row-line">{community.blurb}</p>
+                <p className="mono home-row-cta">Explore →</p>
+              </div>
+              <div className="home-row-visual home-row-map">
+                <MeetMapCompact cities={where.cities} legend={where.legend} />
+              </div>
+            </Link>
+          )}
+
+          {/* Impact: one short line, Iconiq-style partnering (Lavine, 21 Dec 2026: "dont talk so much about billion in credit", "just impact", "partnering like iconiq"). */}
+          <Link to="/community#impact" className="home-row">
+            <div className="home-row-text">
+              <p className="mono">{home.impact.label}</p>
+              <h3>{home.impact.name}</h3>
+              <p className="home-row-line">{home.impact.line}</p>
+              <p className="mono home-row-cta">Explore →</p>
+            </div>
+            <div className="home-row-visual home-row-proof">
+              <p className="mono">{proof.name}</p>
+              <span className="home-row-num">{proof.num}</span>
+              <p className="mono">{proof.numLabel}</p>
+            </div>
+          </Link>
+        </div>
       </Section>
 
       {featured.length > 0 && (

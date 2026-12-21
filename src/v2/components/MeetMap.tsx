@@ -20,6 +20,39 @@ const xy = (c: City): [number, number] => {
   return [(c.lon - LON0) * K + dx, (LAT1 - c.lat) * K + dy];
 };
 
+/**
+ * Compact, static version for the home NextGen row (Lavine, 21 Dec 2026: "Photos or diagram this looks too word heavy").
+ * No buttons or focus stops inside, because the whole row is one link; only the small Chapters / Coming next key.
+ */
+export function MeetMapCompact({ cities, legend }: { cities: City[]; legend: { chapter: string; next: string } }) {
+  return (
+    <div className="mm mm-compact">
+      <svg viewBox={`0 0 ${W} ${H}`} className="mm-svg" aria-hidden="true">
+        <path d={world.path} className="mm-land" />
+        {cities.map((c) => {
+          const [x, y] = xy(c);
+          return (
+            <g key={c.name} className={`mm-city${c.chapter ? " is-chapter" : ""}`}>
+              {c.chapter && <circle cx={x} cy={y} r={11} className="mm-halo" />}
+              <circle cx={x} cy={y} r={5.5} className="mm-dot" />
+            </g>
+          );
+        })}
+      </svg>
+      <div className="mm-compact-key">
+        <p className="mono mm-key">
+          <i className="mm-swatch is-chapter" aria-hidden="true" />
+          {legend.chapter}
+        </p>
+        <p className="mono mm-key">
+          <i className="mm-swatch" aria-hidden="true" />
+          {legend.next}
+        </p>
+      </div>
+    </div>
+  );
+}
+
 export function MeetMap({ cities, legend }: { cities: City[]; legend: { chapter: string; next: string } }) {
   const [active, setActive] = useState<string | null>(null);
   const on = cities.find((c) => c.name === active);
