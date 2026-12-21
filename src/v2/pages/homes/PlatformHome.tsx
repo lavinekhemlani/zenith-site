@@ -8,7 +8,7 @@ import { insightsByDate } from "@/content";
 import { tombstones } from "@/v2/data/content";
 import { BUSINESSES, COMMUNITY, DIVISIONS } from "@/v2/data/taxonomy";
 import { Gallery } from "@/v2/components/editorial";
-import { divisionHeads, leaders, linkedinFor } from "@/v2/data/people";
+import { divisionHeads, linkedinFor } from "@/v2/data/people";
 
 const home = platform.home;
 const BASE = "https://zenithglobal.io";
@@ -74,7 +74,6 @@ const ORG = {
 export default function PlatformHome() {
   const [featured, ...more] = insightsByDate().slice(0, 4);
   const heads = DIVISIONS.flatMap((d) => divisionHeads(d.heads));
-  const founders = leaders(["Lavine Hemlani", "Shreyas Manchanda"]);
   const community = COMMUNITY as typeof COMMUNITY & { impact?: { title: string; body: string[] } };
   return (
     <V2Page title={home.title} description={home.description}>
@@ -91,17 +90,6 @@ export default function PlatformHome() {
             Case studies
           </Link>
         </p>
-        {founders.length > 0 && (
-          <p className="led-by">
-            <span className="mono">Led by</span>{" "}
-            {founders.map((f, i) => (
-              <span key={f.name}>
-                {i > 0 && " and "}
-                <Link to="/firm/team">{f.name}</Link>
-              </span>
-            ))}
-          </p>
-        )}
       </Hero>
 
       <Section>
