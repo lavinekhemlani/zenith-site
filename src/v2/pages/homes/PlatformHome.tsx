@@ -92,10 +92,15 @@ export default function PlatformHome() {
         </Section>
       )}
 
-      <Section tone="band">
-        <div className="impact-band">
-          <p className="mono">{home.impact.label}</p>
-          <p className="impact-line">{home.impact.line}</p>
+      {/* Impact: one short line, Iconiq-style partnering (Lavine, 21 Dec 2026: "dont talk so much about billion in credit", "just impact", "partnering like iconiq"). */}
+      <Section>
+        <div className="community-band">
+          <div>
+            <p className="mono">{home.impact.label}</p>
+            <h3>{home.impact.name}</h3>
+          </div>
+          <p>{home.impact.line}</p>
+          <p className="mono" aria-hidden="true"></p>
         </div>
       </Section>
 

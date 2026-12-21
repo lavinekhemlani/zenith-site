@@ -253,7 +253,8 @@
     },
     "impact": {
       "label": "Impact",
-      "line": "Credit unlocks a better life. We want to unlock credit for a billion people."
+      "name": "Zenith Impact",
+      "line": "Partnering with our clients on the causes they care about."
     }
   }
 }
