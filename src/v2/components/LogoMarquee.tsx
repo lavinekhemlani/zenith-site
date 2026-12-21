@@ -9,7 +9,7 @@ import standardCharteredLogo from "@/assets/logos/standard-chartered.png";
 
 /**
  * Main's AssociatesSection logos, as a slow looping marquee under the hero
- * (Lavine, 21 Dec 2026, like xccelerate.co and levellup.co). Heading per Lavine: "Where our team has worked" (past employers, not clients). `h` is the image height in px,
+ * (Lavine, 21 Dec 2026, like xccelerate.co and levellup.co). Heading per Lavine: "Background" (21 Dec 2026, one word) (past employers, not clients). `h` is the image height in px,
  * tuned to each file's padding so every mark reads at the same visual size.
  */
 const companies = [
@@ -31,9 +31,9 @@ export function LogoMarquee() {
       </span>
     ));
   return (
-    <section className="logo-marquee" aria-label="Where our team has worked">
+    <section className="logo-marquee" aria-label="Background">
       <div className="container">
-        <h3>Where our team has worked</h3>
+        <h3>Background</h3>
       </div>
       <div className="lm-mask">
         <div className="lm-track">
