@@ -9,9 +9,6 @@ import { PillarCore } from "@/v2/components/PillarCore";
 
 const home = platform.home;
 const community = platform.pillars.find((p) => p.slug === "community");
-/** pillarSupport, word for word: its first sentence sits on the core bar, the rest below it. */
-const [coreLine, ...restSupport] = home.pillarSupport.match(/[^.]+\.(\s|$)/g) ?? [home.pillarSupport];
-const afterLine = restSupport.join("").trim();
 
 /** Headline with the single marker highlight, driven by platform.json. */
 function Headline() {
@@ -66,7 +63,7 @@ export default function PlatformHome() {
 
       <Section>
         <SectionHead title={home.pillarTitle} />
-        <PillarCore pillars={platform.pillars.filter((p) => p.slug !== "community")} core={coreLine.trim()} after={afterLine} />
+        <PillarCore pillars={platform.pillars.filter((p) => p.slug !== "community")} />
       </Section>
 
       {community && (

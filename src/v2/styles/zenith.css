@@ -987,38 +987,41 @@
   .zen .lm-track span[aria-hidden="true"] { display: none; }
 }
 
-/* ---------- Pillars, option C: the shared core ---------- */
-.zen .pcore { --stem: 56px; }
-.zen .pcore-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-.zen .pcore-card { position: relative; display: block; background: var(--panel); border-top: 2px solid var(--ink); padding: 36px 32px 44px; color: var(--ink); text-decoration: none; margin-bottom: var(--stem); }
-.zen .pcore-card h3 { font-size: clamp(24px, 2.3vw, 32px); font-weight: 400; line-height: 1.15; }
-.zen .pcore-card p { margin-top: 14px; color: var(--mute); font-size: 16px; max-width: 38ch; }
-.zen .pcore-card:hover h3 { opacity: 0.7; }
-.zen .pcore-stem { position: absolute; left: 50%; top: 100%; width: 1px; height: var(--stem); background: var(--ink); transform-origin: top; }
-.zen .pcore-bar { background: var(--ink); color: var(--paper); padding: 30px 36px; }
-.zen .pcore-bar p { color: var(--paper); font-size: clamp(17px, 1.6vw, 22px); font-weight: 400; }
-.zen .pcore-after { margin-top: 26px; color: var(--mute); font-size: 18px; max-width: 62ch; }
-/* draw-in: armed by script only when the section starts off screen */
-.zen .pcore.armed .pcore-stem { transform: scaleY(0); }
-.zen .pcore.armed .pcore-bar { clip-path: inset(0 100% 0 0); }
-.zen .pcore.in .pcore-stem { transform: scaleY(1); transition: transform 700ms cubic-bezier(.2,.7,.2,1); }
-.zen .pcore.in .pcore-card:nth-child(2) .pcore-stem { transition-delay: 120ms; }
-.zen .pcore.in .pcore-card:nth-child(3) .pcore-stem { transition-delay: 240ms; }
-.zen .pcore.in .pcore-bar { clip-path: inset(0 0 0 0); transition: clip-path 900ms cubic-bezier(.2,.7,.2,1) 350ms; }
-/* phone: a vertical spine on the left, cards hanging off it, the bar at its foot */
+/* ---------- Pillars: one connected system (diagram, 21 Dec 2026) ---------- */
+.zen .pnet { position: relative; height: 640px; margin-top: 8px; }
+.zen .pnet-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.zen .pnet-lines line { stroke: var(--ink); fill: none; stroke-dasharray: 1600; stroke-dashoffset: 0; transition: stroke-width 200ms ease, opacity 200ms ease; }
+.zen .pnet-spoke { stroke-width: 1.25; }
+.zen .pnet-edge { stroke-width: 1; opacity: 0.45; }
+.zen .pnet-centre { position: absolute; transform: translate(-50%, -50%); background: var(--ink); color: var(--paper); padding: 16px 30px; z-index: 2; }
+.zen .pnet-centre span { font-size: 24px; font-weight: 400; letter-spacing: -0.025em; line-height: 1; color: var(--paper); }
+.zen .pnet-node { position: absolute; transform: translate(-50%, -50%); width: min(300px, 30%); background: var(--paper); border: 1px solid var(--ink); border-top-width: 2px; padding: 22px 24px 20px; color: var(--ink); text-decoration: none; z-index: 2; transition: background 200ms ease; }
+.zen .pnet-node h3 { font-size: 22px; font-weight: 400; line-height: 1.15; }
+.zen .pnet-node ul { list-style: none; margin: 14px 0 0; padding: 0; }
+.zen .pnet-node li { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mute); padding: 6px 0; border-top: 1px solid var(--rule); }
+.zen .pnet-node:hover { background: var(--panel); }
+/* hover: the node's own links go full ink and thicker, the rest fade */
+.zen .pnet:has(.pnet-node:hover) .pnet-lines line { opacity: 0.15; }
+.zen .pnet:has(.n-a:hover) .l-a, .zen .pnet:has(.n-b:hover) .l-b, .zen .pnet:has(.n-c:hover) .l-c { opacity: 1; stroke-width: 2; }
+/* draw-in (dash units are screen px: non-scaling stroke), armed by script only when the section starts off screen */
+.zen .pnet.armed .pnet-lines line { stroke-dashoffset: 1600; }
+.zen .pnet.in .pnet-lines line { stroke-dashoffset: 0; transition: stroke-dashoffset 900ms cubic-bezier(.2,.7,.2,1), stroke-width 200ms ease, opacity 200ms ease; }
+.zen .pnet.in .pnet-edge { transition-delay: 500ms, 0ms, 0ms; }
+@media (max-width: 1000px) { .zen .pnet { height: 700px; } .zen .pnet-node { width: 31%; padding: 18px 16px; } .zen .pnet-node h3 { font-size: 19px; } }
+/* phone: centre on top, nodes stacked on a spine */
 @media (max-width: 760px) {
-  .zen .pcore-spine { position: relative; padding-left: 26px; }
-  .zen .pcore-spine::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--ink); transform-origin: top; }
-  .zen .pcore-cards { grid-template-columns: 1fr; gap: 18px; }
-  .zen .pcore-card { margin-bottom: 0; padding: 26px 22px 30px; }
-  .zen .pcore-stem { left: -26px; top: 40px; width: 26px; height: 1px; transform-origin: left; }
-  .zen .pcore-bar { margin-top: 18px; margin-left: -26px; padding: 24px 22px; }
-  .zen .pcore-after { font-size: 16px; }
-  .zen .pcore.armed .pcore-spine::before { transform: scaleY(0); }
-  .zen .pcore.in .pcore-spine::before { transform: scaleY(1); transition: transform 900ms cubic-bezier(.2,.7,.2,1); }
-  .zen .pcore.armed .pcore-stem { transform: scaleX(0); }
-  .zen .pcore.in .pcore-stem { transform: scaleX(1); }
+  .zen .pnet { height: auto; padding-left: 26px; display: flex; flex-direction: column; gap: 18px; }
+  .zen .pnet::before { content: ""; position: absolute; left: 0; top: 28px; bottom: 40px; width: 1.5px; background: var(--ink); transform-origin: top; }
+  .zen .pnet-lines { display: none; }
+  .zen .pnet-centre, .zen .pnet-node { position: relative; left: auto !important; top: auto !important; transform: none; width: auto; }
+  .zen .pnet-centre { margin-left: -26px; align-self: flex-start; }
+  .zen .pnet-node::before { content: ""; position: absolute; left: -27px; top: 36px; width: 26px; height: 1.5px; background: var(--ink); transform-origin: left; }
+  .zen .pnet.armed::before { transform: scaleY(0); }
+  .zen .pnet.in::before { transform: scaleY(1); transition: transform 900ms cubic-bezier(.2,.7,.2,1); }
+  .zen .pnet.armed .pnet-node::before { transform: scaleX(0); }
+  .zen .pnet.in .pnet-node::before { transform: scaleX(1); transition: transform 500ms ease 400ms; }
 }
+@media (prefers-reduced-motion: reduce) { .zen .pnet-lines line, .zen .pnet::before, .zen .pnet-node::before { transition: none !important; } }
 
 /* ---------- Logo: Shreyas's form in Lavine's deck style (21 Dec 2026) ----------
    The word "Zenith" in title case with tight tracking, as on main's header (text-2xl, tracking-tight),

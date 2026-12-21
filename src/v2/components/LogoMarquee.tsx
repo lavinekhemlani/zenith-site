@@ -8,8 +8,8 @@ import hsbcLogo from "@/assets/logos/hsbc.png";
 import standardCharteredLogo from "@/assets/logos/standard-chartered.png";
 
 /**
- * Main's AssociatesSection logos and heading, as a slow looping marquee under the hero
- * (Lavine, 21 Dec 2026, like xccelerate.co and levellup.co). `h` is the image height in px,
+ * Main's AssociatesSection logos, as a slow looping marquee under the hero
+ * (Lavine, 21 Dec 2026, like xccelerate.co and levellup.co). Heading per Lavine: "Where our team has worked" (past employers, not clients). `h` is the image height in px,
  * tuned to each file's padding so every mark reads at the same visual size.
  */
 const companies = [
@@ -31,9 +31,9 @@ export function LogoMarquee() {
       </span>
     ));
   return (
-    <section className="logo-marquee" aria-label="Our associates come from leading institutions">
+    <section className="logo-marquee" aria-label="Where our team has worked">
       <div className="container">
-        <h3>Our associates come from leading institutions</h3>
+        <h3>Where our team has worked</h3>
       </div>
       <div className="lm-mask">
         <div className="lm-track">
