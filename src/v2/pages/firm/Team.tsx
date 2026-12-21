@@ -15,7 +15,7 @@ const photos: Record<string, string> = {lavine, shreyas, richard, josh, evan, ji
 export default function Team() {
   return <V2Page title={team.title} description={team.description}>
     <PageHero eyebrow="Team" title={team.h1} lede={team.lede} image={IMG.glass} />
-    {team.sections.map((section) => <Section key={section.title} tone={section.title === "Industry Leads" ? "band" : undefined}>
+    {team.sections.map((section) => <Section key={section.title} tone={section.title === "Division Heads" ? "band" : undefined}>
       <SectionHead title={section.title} />
       <div className={section.title === "Board" ? "team-platform-grid team-board-grid" : "team-platform-grid"}>{section.people.map((p) => <article className="team-platform-person" key={p.name}>
         {"image" in p && p.image && <img src={photos[p.image]} alt={p.name} loading="lazy" />}
