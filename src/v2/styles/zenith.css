@@ -956,3 +956,8 @@
 .zen .iq-wordmark { font-family: var(--font-mono); font-weight: 400; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink); }
 .zen .iq-mobile > div { border-bottom: 1px solid var(--line); padding-bottom: 6px; }
 @media (max-width: 1080px) { .zen .iq-logo { padding-right: 0; } }
+
+/* ---------- Team: one crop, black and white, initials until a photo arrives ---------- */
+.zen .team-platform-person .team-portrait { margin-bottom: 24px; }
+.zen .team-platform-person .team-portrait img { height: 100%; margin: 0; object-position: center 22%; filter: grayscale(1) contrast(1.04); }
+.zen .team-board-grid .team-platform-person .team-portrait img { aspect-ratio: auto; height: 100%; }
