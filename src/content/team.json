@@ -116,5 +116,36 @@
         }
       ]
     }
-  ]
+  ],
+  "industryHeads": {
+    "life-sciences-and-medtech": [
+      "Josh Kriesel, Ph.D.",
+      "Charles Wong, MBA, ICD.D"
+    ],
+    "infrastructure-and-energy": [
+      "Shalen Shivpuri",
+      "Thierry Olive"
+    ],
+    "industrials-and-materials": [
+      "Shalen Shivpuri",
+      "Thierry Olive"
+    ],
+    "real-assets-and-shipping": [
+      "Elle Xu, CFA"
+    ],
+    "consumer-and-cpg": [
+      "Kate Boyer",
+      "Shreyansh"
+    ],
+    "ecommerce-and-dtc": [
+      "Shreyansh",
+      "Kate Boyer"
+    ],
+    "lending-and-fintech": [
+      "Shreyas Manchanda"
+    ],
+    "asset-managers-and-funds": [
+      "Shreyas Manchanda"
+    ]
+  }
 }

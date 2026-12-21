@@ -22,6 +22,7 @@ import { serviceBySlug } from "@/v2/data/taxonomy";
 import { caseCount, insightsByIndustry, tombstonesByIndustry } from "@/v2/data/content";
 import { Prose } from "@/v2/components/autolink";
 import { lastReviewed } from "@/content";
+import { PeopleGrid, headsForIndustry } from "@/v2/components/PersonCard";
 
 /**
  * Industries are routers, not services. Nothing here describes a new offering ;
@@ -42,6 +43,7 @@ export default function IndustryPage() {
     .filter((l): l is NonNullable<typeof l> => Boolean(l));
   const insights = insightsByIndustry(industry.slug, 3);
   const cases = tombstonesByIndustry(industry.slug, 3);
+  const heads = headsForIndustry(industry.slug);
 
   return (
     <V2Page
@@ -63,6 +65,12 @@ export default function IndustryPage() {
           <MonoLink to="/contact">Discuss a mandate →</MonoLink>
           <MonoLink to={`/work?industry=${industry.slug}`}>See the case studies →</MonoLink>
         </div>
+        {heads.length > 0 && (
+          <div style={{ marginBottom: 56 }}>
+            <SectionHead title={heads.length > 1 ? "Division heads" : "Division head"} />
+            <PeopleGrid people={heads} showCoverage firstParagraphOnly />
+          </div>
+        )}
         <AnswerBlock>{industry.answerBlock}</AnswerBlock>
       </Section>
 

@@ -5,6 +5,13 @@ import { INDUSTRIES, SERVICES } from "@/v2/data/taxonomy";
 import platform from "@/content/platform.json";
 import { Wordmark } from "@/components/Wordmark";
 
+// Right-hand nav: Community first, then the secondary links without Industries (Industries moved left).
+const COMMUNITY = platform.pillars.find((p) => p.slug === "community");
+const RIGHT = [
+  ...(COMMUNITY ? [{ path: COMMUNITY.path, name: COMMUNITY.name }] : []),
+  ...platform.secondary.filter((s) => s.path !== "/industries"),
+];
+
 /* Design only: the iconiq header and footer look, with main's nav items in main's order. */
 
 function Header() {
@@ -19,7 +26,8 @@ function Header() {
           <Wordmark size={24} />
         </Link>
         <nav className="iq-nav" aria-label="Pillars">
-          {platform.pillars.map((p) => (
+          {/* Lavine 21 Dec 2026: "lets swap industries and community": Industries sits with the pillars, Community moves right. */}
+          {platform.pillars.filter((p) => p.slug !== "community").map((p) => (
             <div className="iq-item" key={p.slug}>
               <Link to={p.path} aria-current={current(p.path)}>
                 {p.name}
@@ -32,13 +40,25 @@ function Header() {
                     {s.name}
                   </Link>
                 ))}
-                {p.slug === "community" && <Link to="/community#nextgen">NextGen</Link>}
               </div>
             </div>
           ))}
+          <div className="iq-item">
+            <Link to="/industries" aria-current={current("/industries")}>
+              Industries
+            </Link>
+            <div className="iq-drop">
+              <Link to="/industries">Industries overview →</Link>
+              {INDUSTRIES.map((i) => (
+                <Link key={i.slug} to={i.path}>
+                  {i.name}
+                </Link>
+              ))}
+            </div>
+          </div>
         </nav>
         <nav className="iq-right" aria-label="Secondary">
-          {platform.secondary.map((s) => (
+          {RIGHT.map((s) => (
             <Link key={s.path} to={s.path} aria-current={current(s.path)}>
               {s.name}
             </Link>
@@ -50,7 +70,7 @@ function Header() {
       </div>
       {open && (
         <nav id="iq-mobile" aria-label="Mobile navigation" className="container iq-mobile">
-          {platform.pillars.map((p) => (
+          {platform.pillars.filter((p) => p.slug !== "community").map((p) => (
             <div key={p.slug}>
               <Link to={p.path}>{p.name} →</Link>
               {SERVICES.filter((s) => s.pillar === p.slug).map((s) => (
@@ -58,14 +78,17 @@ function Header() {
                   {s.name}
                 </Link>
               ))}
-              {p.slug === "community" && (
-                <Link className="sub" to="/community#nextgen">
-                  NextGen
-                </Link>
-              )}
             </div>
           ))}
-          {platform.secondary.map((s) => (
+          <div>
+            <Link to="/industries">Industries →</Link>
+            {INDUSTRIES.map((i) => (
+              <Link className="sub" to={i.path} key={i.slug}>
+                {i.name}
+              </Link>
+            ))}
+          </div>
+          {RIGHT.map((s) => (
             <Link key={s.path} to={s.path}>
               {s.name}
             </Link>
