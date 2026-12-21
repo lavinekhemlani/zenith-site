@@ -19,6 +19,7 @@ Key facts:
 - [Investment Management](https://zenithglobal.io/investment-management)
 - [Community](https://zenithglobal.io/community)
 - [Industries](https://zenithglobal.io/industries)
+- [Valuation Multiples by Industry](https://zenithglobal.io/valuation-multiples): SDE, EBITDA and revenue multiple ranges (2026) with a business value estimator.
 - [Team](https://zenithglobal.io/firm/team)
 - [Case studies](https://zenithglobal.io/work)
 - [Insights](https://zenithglobal.io/insights)
