@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import {
   Block,
   FaqBlock,
@@ -15,6 +16,9 @@ import {
 } from "@/v2/components/toolkit";
 
 export const TOOL_PATH = "/credit-readiness-score";
+
+/** Links to the Term Sheet Decoder only when that tool ships in the same build. */
+const HAS_DECODER = Object.keys(import.meta.glob("./TermSheetDecoder.tsx")).length > 0;
 const SLUG = "credit-readiness-score";
 const NAME = "Credit Readiness Score";
 
@@ -415,6 +419,13 @@ export default function CreditReadinessScore() {
                   result={resultText}
                 />
               </div>
+              {HAS_DECODER && (
+                <p style={{ marginTop: 28 }}>
+                  <Link className="t-link" to="/term-sheet-decoder">
+                    Have a term sheet? Decode it and get the all-in cost →
+                  </Link>
+                </p>
+              )}
               <ToolFine>
                 A self-assessment, not an offer of credit or a credit decision. Lender fit reflects general market
                 practice; each lender has its own policy.
