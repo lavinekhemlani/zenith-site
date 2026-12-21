@@ -968,3 +968,113 @@
 .zen .community-band p { color: var(--muted); }
 @media (max-width: 760px) { .zen .community-band { grid-template-columns: 1fr; gap: 12px; } }
 @media (min-width: 1000px) { .zen .platform-card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* ---------- Associates logo marquee, under the hero (levellup.co feel) ---------- */
+.zen .logo-marquee { padding: 44px 0 40px; border-bottom: 1px solid var(--rule); }
+.zen .logo-marquee h3 { font-size: 15px; font-weight: 400; color: var(--mute); text-align: center; letter-spacing: 0; }
+.zen .lm-mask { overflow: hidden; margin-top: 26px; padding-block: 10px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.zen .lm-track { display: flex; width: max-content; align-items: center; animation: lm-tick 60s linear infinite; }
+.zen .lm-mask:hover .lm-track { animation-play-state: paused; }
+.zen .lm-track span { flex: none; margin-right: 88px; display: flex; align-items: center; height: 70px; }
+.zen .lm-track img { width: auto; max-width: none; filter: grayscale(1); opacity: 0.5; transition: opacity 300ms ease; }
+.zen .lm-track span:hover img { opacity: 0.8; }
+@keyframes lm-tick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (max-width: 620px) { .zen .lm-track span { margin-right: 52px; transform: scale(0.8); transform-origin: center; } .zen .logo-marquee { padding: 32px 0 28px; } }
+@media (prefers-reduced-motion: reduce) {
+  .zen .lm-mask { -webkit-mask-image: none; mask-image: none; }
+  .zen .lm-track { animation: none; width: auto; flex-wrap: wrap; justify-content: center; row-gap: 12px; }
+  .zen .lm-track span { margin: 0 24px; }
+  .zen .lm-track span[aria-hidden="true"] { display: none; }
+}
+
+/* ---------- Pillars, option C: the shared core ---------- */
+.zen .pcore { --stem: 56px; }
+.zen .pcore-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.zen .pcore-card { position: relative; display: block; background: var(--panel); border-top: 2px solid var(--ink); padding: 36px 32px 44px; color: var(--ink); text-decoration: none; margin-bottom: var(--stem); }
+.zen .pcore-card h3 { font-size: clamp(24px, 2.3vw, 32px); font-weight: 400; line-height: 1.15; }
+.zen .pcore-card p { margin-top: 14px; color: var(--mute); font-size: 16px; max-width: 38ch; }
+.zen .pcore-card:hover h3 { opacity: 0.7; }
+.zen .pcore-stem { position: absolute; left: 50%; top: 100%; width: 1px; height: var(--stem); background: var(--ink); transform-origin: top; }
+.zen .pcore-bar { background: var(--ink); color: var(--paper); padding: 30px 36px; }
+.zen .pcore-bar p { color: var(--paper); font-size: clamp(17px, 1.6vw, 22px); font-weight: 400; }
+.zen .pcore-after { margin-top: 26px; color: var(--mute); font-size: 18px; max-width: 62ch; }
+/* draw-in: armed by script only when the section starts off screen */
+.zen .pcore.armed .pcore-stem { transform: scaleY(0); }
+.zen .pcore.armed .pcore-bar { clip-path: inset(0 100% 0 0); }
+.zen .pcore.in .pcore-stem { transform: scaleY(1); transition: transform 700ms cubic-bezier(.2,.7,.2,1); }
+.zen .pcore.in .pcore-card:nth-child(2) .pcore-stem { transition-delay: 120ms; }
+.zen .pcore.in .pcore-card:nth-child(3) .pcore-stem { transition-delay: 240ms; }
+.zen .pcore.in .pcore-bar { clip-path: inset(0 0 0 0); transition: clip-path 900ms cubic-bezier(.2,.7,.2,1) 350ms; }
+/* phone: a vertical spine on the left, cards hanging off it, the bar at its foot */
+@media (max-width: 760px) {
+  .zen .pcore-spine { position: relative; padding-left: 26px; }
+  .zen .pcore-spine::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--ink); transform-origin: top; }
+  .zen .pcore-cards { grid-template-columns: 1fr; gap: 18px; }
+  .zen .pcore-card { margin-bottom: 0; padding: 26px 22px 30px; }
+  .zen .pcore-stem { left: -26px; top: 40px; width: 26px; height: 1px; transform-origin: left; }
+  .zen .pcore-bar { margin-top: 18px; margin-left: -26px; padding: 24px 22px; }
+  .zen .pcore-after { font-size: 16px; }
+  .zen .pcore.armed .pcore-spine::before { transform: scaleY(0); }
+  .zen .pcore.in .pcore-spine::before { transform: scaleY(1); transition: transform 900ms cubic-bezier(.2,.7,.2,1); }
+  .zen .pcore.armed .pcore-stem { transform: scaleX(0); }
+  .zen .pcore.in .pcore-stem { transform: scaleX(1); }
+}
+
+/* ---------- Associates logo marquee, under the hero (levellup.co feel) ---------- */
+.zen .logo-marquee { padding: 44px 0 40px; border-bottom: 1px solid var(--rule); }
+.zen .logo-marquee h3 { font-size: 15px; font-weight: 400; color: var(--mute); text-align: center; letter-spacing: 0; }
+.zen .lm-mask { overflow: hidden; margin-top: 26px; padding-block: 10px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.zen .lm-track { display: flex; width: max-content; align-items: center; animation: lm-tick 60s linear infinite; }
+.zen .lm-mask:hover .lm-track { animation-play-state: paused; }
+.zen .lm-track span { flex: none; margin-right: 88px; display: flex; align-items: center; height: 70px; }
+.zen .lm-track img { width: auto; max-width: none; filter: grayscale(1); opacity: 0.5; transition: opacity 300ms ease; }
+.zen .lm-track span:hover img { opacity: 0.8; }
+@keyframes lm-tick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (max-width: 620px) { .zen .lm-track span { margin-right: 52px; transform: scale(0.8); transform-origin: center; } .zen .logo-marquee { padding: 32px 0 28px; } }
+@media (prefers-reduced-motion: reduce) {
+  .zen .lm-mask { -webkit-mask-image: none; mask-image: none; }
+  .zen .lm-track { animation: none; width: auto; flex-wrap: wrap; justify-content: center; row-gap: 12px; }
+  .zen .lm-track span { margin: 0 24px; }
+  .zen .lm-track span[aria-hidden="true"] { display: none; }
+}
+
+/* ---------- Pillars, option C: the shared core ---------- */
+.zen .pcore { --stem: 56px; }
+.zen .pcore-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.zen .pcore-card { position: relative; display: block; background: var(--panel); border-top: 2px solid var(--ink); padding: 36px 32px 44px; color: var(--ink); text-decoration: none; margin-bottom: var(--stem); }
+.zen .pcore-card h3 { font-size: clamp(24px, 2.3vw, 32px); font-weight: 400; line-height: 1.15; }
+.zen .pcore-card p { margin-top: 14px; color: var(--mute); font-size: 16px; max-width: 38ch; }
+.zen .pcore-card:hover h3 { opacity: 0.7; }
+.zen .pcore-stem { position: absolute; left: 50%; top: 100%; width: 1px; height: var(--stem); background: var(--ink); transform-origin: top; }
+.zen .pcore-bar { background: var(--ink); color: var(--paper); padding: 30px 36px; }
+.zen .pcore-bar p { color: var(--paper); font-size: clamp(17px, 1.6vw, 22px); font-weight: 400; }
+.zen .pcore-after { margin-top: 26px; color: var(--mute); font-size: 18px; max-width: 62ch; }
+/* draw-in: armed by script only when the section starts off screen */
+.zen .pcore.armed .pcore-stem { transform: scaleY(0); }
+.zen .pcore.armed .pcore-bar { clip-path: inset(0 100% 0 0); }
+.zen .pcore.in .pcore-stem { transform: scaleY(1); transition: transform 700ms cubic-bezier(.2,.7,.2,1); }
+.zen .pcore.in .pcore-card:nth-child(2) .pcore-stem { transition-delay: 120ms; }
+.zen .pcore.in .pcore-card:nth-child(3) .pcore-stem { transition-delay: 240ms; }
+.zen .pcore.in .pcore-bar { clip-path: inset(0 0 0 0); transition: clip-path 900ms cubic-bezier(.2,.7,.2,1) 350ms; }
+/* phone: a vertical spine on the left, cards hanging off it, the bar at its foot */
+@media (max-width: 760px) {
+  .zen .pcore-spine { position: relative; padding-left: 26px; }
+  .zen .pcore-spine::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--ink); transform-origin: top; }
+  .zen .pcore-cards { grid-template-columns: 1fr; gap: 18px; }
+  .zen .pcore-card { margin-bottom: 0; padding: 26px 22px 30px; }
+  .zen .pcore-stem { left: -26px; top: 40px; width: 26px; height: 1px; transform-origin: left; }
+  .zen .pcore-bar { margin-top: 18px; margin-left: -26px; padding: 24px 22px; }
+  .zen .pcore-after { font-size: 16px; }
+  .zen .pcore.armed .pcore-spine::before { transform: scaleY(0); }
+  .zen .pcore.in .pcore-spine::before { transform: scaleY(1); transition: transform 900ms cubic-bezier(.2,.7,.2,1); }
+  .zen .pcore.armed .pcore-stem { transform: scaleX(0); }
+  .zen .pcore.in .pcore-stem { transform: scaleX(1); }
+}
+
+/* ---------- Logo: Shreyas's form in Lavine's deck style (21 Dec 2026) ----------
+   The word "Zenith" in title case with tight tracking, as on main's header (text-2xl, tracking-tight),
+   set in the deck's Inter at regular weight. No letter-spaced capitals; replaces the mono wordmark above. */
+.zen .iq-logo, .zen .iq-wordmark { font-family: "Inter", Arial, sans-serif; font-size: 24px; line-height: 32px; font-weight: 400; letter-spacing: -0.025em; text-transform: none; color: var(--ink); }
+.zen .iq-logo { padding: 0 28px 0 0; }
+.zen .iq-logo span, .zen .iq-wordmark span { margin-right: 0; }
+@media (max-width: 1080px) { .zen .iq-logo { padding-right: 0; } }

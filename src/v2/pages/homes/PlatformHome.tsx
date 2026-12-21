@@ -4,9 +4,14 @@ import { CTASection, FaqList, FaqSchema, V2Page } from "@/v2/components/pagekit"
 import { HeroMedia, IMG, StatBar } from "./parts";
 import platform from "@/content/platform.json";
 import { insightsByDate } from "@/content";
+import { LogoMarquee } from "@/v2/components/LogoMarquee";
+import { PillarCore } from "@/v2/components/PillarCore";
 
 const home = platform.home;
 const community = platform.pillars.find((p) => p.slug === "community");
+/** pillarSupport, word for word: its first sentence sits on the core bar, the rest below it. */
+const [coreLine, ...restSupport] = home.pillarSupport.match(/[^.]+\.(\s|$)/g) ?? [home.pillarSupport];
+const afterLine = restSupport.join("").trim();
 
 /** Headline with the single marker highlight, driven by platform.json. */
 function Headline() {
@@ -53,22 +58,15 @@ export default function PlatformHome() {
         </div>
       </HeroMedia>
 
+      <LogoMarquee />
+
       <Section>
         <StatBar />
       </Section>
 
-      <Section tone="band">
-        <SectionHead title={home.pillarTitle} support={home.pillarSupport} />
-        <div className="platform-card-grid">
-          {platform.pillars.filter((p) => p.slug !== "community").map((p, i) => (
-            <Link key={p.slug} to={p.path} className="pillar-tile">
-              <p className="mono">{String(i + 1).padStart(2, "0")}</p>
-              <h3>{p.name}</h3>
-              <p>{p.blurb}</p>
-              <p className="mono">Explore →</p>
-            </Link>
-          ))}
-        </div>
+      <Section>
+        <SectionHead title={home.pillarTitle} />
+        <PillarCore pillars={platform.pillars.filter((p) => p.slug !== "community")} core={coreLine.trim()} after={afterLine} />
       </Section>
 
       {community && (
