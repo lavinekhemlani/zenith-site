@@ -13,13 +13,14 @@ import raymond from "@/assets/board/raymond-oleary.jpg";
 // originals are low resolution: card size only, never a larger display.
 import charles from "@/assets/team/charles-wong.jpg";
 import elle from "@/assets/team/elle-xu.jpg";
+import kariem from "@/assets/team/kariem-abdel-maksoud.jpg";
 import thierry from "@/assets/team/thierry-olive.jpg";
 import sanjeet from "@/assets/team/sanjeet-sahni.jpg";
 import shalen from "@/assets/team/shalen-shivpuri.jpg";
 
 // Real photos only (Lavine, 21 Dec 2026: "EVERYONE NEEDS TO HAVE A REAL PHOTO"). A person with no
 // photo yet shows the card with no image box: never initials, a placeholder or a silhouette.
-export const photos: Record<string, string> = { lavine, shreyas, richard, josh, kate, evan, jimmy, nikhil, matt, raymond, charles, elle, sanjeet, shalen, thierry };
+export const photos: Record<string, string> = { lavine, shreyas, richard, josh, kate, evan, jimmy, nikhil, matt, raymond, charles, elle, sanjeet, shalen, thierry, kariem };
 
 export type Person = { name: string; role: string; image?: string; bio?: string; coverage?: string };
 
