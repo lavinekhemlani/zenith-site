@@ -1,6 +1,7 @@
 import { Fragment, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import type { Tombstone } from "@/v2/data/types";
+import { headlineFigure } from "@/v2/components/kit";
 
 /**
  * Story layout for industry and pillar pages (Lavine, 21 Dec 2026: "a story on each single page",
@@ -284,31 +285,31 @@ export function StorySteps({ steps }: { steps: { label: string; line?: string; t
 
 /* ---------------- proof ---------------- */
 
-function bigAmount(t: Tombstone) {
-  if (t.amount === null) return null;
-  const m = t.amount / 1_000_000;
-  return `${t.currency} ${Number.isInteger(m) ? m : m.toFixed(1)}m`;
-}
-
 export function ProofTiles({ items }: { items: Tombstone[] }) {
   if (!items.length) return null;
   return (
     <div className="st-proof" style={{ ["--n" as string]: Math.min(items.length, 3) }}>
       {items.map((t) => {
-        const amt = bigAmount(t);
+        const amt = headlineFigure(t.amount, t.currency);
+        // Number-first (ICONIQ move 1, Lavine 21 Dec 2026): figure, small label, title, then the meta line.
         return (
-          <Link key={t.slug} to={`/work/${t.slug}`} className="st-tile">
-            <span className="mono st-tile-meta">
-              {t.geography} · {t.status_label}
-            </span>
+          <Link key={t.slug} to={`/work/${t.slug}`} className={`st-tile${amt ? " st-tile-fig" : ""}`}>
             {amt ? (
               <>
                 <span className="st-tile-num">{amt}</span>
-                {t.amount_label && <span className="mono st-tile-meta">{t.amount_label}</span>}
+                <span className="mono st-tile-meta">{t.amount_label ?? t.status_label}</span>
                 <span className="st-tile-head">{t.headline}</span>
+                <span className="mono st-tile-meta st-tile-sub">
+                  {t.amount_label ? `${t.geography} · ${t.status_label}` : t.geography}
+                </span>
               </>
             ) : (
-              <span className="st-tile-head st-tile-head-lg">{t.headline}</span>
+              <>
+                <span className="mono st-tile-meta">
+                  {t.geography} · {t.status_label}
+                </span>
+                <span className="st-tile-head st-tile-head-lg">{t.headline}</span>
+              </>
             )}
             <span className="mono st-tile-link">Read the case →</span>
           </Link>

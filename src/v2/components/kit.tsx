@@ -82,9 +82,16 @@ export function AnswerBlock({ children }: { children: ReactNode }) {
 
 /* ---------------- tombstone ---------------- */
 
-function formatAmount(amount: number | null, currency: string) {
-  if (amount === null) return null;
-  return `${currency} ${amount.toLocaleString("en-US")}`;
+/** A case's own headline figure, ICONIQ style (US$250M). Only the amount already in cases.json; never invented. */
+export function headlineFigure(amount: number | null, currency: string) {
+  if (amount === null || amount === undefined) return null;
+  const sym = currency === "USD" ? "US$" : `${currency} `;
+  if (amount >= 1_000_000_000) {
+    const b = amount / 1_000_000_000;
+    return `${sym}${Number.isInteger(b) ? b : b.toFixed(1)}B`;
+  }
+  const m = amount / 1_000_000;
+  return `${sym}${Number.isInteger(m) ? m : m.toFixed(1)}M`;
 }
 
 export function TombstoneCard({ item, href }: { item: Tombstone; href?: string }) {
@@ -96,35 +103,44 @@ export function TombstoneCard({ item, href }: { item: Tombstone; href?: string }
     ["Status", item.status_label],
   ];
 
-  const amount = formatAmount(item.amount, item.currency);
+  const amount = headlineFigure(item.amount, item.currency);
+  const livePill = item.is_live && (
+    <span className="pill pill-live" style={{ marginBottom: 14 }}>
+      Live
+    </span>
+  );
 
-  return (
-    <article className="tbs" style={{ borderTop: "2px solid var(--sig)", paddingTop: 22 }}>
-      {item.is_live && (
-        <span className="pill pill-live" style={{ marginBottom: 14 }}>
-          Live
-        </span>
-      )}
-      {/* No publishable amount → the structure line becomes the display element. */}
+  // Number-first (ICONIQ move 1, Lavine 21 Dec 2026): figure, small label, then the title.
+  // Cards without a figure keep the old layout: the headline is the display element.
+  const top = amount ? (
+    <>
+      <p className="tombstone-amount tbs-figure">{amount}</p>
+      <p className="mono tbs-figure-label">{item.amount_label ?? item.status_label}</p>
+      {livePill}
+      <p className="tbs-title">{item.headline}</p>
+    </>
+  ) : (
+    <>
+      {livePill}
       <p
         className="tombstone-amount"
         style={{
           fontFamily: "var(--font-display)",
-          fontSize: amount ? 48 : 32,
+          fontSize: 32,
           fontWeight: 500,
           letterSpacing: "-0.035em",
-          lineHeight: amount ? 1.02 : 1.15,
+          lineHeight: 1.15,
           margin: "10px 0 12px",
         }}
       >
-        {amount ?? item.headline}
+        {item.headline}
       </p>
-      {amount && item.amount_label && (
-        <p className="mono" style={{ margin: "0 0 14px" }}>
-          {item.amount_label}
-        </p>
-      )}
-      {amount && <p style={{ fontSize: 17, fontWeight: 500 }}>{item.headline}</p>}
+    </>
+  );
+
+  return (
+    <article className={`tbs${amount ? " tbs-fig" : ""}`} style={{ borderTop: "2px solid var(--sig)", paddingTop: 22 }}>
+      {top}
       <p className="small" style={{ color: "var(--muted)", marginTop: 6 }}>
         {item.structure_line}
       </p>

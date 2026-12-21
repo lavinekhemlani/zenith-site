@@ -76,6 +76,8 @@ export default function PlatformHome() {
       <section className="section dark proof-section">
         <div className="container">
           <StatBar />
+          {/* ICONIQ move 3 (Lavine, 21 Dec 2026): date the stats. */}
+          <p className="proof-asof">As of December 2026.</p>
         </div>
       </section>
 
