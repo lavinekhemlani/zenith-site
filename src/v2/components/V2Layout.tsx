@@ -6,9 +6,12 @@ import platform from "@/content/platform.json";
 import { Wordmark } from "@/components/Wordmark";
 
 // Right-hand nav: Community first, then the secondary links without Industries (Industries moved left).
+const CASE_STUDIES = { path: "/work", name: "Case studies" };
 const COMMUNITY = platform.pillars.find((p) => p.slug === "community");
 const RIGHT = [
   ...(COMMUNITY ? [{ path: COMMUNITY.path, name: COMMUNITY.name }] : []),
+  // Lavine 21 Dec 2026: "We need a case studies btw". One list feeds the desktop and mobile nav.
+  CASE_STUDIES,
   ...platform.secondary.filter((s) => s.path !== "/industries"),
 ];
 
@@ -40,6 +43,17 @@ function Header() {
                     {s.name}
                   </Link>
                 ))}
+                {/* Lavine 21 Dec 2026: "We should also the industries" under Investment Banking. */}
+                {p.slug === "investment-banking" && (
+                  <>
+                    <div className="iq-drop-label mono">Industries</div>
+                    {INDUSTRIES.map((i) => (
+                      <Link key={i.slug} to={i.path}>
+                        {i.name}
+                      </Link>
+                    ))}
+                  </>
+                )}
               </div>
             </div>
           ))}
@@ -78,6 +92,16 @@ function Header() {
                   {s.name}
                 </Link>
               ))}
+              {p.slug === "investment-banking" && (
+                <>
+                  <div className="iq-mobile-label mono">Industries</div>
+                  {INDUSTRIES.map((i) => (
+                    <Link className="sub" to={i.path} key={i.slug}>
+                      {i.name}
+                    </Link>
+                  ))}
+                </>
+              )}
             </div>
           ))}
           <div>
@@ -128,7 +152,7 @@ function Footer() {
             </div>
           ))}
           {col("Industries", INDUSTRIES)}
-          {col("Explore", [...platform.secondary, { path: "/work", name: "Case studies" }, { path: "/pricing", name: "Pricing" }])}
+          {col("Explore", [...platform.secondary, CASE_STUDIES, { path: "/pricing", name: "Pricing" }])}
         </div>
         <div className="iq-footer-base">
           <Link to="/" className="iq-wordmark" aria-label="Zenith home">

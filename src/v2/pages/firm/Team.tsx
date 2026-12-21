@@ -4,8 +4,8 @@ import { IMG } from "@/v2/pages/homes/parts";
 import { PeopleGrid, type Person } from "@/v2/components/PersonCard";
 import team from "@/content/team.json";
 
-// Headshots still to collect: Elle, Shalen, Thierry, Charles, Sanjeet, Shreyansh. Until then their
-// cards show no image box (src/v2/components/PersonCard.tsx).
+// Headshot still to collect: Thierry. Until then his
+// card shows no image box (src/v2/components/PersonCard.tsx).
 export default function Team() {
   return <V2Page title={team.title} description={team.description}>
     <PageHero eyebrow="Team" title={team.h1} lede={team.lede} image={IMG.glass} />

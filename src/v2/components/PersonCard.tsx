@@ -9,10 +9,17 @@ import jimmy from "@/assets/board/jimmy-ku.jpeg";
 import nikhil from "@/assets/board/nikhil-arora.jpeg";
 import matt from "@/assets/board/matt-singer.jpeg";
 import raymond from "@/assets/board/raymond-oleary.jpg";
+// Sources for these five: cockpit handoff/files/team/photos/SOURCES.md (21 Dec 2026). Shalen's and Sanjeet's
+// originals are low resolution: card size only, never a larger display.
+import charles from "@/assets/team/charles-wong.jpg";
+import elle from "@/assets/team/elle-xu.jpg";
+import sanjeet from "@/assets/team/sanjeet-sahni.jpg";
+import shreyansh from "@/assets/team/shreyansh-pincha.jpg";
+import shalen from "@/assets/team/shalen-shivpuri.jpg";
 
 // Real photos only (Lavine, 21 Dec 2026: "EVERYONE NEEDS TO HAVE A REAL PHOTO"). A person with no
 // photo yet shows the card with no image box: never initials, a placeholder or a silhouette.
-export const photos: Record<string, string> = { lavine, shreyas, richard, josh, kate, evan, jimmy, nikhil, matt, raymond };
+export const photos: Record<string, string> = { lavine, shreyas, richard, josh, kate, evan, jimmy, nikhil, matt, raymond, charles, elle, sanjeet, shreyansh, shalen };
 
 export type Person = { name: string; role: string; image?: string; bio?: string; coverage?: string };
 

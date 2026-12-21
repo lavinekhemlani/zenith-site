@@ -95,7 +95,7 @@ export function PageHero({
           />
         </>
       )}
-      <div className="container" style={{ position: "relative", padding: "72px 0 56px" }}>
+      <div className="container" style={{ position: "relative", paddingTop: 72, paddingBottom: 56 }}>
         {crumbs && crumbs.length > 0 && (
           <nav style={{ display: "flex", gap: 10, marginBottom: 18, flexWrap: "wrap" }}>
             {crumbs.map((c) => (
@@ -108,7 +108,7 @@ export function PageHero({
         <p className="mono" style={{ marginBottom: 16 }}>
           {eyebrow}
         </p>
-        <h1 style={{ maxWidth: "18ch" }}>{renderMarked(title, mark)}</h1>
+        <h1 className="page-hero-title">{renderMarked(title, mark)}</h1>
         {lede && (
           <p className="lede" style={{ maxWidth: "60ch", marginTop: 20 }}>
             {lede}

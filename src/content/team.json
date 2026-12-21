@@ -83,13 +83,15 @@
           "name": "Elle Xu, CFA",
           "role": "Head of Real Estate",
           "coverage": "Real Estate",
-          "bio": "Two decades in real estate investment and corporate finance across Europe and the US. As Investment Director at Qatari Diar (2014 to 2023) she led US$7B+ of acquisitions, JVs, divestments and credit financings, sat on the Board of QD Europe and oversaw a US$10B+ portfolio. Then led pan-European acquisitions at Lendlease. Based in New York."
+          "bio": "Two decades in real estate investment and corporate finance across Europe and the US. As Investment Director at Qatari Diar (2014 to 2023) she led US$7B+ of acquisitions, JVs, divestments and credit financings, sat on the Board of QD Europe and oversaw a US$10B+ portfolio. Then led pan-European acquisitions at Lendlease. Based in New York.",
+          "image": "elle"
         },
         {
           "name": "Shalen Shivpuri",
           "role": "Co-Head of PERI",
           "coverage": "PERI: Power, Energy, Resources and Infrastructure",
-          "bio": "30+ years in Asia-Pacific financial markets, 16 at BNP Paribas, most recently Head of Real Assets APAC and Head of Energy, Resources and Infrastructure APAC. Earlier CRO and CCO APAC at Fortis Bank and Chief Credit Manager South Asia at Crédit Agricole CIB. University of Cambridge."
+          "bio": "30+ years in Asia-Pacific financial markets, 16 at BNP Paribas, most recently Head of Real Assets APAC and Head of Energy, Resources and Infrastructure APAC. Earlier CRO and CCO APAC at Fortis Bank and Chief Credit Manager South Asia at Crédit Agricole CIB. University of Cambridge.",
+          "image": "shalen"
         },
         {
           "name": "Thierry Olive",
@@ -101,18 +103,21 @@
           "name": "Charles Wong, MBA, ICD.D",
           "role": "Co-Head of Life Sciences Investment Banking",
           "coverage": "Life Sciences and Healthcare",
-          "bio": "Founder and CEO of CarePros, a B Corp and CARF-accredited provider of children's and disability services across Alberta and British Columbia, and a four-time Globe and Mail Top Growing Company. He built it from US$5,000 with no outside capital to more than US$100M in contract revenue and 320+ staff. MBA, Ivey Business School; ICD.D."
+          "bio": "Founder and CEO of CarePros, a B Corp and CARF-accredited provider of children's and disability services across Alberta and British Columbia, and a four-time Globe and Mail Top Growing Company. He built it from US$5,000 with no outside capital to more than US$100M in contract revenue and 320+ staff. MBA, Ivey Business School; ICD.D.",
+          "image": "charles"
         },
         {
           "name": "Sanjeet Sahni",
           "role": "Head of Sports, Media and Entertainment",
           "coverage": "Sports, Media and Entertainment",
-          "bio": "Founder and Managing Partner of Swing Capital, a sports-focused investment firm; Forbes 30 Under 30. Founded Magna Ventures, a hybrid fund across public equities, credit and crypto, after building and exiting an e-commerce portfolio. Earlier co-founded an e-learning platform that was sold to one of its investors. Based in Dubai."
+          "bio": "Founder and Managing Partner of Swing Capital, a sports-focused investment firm; Forbes 30 Under 30. Founded Magna Ventures, a hybrid fund across public equities, credit and crypto, after building and exiting an e-commerce portfolio. Earlier co-founded an e-learning platform that was sold to one of its investors. Based in Dubai.",
+          "image": "sanjeet"
         },
         {
-          "name": "Shreyansh",
+          "name": "Shreyansh Pincha",
           "role": "Head of E-commerce, Consumer & Retail",
-          "coverage": "Consumer and Retail"
+          "coverage": "Consumer and Retail",
+          "image": "shreyansh"
         }
       ]
     }
@@ -135,10 +140,10 @@
     ],
     "consumer-and-cpg": [
       "Kate Boyer",
-      "Shreyansh"
+      "Shreyansh Pincha"
     ],
     "ecommerce-and-dtc": [
-      "Shreyansh",
+      "Shreyansh Pincha",
       "Kate Boyer"
     ],
     "lending-and-fintech": [

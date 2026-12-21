@@ -1081,3 +1081,11 @@
   .zen .proof-cell, .zen .proof-cell + .proof-cell { padding: 22px 0 24px; border-right: 0; border-bottom: 1px solid var(--rule); }
   .zen .proof-cell:last-child { border-bottom: 0; }
 }
+
+/* Investment Banking dropdown + mobile menu: industries group (21 Dec 2026) */
+.zen .iq-drop .iq-drop-label { padding: 14px 22px 6px; margin-top: 6px; border-top: 1px solid var(--line); }
+.zen .iq-mobile .iq-mobile-label { padding: 14px 0 4px 16px; }
+@media (min-width: 1081px) { .zen .iq-drop { max-height: calc(100vh - 90px); overflow-y: auto; } }
+/* Page hero H1 (pillars, industries, services): fits its container at every width (21 Dec 2026: "vestment Bankin" clipped).
+   The container keeps its side padding (the old inline padding shorthand zeroed it). */
+.zen .page-hero-title { max-width: min(18ch, 100%); font-size: clamp(32px, 5.4vw, 88px); overflow-wrap: break-word; text-wrap: balance; }
