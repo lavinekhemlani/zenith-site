@@ -73,7 +73,7 @@ function FirmMenu({ current }: { current: (to: string) => "page" | "location" | 
           setOpen(!open);
         }}
       >
-        Firm
+        About
       </button>
       <div className="iq-drop" id="iq-firm-drop">
         {FIRM.map((l) => (
@@ -187,7 +187,7 @@ function Header() {
             ))}
           </div>
           <div>
-            <div className="iq-mobile-label mono">Firm</div>
+            <div className="iq-mobile-label mono">About</div>
             {FIRM.map((l) => (
               <Link className="sub" key={l.path} to={l.path}>
                 {l.name}
@@ -230,7 +230,7 @@ function Footer() {
             </div>
           ))}
           {col("Industries", INDUSTRIES)}
-          {col("Firm", [
+          {col("About", [
             { path: "/community", name: "Community" },
             { path: "/community#nextgen", name: "NextGen" },
             IMPACT,
