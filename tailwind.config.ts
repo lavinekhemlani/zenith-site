@@ -17,7 +17,7 @@ export default {
         // Deck type everywhere (Lavine, 21 Dec 2026): only Inter and IBM Plex Mono, no fallbacks.
         serif: ["'Inter'"],
         sans: ["'Inter'"],
-        mono: ["'IBM Plex Mono'"],
+        mono: ["'Inter'"],
       },
       // One type scale, deck-style: Tailwind's 30/36/60/72/96px steps move onto it.
       fontSize: {

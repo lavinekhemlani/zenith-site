@@ -105,9 +105,9 @@
   }
 
   /* Deck type everywhere (Lavine, 21 Dec 2026: "the font needs to be consistent everywhere"):
-     only Inter and IBM Plex Mono. Form controls and code would otherwise fall back to system fonts. */
+     only Inter (plus the Playfair wordmark). Form controls and code would otherwise fall back to system fonts. */
   button, input, select, textarea, optgroup { font-family: 'Inter'; }
-  code, kbd, samp, pre { font-family: 'IBM Plex Mono'; }
+  code, kbd, samp, pre { font-family: 'Inter'; }
   body { font-size: 17px; }
   b, strong, th, dt { font-weight: 500; }
 
