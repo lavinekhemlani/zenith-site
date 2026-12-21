@@ -14,7 +14,7 @@ export default {
     },
     extend: {
       fontFamily: {
-        serif: ["'Playfair Display'", "Georgia", "serif"],
+        serif: ["'Inter'", "Arial", "sans-serif"], // deck style everywhere (Lavine, 21 Dec 2026): no serif left
         sans: ["'Inter'", "system-ui", "sans-serif"],
       },
       colors: {
