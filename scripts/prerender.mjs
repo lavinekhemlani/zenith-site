@@ -89,6 +89,7 @@ const CRUMB_LABELS = {
   "financial-intelligence": "Financial Intelligence",
   debt: "Debt Advisory",
   faq: "FAQ",
+  "13-week-cash-flow-template": "13-Week Cash Flow Template",
   blog: "Blog",
   about: "About",
   services: "Services",

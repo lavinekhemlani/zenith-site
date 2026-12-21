@@ -933,6 +933,7 @@
   },
   {
     "slug": "finance-operations-and-bookkeeping",
+    "tool": { "path": "/13-week-cash-flow-template", "label": "Free 13-week cash flow template" },
     "pillar": "office-of-the-cfo",
     "name": "Finance Operations and Bookkeeping",
     "h1": "Finance Operations and Bookkeeping",
