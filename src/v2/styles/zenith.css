@@ -656,7 +656,7 @@
 .zen .iq-drop p { padding: 8px 22px 12px; font-size: 13px; color: var(--muted); border-bottom: 1px solid var(--line); margin-bottom: 6px; }
 .zen .iq-right { display: flex; gap: 2px; }
 .zen .iq-toggle { display: none; margin-left: auto; background: none; border: 0; font: 500 13px var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); padding: 12px 0; cursor: pointer; }
-.zen .iq-mobile { border-top: 1px solid var(--line); padding: 8px 0 28px; max-height: calc(100vh - 76px); overflow-y: auto; }
+.zen .iq-mobile { border-top: 1px solid var(--line); padding-top: 8px; padding-bottom: 28px; max-height: calc(100vh - 76px); overflow-y: auto; }
 .zen .iq-mobile a { display: block; padding: 14px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: 20px; font-weight: 300; letter-spacing: -0.01em; }
 .zen .iq-mobile a.sub { font-size: 15px; color: var(--muted); padding: 10px 0 10px 16px; font-weight: 400; }
 @media (max-width: 1080px) { .zen .iq-nav, .zen .iq-right { display: none; } .zen .iq-toggle { display: block; } .zen .iq-logo { border-right: 0; } }
