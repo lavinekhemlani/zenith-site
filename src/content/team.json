@@ -27,7 +27,8 @@
         {
           "name": "Evan Meagher",
           "role": "Board Member",
-          "image": "evan"
+          "image": "evan",
+          "bio": "Former CFO of CoreWeave ($23B IPO)."
         },
         {
           "name": "Jimmy Ku",
@@ -52,7 +53,8 @@
         {
           "name": "Raymond O'Leary",
           "role": "Board Member",
-          "image": "raymond"
+          "image": "raymond",
+          "bio": "Has raised US$20B+, mostly EM Eurobonds and structured loans across public and private credit, with deep sovereign and family office relationships across the Middle East, Europe and Africa. Career: Strand Hanson, KingsRock, Deutsche Bank, VTB, Frontera, Solent, BNY Mellon."
         }
       ]
     },

@@ -56,7 +56,7 @@ export default function Team() {
           <Portrait person={p} />
           {!isBoard && p.coverage && <p className="mono" style={{ marginBottom: 12 }}>{p.coverage}</p>}
           <h3>{p.name}</h3><p className="small" style={{ color:"var(--muted)", marginTop: 8 }}>{p.role}</p>
-          {!isBoard && p.bio && p.bio.split(/\n\n/).map((paragraph) => <p className="small" style={{ marginTop: 18 }} key={paragraph}>{paragraph}</p>)}
+          {p.bio && p.bio.split(/\n\n/).map((paragraph) => <p className="small" style={{ marginTop: 18 }} key={paragraph}>{paragraph}</p>)}
         </article>)}</div>
       </Section>;
     })}<CTASection />
