@@ -1,4 +1,5 @@
 @import '@fontsource/inter/300.css';
+@import '@fontsource/playfair-display/500.css';
 @import '@fontsource/inter/400.css';
 @import '@fontsource/inter/500.css';
 
@@ -111,7 +112,7 @@
   b, strong, th, dt { font-weight: 500; }
 
   /* The one Zenith wordmark (src/components/Wordmark.tsx): Inter regular, title case, tight tracking. */
-  .zenith-wordmark { font-family: 'Inter'; font-weight: 400; letter-spacing: -0.025em; line-height: 1; text-transform: none; white-space: nowrap; color: inherit; }
+  .zenith-wordmark { font-family: 'Playfair Display'; font-weight: 500; letter-spacing: -0.025em; line-height: 1; text-transform: none; white-space: nowrap; color: inherit; }
 
   /* Every photograph black and white, one treatment site-wide (same as the team photos). */
   img, .photo-bw { filter: grayscale(1) contrast(1.04) !important; }
