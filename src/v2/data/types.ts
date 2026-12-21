@@ -150,6 +150,8 @@ export interface Service {
   commercial_model: string;
   industries: IndustrySlug[];
   faq: FAQ[];
+  /** Optional free tool linked from the top of the service page. */
+  tool?: { path: string; label: string };
 }
 
 export interface ServiceRoute {

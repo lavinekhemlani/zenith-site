@@ -1,3 +1,4 @@
+import type { ComponentType } from "react";
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import V2Home from "./v2/pages/Home";
 import { HomeVariant, HomeVariantsIndex, PromotedHome } from "./v2/pages/homes";
@@ -18,6 +19,11 @@ import V2Contact from "./v2/pages/Contact";
 import V2Pricing from "./v2/pages/Pricing";
 import NotFound from "./pages/NotFound";
 import { ScrollToTop } from "./components/ScrollToTop";
+
+/** Tool pages: every file in src/v2/pages/tools exports TOOL_PATH and a default page. */
+const TOOL_PAGES = Object.values(
+  import.meta.glob<{ TOOL_PATH: string; default: ComponentType }>("./v2/pages/tools/*.tsx", { eager: true }),
+);
 
 /** Old /v2/... URLs now live at the root — redirect them permanently. */
 const V2PrefixRedirect = () => {
@@ -76,6 +82,9 @@ const AppRoutes = () => (
       <Route path="/firm/careers" element={<V2Careers />} />
       <Route path="/contact" element={<V2Contact />} />
       <Route path="/pricing" element={<V2Pricing />} />
+      {TOOL_PAGES.map(({ TOOL_PATH, default: ToolPage }) => (
+        <Route key={TOOL_PATH} path={TOOL_PATH} element={<ToolPage />} />
+      ))}
 
       {/* Resources + admin still run on the legacy chrome */}
       <Route path="/blog" element={<LegacyRedirect />} />

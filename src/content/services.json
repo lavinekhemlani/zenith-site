@@ -1,6 +1,7 @@
 [
   {
     "slug": "debt-placement",
+    "tool": { "path": "/credit-readiness-score", "label": "Check your Credit Readiness Score" },
     "pillar": "investment-banking",
     "name": "Debt Capital Markets",
     "h1": "Debt for companies that lend.",
