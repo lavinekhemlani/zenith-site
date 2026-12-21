@@ -133,11 +133,14 @@ export default function CommunityPage() {
       {/* Photo band: a real NextGen gathering only, in black and white. Never a stock photo, never a placeholder.
           Until the real photo is supplied (story.photo.src empty) the band is not rendered at all. */}
       {s.photo.src && (
+        // The original is 960px wide, so it sits in a contained frame (never full-bleed) to stay sharp.
         <section className="cm-photo" id="nextgen" aria-label="NextGen gathering">
-          <figure>
-            <img src={s.photo.src} alt={s.photo.alt} className="bw" loading="eager" />
-            <figcaption className="container">{s.photo.caption}</figcaption>
-          </figure>
+          <div className="container">
+            <figure className="cm-photo-frame">
+              <img src={s.photo.src} alt={s.photo.alt} className="bw" loading="eager" width={960} height={740} />
+              <figcaption>{s.photo.caption}</figcaption>
+            </figure>
+          </div>
         </section>
       )}
 

@@ -114,9 +114,9 @@
           "mark": "NextGen."
         },
         "photo": {
-          "src": "",
-          "alt": "NextGen members at a lunch in Dubai",
-          "caption": "NextGen lunch, Dubai, June 2026.",
+          "src": "/media/nextgen/nextgen-carine-lunch.jpg",
+          "alt": "NextGen members at lunch in Dubai",
+          "caption": "NextGen lunch, Dubai, June 2026",
           "slot": "Photo to come: the NextGen group photo from the first lunch, Carine, Emirates Hills, Dubai, 2 June 2026. Shown in black and white."
         },
         "why": {
@@ -173,8 +173,7 @@
           "title": "Where we meet",
           "body": "Meetups in person, city by city.",
           "legend": {
-            "chapter": "Chapters",
-            "next": "Coming next"
+            "chapter": "Chapters"
           },
           "cities": [
             {
@@ -199,37 +198,37 @@
               "name": "Riyadh",
               "lat": 24.71,
               "lon": 46.68,
-              "chapter": false
+              "chapter": true
             },
             {
               "name": "London",
               "lat": 51.51,
               "lon": -0.13,
-              "chapter": false
+              "chapter": true
             },
             {
               "name": "New York",
               "lat": 40.71,
               "lon": -74.0,
-              "chapter": false
+              "chapter": true
             },
             {
               "name": "Miami",
               "lat": 25.76,
               "lon": -80.19,
-              "chapter": false
+              "chapter": true
             },
             {
               "name": "San Francisco",
               "lat": 37.77,
               "lon": -122.42,
-              "chapter": false
+              "chapter": true
             },
             {
               "name": "Singapore",
               "lat": 1.35,
               "lon": 103.82,
-              "chapter": false
+              "chapter": true
             }
           ]
         },
@@ -402,6 +401,10 @@
       [
         "Global",
         "Transactions across Southeast Asia, Asia, Europe, Australia and the US"
+      ],
+      [
+        "16",
+        "Professionals across leadership, board and industries"
       ]
     ],
     "pillarTitle": "One platform. Three pillars.",

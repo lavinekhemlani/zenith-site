@@ -24,7 +24,7 @@ const xy = (c: City): [number, number] => {
  * Compact, static version for the home NextGen row (Lavine, 21 Dec 2026: "Photos or diagram this looks too word heavy").
  * No buttons or focus stops inside, because the whole row is one link; only the small Chapters / Coming next key.
  */
-export function MeetMapCompact({ cities, legend }: { cities: City[]; legend: { chapter: string; next: string } }) {
+export function MeetMapCompact({ cities, legend }: { cities: City[]; legend: { chapter: string; next?: string } }) {
   return (
     <div className="mm mm-compact">
       <svg viewBox={`0 0 ${W} ${H}`} className="mm-svg" aria-hidden="true">
@@ -44,26 +44,28 @@ export function MeetMapCompact({ cities, legend }: { cities: City[]; legend: { c
           <i className="mm-swatch is-chapter" aria-hidden="true" />
           {legend.chapter}
         </p>
-        <p className="mono mm-key">
-          <i className="mm-swatch" aria-hidden="true" />
-          {legend.next}
-        </p>
+        {legend.next && cities.some((c) => !c.chapter) && (
+          <p className="mono mm-key">
+            <i className="mm-swatch" aria-hidden="true" />
+            {legend.next}
+          </p>
+        )}
       </div>
     </div>
   );
 }
 
-export function MeetMap({ cities, legend }: { cities: City[]; legend: { chapter: string; next: string } }) {
+export function MeetMap({ cities, legend }: { cities: City[]; legend: { chapter: string; next?: string } }) {
   const [active, setActive] = useState<string | null>(null);
   const on = cities.find((c) => c.name === active);
   const groups = [
     { key: "chapter", label: legend.chapter, items: cities.filter((c) => c.chapter) },
-    { key: "next", label: legend.next, items: cities.filter((c) => !c.chapter) },
-  ];
+    { key: "next", label: legend.next ?? "", items: cities.filter((c) => !c.chapter) },
+  ].filter((g) => g.items.length > 0); // Lavine 21 Dec 2026: active in every city, so no "Coming next" group.
   return (
     <div className="mm">
       <div className="mm-stage" onMouseLeave={() => setActive(null)}>
-        <svg viewBox={`0 0 ${W} ${H}`} className="mm-svg" role="img" aria-label={`Map: ${legend.chapter} ${groups[0].items.map((c) => c.name).join(", ")}; ${legend.next} ${groups[1].items.map((c) => c.name).join(", ")}`}>
+        <svg viewBox={`0 0 ${W} ${H}`} className="mm-svg" role="img" aria-label={`Map: ${groups.map((g) => `${g.label} ${g.items.map((c) => c.name).join(", ")}`).join("; ")}`}>
           <path d={world.path} className="mm-land" />
           {cities.map((c) => {
             const [x, y] = xy(c);
@@ -73,7 +75,7 @@ export function MeetMap({ cities, legend }: { cities: City[]; legend: { chapter:
                 className={`mm-city${c.chapter ? " is-chapter" : ""}${active === c.name ? " is-on" : ""}`}
                 tabIndex={0}
                 role="button"
-                aria-label={`${c.name}, ${c.chapter ? legend.chapter : legend.next}`}
+                aria-label={`${c.name}, ${c.chapter ? "Chapter" : legend.next}`}
                 onMouseEnter={() => setActive(c.name)}
                 onFocus={() => setActive(c.name)}
                 onBlur={() => setActive(null)}
@@ -89,7 +91,7 @@ export function MeetMap({ cities, legend }: { cities: City[]; legend: { chapter:
         {on && (
           <div className="mm-tip" style={{ left: `${(xy(on)[0] / W) * 100}%`, top: `${(xy(on)[1] / H) * 100}%` }} role="status">
             {on.name}
-            <span>{on.chapter ? legend.chapter : legend.next}</span>
+            <span>{on.chapter ? "Chapter" : legend.next}</span>
           </div>
         )}
       </div>

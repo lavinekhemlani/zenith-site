@@ -11,6 +11,7 @@ import { MeetMapCompact } from "@/v2/components/MeetMap";
 const home = platform.home;
 const community = platform.pillars.find((p) => p.slug === "community");
 const where = platform.pillars.find((p) => p.slug === "community")!.story!.where;
+const photo = platform.pillars.find((p) => p.slug === "community")!.story!.photo;
 const proof = platform.pillars.find((p) => p.slug === "community")!.story!.impact.proof;
 
 /** Headline with the single marker highlight, driven by platform.json. */
@@ -97,9 +98,16 @@ export default function PlatformHome() {
                 <p className="home-row-line">{community.blurb}</p>
                 <p className="mono home-row-cta">Explore →</p>
               </div>
-              <div className="home-row-visual home-row-map">
-                <MeetMapCompact cities={where.cities} legend={where.legend} />
-              </div>
+              {/* The real NextGen lunch photo once it exists (21 Dec 2026); the map until then. */}
+              {photo.src ? (
+                <div className="home-row-visual home-row-photo">
+                  <img src={photo.src} alt={photo.alt} loading="lazy" width={960} height={740} />
+                </div>
+              ) : (
+                <div className="home-row-visual home-row-map">
+                  <MeetMapCompact cities={where.cities} legend={where.legend} />
+                </div>
+              )}
             </Link>
           )}
 
