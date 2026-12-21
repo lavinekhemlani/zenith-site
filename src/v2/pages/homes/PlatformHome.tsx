@@ -6,6 +6,7 @@ import platform from "@/content/platform.json";
 import { insightsByDate } from "@/content";
 
 const home = platform.home;
+const community = platform.pillars.find((p) => p.slug === "community");
 
 /** Headline with the single marker highlight, driven by platform.json. */
 function Headline() {
@@ -28,7 +29,7 @@ function firstSentence(text: string) {
   return one.length < 60 && parts[1] ? `${one} ${parts[1].trim()}` : one;
 }
 
-/** Promoted homepage: four-pillar platform positioning. All copy lives in platform.json. */
+/** Promoted homepage: three pillars, with Community as its own band. All copy lives in platform.json. */
 export default function PlatformHome() {
   const featured = insightsByDate().slice(0, 3);
   return (
@@ -59,7 +60,7 @@ export default function PlatformHome() {
       <Section tone="band">
         <SectionHead title={home.pillarTitle} support={home.pillarSupport} />
         <div className="platform-card-grid">
-          {platform.pillars.map((p, i) => (
+          {platform.pillars.filter((p) => p.slug !== "community").map((p, i) => (
             <Link key={p.slug} to={p.path} className="pillar-tile">
               <p className="mono">{String(i + 1).padStart(2, "0")}</p>
               <h3>{p.name}</h3>
@@ -69,6 +70,16 @@ export default function PlatformHome() {
           ))}
         </div>
       </Section>
+
+      {community && (
+        <Section>
+          <Link to={community.path} className="community-band">
+            <h3>{community.name}</h3>
+            <p>{community.blurb}</p>
+            <p className="mono">Explore →</p>
+          </Link>
+        </Section>
+      )}
 
       {featured.length > 0 && (
         <Section>

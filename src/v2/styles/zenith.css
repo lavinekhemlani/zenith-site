@@ -961,3 +961,10 @@
 .zen .team-platform-person .team-portrait { margin-bottom: 24px; }
 .zen .team-platform-person .team-portrait img { height: 100%; margin: 0; object-position: center 22%; filter: grayscale(1) contrast(1.04); }
 .zen .team-board-grid .team-platform-person .team-portrait img { aspect-ratio: auto; height: 100%; }
+
+/* Community: its own band under the three pillars (layout placeholder until he picks the pillar visual) */
+.zen .community-band { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto; gap: 32px; align-items: baseline; border-top: 2px solid var(--ink); padding-top: 28px; color: var(--ink); text-decoration: none; }
+.zen .community-band h3 { font-size: 24px; }
+.zen .community-band p { color: var(--muted); }
+@media (max-width: 760px) { .zen .community-band { grid-template-columns: 1fr; gap: 12px; } }
+@media (min-width: 1000px) { .zen .platform-card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
