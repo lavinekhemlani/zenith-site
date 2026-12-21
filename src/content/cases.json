@@ -375,5 +375,39 @@
     ],
     "publishedAt": "2026-08-01",
     "updatedAt": "2026-08-01"
+  },
+  {
+    "slug": "bloxley-seed-round",
+    "amount": 2500000,
+    "currency": "USD",
+    "amountLabel": "seed round at a US$25M valuation",
+    "headline": "How we helped Bloxley raise $2.5M: a fractional CFO case study",
+    "structureLine": "Fractional CFO mandate for fintech startup Bloxley: investor-ready financial model, data room and due diligence preparation for a seed round led by a family office",
+    "sector": [
+      "lending-and-fintech"
+    ],
+    "service": [
+      "fractional-cfo",
+      "fundraise-readiness"
+    ],
+    "geography": "Global",
+    "role": "Fractional CFO",
+    "counterpartyType": "Lead family office",
+    "status": "secured",
+    "body": {
+      "situation": "When founders Leon Fischer-Brocks and Imanuel Kaiser first walked us through their vision, it was clear they weren’t building another neobank. They were rethinking how financial infrastructure should behave in a world shaped by AI, behavioral data, and real-time decision-making.\n\nThe product vision was strong. The technology was real. But capital doesn’t flow toward ideas alone. It flows toward execution backed by credible financial strategy.",
+      "constraint": "Early-stage projections often lean optimistic - which is fine internally. Investor-grade models require defensibility. They must show how growth unfolds under multiple scenarios, not just best-case outcomes.",
+      "whatWeBuilt": "We built a fully integrated three-statement model extending through 2027, with monthly operational granularity: channel-level customer acquisition economics, cohort-based lifetime value modeling, fintech-specific revenue recognition timing, and multi-scenario sensitivity analysis. Every assumption was documented. Every variable was stress-tested.\n\nWe developed an executive financial dashboard integrating traction metrics, operational KPIs, and milestone tracking. We also prepared their data room - clean books, structured cap table, and diligence-ready documentation.\n\nBefore investor conversations began, we conducted mock diligence sessions. We pressure-tested valuation logic, CAC assumptions, runway calculations, and profitability pathways.",
+      "outcome": "Bloxley closed a $2.5M seed round at a $25M valuation. The lead family office conducted deep financial diligence. Because the model was built collaboratively, Leon was able to defend every input and projection with clarity and confidence. That credibility became a decisive factor in the investor’s decision to lead the round.",
+      "transferablePoint": "Investor confidence often comes less from projections themselves and more from founder fluency in defending them."
+    },
+    "relatedTerms": [
+      "cohort-analysis",
+      "data-room",
+      "cap-table",
+      "post-money"
+    ],
+    "publishedAt": "2026-02-09",
+    "updatedAt": "2026-02-09"
   }
 ]

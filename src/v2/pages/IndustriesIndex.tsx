@@ -12,9 +12,9 @@ export default function IndustriesIndex() {
       description="Six industry divisions: FIG and Credit; PERI (Power, Energy, Resources and Infrastructure); Real Estate; Sports, Media and Entertainment; Consumer and Retail; Life Sciences and Healthcare."
     >
       <Hero
-        eyebrow="Industries"
-        title="Six industry divisions."
-        lede="Each division is led by its own heads and draws on Investment Banking, the Office of the CFO and Investment Management."
+        eyebrow="Coverage"
+        title="Six sectors we work in."
+        lede="Coverage is deliberately narrow. We work where we can read the collateral, the contracts and the counterparties without a learning curve."
       />
       <Section>
         {DIVISIONS.map((d, i) => (
@@ -26,8 +26,8 @@ export default function IndustriesIndex() {
               <h3>
                 <Link to={d.path}>{d.name}</Link>
               </h3>
-              <p className="div-line" style={{ marginTop: 12 }}>{d.line}</p>
-              <p style={{ color: "var(--ink-80)", marginTop: 14, maxWidth: "40ch" }}>{d.lede}</p>
+              {d.line && <p className="div-line" style={{ marginTop: 12 }}>{d.line}</p>}
+              {d.lede && <p style={{ color: "var(--ink-80)", marginTop: 14, maxWidth: "40ch" }}>{d.lede}</p>}
               <p style={{ marginTop: 20 }}>
                 <Link className="mlink" to={d.path}>
                   {d.short} →

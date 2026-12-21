@@ -44,25 +44,29 @@ export default function IndustryPage() {
   const notes = allInsights.filter((i) => inDivision(i.sector, division.slug)).slice(0, 3);
 
   return (
-    <V2Page title={`${division.name} | Industries | Zenith`} description={`${division.lede} Led by ${heads.map((h) => h.name).join(" and ")}.`}>
+    <V2Page title={`${division.name} | Zenith`} description={division.lede || division.coverage}>
       {faq.length > 0 && <FaqSchema faq={faq} />}
-      <Hero eyebrow="Industries" title={division.name} lede={division.lede} crumbs={[{ to: "/industries", label: "Industries" }]}>
-        <p className="div-line" style={{ marginTop: 28 }}>{division.line}</p>
+      <Hero eyebrow={`Sector / ${division.name}`} title={division.line ?? division.name} lede={division.lede || undefined} crumbs={[{ to: "/industries", label: "Industries" }]}>
+        <div style={{ marginTop: 30, display: "flex", gap: 28, flexWrap: "wrap" }}>
+          <MonoLink to="/contact">Book a credit review →</MonoLink>
+          <MonoLink to={`/work?industry=${division.slug}`}>See the case studies →</MonoLink>
+        </div>
       </Hero>
 
       {heads.length > 0 && (
         <Section>
-          <Head eyebrow="Division heads" title={heads.length > 1 ? "Co-heads" : "Head of division"} support={division.coverage} />
+          <Head title="Division Heads" support={division.coverage} />
           <PeopleGrid people={heads} variant="large" bio="open" />
         </Section>
       )}
 
-      {records.map((r) => (
+      {records.map((r, i) => (
         <Section tone="band" key={r.slug}>
+          {i === 0 && <Head title="The capital problem in this sector" support="Where financings in this sector are won, and where they stall." />}
           <div className="two-col">
-            <p className="mono">{r.name.replace(/&/g, "and")}</p>
+            <p className="mono">{r.name}</p>
             <div>
-              <p className="statement">{r.h1}</p>
+              {r.h1 !== division.line && <p className="statement">{r.h1}</p>}
               <p className="lede" style={{ marginTop: 28, maxWidth: "62ch" }}>
                 {r.answerBlock}
               </p>
@@ -85,21 +89,21 @@ export default function IndustryPage() {
 
       {serviceRows.length > 0 && (
         <Section>
-          <Head eyebrow="Services" title="Where Zenith fits." />
+          <Head title="Where Zenith fits" support="The same services, in this sector's terms. Each routes to the canonical page." />
           <IndexRows items={serviceRows} />
         </Section>
       )}
 
       {work.length > 0 && (
         <Section tone="band">
-          <Head eyebrow="Selected work" title="Recent mandates." action={<MonoLink to={`/work?industry=${division.slug}`}>All case studies →</MonoLink>} />
+          <Head title="Selected transactions" support="Tagged to this sector." />
           <WorkGrid items={work} />
         </Section>
       )}
 
       {notes.length > 0 && (
         <Section>
-          <Head eyebrow="Insights" title="Notes from the division." />
+          <Head title="Insights" support="Written for this sector." />
           <div className="insight-grid">
             {notes.map((x) => (
               <Link key={x.slug} to={`/insights/${x.slug}`} className="insight-card">
@@ -113,12 +117,12 @@ export default function IndustryPage() {
 
       {faq.length > 0 && (
         <Section tone="band">
-          <Head eyebrow="Questions" title="Questions we are asked." />
+          <Head title="Questions we are asked" />
           <FaqAccordion faq={faq} />
         </Section>
       )}
 
-      <Closing title={`Talk to ${division.short}.`} />
+      <Closing />
     </V2Page>
   );
 }

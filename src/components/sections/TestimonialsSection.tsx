@@ -22,6 +22,7 @@ import chrisThompson from "@/assets/founders/chris-thompson.jpg";
 // Flat array of all testimonials for mobile carousel
 const allTestimonials = [
   { image: brandonWeaver, author: "Brandon Weaver", role: "Founder, Navigate", quote: "Zenith showed us exactly which expenses to cut without hurting the business. Their fractional CFO model gave us enterprise-level financial strategy at a fraction of the cost." },
+  { image: sarahChen, author: "Leon Fischer-Brocks", role: "CEO, Bloxley", quote: "The financial clarity Zenith provided helped us make confident decisions about scaling. They understood our industry challenges immediately." },
   { image: emilyZhang, author: "Emily Zhang", role: "COO, CloudSync", quote: "Zenith's team became an extension of ours. They helped us navigate complex financial decisions with confidence and clarity." },
   { image: rachelKim, author: "Rachel Kim", role: "Founder, Elevate", quote: "Zenith brought enterprise-level financial expertise to our startup. Game-changer for our investor relations." },
   { image: michaelTorres, author: "Michael Watford", role: "CEO, TENT", quote: "Zenith was instrumental in helping us close our $2M round. Their financial expertise and investor-ready materials gave us the edge we needed." },
@@ -43,6 +44,7 @@ const columns = [
   {
     left: "10%",
     items: [
+      { image: sarahChen, author: "Leon Fischer-Brocks", role: "CEO, Bloxley", quote: "The financial clarity Zenith provided helped us make confident decisions about scaling. They understood our industry challenges immediately.", offsetY: 0 },
       { image: michaelTorres, author: "Michael Watford", role: "CEO, TENT", quote: "Zenith was instrumental in helping us close our $2M round. Their financial expertise and investor-ready materials gave us the edge we needed.", offsetY: 180 },
     ],
   },

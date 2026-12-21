@@ -38,7 +38,7 @@ const ORG_JSONLD = JSON.stringify({
   logo: `${BASE_URL}/favicon.png`,
   image: DEFAULT_OG_IMAGE,
   description:
-    "Advisory and investment platform for US mid-market companies, sponsors and family offices, also active across the Middle East and Asia: Investment Banking, the Office of the CFO, Investment Management and the NextGen community.",
+    "One global advisory and investment platform for founders, families and institutions, with three businesses: Investment Banking, the Office of the CFO and Investment Management.",
   areaServed: ["US", "Middle East", "Asia"],
   serviceType: [
     "M&A Advisory",

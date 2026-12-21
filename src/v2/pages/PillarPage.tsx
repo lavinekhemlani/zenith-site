@@ -18,6 +18,8 @@ type Pillar = (typeof platform.pillars)[number] & {
   examples?: { title: string; body: string }[];
   acquisitions?: { title: string; body: string };
   chapters?: { city: string }[];
+  format?: string;
+  impact?: { title: string; body: string[]; awaiting?: boolean };
 };
 
 /** "Zenith is not currently running a fund..." is kept visible as a note, not buried in prose. */
@@ -26,7 +28,7 @@ const isNotice = (p: string) => /not currently running a fund/i.test(p);
 export default function PillarPage({ pillar }: { pillar: PillarSlug }) {
   const meta = PILLARS[pillar];
   const copy = platform.pillars.find((p) => p.slug === pillar) as Pillar;
-  if (pillar === "community") return <NextGenPage copy={copy} />;
+  if (pillar === "community") return <CommunityImpactPage copy={copy} />;
 
   const services = SERVICES.filter((s) => s.pillar === pillar);
   const work = tombstones.filter((t) => t.service.some((s) => services.some((x) => x.slug === s)));
@@ -42,7 +44,7 @@ export default function PillarPage({ pillar }: { pillar: PillarSlug }) {
   return (
     <V2Page title={copy.metaTitle ?? `${meta.name} | Zenith`} description={copy.metaDescription ?? copy.lede}>
       <FaqSchema faq={copy.faq} />
-      <Hero eyebrow="Our businesses" title={meta.name} lede={copy.lede} />
+      <Hero eyebrow="Platform" title={meta.name} lede={copy.lede} />
 
       <Section>
         <div className="two-col">
@@ -76,9 +78,8 @@ export default function PillarPage({ pillar }: { pillar: PillarSlug }) {
       {heads.length > 0 && (
         <Section tone="band">
           <Head
-            eyebrow={isIB ? "Division heads" : "Leadership"}
-            title={isIB ? "Led by sector specialists." : heads.length === 1 ? `Led by ${heads[0].name}` : "Leadership"}
-            action={<MonoLink to="/firm/team">All of our people →</MonoLink>}
+            title={isIB ? "Division Heads" : "Leadership"}
+            action={<MonoLink to="/firm/team">Team →</MonoLink>}
           />
           <div className="lead-heads">
             <PeopleGrid
@@ -92,14 +93,14 @@ export default function PillarPage({ pillar }: { pillar: PillarSlug }) {
 
       {services.length > 0 && (
         <Section>
-          <Head eyebrow="Services" title="What we do." support={meta.blurb} />
+          <Head title="Services" support={meta.blurb} />
           <IndexRows items={services.map((s) => ({ to: s.path, name: s.name, detail: s.oneLine }))} />
         </Section>
       )}
 
       {copy.examples && (
         <Section tone="band">
-          <Head eyebrow="Client contexts" title="Selected client contexts." />
+          <Head title="Selected client contexts" />
           <div className="work-grid">
             {copy.examples.map((e) => (
               <article className="work-card" key={e.title}>
@@ -122,20 +123,20 @@ export default function PillarPage({ pillar }: { pillar: PillarSlug }) {
 
       {isIB && (
         <Section tone="band">
-          <Head eyebrow="Industries" title="Six industry divisions." />
+          <Head title="Industries" />
           <IndexRows items={DIVISIONS.map((d) => ({ to: d.path, name: d.name, detail: d.lede }))} />
         </Section>
       )}
 
       {work.length > 0 && (
         <Section>
-          <Head eyebrow="Selected work" title="Recent mandates." action={<MonoLink to="/work">All case studies →</MonoLink>} />
+          <Head title="Selected transactions" action={<MonoLink to="/work">Case studies →</MonoLink>} />
           <WorkGrid items={work.slice(0, 6)} />
         </Section>
       )}
 
       <Section tone="band">
-        <Head eyebrow="Questions" title="Questions we are asked." />
+        <Head title="Questions we are asked" />
         <FaqAccordion faq={copy.faq} />
       </Section>
       <Closing label={isIB ? "Discuss a mandate" : undefined} />
@@ -156,13 +157,17 @@ function nextGathering(): NextGenEvent | undefined {
   return [...NEXT_EVENTS].filter((e) => e.date >= today).sort((a, b) => a.date.localeCompare(b.date))[0];
 }
 
-function NextGenPage({ copy }: { copy: Pillar }) {
+/**
+ * Community and Impact: NextGen first (the original community wording, the
+ * photo gallery and the next-gathering line), then Impact.
+ */
+export function CommunityImpactPage({ copy }: { copy: Pillar }) {
   const [lead, ...rest] = copy.body;
   const next = nextGathering();
   return (
-    <V2Page title="NextGen | Zenith" description={copy.blurb}>
+    <V2Page title={`${copy.name} | Zenith`} description={copy.blurb}>
       <FaqSchema faq={copy.faq} />
-      <Hero eyebrow="NextGen community" title="NextGen" lede={copy.lede}>
+      <Hero eyebrow="Platform" title={copy.name} lede={copy.lede}>
         {next && (
           <p className="gathering">
             Next gathering: {next.label ?? `${next.date}, ${next.city}`}
@@ -171,8 +176,8 @@ function NextGenPage({ copy }: { copy: Pillar }) {
       </Hero>
 
       <Section>
-        <div className="two-col">
-          <p className="mono">The community</p>
+        <div className="two-col" id="nextgen">
+          <p className="mono">NextGen</p>
           <div>
             <p className="statement">{lead}</p>
             {rest.map((p) => (
@@ -180,68 +185,54 @@ function NextGenPage({ copy }: { copy: Pillar }) {
                 {p}
               </p>
             ))}
+            {copy.chapters && (
+              <div className="chapters" style={{ marginTop: 40 }}>
+                {copy.chapters.map((c) => (
+                  <div className="chapter" key={c.city}>
+                    <p className="city">{c.city}</p>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </Section>
 
-      <WhereWeWorked slim />
-
-      {copy.chapters && (
-        <Section tone="band">
-          <Head eyebrow="Chapters" title="Two chapters." />
-          <div className="chapters">
-            {copy.chapters.map((c) => (
-              <div className="chapter" key={c.city}>
-                <p className="city">{c.city}</p>
-              </div>
-            ))}
-          </div>
-        </Section>
-      )}
+      <Gallery />
 
       {leaders(copy.leads ?? []).length > 0 && (
-        <Section>
-          <Head eyebrow="Leadership" title="Hosted by" />
+        <Section tone="band">
+          <Head title="Leadership" />
           <div className="lead-heads">
             <PeopleGrid people={leaders(copy.leads ?? [])} bio="none" />
           </div>
         </Section>
       )}
 
-      <Section tone="band">
-        <Head eyebrow="Format" title="How members meet." />
-        <IndexRowsStatic items={["Closed-door dinners", "Deal previews", "Insights"]} />
-      </Section>
-
-      <Gallery />
+      {copy.impact && (
+        <Section tone="dark">
+          <div className="two-col" id="impact">
+            <p className="mono">{copy.impact.title}</p>
+            <div>
+              {copy.impact.body.map((p) => (
+                <p className="statement" key={p}>
+                  {p}
+                </p>
+              ))}
+            </div>
+          </div>
+        </Section>
+      )}
 
       <Section>
-        <Head eyebrow="Questions" title="Questions we are asked." />
+        <Head title="Questions we are asked" />
         <FaqAccordion faq={copy.faq} />
       </Section>
-      <Closing
-        title="Request an introduction."
-        body="Membership is curated. Tell us a little about yourself and the team will follow up."
-        label="Contact Zenith"
-      />
+      <Closing />
     </V2Page>
   );
 }
 
-function IndexRowsStatic({ items }: { items: string[] }) {
-  return (
-    <div className="index-rows">
-      {items.map((name, i) => (
-        <div key={name} className="index-row">
-          <span className="mono">{String(i + 1).padStart(2, "0")}</span>
-          <span className="name">{name}</span>
-          <span />
-          <span />
-        </div>
-      ))}
-    </div>
-  );
-}
 
 export function ServicePillarRedirect() {
   const { slug } = useParams();

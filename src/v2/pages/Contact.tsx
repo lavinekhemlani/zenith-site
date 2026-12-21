@@ -8,12 +8,12 @@ export default function Contact() {
   return (
     <V2Page
       title="Contact | Zenith"
-      description="Tell us what you are working on: the business, the transaction and the timetable. Zenith replies within one business day."
+      description="Tell us the transaction and the timetable. Zenith replies within one business day from Dubai."
     >
       <Hero
         eyebrow="Contact"
-        title="Book a credit review."
-        lede="Tell us the business, the transaction and the timetable. If it is not a mandate we should run, we will say so and point you somewhere better."
+        title="Start with the structure."
+        lede="Tell us the transaction, the size and the timetable. If it is not a mandate we should run, we will say so and point you somewhere better."
       />
       <Section>
         <div className="two-col">
@@ -30,7 +30,7 @@ export default function Contact() {
             </p>
           </div>
           <div>
-            <p className="mono eyebrow">Book a credit review</p>
+            <p className="mono eyebrow">Send a note</p>
             <ContactForm />
           </div>
         </div>

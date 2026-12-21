@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
 import "@/v2/styles/zenith.css";
-import { DIVISIONS, SERVICES } from "@/v2/data/taxonomy";
+import { BUSINESSES, COMMUNITY, DIVISIONS, SERVICES } from "@/v2/data/taxonomy";
 import platform from "@/content/platform.json";
 import disclosures from "@/content/disclosures.json";
 import { WHATSAPP_URL, mailtoHref } from "@/lib/mailto";
@@ -18,7 +18,7 @@ function Header() {
           ZENITH
         </Link>
         <nav className="iq-nav" aria-label="Businesses">
-          {platform.pillars.map((p) => {
+          {BUSINESSES.map((p) => {
             const services = SERVICES.filter((s) => s.pillar === p.slug);
             return (
               <div className="iq-item" key={p.slug}>
@@ -55,7 +55,7 @@ function Header() {
       </div>
       {open && (
         <nav id="iq-mobile" aria-label="Mobile navigation" className="container iq-mobile">
-          {platform.pillars.map((p) => (
+          {BUSINESSES.map((p) => (
             <div key={p.slug}>
               <Link to={p.path}>{p.name}</Link>
             </div>
@@ -91,10 +91,10 @@ function Footer() {
     <footer className="iq-footer">
       <div className="container">
         <div className="iq-footer-grid">
-          {col("Businesses", platform.pillars.map((p) => ({ path: p.path, name: p.name })))}
+          {col("Businesses", [...BUSINESSES.map((p) => ({ path: p.path, name: p.name })), { path: COMMUNITY.path, name: COMMUNITY.name }])}
           {col("Industries", DIVISIONS.map((d) => ({ path: d.path, name: d.short })))}
-          {col("Firm", [
-            { path: "/firm/team", name: "People" },
+          {col("Explore", [
+            { path: "/firm/team", name: "Team" },
             { path: "/work", name: "Case studies" },
             { path: "/insights", name: "Insights" },
             { path: "/glossary", name: "Glossary" },

@@ -6,8 +6,9 @@ import { IMG } from "./parts";
 import platform from "@/content/platform.json";
 import { insightsByDate } from "@/content";
 import { tombstones } from "@/v2/data/content";
-import { DIVISIONS } from "@/v2/data/taxonomy";
-import { divisionHeads, linkedinFor } from "@/v2/data/people";
+import { BUSINESSES, COMMUNITY, DIVISIONS } from "@/v2/data/taxonomy";
+import { Gallery } from "@/v2/components/editorial";
+import { divisionHeads, leaders, linkedinFor } from "@/v2/data/people";
 
 const home = platform.home;
 const BASE = "https://zenithglobal.io";
@@ -26,6 +27,23 @@ function firstSentence(text: string) {
   return one.length < 60 && parts[1] ? `${one} ${parts[1].trim()}` : one;
 }
 
+const fmtDate = (d: string) =>
+  new Date(`${d}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+
+/** Headline with the single highlight from platform.json, as on the original site. */
+function Headline() {
+  const { headline, highlight } = home;
+  if (!highlight || !headline.includes(highlight)) return <>{headline}</>;
+  const [before, ...rest] = headline.split(highlight);
+  return (
+    <>
+      {before}
+      <em className="hl">{highlight}</em>
+      {rest.join(highlight)}
+    </>
+  );
+}
+
 const ORG = {
   "@context": "https://schema.org",
   "@type": "Organization",
@@ -39,7 +57,7 @@ const ORG = {
     { "@type": "Person", name: "Lavine Hemlani", sameAs: linkedinFor("Lavine Hemlani") },
     { "@type": "Person", name: "Shreyas Manchanda", sameAs: linkedinFor("Shreyas Manchanda") },
   ],
-  department: platform.pillars.map((p) => ({ "@type": "Organization", name: `Zenith ${p.name}`, url: `${BASE}${p.path}` })),
+  department: BUSINESSES.map((p) => ({ "@type": "Organization", name: `Zenith ${p.name}`, url: `${BASE}${p.path}` })),
   knowsAbout: [
     "M&A advisory",
     "credit placement",
@@ -52,28 +70,90 @@ const ORG = {
   ],
 };
 
-/** Homepage: one statement, four businesses, proof, people, work, insights. */
+/** Homepage: statement, proof, three businesses, Community and Impact, credit, work, people, insights. */
 export default function PlatformHome() {
-  const featured = insightsByDate().slice(0, 3);
+  const [featured, ...more] = insightsByDate().slice(0, 4);
   const heads = DIVISIONS.flatMap((d) => divisionHeads(d.heads));
+  const founders = leaders(["Lavine Hemlani", "Shreyas Manchanda"]);
+  const community = COMMUNITY as typeof COMMUNITY & { impact?: { title: string; body: string[] } };
   return (
     <V2Page title={home.title} description={home.description}>
       <FaqSchema faq={home.faq} />
       <JsonLd data={ORG} />
 
-      <Hero home eyebrow="Zenith" title={home.headline} lede={home.subline}>
+      <Hero home eyebrow="Zenith" title={<Headline />} lede={home.subline}>
+        <p className="market-line">{home.marketLine}</p>
         <p style={{ marginTop: 36, display: "flex", gap: 12, flexWrap: "wrap" }}>
           <Link className="btn btn-solid" to="/contact">
             Book a credit review
           </Link>
-          <a className="btn" href={home.score.href}>
-            Take the readiness score
-          </a>
+          <Link className="btn" to="/work">
+            Case studies
+          </Link>
         </p>
+        {founders.length > 0 && (
+          <p className="led-by">
+            <span className="mono">Led by</span>{" "}
+            {founders.map((f, i) => (
+              <span key={f.name}>
+                {i > 0 && " and "}
+                <Link to="/firm/team">{f.name}</Link>
+              </span>
+            ))}
+          </p>
+        )}
       </Hero>
 
       <Section>
-        <Head eyebrow="Who we work with" title={home.doors.title} />
+        <div className="facts">
+          {home.proof.map(([value, label]) => (
+            <div className="fact" key={label}>
+              <p className="fact-value">{value}</p>
+              <p className="fact-label">{label}</p>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      <Section tone="band">
+        <Head title={home.pillarTitle} support={home.pillarSupport} />
+        <div className="biz-grid three">
+          {BUSINESSES.map((p, i) => (
+            <Link key={p.slug} to={p.path} className="biz-tile">
+              <div className="biz-media">
+                <img src={BUSINESS_IMAGE[p.slug]} alt="" loading={i < 2 ? "eager" : "lazy"} />
+              </div>
+              <div className="biz-meta">
+                <p className="mono">{String(i + 1).padStart(2, "0")}</p>
+                <p className="mono">Explore →</p>
+              </div>
+              <h3>{p.name}</h3>
+              <p>{p.blurb}</p>
+            </Link>
+          ))}
+        </div>
+      </Section>
+
+      <Section tone="dark">
+        <Head title={community.name} action={<MonoLink to={community.path}>{community.name} →</MonoLink>} />
+        <div className="cards two">
+          <Link className="card" to={`${community.path}#nextgen`}>
+            <p className="tag">NextGen</p>
+            <h3 className="title">{community.lede}</h3>
+            <p className="line">{community.blurb}</p>
+          </Link>
+          {community.impact && (
+            <Link className="card" to={`${community.path}#impact`}>
+              <p className="tag">{community.impact.title}</p>
+              <h3 className="title">{community.impact.body[0]}</h3>
+            </Link>
+          )}
+        </div>
+      </Section>
+      <Gallery />
+
+      <Section>
+        <Head title={home.doors.title} />
         <div className="cards">
           {home.doors.items.map((d) => (
             <div className="card door" key={d.title}>
@@ -94,28 +174,10 @@ export default function PlatformHome() {
         </div>
       </Section>
 
-      <Section>
-        <Head eyebrow="Our businesses" title={home.pillarTitle} support={home.pillarSupport} />
-        <div className="biz-grid">
-          {platform.pillars.map((p, i) => (
-            <Link key={p.slug} to={p.path} className="biz-tile">
-              <div className="biz-media">
-                <img src={BUSINESS_IMAGE[p.slug]} alt="" loading={i < 2 ? "eager" : "lazy"} />
-              </div>
-              <div className="biz-meta">
-                <p className="mono">{String(i + 1).padStart(2, "0")}</p>
-                <p className="mono">Explore →</p>
-              </div>
-              <h3>{p.name}</h3>
-              <p>{p.blurb}</p>
-            </Link>
-          ))}
-        </div>
-      </Section>
-
+      <WhereWeWorked />
 
       <Section tone="dark">
-        <Head eyebrow="Credit" title={home.traps.title} support={home.traps.support} />
+        <Head title={home.traps.title} support={home.traps.support} />
         <div className="cards">
           {home.traps.items.map((t) => (
             <div className="card trap" key={t.title}>
@@ -128,24 +190,10 @@ export default function PlatformHome() {
         </div>
         <p style={{ marginTop: 48 }}>
           <Link className="btn" to="/investment-banking/debt-placement">
-            How we run a credit process
+            Credit Placement
           </Link>
         </p>
       </Section>
-
-      <Section tone="band">
-        <Head eyebrow="Track record" title="Selected facts." />
-        <div className="facts">
-          {home.proof.map(([value, label]) => (
-            <div className="fact" key={label}>
-              <p className="fact-value">{value}</p>
-              <p className="fact-label">{label}</p>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      <WhereWeWorked />
 
       <Section tone="band">
         <div className="two-col">
@@ -165,21 +213,12 @@ export default function PlatformHome() {
       </Section>
 
       <Section>
-        <Head
-          eyebrow="Selected work"
-          title="The mandates are confidential. The work is not."
-          support="Anonymised where the client requires it."
-          action={<MonoLink to="/work">All case studies →</MonoLink>}
-        />
+        <Head title="Selected transactions" action={<MonoLink to="/work">Case studies →</MonoLink>} />
         <WorkGrid items={tombstones} />
       </Section>
 
       <Section tone="band">
-        <Head
-          eyebrow="Division heads"
-          title="Six industry divisions, each led by its own heads."
-          action={<MonoLink to="/firm/team">Meet our people →</MonoLink>}
-        />
+        <Head title="Division Heads" action={<MonoLink to="/firm/team">Team →</MonoLink>} />
         <PeopleGrid
           people={heads}
           bio="none"
@@ -187,27 +226,33 @@ export default function PlatformHome() {
         />
       </Section>
 
-      {featured.length > 0 && (
+      {featured && (
         <Section>
-          <Head eyebrow="Insights" title={home.insightsTitle} action={<MonoLink to="/insights">All insights →</MonoLink>} />
-          <div className="insight-grid">
-            {featured.map((x) => (
-              <Link key={x.slug} to={`/insights/${x.slug}`} className="insight-card">
-                <p className="mono">Insight</p>
-                <h3>{x.title}</h3>
-                <p>{firstSentence(x.answerBlock)}</p>
-              </Link>
-            ))}
+          <Head title={home.insightsTitle} action={<MonoLink to="/insights">All insights →</MonoLink>} />
+          <div className="insight-feature">
+            <Link to={`/insights/${featured.slug}`} className="insight-card featured">
+              <p className="mono">{fmtDate(featured.publishedAt)}</p>
+              <h3>{featured.title}</h3>
+              <p>{firstSentence(featured.answerBlock)}</p>
+            </Link>
+            <div className="insight-list">
+              {more.map((x) => (
+                <Link key={x.slug} to={`/insights/${x.slug}`} className="insight-card">
+                  <p className="mono">{fmtDate(x.publishedAt)}</p>
+                  <h3>{x.title}</h3>
+                </Link>
+              ))}
+            </div>
           </div>
         </Section>
       )}
 
       <Section tone="band">
-        <Head eyebrow="Questions" title="About Zenith." />
+        <Head title="Questions" />
         <FaqAccordion faq={home.faq} />
       </Section>
 
-      <Closing title={home.cta} />
+      <Closing title={home.cta} body="Tell us where the business is today and what it needs next. We will say where Zenith can help." />
     </V2Page>
   );
 }

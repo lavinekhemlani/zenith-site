@@ -925,3 +925,24 @@
 .zen .dark-band .card, .zen .dark-band .trap { border-top-color: var(--paper); }
 .zen .dark-band .card .line, .zen .dark-band .card .tag { color: #B9B7B1; }
 .zen .dark-band .card .title { color: var(--paper); }
+
+/* Dec 2026 restore: three businesses, community band, named leaders, featured insight */
+.zen .biz-grid.three { grid-template-columns: 1fr; }
+@media (min-width: 821px) { .zen .biz-grid.three { grid-template-columns: repeat(3, 1fr); } }
+.zen .cards.two { grid-template-columns: 1fr; }
+@media (min-width: 821px) { .zen .cards.two { grid-template-columns: 1fr 1fr; } }
+.zen .market-line { margin-top: 18px; font-size: 17px; color: var(--ink); max-width: 60ch; }
+.zen .led-by { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--rule); font-size: 15px; max-width: 60ch; }
+.zen .led-by .mono { margin-right: 10px; }
+.zen .led-by a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--rule); }
+.zen .hero .hl, .zen .iq-hero .hl { font-style: normal; color: var(--mute); }
+.zen .insight-feature { display: grid; gap: 48px; grid-template-columns: 1fr; border-top: 2px solid var(--ink); padding-top: 32px; }
+@media (min-width: 821px) { .zen .insight-feature { grid-template-columns: 1.4fr 1fr; } }
+.zen .insight-feature .insight-card { border-top: 0; padding-top: 0; }
+.zen .insight-card.featured h3 { font-size: clamp(26px, 2.6vw, 36px); font-weight: 300; letter-spacing: -0.015em; line-height: 1.15; margin-top: 12px; }
+.zen .insight-list { display: flex; flex-direction: column; }
+.zen .insight-list .insight-card { border-top: 1px solid var(--rule); padding: 18px 0; }
+.zen .insight-list .insight-card:first-child { border-top: 0; padding-top: 0; }
+.zen .insight-list h3 { font-size: 18px; margin-top: 6px; }
+.zen .dark-band a.card { color: var(--paper); }
+.zen .zform select { width: 100%; border: 0; border-bottom: 1px solid var(--rule); background: transparent; padding: 10px 0; font: inherit; font-weight: 300; color: var(--ink); border-radius: 0; }

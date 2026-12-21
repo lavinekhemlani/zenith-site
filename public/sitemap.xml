@@ -21,7 +21,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://zenithglobal.io/nextgen</loc>
+    <loc>https://zenithglobal.io/community-and-impact</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -171,24 +171,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://zenithglobal.io/work/clinical-ai-series-a-extension</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/work/seed-diagnostics-data-room-raise-resizing</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/work/diagnostics-analyser-fundraise-readiness-review</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://zenithglobal.io/work/west-africa-integrated-steel-complex</loc>
     <lastmod>2026-08-01</lastmod>
     <changefreq>monthly</changefreq>
@@ -225,6 +207,24 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://zenithglobal.io/work/clinical-ai-series-a-extension</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/work/seed-diagnostics-data-room-raise-resizing</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/work/diagnostics-analyser-fundraise-readiness-review</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://zenithglobal.io/work/flex-office-operator-debt-diligence</loc>
     <lastmod>2026-08-01</lastmod>
     <changefreq>monthly</changefreq>
@@ -239,6 +239,12 @@
   <url>
     <loc>https://zenithglobal.io/work/gp-placement-private-funds</loc>
     <lastmod>2026-08-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/work/bloxley-seed-round</loc>
+    <lastmod>2026-02-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -539,6 +545,12 @@
   <url>
     <loc>https://zenithglobal.io/v1/blog/-what-investors-actually-look-at-in-your-financial-model-and-what-they-ignore</loc>
     <lastmod>2026-02-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/v1/blog/how-we-helped-bloxley-raise-25m-a-fractional-cfo-case-study</loc>
+    <lastmod>2026-02-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

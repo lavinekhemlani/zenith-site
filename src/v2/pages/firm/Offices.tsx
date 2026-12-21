@@ -5,7 +5,7 @@ import { IMG } from "@/v2/pages/homes/parts";
 const OFFICE = {
   city: "Dubai",
   detail:
-    "Infrastructure, energy and project finance, and family-office and institutional capital in the Gulf. Mandates for US clients first, and across the Middle East and Asia, run from this desk.",
+    "Infrastructure, energy and project finance, and family-office and institutional capital in the Gulf. Mandates run across Asia, the Middle East and the Americas from this desk.",
   image: IMG.towers,
 };
 
@@ -13,12 +13,12 @@ export default function Offices() {
   return (
     <V2Page
       title="Offices | Zenith"
-      description="Zenith runs mandates for US clients first, and across the Middle East and Asia, with one team on each mandate."
+      description="Zenith runs mandates across Asia, the Middle East and the Americas with one team on each mandate."
     >
       <PageHero
         eyebrow="Firm"
         title="One office, one process."
-        lede="Mandates run across the US, the Middle East and Asia, with one team on each mandate regardless of where it sits."
+        lede="Mandates run across Asia, the Gulf and the Americas, with one team on each mandate regardless of where it sits."
         image={IMG.bridge}
         crumbs={[{ to: "/", label: "Zenith" }]}
       />

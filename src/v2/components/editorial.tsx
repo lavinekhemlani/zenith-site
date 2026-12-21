@@ -205,8 +205,8 @@ export function WorkGrid({ items }: { items: Tombstone[] }) {
 /* ---------- closing call to action ---------- */
 
 export function Closing({
-  title = "Start a conversation.",
-  body = "Tell us where the business is today and what it needs next. We will say plainly where Zenith can help.",
+  title = "Start with the structure, not the pitch.",
+  body = "Tell us the transaction and the timetable. If it is not something we should run, we will say so.",
   label = "Book a credit review",
   to = "/contact",
 }: {

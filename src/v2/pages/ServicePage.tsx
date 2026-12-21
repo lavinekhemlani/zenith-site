@@ -57,7 +57,7 @@ export default function ServicePage({ pillar }: { pillar: PillarSlug }) {
 
   return (
     <V2Page
-      title={`${service.name} | ${PILLARS[pillar].name} | Zenith`}
+      title={`${service.name} | Zenith`}
       description={service.answer_block.slice(0, 155)}
     >
       <FaqSchema faq={service.faq} />
@@ -88,7 +88,7 @@ export default function ServicePage({ pillar }: { pillar: PillarSlug }) {
 
       {leads.length > 0 && (
         <Section tone="band">
-          <Head eyebrow="Leadership" title={`Led by ${leads.map((l) => l.name).join(" and ")}`} />
+          <Head title="Leadership" />
           <div className="lead-heads">
             <PeopleGrid people={leads} bio="open" />
           </div>
@@ -185,7 +185,7 @@ export default function ServicePage({ pillar }: { pillar: PillarSlug }) {
 
       {service.related && service.related.length > 0 && (
         <Section>
-          <Head eyebrow="Related" title="Where this connects." />
+          <Head title="Related" />
           <IndexRows items={service.related.map((r) => ({ to: r.to, name: r.label, detail: r.detail }))} />
         </Section>
       )}

@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { sendContact } from "@/lib/sendContact";
-import { CONTACT_EMAIL, contactMailto, mailtoHref } from "@/lib/mailto";
+import { contactMailto } from "@/lib/mailto";
 
 type State = { kind: "idle" } | { kind: "sending" } | { kind: "sent" } | { kind: "error"; href: string };
 
@@ -11,6 +11,20 @@ const get = (fd: FormData, k: string) => String(fd.get(k) ?? "").trim();
  * working on". Sends through FormSubmit (src/lib/sendContact.ts, same as
  * midascfo.com); on any error it offers the note as a prefilled email.
  */
+const MANDATES = [
+  "Credit placement",
+  "Private credit",
+  "Project finance",
+  "Fund placement",
+  "Fractional CFO",
+  "Transaction advisory",
+  "Embedded operators",
+  "Fundraise readiness",
+  "Valuation and Quality of Earnings",
+  "Restructuring and special situations",
+  "Something else",
+];
+
 export function ContactForm() {
   const [state, setState] = useState<State>({ kind: "idle" });
 
@@ -22,7 +36,7 @@ export function ContactForm() {
       lastName: get(fd, "lastName"),
       email: get(fd, "email"),
       company: get(fd, "company"),
-      message: get(fd, "message"),
+      message: `[${get(fd, "mandate")}] ${get(fd, "message")}`,
     };
     // Honeypot: people never see this field; bots fill it. Pretend success, send nothing.
     if (get(fd, "website")) {
@@ -42,9 +56,9 @@ export function ContactForm() {
   if (state.kind === "sent") {
     return (
       <div className="form-state" role="status">
-        <p className="mono">Sent</p>
+        <p className="mono">Message sent</p>
         <h3>Thank you. Your note is with the team.</h3>
-        <p>We reply within one business day. If it is urgent, email <a className="mlink" href={mailtoHref()}>{CONTACT_EMAIL}</a>.</p>
+        <p>We reply within one business day.</p>
       </div>
     );
   }
@@ -61,7 +75,7 @@ export function ContactForm() {
         </label>
       </div>
       <label>
-        <span>Email</span>
+        <span>Work email</span>
         <input name="email" type="email" autoComplete="email" required />
       </label>
       <label>
@@ -69,7 +83,15 @@ export function ContactForm() {
         <input name="company" autoComplete="organization" />
       </label>
       <label>
-        <span>What are you working on?</span>
+        <span>Mandate type</span>
+        <select name="mandate" defaultValue="Credit placement">
+          {MANDATES.map((m) => (
+            <option key={m}>{m}</option>
+          ))}
+        </select>
+      </label>
+      <label>
+        <span>The transaction and the timetable</span>
         <textarea name="message" rows={6} required />
       </label>
       {/* Honeypot: hidden from people, filled by bots. */}
@@ -81,12 +103,12 @@ export function ContactForm() {
       </div>
       {state.kind === "error" && (
         <p className="zform-error" role="alert">
-          We could not send your note. <a className="mlink" href={state.href}>Send it by email instead</a>; it is already filled in.
+          Could not send. Please try again, or <a className="mlink" href={state.href}>email us directly</a>.
         </p>
       )}
       <div>
         <button type="submit" className="btn btn-solid" disabled={state.kind === "sending"}>
-          {state.kind === "sending" ? "Sending…" : "Send"}
+          {state.kind === "sending" ? "Sending…" : "Send →"}
         </button>
       </div>
     </form>

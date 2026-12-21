@@ -3,6 +3,10 @@ import type { IndustrySlug, PillarSlug, ServiceSlug } from "./types";
 import platform from "@/content/platform.json";
 import divisionsJson from "@/content/divisions.json";
 
+/** The three core businesses; Community and Impact sits beside them, not among them. */
+export const BUSINESSES = platform.pillars.filter((p) => p.slug !== "community");
+export const COMMUNITY = platform.pillars.find((p) => p.slug === "community")!;
+
 export const PILLARS = Object.fromEntries(platform.pillars.map((p) => [p.slug, p])) as Record<PillarSlug, (typeof platform.pillars)[number]>;
 export const SERVICES = platform.services as { slug: ServiceSlug; name: string; pillar: PillarSlug; path: string; oneLine: string }[];
 
@@ -13,7 +17,7 @@ export const SERVICES = platform.services as { slug: ServiceSlug; name: string; 
  */
 export interface Division {
   /** One sharp line, Velociti-style ("From permit to financial close."). */
-  line: string;
+  line?: string;
   slug: string;
   name: string;
   short: string;

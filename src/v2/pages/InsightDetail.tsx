@@ -79,7 +79,7 @@ export default function InsightDetail() {
 
       {post.faq && post.faq.length > 0 && (
         <Section>
-          <Head eyebrow="Questions" title="Questions we are asked." />
+          <Head title="Questions we are asked" />
           <FaqAccordion faq={post.faq} />
         </Section>
       )}

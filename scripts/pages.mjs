@@ -6,7 +6,7 @@ writeFileSync("docs/CNAME", "zenithglobal.io\n");
 writeFileSync("docs/.nojekyll", "");
 if (!existsSync("docs/404.html")) copyFileSync("docs/index.html", "docs/404.html");
 // Permanent moves: static redirect pages (GitHub Pages has no server redirects).
-const REDIRECTS = { community: "/nextgen", pricing: "/office-of-the-cfo" };
+const REDIRECTS = { community: "/community-and-impact", nextgen: "/community-and-impact", pricing: "/office-of-the-cfo" };
 for (const d of JSON.parse(readFileSync("src/content/divisions.json", "utf8"))) {
   for (const old of d.legacy) REDIRECTS[`industries/${old}`] = `/industries/${d.slug}`;
 }

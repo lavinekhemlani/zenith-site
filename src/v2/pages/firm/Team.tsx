@@ -1,3 +1,4 @@
+import { PILLARS } from "@/v2/data/taxonomy";
 import { Link } from "react-router-dom";
 import { Section } from "@/v2/components/kit";
 import { V2Page } from "@/v2/components/pagekit";
@@ -37,29 +38,29 @@ function personLd() {
 
 export default function Team() {
   return (
-    <V2Page title="People | Zenith" description={team.description}>
+    <V2Page title={team.title} description={team.description}>
       <JsonLd data={personLd()} />
       <Hero
-        eyebrow="People"
-        title="Bankers, operators and founders, organised around the client."
-        lede="Leadership, the Office of the CFO, six industry divisions and a board, across one platform."
+        eyebrow="Team"
+        title={team.h1}
+        lede={team.lede}
       />
       <WhereWeWorked />
 
       <Section>
-        <Head eyebrow="Leadership" title="Leadership" />
+        <Head title="Leadership" />
         <PeopleGrid people={section("Leadership")} variant="large" bio="open" />
       </Section>
 
       <Section tone="band">
-        <Head eyebrow="Division heads" title="Division heads." support="The Office of the CFO and six industry divisions, each led by its own heads and drawing on the whole platform." />
+        <Head title="Division Heads" />
         <div className="div-row" id="office-of-the-cfo">
           <div>
             <h3>
               <Link to="/office-of-the-cfo">Office of the CFO</Link>
             </h3>
             <p className="small" style={{ color: "var(--muted)", marginTop: 14, maxWidth: "36ch" }}>
-              Fractional CFO, finance operations, fundraise readiness, embedded operators, and valuation and Quality of Earnings.
+              {PILLARS["office-of-the-cfo"].blurb}
             </p>
           </div>
           <PeopleGrid people={pillarLeads(["Lavine Hemlani"], "Office of the CFO")} />
@@ -80,11 +81,11 @@ export default function Team() {
       </Section>
 
       <Section>
-        <Head eyebrow="Board" title="Board" />
+        <Head title="Board" />
         <PeopleGrid people={section("Board")} variant="board" />
       </Section>
 
-      <Closing title="Work with the team." />
+      <Closing />
     </V2Page>
   );
 }

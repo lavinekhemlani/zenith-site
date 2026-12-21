@@ -49,8 +49,9 @@ const AppRoutes = () => (
       <Route path="/office-of-the-cfo/:slug" element={<V2ServicePage pillar="office-of-the-cfo" />} />
       <Route path="/investment-management" element={<PillarPage pillar="investment-management" />} />
       <Route path="/investment-management/:slug" element={<V2ServicePage pillar="investment-management" />} />
-      <Route path="/nextgen" element={<PillarPage pillar="community" />} />
-      <Route path="/community" element={<Navigate to="/nextgen" replace />} />
+      <Route path="/community-and-impact" element={<PillarPage pillar="community" />} />
+      <Route path="/nextgen" element={<Navigate to="/community-and-impact" replace />} />
+      <Route path="/community" element={<Navigate to="/community-and-impact" replace />} />
       <Route path="/capital-markets" element={<OldPillarRedirect pillar="investment-banking" />} />
       <Route path="/capital-markets/:slug" element={<OldPillarRedirect pillar="investment-banking" />} />
       <Route path="/advisory" element={<OldPillarRedirect pillar="office-of-the-cfo" />} />
