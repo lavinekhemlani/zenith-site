@@ -86,6 +86,7 @@ const CRUMB_LABELS = {
   "capital-ready": "Capital Ready",
   "exit-ready": "Exit Ready",
   "finance-academy": "Finance Academy",
+  "fractional-cfo-cost-calculator": "Fractional CFO Cost Calculator",
   "financial-intelligence": "Financial Intelligence",
   debt: "Debt Advisory",
   faq: "FAQ",

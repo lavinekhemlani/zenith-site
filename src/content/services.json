@@ -465,6 +465,7 @@
   },
   {
     "slug": "fractional-cfo",
+    "tool": { "path": "/fractional-cfo-cost-calculator", "label": "Fractional CFO cost calculator" },
     "pillar": "office-of-the-cfo",
     "name": "Fractional CFO",
     "h1": "A finance function that answers to lenders.",
