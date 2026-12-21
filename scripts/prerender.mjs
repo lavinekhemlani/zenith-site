@@ -84,6 +84,7 @@ const CRUMB_LABELS = {
   "ma-transaction-advisory": "M&A Transaction Advisory",
   "pre-ipo": "Pre-IPO Readiness",
   "capital-ready": "Capital Ready",
+  "quality-of-earnings-precheck": "Quality of Earnings Pre-check",
   "exit-ready": "Exit Ready",
   "finance-academy": "Finance Academy",
   "financial-intelligence": "Financial Intelligence",

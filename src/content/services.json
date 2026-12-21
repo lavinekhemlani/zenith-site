@@ -582,6 +582,7 @@
   },
   {
     "slug": "transaction-advisory",
+    "tool": { "path": "/quality-of-earnings-precheck", "label": "Run the Quality of Earnings Pre-check" },
     "pillar": "investment-banking",
     "name": "M&A",
     "h1": "M&A advice through the transaction.",
