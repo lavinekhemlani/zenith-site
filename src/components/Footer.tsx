@@ -49,7 +49,7 @@ export function Footer({ description }: FooterProps) {
               Zenith
             </Link>
             <p className="body-md text-muted-foreground mt-4 max-w-md">
-              {description || "Zenith Group — strategic finance, capital and transaction advisory for growth-stage companies in the US & globally."}
+              {description || "Zenith Group: strategic finance, capital and transaction advisory for growth-stage companies in the US & globally."}
             </p>
           </div>
 
