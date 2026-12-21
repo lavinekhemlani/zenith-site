@@ -59,6 +59,7 @@
         {
           "name": "Raymond O'Leary",
           "role": "Board Member",
+          "image": "raymond",
           "bio": "Has raised US$20B+, mostly EM Eurobonds and structured loans across public and private credit, with deep sovereign and family office relationships across the Middle East, Europe and Africa. Career: Strand Hanson, KingsRock, Deutsche Bank, VTB, Frontera, Solent, BNY Mellon.",
           "linkedin": "https://www.linkedin.com/in/raymond-o-leary-5994a022"
         }
@@ -124,6 +125,11 @@
           "bio": "Co-founder and former CEO of Anatomie, the designer travel-wear brand she led for 18 years and grew into an Inc. 5000 omnichannel business across owned retail, wholesale and e-commerce. Founder and CEO of Success by Design, advising consumer brands on growth and capital raises, and a Certified Exit Guide with STS Capital Partners. Co-founder of La Leyenda and Board Chair of Rosi Dreams. MBA, Montpellier University. Based in Miami.",
           "coverage": "Consumer and Retail",
           "linkedin": "https://www.linkedin.com/in/kate-boyer-542142107/"
+        },
+        {
+          "name": "Shreyansh",
+          "role": "Head of E-commerce, Consumer & Retail",
+          "coverage": "Consumer and Retail"
         },
         {
           "name": "Josh Kriesel, Ph.D.",

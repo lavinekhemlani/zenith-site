@@ -7,8 +7,12 @@ import evan from "@/assets/founders/evan-meagher.jpg";
 import jimmy from "@/assets/board/jimmy-ku.jpeg";
 import nikhil from "@/assets/board/nikhil-arora.jpeg";
 import matt from "@/assets/board/matt-singer.jpeg";
+import raymond from "@/assets/board/raymond-oleary.jpg";
 
-export const PHOTOS: Record<string, string> = { lavine, shreyas, josh, richard, evan, jimmy, nikhil, matt };
+// TODO(team): Shreyansh (Head of E-commerce, Consumer & Retail) has no surname or photo yet;
+// team.json lists him as "Shreyansh" and Portrait shows an initials card until both arrive.
+// Photos to collect: handoff/files/team/ (Kate, Elle, Shalen, Thierry, Charles, Sanjeet, Shreyansh).
+export const PHOTOS: Record<string, string> = { lavine, shreyas, josh, richard, evan, jimmy, nikhil, matt, raymond };
 
 export interface TeamPerson {
   name: string;
