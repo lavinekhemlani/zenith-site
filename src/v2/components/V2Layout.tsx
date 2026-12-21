@@ -4,12 +4,13 @@ import "@/v2/styles/zenith.css";
 import { DIVISIONS, SERVICES } from "@/v2/data/taxonomy";
 import platform from "@/content/platform.json";
 import disclosures from "@/content/disclosures.json";
+import { WHATSAPP_URL, mailtoHref } from "@/lib/mailto";
 
 function Header() {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
   useEffect(() => setOpen(false), [pathname]);
-  const current = (path: string) => (pathname === path || pathname.startsWith(`${path}/`) ? "page" : undefined);
+  const current = (path: string) => (pathname === path || pathname.startsWith(`${path}/`) ? ("page" as const) : undefined);
   return (
     <header className="iq-header">
       <div className="container iq-bar">
@@ -44,6 +45,9 @@ function Header() {
               {s.name}
             </Link>
           ))}
+          <Link to="/contact" className="iq-cta">
+            Book a credit review
+          </Link>
         </nav>
         <button className="iq-toggle" aria-expanded={open} aria-controls="iq-mobile" onClick={() => setOpen(!open)}>
           {open ? "Close" : "Menu"}
@@ -61,6 +65,7 @@ function Header() {
               {s.name}
             </Link>
           ))}
+          <Link to="/contact">Book a credit review</Link>
         </nav>
       )}
     </header>
@@ -96,6 +101,24 @@ function Footer() {
             { path: "/firm/careers", name: "Careers" },
             { path: "/contact", name: "Contact" },
           ])}
+          <div>
+            <p className="mono" style={{ marginBottom: 18 }}>
+              Talk to us
+            </p>
+            <ul>
+              <li>
+                <Link to="/contact">Book a credit review</Link>
+              </li>
+              <li>
+                <a href={mailtoHref()}>Email</a>
+              </li>
+              <li>
+                <a href={WHATSAPP_URL} target="_blank" rel="noopener">
+                  WhatsApp
+                </a>
+              </li>
+            </ul>
+          </div>
         </div>
         <div className="iq-footer-base">
           <p className="mono" style={{ color: "var(--ink)", letterSpacing: "0.26em" }}>

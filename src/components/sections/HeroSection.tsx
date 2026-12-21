@@ -8,7 +8,6 @@ import cfoProfessional from "@/assets/cfo-professional.png";
 const rotatingWords = ["ambition", "growth", "complexity", "you"];
 
 const clients = [
-  { name: "bloxley", font: "font-mono tracking-tight" },
   { name: "navigate", font: "font-sans font-light tracking-widest uppercase" },
   { name: "Nood", font: "font-serif italic" },
   { name: "visionbody", font: "font-sans font-bold tracking-tight" },

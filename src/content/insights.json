@@ -1127,5 +1127,107 @@
         ]
       }
     ]
+  },
+  {
+    "slug": "what-a-lender-sees",
+    "title": "What a lender sees when it reads your business",
+    "answerBlock": "A lender reads your business in a fixed order: the cash that will repay the loan, the quality of the information behind it, the collateral and structure it can rely on, the covenants that will warn it early, and the people and plan for the money. Borrowers who prepare for each of these, in that order, get better terms and close faster than those who lead with growth and the headline rate.",
+    "service": [
+      "debt-placement",
+      "fractional-cfo"
+    ],
+    "sector": [
+      "lending-and-fintech"
+    ],
+    "outline": [
+      "Cash that repays the loan, not revenue that impresses",
+      "The quality of the information, before the quality of the business",
+      "Collateral, structure and who ranks where",
+      "Covenants as an early-warning system",
+      "The people and the plan for the money",
+      "How to prepare before the first lender call"
+    ],
+    "relatedTerms": [
+      "ebitda-add-back",
+      "loan-tape",
+      "vintage-analysis",
+      "roll-rate",
+      "borrowing-base",
+      "eligibility-criteria",
+      "concentration-limit",
+      "advance-rate",
+      "intercreditor-agreement",
+      "financial-covenant",
+      "senior-secured"
+    ],
+    "note": "Written as method. No client names, no figures.",
+    "publishedAt": "2026-12-21",
+    "updatedAt": "2026-12-21",
+    "sections": [
+      {
+        "heading": "Cash that repays the loan, not revenue that impresses",
+        "paragraphs": [
+          "A lender starts with one question: where does the money to repay this facility come from, and when. Revenue growth, a strong brand and a large market are context. What gets underwritten is cash that is predictable enough to service interest and return principal on the agreed schedule.",
+          "That is why a lender rebuilds your numbers before it believes them. It strips out one-off income, looks hard at EBITDA add-backs, and moves from accrual profit to cash conversion. A business that reports healthy margins but collects slowly, or carries rising working capital, reads very differently once the analyst gets to free cash flow. Showing the bridge from EBITDA to cash yourself, line by line, removes the first reason to discount your case."
+        ]
+      },
+      {
+        "heading": "The quality of the information, before the quality of the business",
+        "paragraphs": [
+          "The second thing a lender sees is how you report. Monthly management accounts that close on time, reconcile to the bank and tie to the audited year tell a credit committee that the borrower knows its own position. Late, restated or inconsistent numbers tell it the opposite, and the response is tighter covenants, more reporting and a lower advance.",
+          "For lenders to lending businesses this goes one level deeper. The loan tape, the vintage analysis and the roll rates matter more than the income statement. A clean tape that the lender can cut by cohort, product and geography shortens diligence. A tape that needs explaining invites a haircut on every assumption."
+        ]
+      },
+      {
+        "heading": "Collateral, structure and who ranks where",
+        "paragraphs": [
+          "A lender then asks what it can rely on if the plan does not work. That covers security over assets or receivables, the borrowing base for asset-backed lines, guarantees, and where the facility sits against other creditors. Senior secured lending against eligible receivables prices very differently from an unsecured loan to a holding company.",
+          "Structure is part of the credit, not paperwork after it. Eligibility criteria, concentration limits, advance rates and the intercreditor agreement decide how much you can actually draw and what happens under stress. Getting these right at term sheet stage is worth more than a lower margin that comes with a structure you will outgrow."
+        ]
+      },
+      {
+        "heading": "Covenants as an early-warning system",
+        "paragraphs": [
+          "Financial covenants are how the lender watches the business between reporting dates. Leverage, interest cover, minimum liquidity and, for asset-backed facilities, portfolio performance triggers are set from your own forecast. Set too tight, they turn an ordinary bad quarter into a default conversation.",
+          "The useful question is not whether a covenant exists but how much headroom it leaves against a realistic downside case. A borrower who brings that downside case to the table, with the headroom shown, negotiates covenants. A borrower who does not usually accepts the lender's version."
+        ]
+      },
+      {
+        "heading": "The people and the plan for the money",
+        "paragraphs": [
+          "Finally, a lender reads the management team and the use of proceeds. It wants to know who runs finance, whether the board sees the same numbers, and exactly what the money will do: refinance existing debt, fund working capital, finance assets or support an acquisition. Each use has a different natural lender, tenor and structure.",
+          "Matching the facility to the use is where most of the value sits. Short money funding long assets creates a refinancing problem later. A single-lender process hides what the market would actually offer. Comparing offers on the headline rate alone misses what fees, security and covenants cost over the life of the loan."
+        ]
+      },
+      {
+        "heading": "How to prepare before the first lender call",
+        "paragraphs": [
+          "Put together one information pack that answers these questions before they are asked: a cash-based view of the business, monthly reporting that ties out, the collateral and its eligibility, a base and downside forecast with covenant headroom, and a precise use of proceeds. Then run the process with several lenders in parallel against that same pack.",
+          "This is the work Zenith does in a credit placement: we prepare the pack, build the lender list, run the process and negotiate the terms with you. If the finance function is not yet producing what a lender needs, the Office of the CFO puts it in place first."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "What do lenders look at first when assessing a borrower?",
+        "answer": "Cash that can repay the facility. Lenders rebuild reported profit into free cash flow, test add-backs and working capital, and then look at collateral, structure, covenants and management."
+      },
+      {
+        "question": "Why does the quality of financial reporting change the terms?",
+        "answer": "Late or inconsistent reporting adds risk the lender cannot measure, so it prices that risk through tighter covenants, more reporting and a lower advance. Monthly accounts that reconcile and close on time remove that discount."
+      },
+      {
+        "question": "Should I talk to one lender or several?",
+        "answer": "Several, in parallel, against one information pack. A single-lender process lets one party set the price, the terms and the timetable. Comparing offers side by side shows what the market will actually do."
+      },
+      {
+        "question": "Is the interest rate the most important term?",
+        "answer": "Rarely on its own. Fees, security, covenants, tenor and prepayment terms decide the all-in cost and how much flexibility you keep. Compare offers on all of them, not on the headline rate."
+      },
+      {
+        "question": "How does Zenith help?",
+        "answer": "Zenith runs credit placements: preparing the lender pack, building the lender list, running a parallel process and negotiating terms. Where the finance function needs work first, the Office of the CFO builds it."
+      }
+    ]
   }
 ]

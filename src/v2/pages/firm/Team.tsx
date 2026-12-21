@@ -4,7 +4,7 @@ import { V2Page } from "@/v2/components/pagekit";
 import { Closing, Head, Hero, JsonLd, PeopleGrid, WhereWeWorked } from "@/v2/components/editorial";
 import team from "@/content/team.json";
 import { DIVISIONS } from "@/v2/data/taxonomy";
-import { SECTIONS, divisionHeads, photoFor, section, pillarLeads, LINKEDIN } from "@/v2/data/people";
+import { SECTIONS, divisionHeads, photoFor, section, pillarLeads, linkedinFor } from "@/v2/data/people";
 
 const BASE = "https://zenithglobal.io";
 
@@ -23,7 +23,7 @@ function personLd() {
         name: p.name.replace(/,.*$/, ""),
         jobTitle: [p.role],
         ...(img ? { image: img.startsWith("http") ? img : `${BASE}${img}` } : {}),
-        ...(LINKEDIN[p.name] ? { sameAs: LINKEDIN[p.name] } : {}),
+        ...(linkedinFor(p.name) ? { sameAs: linkedinFor(p.name) } : {}),
         ...(p.bio ? { description: p.bio.split(/\n\n/)[0] } : {}),
         worksFor: { "@type": "Organization", name: "Zenith Group", url: BASE, "@id": `${BASE}/#organization` },
       });

@@ -114,6 +114,13 @@
         "question": "Do you charge a retainer, a success fee, or both?",
         "answer": "Both. The retainer funds the structuring, the data room and the lender process; the success fee is paid on tranches that actually close. Both are agreed in writing before work starts, and there is no equity component."
       }
+    ],
+    "related": [
+      {
+        "to": "/insights/what-a-lender-sees",
+        "label": "What a lender sees",
+        "detail": "How a lender reads your business, in the order it reads it."
+      }
     ]
   },
   {

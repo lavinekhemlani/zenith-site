@@ -139,11 +139,13 @@ export function FaqList({ faq }: { faq: FAQ[] }) {
 export function CTASection({
   title = "Start with the structure, not the pitch.",
   body = "Tell us the transaction and the timetable. If it is not something we should run, we will say so.",
+  label,
 }: {
   title?: string;
   body?: string;
+  label?: string;
 }) {
-  return <Closing title={title} body={body} />;
+  return <Closing title={title} body={body} label={label} />;
 }
 
 /**
@@ -192,28 +194,15 @@ export function CrossLinkTiles({
 export function FaqAccordion({ faq }: { faq: FAQ[] }) {
   if (!faq.length) return null;
   return (
-    <div style={{ borderTop: "2px solid var(--ink)" }}>
+    <div className="acc-group">
       {faq.map((f) => (
-        <details key={f.question} className="faq-item" style={{ borderBottom: "1px solid var(--line)" }}>
-          <summary
-            style={{
-              cursor: "pointer",
-              listStyle: "none",
-              padding: "22px 0",
-              display: "flex",
-              gap: 20,
-              alignItems: "baseline",
-              justifyContent: "space-between",
-            }}
-          >
-            <h3 style={{ fontSize: 19, margin: 0, maxWidth: "52ch" }}>{f.question}</h3>
-            <span className="mono" aria-hidden>
-              +
-            </span>
+        <details key={f.question} className="acc faq-item">
+          <summary>
+            <h3 style={{ maxWidth: "52ch" }}>{f.question}</h3>
           </summary>
-          <p className="small" style={{ color: "var(--ink-80)", maxWidth: "62ch", margin: "0 0 24px" }}>
-            {f.answer}
-          </p>
+          <div className="acc-body">
+            <p className="small" style={{ margin: 0 }}>{f.answer}</p>
+          </div>
         </details>
       ))}
     </div>

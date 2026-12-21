@@ -1,6 +1,7 @@
 import { Navigate, useParams } from "react-router-dom";
 import { AnswerBlock, LastReviewed, Section, ToBeSupplied } from "@/v2/components/kit";
-import { ArticleSchema, CTASection, LinkRows, PageHero, TagRow, V2Page } from "@/v2/components/pagekit";
+import { ArticleSchema, CTASection, FaqAccordion, FaqSchema, LinkRows, PageHero, TagRow, V2Page } from "@/v2/components/pagekit";
+import { Head } from "@/v2/components/editorial";
 import { insights } from "@/v2/data/content";
 import { Prose } from "@/v2/components/autolink";
 import { glossaryTermBySlug, lastReviewed } from "@/content";
@@ -27,6 +28,7 @@ export default function InsightDetail() {
         datePublished={post.published_at}
         dateModified={post.updated_at}
       />
+      {post.faq && post.faq.length > 0 && <FaqSchema faq={post.faq} />}
 
       <PageHero
         eyebrow={lastReviewed(post.published_at) ?? "Insight"}
@@ -74,6 +76,13 @@ export default function InsightDetail() {
           <LastReviewed date={lastReviewed(post.updated_at)} />
         </div>
       </Section>
+
+      {post.faq && post.faq.length > 0 && (
+        <Section>
+          <Head eyebrow="Questions" title="Questions we are asked." />
+          <FaqAccordion faq={post.faq} />
+        </Section>
+      )}
 
       {terms.length > 0 && (
         <Section tone="band">

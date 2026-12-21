@@ -26,6 +26,7 @@ export default function IndustriesIndex() {
               <h3>
                 <Link to={d.path}>{d.name}</Link>
               </h3>
+              <p className="div-line" style={{ marginTop: 12 }}>{d.line}</p>
               <p style={{ color: "var(--ink-80)", marginTop: 14, maxWidth: "40ch" }}>{d.lede}</p>
               <p style={{ marginTop: 20 }}>
                 <Link className="mlink" to={d.path}>

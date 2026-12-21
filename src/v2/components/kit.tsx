@@ -279,32 +279,25 @@ export function PhaseColumns({
 }: {
   phases: { label: string; title: string; items: string[] }[];
 }) {
+  // Accordion, levellup.co style: the text is in the HTML, collapsed behind + / -.
   return (
-    <div
-      style={{
-        display: "grid",
-        gap: 32,
-        gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
-      }}
-    >
-      {phases.map((p) => (
-        <div key={p.label} className="rule-top-strong" style={{ paddingTop: 16 }}>
-          <p className="mono" style={{ margin: 0 }}>
-            {p.label}
-          </p>
-          <h3 style={{ marginTop: 8, fontSize: 20 }}>{p.title}</h3>
-          <ul style={{ listStyle: "none", padding: 0, margin: "16px 0 0" }}>
-            {p.items.map((i) => (
-              <li
-                key={i}
-                className="small"
-                style={{ borderTop: "1px solid var(--line)", padding: "10px 0" }}
-              >
-                {i}
-              </li>
-            ))}
-          </ul>
-        </div>
+    <div className="acc-group">
+      {phases.map((p, i) => (
+        <details key={`${p.label}-${p.title}`} className="acc" open={i === 0}>
+          <summary>
+            <span style={{ display: "flex", alignItems: "baseline" }}>
+              <span className="acc-tag">{`${p.label} ${String(i + 1).padStart(2, "0")}`}</span>
+              <h3>{p.title}</h3>
+            </span>
+          </summary>
+          <div className="acc-body">
+            <ul>
+              {p.items.map((it) => (
+                <li key={it}>{it}</li>
+              ))}
+            </ul>
+          </div>
+        </details>
       ))}
     </div>
   );

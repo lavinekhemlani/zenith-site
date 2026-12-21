@@ -46,7 +46,9 @@ export default function IndustryPage() {
   return (
     <V2Page title={`${division.name} | Industries | Zenith`} description={`${division.lede} Led by ${heads.map((h) => h.name).join(" and ")}.`}>
       {faq.length > 0 && <FaqSchema faq={faq} />}
-      <Hero eyebrow="Industries" title={division.name} lede={division.lede} crumbs={[{ to: "/industries", label: "Industries" }]} />
+      <Hero eyebrow="Industries" title={division.name} lede={division.lede} crumbs={[{ to: "/industries", label: "Industries" }]}>
+        <p className="div-line" style={{ marginTop: 28 }}>{division.line}</p>
+      </Hero>
 
       {heads.length > 0 && (
         <Section>
@@ -64,14 +66,13 @@ export default function IndustryPage() {
               <p className="lede" style={{ marginTop: 28, maxWidth: "62ch" }}>
                 {r.answerBlock}
               </p>
-              <div style={{ marginTop: 40, borderTop: "1px solid var(--ink)" }}>
+              <div className="acc-group" style={{ marginTop: 40 }}>
                 {r.pov.map((p) => (
-                  <details key={p.heading} className="faq-item" style={{ borderBottom: "1px solid var(--line)" }}>
-                    <summary style={{ cursor: "pointer", listStyle: "none", padding: "20px 0", display: "flex", justifyContent: "space-between", gap: 20 }}>
-                      <h3 style={{ fontSize: 19, margin: 0 }}>{p.heading}</h3>
-                      <span aria-hidden>+</span>
+                  <details key={p.heading} className="acc">
+                    <summary>
+                      <h3>{p.heading}</h3>
                     </summary>
-                    <div style={{ paddingBottom: 24, maxWidth: "64ch" }}>
+                    <div className="acc-body">
                       <Prose text={p.body} />
                     </div>
                   </details>

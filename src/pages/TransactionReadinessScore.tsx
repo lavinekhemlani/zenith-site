@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { sendScoreLead } from "@/lib/sendContact";
+import { scoreMailto } from "@/lib/mailto";
 import { Layout } from "@/components/Layout";
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
@@ -206,7 +207,9 @@ export default function TransactionReadinessScore() {
   const [answers, setAnswers] = useState<(number | null)[]>(
     () => new Array<number | null>(QUESTIONS.length).fill(null)
   );
-  const [unlocked, setUnlocked] = useState(false);
+  // No email gate (Dec 2026): the full result always shows; sending it to us is optional.
+  const unlocked = true;
+  const [sent, setSent] = useState(false);
   const [email, setEmail] = useState("");
   const [emailError, setEmailError] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -217,7 +220,7 @@ export default function TransactionReadinessScore() {
   const start = () => {
     setAnswers(new Array<number | null>(QUESTIONS.length).fill(null));
     setCurrent(0);
-    setUnlocked(false);
+    setSent(false);
     setEmail("");
     setEmailError(false);
     setScreen("quiz");
@@ -258,7 +261,7 @@ export default function TransactionReadinessScore() {
     };
     sendScoreLead(payload);
 
-    setUnlocked(true);
+    setSent(true);
   };
 
   const shareText = `We scored ${finalScore}/100 on transaction readiness. Get your score: https://zenithglobal.io/transaction-readiness-score`;
@@ -478,36 +481,44 @@ export default function TransactionReadinessScore() {
               <p className="body-md text-foreground/80 mt-4 max-w-lg mx-auto">{tier.sub}</p>
             </motion.div>
 
-            {/* Email gate */}
-            {!unlocked && (
-              <div className="zenith-card mt-10">
-                <h3 className="font-serif text-xl font-medium mb-2">See your full breakdown</h3>
-                <p className="body-sm text-muted-foreground mb-5">
-                  Enter your work email to unlock your per-dimension analysis — where you'd get
-                  flagged in diligence, and what it costs you in a deal.
-                </p>
-                <form className="flex flex-col sm:flex-row gap-3" onSubmit={handleGateSubmit} noValidate>
-                  <Input
-                    type="email"
-                    placeholder="you@company.com"
-                    autoComplete="email"
-                    inputMode="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    className="flex-1"
-                  />
-                  <Button type="submit" variant="zenith-filled">
-                    Unlock breakdown
-                  </Button>
-                </form>
-                {emailError && (
-                  <p className="text-destructive text-sm mt-3">Please enter a valid work email.</p>
-                )}
-                <p className="text-muted-foreground/70 text-xs mt-4">
-                  No spam. We'll send your score and one follow-up. That's it.
-                </p>
-              </div>
-            )}
+            {/* Optional: send the score to the team. Never required to see the result. */}
+            <div className="zenith-card mt-10">
+              {sent ? (
+                <p className="body-sm">Thank you. Your score is with the team and we will be in touch.</p>
+              ) : (
+                <>
+                  <h3 className="font-serif text-xl font-medium mb-2">Send us your score</h3>
+                  <p className="body-sm text-muted-foreground mb-5">
+                    Optional. Leave your work email and we will look at your result and come back with where to start.
+                  </p>
+                  <form className="flex flex-col sm:flex-row gap-3" onSubmit={handleGateSubmit} noValidate>
+                    <Input
+                      type="email"
+                      placeholder="you@company.com"
+                      autoComplete="email"
+                      inputMode="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      className="flex-1"
+                    />
+                    <Button type="submit" variant="zenith-filled">
+                      Send us your score
+                    </Button>
+                  </form>
+                  {emailError && <p className="text-destructive text-sm mt-3">Please enter a valid work email.</p>}
+                  <p className="text-muted-foreground/70 text-xs mt-4">
+                    Or{" "}
+                    <a
+                      className="underline"
+                      href={scoreMailto(finalScore, tier.label)}
+                    >
+                      email it to us
+                    </a>
+                    .
+                  </p>
+                </>
+              )}
+            </div>
 
             {/* Gated content */}
             {unlocked && (

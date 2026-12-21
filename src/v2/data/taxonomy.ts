@@ -12,6 +12,8 @@ export const SERVICES = platform.services as { slug: ServiceSlug; name: string; 
  * finer sector slugs in `legacy`; every lookup maps those onto a division.
  */
 export interface Division {
+  /** One sharp line, Velociti-style ("From permit to financial close."). */
+  line: string;
   slug: string;
   name: string;
   short: string;

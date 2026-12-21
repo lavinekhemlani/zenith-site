@@ -72,7 +72,7 @@ export default function ServicePage({ pillar }: { pillar: PillarSlug }) {
 
       <Section>
         <div style={{ display: "flex", gap: 28, flexWrap: "wrap", marginBottom: 40 }}>
-          <MonoLink to="/contact">Discuss a mandate →</MonoLink>
+          <MonoLink to="/contact">{isCapital ? "Discuss a mandate" : "Book a credit review"} →</MonoLink>
           <MonoLink to={`/work?service=${service.slug}`}>See the case studies →</MonoLink>
         </div>
         <AnswerBlock>{service.answer_block}</AnswerBlock>
@@ -239,7 +239,7 @@ export default function ServicePage({ pillar }: { pillar: PillarSlug }) {
         <LastReviewed date="2026-08-01" />
       </Section>
 
-      <CTASection />
+      <CTASection label={isCapital ? "Discuss a mandate" : undefined} />
     </V2Page>
   );
 }

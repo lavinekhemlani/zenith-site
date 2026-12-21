@@ -2,10 +2,11 @@ import type { ReactNode } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { MonoLink, Section } from "@/v2/components/kit";
-import { initials, photoFor, FIRM_LOGOS, LINKEDIN, type TeamPerson } from "@/v2/data/people";
+import { initials, photoFor, FIRM_LOGOS, linkedinFor, type TeamPerson } from "@/v2/data/people";
 import { industryBySlug } from "@/v2/data/taxonomy";
 import type { Tombstone } from "@/v2/data/types";
 import nextgenPhotos from "@/content/nextgen-photos.json";
+import { mailtoHref } from "@/lib/mailto";
 
 /* ---------- hero: text only, no full-screen imagery ---------- */
 
@@ -122,12 +123,19 @@ export function PersonCard({
           </div>
         </details>
       )}
-      {LINKEDIN[person.name] && bio !== "none" && (
-        <p style={{ marginTop: 14 }}>
-          <a className="mlink" href={LINKEDIN[person.name]} rel="noopener" target="_blank">
-            LinkedIn
-          </a>
-        </p>
+      {linkedinFor(person.name) && (
+        <a
+          className="linkedin"
+          href={linkedinFor(person.name)}
+          rel="noopener"
+          target="_blank"
+          aria-label={`${person.name} on LinkedIn`}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z" />
+          </svg>
+          LinkedIn
+        </a>
       )}
     </article>
   );
@@ -199,7 +207,7 @@ export function WorkGrid({ items }: { items: Tombstone[] }) {
 export function Closing({
   title = "Start a conversation.",
   body = "Tell us where the business is today and what it needs next. We will say plainly where Zenith can help.",
-  label = "Contact Zenith",
+  label = "Book a credit review",
   to = "/contact",
 }: {
   title?: string;
@@ -213,10 +221,13 @@ export function Closing({
         <h2>{title}</h2>
         <div>
           <p className="lede">{body}</p>
-          <div style={{ marginTop: 28 }}>
+          <div style={{ marginTop: 28, display: "flex", gap: 24, alignItems: "center", flexWrap: "wrap" }}>
             <Link className="btn" to={to}>
               {label}
             </Link>
+            <a className="mlink" href={mailtoHref()}>
+              Email us
+            </a>
           </div>
         </div>
       </div>

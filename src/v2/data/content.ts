@@ -21,6 +21,7 @@ export const insights: Insight[] = insightsJson
     body: i.body,
     outline: i.outline,
     sections: i.sections,
+    faq: i.faq,
     related_terms: i.relatedTerms ?? [],
     sector: i.sector,
     service: i.service,

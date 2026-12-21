@@ -7,7 +7,7 @@ import platform from "@/content/platform.json";
 import { insightsByDate } from "@/content";
 import { tombstones } from "@/v2/data/content";
 import { DIVISIONS } from "@/v2/data/taxonomy";
-import { divisionHeads, LINKEDIN } from "@/v2/data/people";
+import { divisionHeads, linkedinFor } from "@/v2/data/people";
 
 const home = platform.home;
 const BASE = "https://zenithglobal.io";
@@ -36,8 +36,8 @@ const ORG = {
   logo: `${BASE}/favicon.png`,
   description: home.description,
   founder: [
-    { "@type": "Person", name: "Lavine Hemlani", sameAs: LINKEDIN["Lavine Hemlani"] },
-    { "@type": "Person", name: "Shreyas Manchanda" },
+    { "@type": "Person", name: "Lavine Hemlani", sameAs: linkedinFor("Lavine Hemlani") },
+    { "@type": "Person", name: "Shreyas Manchanda", sameAs: linkedinFor("Shreyas Manchanda") },
   ],
   department: platform.pillars.map((p) => ({ "@type": "Organization", name: `Zenith ${p.name}`, url: `${BASE}${p.path}` })),
   knowsAbout: [
@@ -61,7 +61,38 @@ export default function PlatformHome() {
       <FaqSchema faq={home.faq} />
       <JsonLd data={ORG} />
 
-      <Hero home eyebrow="Zenith" title={home.headline} lede={home.subline} />
+      <Hero home eyebrow="Zenith" title={home.headline} lede={home.subline}>
+        <p style={{ marginTop: 36, display: "flex", gap: 12, flexWrap: "wrap" }}>
+          <Link className="btn btn-solid" to="/contact">
+            Book a credit review
+          </Link>
+          <a className="btn" href={home.score.href}>
+            Take the readiness score
+          </a>
+        </p>
+      </Hero>
+
+      <Section>
+        <Head eyebrow="Who we work with" title={home.doors.title} />
+        <div className="cards">
+          {home.doors.items.map((d) => (
+            <div className="card door" key={d.title}>
+              <p className="tag">{d.tag}</p>
+              <h3 className="title">{d.title}</h3>
+              <p className="line">{d.line}</p>
+              <ul style={{ listStyle: "none", padding: 0, margin: "8px 0 0" }}>
+                {d.links.map((l) => (
+                  <li key={l.to} style={{ borderTop: "1px solid var(--rule)", padding: "10px 0" }}>
+                    <Link className="mlink" to={l.to}>
+                      {l.label} →
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </Section>
 
       <Section>
         <Head eyebrow="Our businesses" title={home.pillarTitle} support={home.pillarSupport} />
@@ -82,6 +113,26 @@ export default function PlatformHome() {
         </div>
       </Section>
 
+
+      <Section tone="dark">
+        <Head eyebrow="Credit" title={home.traps.title} support={home.traps.support} />
+        <div className="cards">
+          {home.traps.items.map((t) => (
+            <div className="card trap" key={t.title}>
+              <p className="tag">{t.tag}</p>
+              <h3 className="title">{t.title}</h3>
+              <p className="line">{t.line}</p>
+              <p style={{ marginTop: 4 }}>{t.fix}</p>
+            </div>
+          ))}
+        </div>
+        <p style={{ marginTop: 48 }}>
+          <Link className="btn" to="/investment-banking/debt-placement">
+            How we run a credit process
+          </Link>
+        </p>
+      </Section>
+
       <Section tone="band">
         <Head eyebrow="Track record" title="Selected facts." />
         <div className="facts">
@@ -97,6 +148,23 @@ export default function PlatformHome() {
       <WhereWeWorked />
 
       <Section tone="band">
+        <div className="two-col">
+          <p className="mono">{home.score.eyebrow}</p>
+          <div>
+            <h2 style={{ fontSize: "clamp(30px, 3.4vw, 46px)", margin: 0, maxWidth: "22ch" }}>{home.score.title}</h2>
+            <p className="lede" style={{ marginTop: 20, maxWidth: "56ch" }}>
+              {home.score.body}
+            </p>
+            <p style={{ marginTop: 32 }}>
+              <a className="btn btn-solid" href={home.score.href}>
+                {home.score.cta}
+              </a>
+            </p>
+          </div>
+        </div>
+      </Section>
+
+      <Section>
         <Head
           eyebrow="Selected work"
           title="The mandates are confidential. The work is not."
@@ -106,7 +174,7 @@ export default function PlatformHome() {
         <WorkGrid items={tombstones} />
       </Section>
 
-      <Section>
+      <Section tone="band">
         <Head
           eyebrow="Division heads"
           title="Six industry divisions, each led by its own heads."
@@ -120,7 +188,7 @@ export default function PlatformHome() {
       </Section>
 
       {featured.length > 0 && (
-        <Section tone="band">
+        <Section>
           <Head eyebrow="Insights" title={home.insightsTitle} action={<MonoLink to="/insights">All insights →</MonoLink>} />
           <div className="insight-grid">
             {featured.map((x) => (
@@ -134,7 +202,7 @@ export default function PlatformHome() {
         </Section>
       )}
 
-      <Section>
+      <Section tone="band">
         <Head eyebrow="Questions" title="About Zenith." />
         <FaqAccordion faq={home.faq} />
       </Section>

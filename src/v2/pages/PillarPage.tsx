@@ -1,4 +1,5 @@
 import { useParams, Navigate, useLocation } from "react-router-dom";
+import nextgenEvents from "@/content/nextgen-events.json";
 import { PILLARS, SERVICES, DIVISIONS } from "@/v2/data/taxonomy";
 import { MonoLink, Section } from "@/v2/components/kit";
 import { V2Page, FaqAccordion, FaqSchema } from "@/v2/components/pagekit";
@@ -137,17 +138,37 @@ export default function PillarPage({ pillar }: { pillar: PillarSlug }) {
         <Head eyebrow="Questions" title="Questions we are asked." />
         <FaqAccordion faq={copy.faq} />
       </Section>
-      <Closing />
+      <Closing label={isIB ? "Discuss a mandate" : undefined} />
     </V2Page>
   );
 }
 
+/**
+ * Upcoming NextGen gatherings, from src/content/nextgen-events.json:
+ * [{ "date": "2027-02-12", "city": "Dubai", "label": "Thursday 12 February, Dubai" }].
+ * The "Next gathering" line shows only when a future date is listed.
+ */
+type NextGenEvent = { date: string; city: string; label?: string };
+const NEXT_EVENTS = nextgenEvents as NextGenEvent[];
+
+function nextGathering(): NextGenEvent | undefined {
+  const today = new Date().toISOString().slice(0, 10);
+  return [...NEXT_EVENTS].filter((e) => e.date >= today).sort((a, b) => a.date.localeCompare(b.date))[0];
+}
+
 function NextGenPage({ copy }: { copy: Pillar }) {
   const [lead, ...rest] = copy.body;
+  const next = nextGathering();
   return (
     <V2Page title="NextGen | Zenith" description={copy.blurb}>
       <FaqSchema faq={copy.faq} />
-      <Hero eyebrow="NextGen community" title="NextGen" lede={copy.lede} />
+      <Hero eyebrow="NextGen community" title="NextGen" lede={copy.lede}>
+        {next && (
+          <p className="gathering">
+            Next gathering: {next.label ?? `${next.date}, ${next.city}`}
+          </p>
+        )}
+      </Hero>
 
       <Section>
         <div className="two-col">

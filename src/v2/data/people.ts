@@ -16,6 +16,8 @@ export interface TeamPerson {
   image?: string;
   bio?: string;
   coverage?: string;
+  /** Public LinkedIn profile; shown on the card and used as JSON-LD sameAs. */
+  linkedin?: string;
 }
 
 export const SECTIONS = team.sections as { title: string; people: TeamPerson[] }[];
@@ -81,10 +83,14 @@ export const initials = (name: string) =>
     .slice(0, 2)
     .join("");
 
-export const LINKEDIN: Record<string, string> = {
-  "Lavine Hemlani": "https://www.linkedin.com/in/lavine-hemlani-17932826",
-  "Kate Boyer": "https://www.linkedin.com/in/kate-boyer-542142107/",
-};
+/** LinkedIn URL for a person, from any team.json entry with the same name. */
+export function linkedinFor(name: string): string | undefined {
+  for (const s of SECTIONS) {
+    const hit = s.people.find((p) => p.name === name && p.linkedin);
+    if (hit?.linkedin) return hit.linkedin;
+  }
+  return undefined;
+}
 
 /**
  * Named leads for a business: Division Heads entries with the business's

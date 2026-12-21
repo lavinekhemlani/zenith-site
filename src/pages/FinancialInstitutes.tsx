@@ -138,11 +138,6 @@ const engagements = [
     image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80",
     caption: "Structured debt financing for a non-banking financial institution's lending operations",
   },
-  {
-    image: "/media/blog-images/blog/1767590138266-nkl6f.jpg",
-    caption: "How We Helped Bloxley Raise $2.5M: A Fractional CFO Case Study",
-    link: "/blog/how-we-helped-bloxley-raise-25m-a-fractional-cfo-case-study",
-  },
 ];
 
 export default function FinancialInstitutes() {

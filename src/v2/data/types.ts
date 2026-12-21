@@ -90,6 +90,7 @@ export interface Insight {
   outline?: string[];
   /** Expanded prose, one entry per outline heading. */
   sections?: BodySection[];
+  faq?: { question: string; answer: string }[];
   related_terms: string[];
   sector: IndustrySlug[];
   service: ServiceSlug[];

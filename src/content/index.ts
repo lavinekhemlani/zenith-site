@@ -85,6 +85,8 @@ export interface Insight {
   sections?: Section[];
   /** A constraint that must be honoured by the prose. Editorial only. */
   note?: string;
+  /** Optional FAQ; rendered as an accordion with FAQPage JSON-LD. */
+  faq?: { question: string; answer: string }[];
   sector: Industry[];
   service: Service[];
   publishedAt: string;

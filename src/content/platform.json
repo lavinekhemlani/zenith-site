@@ -284,6 +284,99 @@
         "answer": "A client can start with fractional CFO support, then work with Zenith on capital raises, M&A or liquidity structures as needs develop. Each mandate is scoped separately, drawing on relationships with family offices, LPs and credit funds."
       }
     ],
-    "officeCities": []
+    "officeCities": [],
+    "doors": {
+      "title": "Who we work with.",
+      "items": [
+        {
+          "tag": "01 / Companies",
+          "title": "Founders and companies",
+          "line": "Credit lines, growth capital and a sale, with the finance function built to hold up in diligence.",
+          "links": [
+            {
+              "to": "/investment-banking/debt-placement",
+              "label": "Credit Placement"
+            },
+            {
+              "to": "/office-of-the-cfo",
+              "label": "Office of the CFO"
+            },
+            {
+              "to": "/investment-banking/transaction-advisory",
+              "label": "M&A"
+            }
+          ]
+        },
+        {
+          "tag": "02 / Funds",
+          "title": "Fund managers and GPs",
+          "line": "Capital for the fund and for the manager: fund placement, GP financing and lending against the book.",
+          "links": [
+            {
+              "to": "/investment-banking/fund-placement",
+              "label": "Equity and Fund Placement"
+            },
+            {
+              "to": "/investment-management/gp-financing",
+              "label": "GP Financing"
+            },
+            {
+              "to": "/industries/fig-and-credit",
+              "label": "FIG and Credit"
+            }
+          ]
+        },
+        {
+          "tag": "03 / Owners",
+          "title": "Sponsors and family offices",
+          "line": "Private credit, NAV loans and liquidity for portfolios, arranged with lending partners.",
+          "links": [
+            {
+              "to": "/investment-management/private-credit",
+              "label": "Private Credit"
+            },
+            {
+              "to": "/investment-management/lp-liquidity-and-nav-financing",
+              "label": "LP Liquidity and NAV Financing"
+            },
+            {
+              "to": "/investment-management/platform-acquisitions",
+              "label": "Platform Acquisitions"
+            }
+          ]
+        }
+      ]
+    },
+    "traps": {
+      "title": "Raising credit has three traps.",
+      "support": "Each one is cheap to avoid at the start and expensive to fix at the end.",
+      "items": [
+        {
+          "tag": "Trap 01",
+          "title": "Tenor mismatch",
+          "line": "Short money funding long assets forces a refinancing at the worst moment.",
+          "fix": "Fix: match the facility's tenor and amortisation to how the assets actually pay back."
+        },
+        {
+          "tag": "Trap 02",
+          "title": "A single-lender process",
+          "line": "One lender sets the price, the terms and the timetable, and you find out late.",
+          "fix": "Fix: run a parallel process with several lenders against one information pack."
+        },
+        {
+          "tag": "Trap 03",
+          "title": "Rate before terms",
+          "line": "The headline rate gets the attention; covenants, security and fees decide the cost.",
+          "fix": "Fix: negotiate the term sheet line by line, then compare all-in cost, not the rate."
+        }
+      ]
+    },
+    "score": {
+      "eyebrow": "Transaction Readiness Score",
+      "title": "Know where you stand before a lender or buyer does.",
+      "body": "Ten questions on your financial model, cap table and documents, metrics and timeline. Your score out of 100 and the full breakdown appear on screen at the end. No email required.",
+      "cta": "Take the score",
+      "href": "/v1/transaction-readiness-score"
+    }
   }
 }

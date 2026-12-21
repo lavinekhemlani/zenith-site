@@ -48,4 +48,5 @@ Key facts:
 - [People](https://zenithglobal.io/firm/team)
 - [Case studies](https://zenithglobal.io/work)
 - [Insights](https://zenithglobal.io/insights)
+- [What a lender sees when it reads your business](https://zenithglobal.io/insights/what-a-lender-sees): the order a lender reads a borrower in (cash, information, collateral and structure, covenants, people and use of proceeds), and how to prepare.
 - [Contact](https://zenithglobal.io/contact)

@@ -333,6 +333,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://zenithglobal.io/insights/what-a-lender-sees</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://zenithglobal.io/v1/blog/how-to-engineer-a-biotech-exit-before-you-raise</loc>
     <lastmod>2026-07-12</lastmod>
     <changefreq>monthly</changefreq>
