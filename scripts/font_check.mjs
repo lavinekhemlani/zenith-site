@@ -7,7 +7,7 @@ import path from "node:path";
 import { SCALE, WEIGHTS } from "./type_scale.mjs";
 
 const ROOT = path.resolve(process.argv[2] ?? "docs");
-const ALLOWED = new Set(["inter", "ibm plex mono"]);
+const ALLOWED = new Set(["inter", "ibm plex mono", "playfair display"]); // Playfair Display = the original Zenith logo only (Lavine 21 Dec 2026)
 const KEYWORDS = new Set(["inherit", "initial", "unset", "revert"]);
 // System fallbacks are allowed only after Inter / IBM Plex Mono in the same stack, never as the first family.
 const FALLBACKS = new Set([
