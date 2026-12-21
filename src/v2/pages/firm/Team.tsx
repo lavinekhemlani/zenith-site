@@ -10,7 +10,7 @@ export default function Team() {
     <PageHero compact eyebrow="Team" title={team.h1} lede={team.lede} image={IMG.glass} />
     <div className="team-page">
       {team.sections.map((section) => (
-        <Section key={section.title} tone={section.title === "Industry Partners" ? "band" : undefined}>
+        <Section key={section.title} tone={section.title === "Industry Leaders" ? "band" : undefined}>
           <div className="team-row">
             <div className="team-head">
               <h2>{section.title}</h2>

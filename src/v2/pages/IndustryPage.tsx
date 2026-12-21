@@ -107,7 +107,7 @@ export default function IndustryPage() {
       )}
 
       {heads.length > 0 && (
-        <StorySection label="Industry Partners" tone="band">
+        <StorySection label="Industry Leaders" tone="band">
           <PeopleGrid people={heads} showCoverage />
         </StorySection>
       )}
