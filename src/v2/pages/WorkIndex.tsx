@@ -33,7 +33,7 @@ export default function WorkIndex() {
   return (
     <V2Page
       title="Case studies | Zenith"
-      description="Selected mandates across debt placement, private credit, project finance, fund placement and advisory."
+      description="Selected mandates across credit placement, private credit, project finance, fund placement and advisory."
     >
       {/* Filtered views are canonicalised to the unfiltered parent. */}
       <Helmet>

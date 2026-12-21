@@ -7,7 +7,7 @@
 
 Key facts:
 - Four pillars: Investment Banking, Office of the CFO, Investment Management and Community (NextGen).
-- Investment Banking: M&A, Debt Capital Markets, Equity and Fund Placement, Project and Structured Finance.
+- Investment Banking: M&A, Credit Capital Markets, Equity and Fund Placement, Project and Structured Finance.
 - Office of the CFO: Fractional CFO, Finance Operations and Bookkeeping, Fundraise Readiness, Embedded Operators for science-heavy sectors.
 - Investment Management: arranging and structuring private credit, LP liquidity and NAV financing, and GP financing with lending partners. Zenith is not currently running a fund.
 - Industry teams: FIG; Power, Energy, Resources and Infrastructure; Real Estate; Sports, Media, Entertainment and Consumer; Life Sciences and Healthcare.

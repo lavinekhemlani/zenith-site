@@ -70,7 +70,7 @@ const industries = [
     name: "Energy Power & Products (EPP)",
     shortName: "EPP",
     icon: Flame,
-    description: "We structure project finance, equity, and debt for capital-intensive energy and industrial ventures.",
+    description: "We structure project finance, equity, and credit for capital-intensive energy and industrial ventures.",
     challenges: ["Capex phasing and project finance", "Technical risk modeling", "Long-timeline capital structuring", "Operational ramp-up support"],
     stats: { raised: "[TBD]", clients: "[TBD]", exits: "[TBD]" },
     color: "from-amber-500/20 to-orange-500/10",
@@ -101,7 +101,7 @@ const industries = [
     shortName: "Consumer",
     icon: ShoppingCart,
     description: "We help consumer brands and retail operators optimize cash flow, structure raises, and navigate multi-channel growth.",
-    challenges: ["Channel-specific profitability modeling", "Cash flow optimization", "Debt and equity structuring", "Early restructuring support"],
+    challenges: ["Channel-specific profitability modeling", "Cash flow optimization", "Credit and equity structuring", "Early restructuring support"],
     stats: { raised: "[TBD]", clients: "[TBD]", exits: "[TBD]" },
     color: "from-emerald-500/20 to-teal-500/10",
     accentColor: "text-emerald-600",
@@ -120,7 +120,7 @@ const industries = [
     name: "Private Equity",
     shortName: "Private Equity",
     icon: Briefcase,
-    description: "We support private equity and transaction advisory across debt, growth equity, M&A, and pre-IPO readiness.",
+    description: "We support private equity and transaction advisory across credit, growth equity, M&A, and pre-IPO readiness.",
     challenges: ["Transaction advisory and deal structuring", "Growth-stage equity raises", "M&A support and roll-ups", "Pre-IPO readiness and listing"],
     stats: { raised: "[TBD]", clients: "[TBD]", exits: "[TBD]" },
     color: "from-indigo-500/20 to-blue-500/10",
@@ -180,7 +180,7 @@ export default function IndustryOverviewDraft() {
   }, []);
 
   return (
-    <Layout footerDescription="Zenith is a specialist merchant bank providing transaction advisory across debt, growth-stage equity, M&A, and pre-IPO for companies in complex, regulated industries.">
+    <Layout footerDescription="Zenith is a specialist merchant bank providing transaction advisory across credit, growth-stage equity, M&A, and pre-IPO for companies in complex, regulated industries.">
       {/* Hero Section with Image */}
       <section className="relative overflow-hidden">
         {/* Background Image */}

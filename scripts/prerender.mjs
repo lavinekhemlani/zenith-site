@@ -37,7 +37,7 @@ const ORG_JSONLD = JSON.stringify({
   logo: `${BASE_URL}/favicon.png`,
   image: DEFAULT_OG_IMAGE,
   description:
-    "Strategic finance, capital and transaction advisory for growth-stage companies — equity raises, debt raises, and M&A exits — plus industry-matched fractional CFO services.",
+    "Strategic finance, capital and transaction advisory for growth-stage companies — equity raises, credit raises, and M&A exits — plus industry-matched fractional CFO services.",
   areaServed: ["US"],
   serviceType: [
     "Transaction Advisory",
@@ -49,7 +49,7 @@ const ORG_JSONLD = JSON.stringify({
   ],
   knowsAbout: [
     "equity fundraising",
-    "debt raising",
+    "credit raising",
     "mergers and acquisitions",
     "due diligence",
     "financial modeling",
@@ -87,7 +87,7 @@ const CRUMB_LABELS = {
   "exit-ready": "Exit Ready",
   "finance-academy": "Finance Academy",
   "financial-intelligence": "Financial Intelligence",
-  debt: "Debt Advisory",
+  debt: "Credit Advisory",
   faq: "FAQ",
   blog: "Blog",
   about: "About",

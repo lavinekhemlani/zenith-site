@@ -25,7 +25,7 @@ const fadeUp = {
 const painPoints = [
   {
     icon: FileWarning,
-    text: "Founders take on debt terms that don't fit their business because no one structured the deal for their actual cash flow",
+    text: "Founders take on credit terms that don't fit their business because no one structured the deal for their actual cash flow",
   },
   {
     icon: Users,
@@ -33,11 +33,11 @@ const painPoints = [
   },
   {
     icon: Layers,
-    text: "Project-based debt requires financial packaging most companies don't have in-house",
+    text: "Project-based credit requires financial packaging most companies don't have in-house",
   },
   {
     icon: TrendingDown,
-    text: "Poor debt structuring early on limits flexibility for future raises",
+    text: "Poor credit structuring early on limits flexibility for future raises",
   },
   {
     icon: Clock,
@@ -46,17 +46,17 @@ const painPoints = [
 ];
 
 const whatWeDo = [
-  "Structure debt raises for companies across industrials, fintech, and consumer sectors",
+  "Structure credit raises for companies across industrials, fintech, and consumer sectors",
   "Arrange project finance for large-scale capital needs",
   "Negotiate terms suited to the company's actual cash flow and growth plans",
-  "Support non-banking financial institutions with debt financing structured around their lending model",
-  "Advise on debt restructuring when terms need to change",
+  "Support non-banking financial institutions with credit financing structured around their lending model",
+  "Advise on credit restructuring when terms need to change",
 ];
 
 const capabilities = [
   {
-    title: "Debt Raise Structuring",
-    desc: "Structure debt raises for companies across industrials, fintech, and consumer sectors.",
+    title: "Credit Raise Structuring",
+    desc: "Structure credit raises for companies across industrials, fintech, and consumer sectors.",
   },
   {
     title: "Project Finance",
@@ -67,16 +67,16 @@ const capabilities = [
     desc: "Negotiate terms suited to the company's actual cash flow and growth plans.",
   },
   {
-    title: "NBFI Debt Financing",
-    desc: "Support non-banking financial institutions with debt financing structured around their lending model.",
+    title: "NBFI Credit Financing",
+    desc: "Support non-banking financial institutions with credit financing structured around their lending model.",
   },
   {
-    title: "Debt Restructuring",
-    desc: "Advise on debt restructuring when terms need to change to preserve flexibility.",
+    title: "Credit Restructuring",
+    desc: "Advise on credit restructuring when terms need to change to preserve flexibility.",
   },
   {
     title: "Cash-Flow Matching",
-    desc: "Structure deals around actual cash flow so debt terms fit the business, not the other way around.",
+    desc: "Structure deals around actual cash flow so credit terms fit the business, not the other way around.",
   },
 ];
 
@@ -91,10 +91,10 @@ export default function DebtAdvisory() {
   return (
     <Layout>
       <Helmet>
-        <title>Debt Advisory | Zenith</title>
+        <title>Credit Advisory | Zenith</title>
         <meta
           name="description"
-          content="Zenith helps companies structure, raise, and restructure debt — from project finance and term loans to non-banking financial institution financing."
+          content="Zenith helps companies structure, raise, and restructure credit — from project finance and term loans to non-banking financial institution financing."
         />
       </Helmet>
 
@@ -107,13 +107,13 @@ export default function DebtAdvisory() {
             transition={{ duration: 0.6 }}
           >
             <p className="body-sm uppercase tracking-[0.2em] text-muted-foreground mb-6">
-              Industries · Debt Advisory
+              Industries · Credit Advisory
             </p>
             <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight leading-[1.08]">
-              Debt Advisory
+              Credit Advisory
             </h1>
             <p className="text-foreground/80 mt-6 max-w-2xl text-lg leading-relaxed">
-              We help companies structure, raise, and restructure debt — from project finance and term loans to non-banking financial institution financing.
+              We help companies structure, raise, and restructure credit — from project finance and term loans to non-banking financial institution financing.
             </p>
           </motion.div>
           <motion.div
@@ -139,7 +139,7 @@ export default function DebtAdvisory() {
             <SectionLabel>Challenges</SectionLabel>
             <h2 className="heading-lg mt-4">
               What Companies Deal With{" "}
-              <span className="italic-emphasis">When Raising Debt</span>
+              <span className="italic-emphasis">When Raising Credit</span>
             </h2>
           </motion.div>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -197,7 +197,7 @@ export default function DebtAdvisory() {
         <div className="relative w-full h-[320px] md:h-[460px] overflow-hidden">
           <img
             src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1600&q=80"
-            alt="Corporate finance and debt advisory"
+            alt="Corporate finance and credit advisory"
             loading="lazy"
             className="absolute inset-0 w-full h-full object-cover"
           />
@@ -284,17 +284,17 @@ export default function DebtAdvisory() {
           {
             metric: "AI Infra",
             description:
-              "Structured debt financing for an AI infrastructure and data center project in Virginia, USA",
+              "Structured credit financing for an AI infrastructure and data center project in Virginia, USA",
           },
           {
             metric: "100M",
             description:
-              "Closed a 100M debt raise for a real estate refinancing transaction",
+              "Closed a 100M credit raise for a real estate refinancing transaction",
           },
           {
             metric: "Onward Lending",
             description:
-              "Structured debt financing for a non-banking financial institution's lending operations",
+              "Structured credit financing for a non-banking financial institution's lending operations",
           },
         ]}
       />

@@ -10,7 +10,7 @@ import FoundersDealWith from "@/components/FoundersDealWith";
 const eppPains = [
   { problem: "Capital-intensive projects need financing structured around long build timelines that generalist advisors don't understand", help: "We build models around capex phasing and technical milestones, not standard timelines" },
   { problem: "Lenders and investors misprice technical risk because they don't understand the underlying engineering", help: "We prepare technical financial models that hold up under lender and investor scrutiny" },
-  { problem: "Companies don't know whether project finance, equity, or debt fits their stage", help: "We structure the capital stack around what the project actually needs, not a default option" },
+  { problem: "Companies don't know whether project finance, equity, or credit fits their stage", help: "We structure the capital stack around what the project actually needs, not a default option" },
   { problem: "Long project timelines make it hard to keep investors engaged through to financial close", help: "We stay involved through close and into operational ramp-up" },
 ];
 
@@ -35,7 +35,7 @@ const whyZenith = [
   {
     title: "Cross-Industry Structuring",
     description:
-      "Debt, equity, and M&A expertise applied consistently, not reinvented per client",
+      "Credit, equity, and M&A expertise applied consistently, not reinvented per client",
   },
 ];
 
@@ -141,7 +141,7 @@ const transactions = [
   {
     image:
       "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80",
-    caption: "Raised 110M in equity and 400M in debt financing for a steel plant",
+    caption: "Raised 110M in equity and 400M in credit financing for a steel plant",
   },
   {
     image:
@@ -373,7 +373,7 @@ export default function EPP() {
                 header: "Growth Stage",
                 bullets: [
                   "Commercialization Financial Model",
-                  "Structured Debt Arrangement",
+                  "Structured Credit Arrangement",
                   "Offtake & Revenue Contract Negotiation Support",
                   "Equity Structuring for Growth Capital",
                 ],
@@ -382,7 +382,7 @@ export default function EPP() {
                 header: "Project Finance / Maturity",
                 bullets: [
                   "Multi-Year Concession Model",
-                  "Structured Debt & Lender Syndication Support",
+                  "Structured Credit & Lender Syndication Support",
                   "Risk & Sensitivity Analysis",
                   "Financial Close & Refinancing Support",
                 ],

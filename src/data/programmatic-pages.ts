@@ -100,7 +100,7 @@ export const programmaticPages: ProgrammaticPageData[] = [
       },
       {
         q: "When should a SaaS company hire a fractional CFO?",
-        a: "Between $1M and $20M ARR, or the moment a raise, debt facility, or exit conversation sits within 18 months. The strongest trigger is a capital event on the horizon — ARR definitions, retention cohorts, and deferred revenue take months to clean up, not weeks.",
+        a: "Between $1M and $20M ARR, or the moment a raise, credit facility, or exit conversation sits within 18 months. The strongest trigger is a capital event on the horizon — ARR definitions, retention cohorts, and deferred revenue take months to clean up, not weeks.",
       },
       {
         q: "What does SaaS due diligence focus on?",
@@ -748,11 +748,11 @@ export const programmaticPages: ProgrammaticPageData[] = [
     h1: "Fractional CFO for Real Estate Companies",
     kicker: "Industries · Real Estate",
     intro:
-      "A real estate fractional CFO owns the numbers lenders and equity partners underwrite: NOI integrity, debt service coverage, occupancy economics, and — the sector's defining diligence issue — related-party transactions that must be documented and priced at arm's length. Most real estate operators need one from their first institutional capital raise onward, and urgently when a refinancing, fund raise, or portfolio sale sits inside 18 months. Zenith matches you with a CFO who has operated in real estate at your stage, within 24 hours.",
+      "A real estate fractional CFO owns the numbers lenders and equity partners underwrite: NOI integrity, repayment coverage, occupancy economics, and — the sector's defining diligence issue — related-party transactions that must be documented and priced at arm's length. Most real estate operators need one from their first institutional capital raise onward, and urgently when a refinancing, fund raise, or portfolio sale sits inside 18 months. Zenith matches you with a CFO who has operated in real estate at your stage, within 24 hours.",
     metricsHeading: "The numbers real estate investors scrutinize",
     metrics: [
       { name: "NOI", why: "The valuation base — every expense classification decision flows straight into the cap-rate math." },
-      { name: "Debt service coverage", why: "DSCR by asset and at the portfolio level; covenant headroom gets stress-tested by every lender." },
+      { name: "Repayment coverage", why: "DSCR by asset and at the portfolio level; covenant headroom gets stress-tested by every lender." },
       { name: "Occupancy", why: "Physical and economic occupancy diverge — diligence prices the gap." },
       { name: "Lease rollover schedule", why: "Concentrated expirations are refinancing risk; lenders model the worst year." },
       { name: "Same-asset performance", why: "Growth from acquisitions versus growth from operations — investors underwrite them differently." },
@@ -770,15 +770,15 @@ export const programmaticPages: ProgrammaticPageData[] = [
         fix: "A documented capex vs opex policy applied consistently and auditable by asset.",
       },
       {
-        trap: "Entity structure sprawl — assets, debt, and guarantees across LLCs with no consolidated view.",
+        trap: "Entity structure sprawl — assets, credit, and guarantees across LLCs with no consolidated view.",
         cost: "Weeks of diligence just to establish what's owned and owed, with trust eroding the whole way.",
-        fix: "Consolidated reporting with an entity map, debt schedule, and guarantee register maintained as standing documents.",
+        fix: "Consolidated reporting with an entity map, credit schedule, and guarantee register maintained as standing documents.",
       },
     ],
     faqs: [
       {
         q: "How much does a fractional CFO for a real estate company cost?",
-        a: "Typically 20–40% of a $250K–$450K full-time CFO. Real estate engagements weight toward consolidated reporting, debt covenant management, and related-party documentation — the infrastructure institutional capital requires.",
+        a: "Typically 20–40% of a $250K–$450K full-time CFO. Real estate engagements weight toward consolidated reporting, credit covenant management, and related-party documentation — the infrastructure institutional capital requires.",
       },
       {
         q: "When should a real estate company hire a fractional CFO?",
@@ -822,7 +822,7 @@ export const programmaticPages: ProgrammaticPageData[] = [
     trapsHeading: "The energy diligence traps",
     traps: [
       {
-        trap: "Project and corporate financials commingled — development costs, project debt, and corporate overhead tangled across entities.",
+        trap: "Project and corporate financials commingled — development costs, project credit, and corporate overhead tangled across entities.",
         cost: "Project financiers can't ring-fence what they're underwriting, so the financing stalls or prices punitively.",
         fix: "Clean project-level books from day one, with documented allocation of shared costs.",
       },
@@ -996,11 +996,11 @@ export const programmaticPages: ProgrammaticPageData[] = [
     name: "New York",
     title: "New York Transaction Advisory | Zenith",
     metaDescription:
-      "Transaction advisory for New York companies — US institutional diligence standards, diligence-ready financials. Equity, debt, M&A exits.",
+      "Transaction advisory for New York companies — US institutional diligence standards, diligence-ready financials. Equity, credit, M&A exits.",
     h1: "Transaction Advisory in New York",
     kicker: "Locations · New York",
     intro:
-      "Zenith provides transaction advisory for New York-based companies preparing for capital events — equity raises, debt facilities, and M&A exits. New York is where US institutional diligence standards are set: growth equity funds, credit funds, and strategic acquirers who run the most process-hardened diligence in the world. There is no discount for effort — the numbers either survive or they don't. We prepare founders so they survive — and match New York companies with industry-specific fractional CFOs within 24 hours.",
+      "Zenith provides transaction advisory for New York-based companies preparing for capital events — equity raises, credit facilities, and M&A exits. New York is where US institutional diligence standards are set: growth equity funds, credit funds, and strategic acquirers who run the most process-hardened diligence in the world. There is no discount for effort — the numbers either survive or they don't. We prepare founders so they survive — and match New York companies with industry-specific fractional CFOs within 24 hours.",
     metricsHeading: "What capital looks for in New York companies",
     metrics: [
       { name: "Quality of earnings readiness", why: "Institutional buyers commission a QoE on nearly every deal — your numbers should survive one before the process starts." },
@@ -1030,7 +1030,7 @@ export const programmaticPages: ProgrammaticPageData[] = [
     faqs: [
       {
         q: "What does transaction advisory cover for New York-based companies?",
-        a: "Preparing for and executing capital events — equity raises, debt facilities, and M&A exits. For New York companies that means building to the most demanding standard in the market: QoE-ready financials, GAAP-bridged reporting, documented metrics, and a data room assembled before the first investor call.",
+        a: "Preparing for and executing capital events — equity raises, credit facilities, and M&A exits. For New York companies that means building to the most demanding standard in the market: QoE-ready financials, GAAP-bridged reporting, documented metrics, and a data room assembled before the first investor call.",
       },
       {
         q: "When should a New York company engage a transaction advisor?",

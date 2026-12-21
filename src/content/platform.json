@@ -4,17 +4,17 @@
       "slug": "investment-banking",
       "name": "Investment Banking",
       "path": "/investment-banking",
-      "blurb": "M&A, debt, equity and project finance through one relationship.",
+      "blurb": "M&A, credit, equity and project finance through one relationship.",
       "lede": "Advice and execution for the transactions that shape a business.",
       "image": "towers",
       "body": [
-        "Zenith advises founders, families and institutions on M&A, debt capital markets, equity and fund placement, and project and structured finance. Each mandate begins with the business, its capital needs and the counterparties best suited to the transaction.",
+        "Zenith advises founders, families and institutions on M&A, credit capital markets, equity and fund placement, and project and structured finance. Each mandate begins with the business, its capital needs and the counterparties best suited to the transaction.",
         "The same relationship connects finance preparation, capital raising and exit support. Family offices, LPs and credit funds form a shared network across the platform, so each engagement informs the next."
       ],
       "faq": [
         {
           "question": "What does Zenith Investment Banking cover?",
-          "answer": "Zenith Investment Banking covers M&A, Debt Capital Markets, Equity and Fund Placement, and Project and Structured Finance. Mandates are scoped around the transaction, the capital requirement and the client’s timetable."
+          "answer": "Zenith Investment Banking covers M&A, Credit Capital Markets, Equity and Fund Placement, and Project and Structured Finance. Mandates are scoped around the transaction, the capital requirement and the client’s timetable."
         },
         {
           "question": "How does Investment Banking connect to the Office of the CFO?",
@@ -119,10 +119,10 @@
     },
     {
       "slug": "debt-placement",
-      "name": "Debt Capital Markets",
+      "name": "Credit Capital Markets",
       "pillar": "investment-banking",
       "path": "/investment-banking/debt-placement",
-      "oneLine": "Lending businesses live and die by their facilities. Zenith structures the debt, builds what credit funds actually diligence, and runs the reporting the facility requires; so the first tranche is never the last."
+      "oneLine": "Lending businesses live and die by their facilities. Zenith structures the credit, builds what credit funds actually diligence, and runs the reporting the facility requires; so the first tranche is never the last."
     },
     {
       "slug": "fund-placement",
@@ -136,7 +136,7 @@
       "name": "Project and Structured Finance",
       "pillar": "investment-banking",
       "path": "/investment-banking/project-finance",
-      "oneLine": "Limited-recourse debt for energy, infrastructure and contracted-revenue assets; sized against a model a lender's technical adviser can take apart and still agree with."
+      "oneLine": "Limited-recourse credit for energy, infrastructure and contracted-revenue assets; sized against a model a lender's technical adviser can take apart and still agree with."
     },
     {
       "slug": "fractional-cfo",

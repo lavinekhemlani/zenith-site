@@ -35,8 +35,8 @@ export type OfficeSlug = "hong-kong" | "dubai" | "new-york";
  */
 export type MandateRole =
   | "Financial modelling lead"
-  | "Debt advisory"
-  | "Debt advisory · placement"
+  | "Credit advisory"
+  | "Credit advisory · placement"
   | "Placement agent"
   | "Placement support"
   | "Transaction finance partner"

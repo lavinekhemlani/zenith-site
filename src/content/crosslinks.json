@@ -27,13 +27,13 @@
     "service": "private-credit",
     "industry": "infrastructure-and-energy",
     "weight": 75,
-    "copy": "Holdco and mezzanine tranches sitting behind project debt, sized on distributions rather than project cash flow, with intercreditor terms negotiated before the senior lender is asked."
+    "copy": "Holdco and mezzanine tranches sitting behind project credit, sized on distributions rather than project cash flow, with intercreditor terms negotiated before the senior lender is asked."
   },
   {
     "service": "private-credit",
     "industry": "life-sciences-and-medtech",
     "weight": 55,
-    "copy": "Royalty, revenue-interest and venture-debt structures for companies with approved products or contracted milestones, where equity at the current mark is the expensive option."
+    "copy": "Royalty, revenue-interest and venture-credit structures for companies with approved products or contracted milestones, where equity at the current mark is the expensive option."
   },
   {
     "service": "private-credit",
@@ -51,13 +51,13 @@
     "service": "private-credit",
     "industry": "industrials-and-materials",
     "weight": 60,
-    "copy": "Acquisition and growth debt for producers whose earnings profile is too cyclical for a bank credit box. The negotiation that matters is covenant headroom, not the covenant list."
+    "copy": "Acquisition and growth credit for producers whose earnings profile is too cyclical for a bank credit box. The negotiation that matters is covenant headroom, not the covenant list."
   },
   {
     "service": "project-finance",
     "industry": "infrastructure-and-energy",
     "weight": 100,
-    "copy": "Limited-recourse debt sized to DSCR against contracted revenue. Most projects stall at debt sizing rather than at equity, and that is a bankability problem, not a marketing one."
+    "copy": "Limited-recourse credit sized to DSCR against contracted revenue. Most projects stall at credit sizing rather than at equity, and that is a bankability problem, not a marketing one."
   },
   {
     "service": "project-finance",
@@ -177,7 +177,7 @@
     "service": "fundraise-readiness",
     "industry": "lending-and-fintech",
     "weight": 80,
-    "copy": "Equity and debt investors read the same cohort data. Building it once, properly, is what lets a company run both processes without contradicting itself."
+    "copy": "Equity and credit investors read the same cohort data. Building it once, properly, is what lets a company run both processes without contradicting itself."
   },
   {
     "service": "fundraise-readiness",

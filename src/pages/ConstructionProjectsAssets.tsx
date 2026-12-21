@@ -35,7 +35,7 @@ const whyZenith = [
   {
     title: "Cross-Industry Structuring",
     description:
-      "Debt, equity, and M&A expertise applied consistently, not reinvented per client",
+      "Credit, equity, and M&A expertise applied consistently, not reinvented per client",
   },
 ];
 
@@ -50,7 +50,7 @@ const specializations = [
   },
   {
     title: "Mining & Resource Projects",
-    description: "Debt raises and financial modeling for mining and resource operations",
+    description: "Credit raises and financial modeling for mining and resource operations",
   },
   {
     title: "Project Finance & Concessions",
@@ -115,7 +115,7 @@ const transactions = [
     image:
       "https://images.unsplash.com/photo-1565793298595-6a879b1d9492?auto=format&fit=crop&w=800&q=80",
     caption:
-      "Closed a debt raise for a steel and mining business",
+      "Closed a credit raise for a steel and mining business",
   },
   {
     image:
@@ -365,7 +365,7 @@ export default function ConstructionProjectsAssets() {
                 bullets: [
                   "Capex Phasing Model",
                   "Investor-Ready Data Room",
-                  "Debt Structuring Support",
+                  "Credit Structuring Support",
                   "Warm Lender Introductions",
                 ],
               },

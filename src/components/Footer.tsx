@@ -4,7 +4,7 @@ const quickLinks = [
   { name: "About Us", href: "/about" },
   { name: "Services", href: "/services" },
   { name: "Transaction Advisory", href: "/transaction-advisory" },
-  { name: "Debt Advisory", href: "/debt" },
+  { name: "Credit Advisory", href: "/debt" },
   { name: "Growth Stage Equity", href: "/growth-stage-equity" },
   { name: "M&A Advisory", href: "/ma-advisory" },
   { name: "Pre-IPO Readiness", href: "/pre-ipo" },

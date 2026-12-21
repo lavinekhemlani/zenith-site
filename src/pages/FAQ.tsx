@@ -14,7 +14,7 @@ import {
 const faqs = [
   {
     q: "What does Zenith do?",
-    a: "Zenith is a transaction advisory and CFO services firm. We prepare growth-stage companies for capital events — equity raises, debt raises, and M&A exits — and match founders with industry-specific fractional CFOs within 24 hours. We serve growth-stage companies across the United States, with specialist depth in life sciences at $2–20M ARR.",
+    a: "Zenith is a transaction advisory and CFO services firm. We prepare growth-stage companies for capital events — equity raises, credit raises, and M&A exits — and match founders with industry-specific fractional CFOs within 24 hours. We serve growth-stage companies across the United States, with specialist depth in life sciences at $2–20M ARR.",
   },
   {
     q: "What is transaction readiness?",
@@ -22,7 +22,7 @@ const faqs = [
   },
   {
     q: "When should a startup hire a fractional CFO?",
-    a: "Typically between $1M and $20M in revenue — when financial decisions (pricing, hiring, fundraising, runway) exceed what a bookkeeper or controller can own, but a $300K+ full-time CFO isn't justified. The strongest trigger is a capital event on the 6–18 month horizon: a raise, a debt facility, or an exit conversation.",
+    a: "Typically between $1M and $20M in revenue — when financial decisions (pricing, hiring, fundraising, runway) exceed what a bookkeeper or controller can own, but a $300K+ full-time CFO isn't justified. The strongest trigger is a capital event on the 6–18 month horizon: a raise, a credit facility, or an exit conversation.",
   },
   {
     q: "How much does a fractional CFO cost compared to a full-time CFO?",
@@ -46,7 +46,7 @@ const faqs = [
   },
   {
     q: "What is the difference between transaction advisory and fractional CFO services?",
-    a: "Transaction advisory is event-driven: preparing for and executing a specific raise, debt facility, or exit. Fractional CFO service is ongoing: monthly strategic finance leadership. Most Zenith clients start with a transaction and keep the CFO layer after the event.",
+    a: "Transaction advisory is event-driven: preparing for and executing a specific raise, credit facility, or exit. Fractional CFO service is ongoing: monthly strategic finance leadership. Most Zenith clients start with a transaction and keep the CFO layer after the event.",
   },
   {
     q: "How does Zenith match CFOs to companies?",

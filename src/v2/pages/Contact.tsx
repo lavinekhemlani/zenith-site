@@ -86,8 +86,8 @@ export default function Contact() {
               </label>
               <label>
                 <span className="mono">Mandate type</span>
-                <select name="mandate" defaultValue="Debt placement" style={{ ...field, marginTop: 8 }}>
-                  <option>Debt placement</option>
+                <select name="mandate" defaultValue="Credit placement" style={{ ...field, marginTop: 8 }}>
+                  <option>Credit placement</option>
                   <option>Private credit</option>
                   <option>Project finance</option>
                   <option>Fund placement</option>

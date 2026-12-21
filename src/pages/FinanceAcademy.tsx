@@ -38,7 +38,7 @@ export default function FinanceAcademy() {
           quotes: [
             "I made a big hiring decision based on nothing.",
             "I've been pricing on instinct for 10 years. I'm probably undercharging.",
-            "I took on debt without really understanding the cost of it.",
+            "I took on credit without really understanding the cost of it.",
             "I have no idea what my business is worth. I've never calculated it.",
           ],
         },
@@ -85,7 +85,7 @@ export default function FinanceAcademy() {
             bullets: [
               "Why profitable businesses go bust",
               "Building a 13-week cashflow forecast from scratch",
-              "Managing debtors, creditors and payment terms for cash preservation",
+              "Managing receivables, creditors and payment terms for cash preservation",
             ],
           },
           {
@@ -108,7 +108,7 @@ export default function FinanceAcademy() {
             label: "Weeks 11–12 · Capital & Banking",
             bullets: [
               "How to prepare for a bank or investor conversation",
-              "Debt vs. equity: what's right for your stage",
+              "Credit vs. equity: what's right for your stage",
               "Reading a term sheet: what to accept, what to push back on",
             ],
           },

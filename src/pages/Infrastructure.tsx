@@ -46,7 +46,7 @@ const painPoints = [
 ];
 
 const whatWeDo = [
-  "Structure equity and debt raises for infrastructure and resource projects",
+  "Structure equity and credit raises for infrastructure and resource projects",
   "Build financial models tailored to long-timeline infrastructure assets",
   "Connect projects with investors who already understand the sector",
   "Advise on capital structure across the life of a project, from raise through operation",
@@ -55,8 +55,8 @@ const whatWeDo = [
 
 const capabilities = [
   {
-    title: "Equity & Debt Structuring",
-    desc: "Structure equity and debt raises for infrastructure and resource projects at scale.",
+    title: "Equity & Credit Structuring",
+    desc: "Structure equity and credit raises for infrastructure and resource projects at scale.",
   },
   {
     title: "Infrastructure Financial Modeling",
@@ -94,7 +94,7 @@ export default function Infrastructure() {
         <title>Infrastructure | Zenith — Financial Strategy for Infrastructure and Resource Projects</title>
         <meta
           name="description"
-          content="Zenith helps infrastructure and resource companies structure equity and debt raises, build long-timeline financial models, and connect with sector-experienced investors."
+          content="Zenith helps infrastructure and resource companies structure equity and credit raises, build long-timeline financial models, and connect with sector-experienced investors."
         />
       </Helmet>
 

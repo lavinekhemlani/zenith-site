@@ -46,7 +46,7 @@ const painPoints = [
 ];
 
 const whatWeDo = [
-  "Structure equity and debt for industrial companies expanding capacity",
+  "Structure equity and credit for industrial companies expanding capacity",
   "Build financial models tied to production output, utilization, and throughput",
   "Connect industrial companies with investors who understand the sector",
   "Advise on capital structure through capex cycles and operational scaling",
@@ -55,8 +55,8 @@ const whatWeDo = [
 
 const capabilities = [
   {
-    title: "Equity & Debt Structuring",
-    desc: "Structure equity and debt for industrial companies expanding capacity.",
+    title: "Equity & Credit Structuring",
+    desc: "Structure equity and credit for industrial companies expanding capacity.",
   },
   {
     title: "Production-Linked Modeling",

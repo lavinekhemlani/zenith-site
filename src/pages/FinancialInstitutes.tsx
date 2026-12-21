@@ -9,7 +9,7 @@ import FoundersDealWith from "@/components/FoundersDealWith";
 
 const fiPains = [
   { problem: "Generalist investors don't understand regulatory risk, so raises stall on compliance questions", help: "We build fundraising materials for investors who already understand fintech and regulatory risk" },
-  { problem: "Non-standard lending models make it hard to find lenders who understand the business", help: "We structure debt around the business's actual lending model, not a generic template" },
+  { problem: "Non-standard lending models make it hard to find lenders who understand the business", help: "We structure credit around the business's actual lending model, not a generic template" },
   { problem: "Companies don't have the reporting infrastructure institutional investors expect", help: "We build investor-ready financial models and data rooms from day one" },
   { problem: "Scaling across markets adds regulatory and financial complexity most advisors miss", help: "We structure capital and reporting to hold up across every market the business operates in" },
 ];
@@ -35,7 +35,7 @@ const whyZenith = [
   {
     title: "Cross-Industry Structuring",
     description:
-      "Debt, equity, and M&A expertise applied consistently, not reinvented per client",
+      "Credit, equity, and M&A expertise applied consistently, not reinvented per client",
   },
 ];
 
@@ -61,7 +61,7 @@ const nonBankingSpecializations = [
   {
     title: "Non-Bank Lenders (NBFIs)",
     description:
-      "Complete advisory across debt structuring, lending model design, and lender negotiations",
+      "Complete advisory across credit structuring, lending model design, and lender negotiations",
   },
   {
     title: "Crypto & Digital Assets",
@@ -136,7 +136,7 @@ const engagements = [
   },
   {
     image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80",
-    caption: "Structured debt financing for a non-banking financial institution's lending operations",
+    caption: "Structured credit financing for a non-banking financial institution's lending operations",
   },
   {
     image: "/media/blog-images/blog/1767590138266-nkl6f.jpg",
@@ -199,7 +199,7 @@ export default function FinancialInstitutes() {
                 Financial institutions, from fintech platforms to non-banking lenders, operate under regulatory complexity most advisors don't understand well enough to finance properly. Compliance risk and unconventional lending models get mispriced by generalist funds and advisors.
               </p>
               <p className="text-foreground/80 text-lg md:text-xl leading-relaxed">
-                Zenith structures capital for banking and non-banking financial institutions with that complexity built in from day one, whether the client is a fintech platform raising seed capital or a lender structuring debt around its own book.
+                Zenith structures capital for banking and non-banking financial institutions with that complexity built in from day one, whether the client is a fintech platform raising seed capital or a lender structuring credit around its own book.
               </p>
               <p className="text-foreground/80 text-lg md:text-xl leading-relaxed">
                 That means financial models that account for regulatory reality, and fundraising materials built for investors who already understand fintech and lending economics.
@@ -393,7 +393,7 @@ export default function FinancialInstitutes() {
                 bullets: [
                   "Unit Economics & Lending Model",
                   "Investor-Ready Data Room",
-                  "Debt Structuring Support",
+                  "Credit Structuring Support",
                   "Warm Investor Introductions",
                 ],
               },
