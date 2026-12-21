@@ -263,7 +263,7 @@ export const AUDIENCES = [
     kicker: "01; Founders & operators",
     title: "For founders",
     line: "Growth capital and a finance function that survives diligence.",
-    items: ["Growth-stage equity", "Debt advisory", "Office of the CFO"],
+    items: ["Growth-stage equity", "Credit advisory", "Office of the CFO"],
     to: "/office-of-the-cfo",
     img: "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1400&q=80",
     alt: "Founders in a working session",

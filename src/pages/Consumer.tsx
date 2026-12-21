@@ -10,7 +10,7 @@ import FoundersDealWith from "@/components/FoundersDealWith";
 const consumerPains = [
   { problem: "Revenue scales fast but margins lag, and the business can't show investors a clean path to profitability", help: "We build channel-specific models that show investors where the real margin sits" },
   { problem: "Multi-channel businesses can't prove which channels actually work", help: "We break down profitability by channel so the real picture is clear" },
-  { problem: "Businesses default to expensive debt or bad terms because no one is structuring the raise for them", help: "We structure debt and equity raises on the business's behalf" },
+  { problem: "Businesses default to expensive credit or bad terms because no one is structuring the raise for them", help: "We structure credit and equity raises on the business's behalf" },
   { problem: "Restructuring conversations get delayed until the business is already in distress", help: "We help businesses restructure early, while better options still exist" },
 ];
 
@@ -35,7 +35,7 @@ const whyZenith = [
   {
     title: "Cross-Industry Structuring",
     description:
-      "Debt, equity, and M&A expertise applied consistently, not reinvented per client",
+      "Credit, equity, and M&A expertise applied consistently, not reinvented per client",
   },
 ];
 
@@ -46,7 +46,7 @@ const specializations = [
   },
   {
     title: "Fashion, Apparel & Jewelry",
-    description: "Debt and equity structuring for fashion and luxury goods brands",
+    description: "Credit and equity structuring for fashion and luxury goods brands",
   },
   {
     title: "Gaming & Entertainment",
@@ -121,7 +121,7 @@ const transactions = [
     image:
       "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80",
     caption:
-      "Closed a debt raise for a luxury jewelry business",
+      "Closed a credit raise for a luxury jewelry business",
   },
   {
     image:
@@ -359,7 +359,7 @@ export default function Consumer() {
                 bullets: [
                   "Channel Profitability Breakdown",
                   "Investor-Ready Data Room",
-                  "Debt or Equity Structuring",
+                  "Credit or Equity Structuring",
                   "Warm Investor Introductions",
                 ],
               },

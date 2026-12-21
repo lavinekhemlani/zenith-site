@@ -80,7 +80,7 @@ const CRUMB_LABELS = {
   "exit-ready": "Exit Ready",
   "finance-academy": "Finance Academy",
   "financial-intelligence": "Financial Intelligence",
-  debt: "Debt Advisory",
+  credit: "Credit Advisory",
   faq: "FAQ",
   blog: "Blog",
   about: "About",

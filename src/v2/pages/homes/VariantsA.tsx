@@ -93,7 +93,7 @@ export function Home4() {
         <div style={{ display: "flex", justifyContent: "flex-end" }}>
           <HeroCard style={{ maxWidth: 500 }}>
             <p className="mono">Mandate desk</p>
-            <h1 style={{ marginTop: 16, fontSize: "clamp(30px,3.6vw,48px)" }}>Debt and equity, priced on evidence.</h1>
+            <h1 style={{ marginTop: 16, fontSize: "clamp(30px,3.6vw,48px)" }}>Credit and equity, priced on evidence.</h1>
             <StatStrip />
           </HeroCard>
         </div>
@@ -114,7 +114,7 @@ export function Home5() {
       <HeroMedia src={IMG.glass} alt="Glass facade" minHeight="90vh">
         <HeroCard style={{ maxWidth: 720 }}>
           <h1 style={{ fontSize: "clamp(32px,4vw,54px)", maxWidth: "16ch" }}>Structure before story.</h1>
-          <p className="lede" style={{ marginTop: 18 }}>Debt, private credit, project finance and fund placement.</p>
+          <p className="lede" style={{ marginTop: 18 }}>Private credit, project finance and fund placement.</p>
           <StatStrip />
         </HeroCard>
       </HeroMedia>

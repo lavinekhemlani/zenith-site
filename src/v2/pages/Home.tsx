@@ -24,7 +24,7 @@ const V2Home = () => {
         <title>Zenith; Capital markets and advisory for private companies and funds</title>
         <meta
           name="description"
-          content="Zenith places debt and equity for private companies and funds, and runs the office of the CFO around the transaction."
+          content="Zenith places credit and equity for private companies and funds, and runs the office of the CFO around the transaction."
         />
       </Helmet>
 
@@ -43,7 +43,7 @@ const V2Home = () => {
                 Capital raised against <span className="hl">structure</span>, not story.
               </h1>
               <p className="lede" style={{ marginTop: 22 }}>
-                Zenith arranges debt and equity for private companies and funds, and runs the office
+                Zenith arranges credit and equity for private companies and funds, and runs the office
                 of the CFO around the transaction; from first model to signed facility.
               </p>
               <div style={{ display: "flex", gap: 24, marginTop: 30, flexWrap: "wrap" }}>
@@ -93,8 +93,8 @@ const V2Home = () => {
           What Zenith does
         </p>
         <AnswerBlock>
-          Zenith is a capital markets and advisory firm that arranges debt and equity for private
-          companies and funds and provides the CFO-level work around it. Mandates cover debt
+          Zenith is a capital markets and advisory firm that arranges credit and equity for private
+          companies and funds and provides the CFO-level work around it. Mandates cover credit
           placement, private credit, project finance and fund placement, supported by fractional CFO,
           transaction advisory and fundraise readiness teams from Dubai.
         </AnswerBlock>

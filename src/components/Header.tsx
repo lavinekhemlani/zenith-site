@@ -32,7 +32,7 @@ const navigation = [
     children: [
       { name: "Services", href: "/services" },
       { name: "Transaction Advisory Overview", href: "/transaction-advisory" },
-      { name: "Debt", href: "/debt" },
+      { name: "Credit", href: "/debt" },
       { name: "Growth Stage Equity", href: "/growth-stage-equity" },
       { name: "M&A", href: "/ma-advisory" },
       { name: "Pre-IPO", href: "/pre-ipo" },

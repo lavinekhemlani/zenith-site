@@ -16,7 +16,7 @@ export default function CapitalReady() {
         items: [
           "Founder or owner, 30–55, US-based",
           "Revenue $1M–$10M",
-          "Raising equity $500K–$5M or debt $1M–$10M",
+          "Raising equity $500K–$5M or credit $1M–$10M",
           "Has tried investors informally and been ignored or ghosted",
         ],
         situations: [

@@ -41,13 +41,13 @@ const painPoints = [
   },
   {
     icon: TrendingUp,
-    text: "Scaling requires debt or equity structured around regulatory constraints most advisors ignore",
+    text: "Scaling requires credit or equity structured around regulatory constraints most advisors ignore",
   },
 ];
 
 const whatWeDo = [
   "Structure seed through growth-stage equity raises for fintech companies",
-  "Arrange debt financing for non-banking financial institutions",
+  "Arrange credit financing for non-banking financial institutions",
   "Build financial models that account for regulatory and compliance realities",
   "Connect fintech founders with investors who understand the sector",
   "Support raises from early seed stage through institutional growth rounds",
@@ -59,8 +59,8 @@ const capabilities = [
     desc: "Structure seed through growth-stage equity raises for fintech companies.",
   },
   {
-    title: "Debt Financing for NBFEs",
-    desc: "Arrange debt financing for non-banking financial institutions with unique lending models.",
+    title: "Credit Financing for NBFEs",
+    desc: "Arrange credit financing for non-banking financial institutions with unique lending models.",
   },
   {
     title: "Regulatory Financial Models",
@@ -76,7 +76,7 @@ const capabilities = [
   },
   {
     title: "Fintech Capital Strategy",
-    desc: "Debt and equity structured around regulatory constraints most advisors ignore.",
+    desc: "Credit and equity structured around regulatory constraints most advisors ignore.",
   },
 ];
 
@@ -94,7 +94,7 @@ export default function Fintech() {
         <title>Fintech | Zenith — Turning Great Ideas Into Great Institutions</title>
         <meta
           name="description"
-          content="Zenith helps fintech companies structure seed through growth-stage equity raises, arrange debt financing for non-banking financial institutions, and build financial models that account for regulatory and compliance realities."
+          content="Zenith helps fintech companies structure seed through growth-stage equity raises, arrange credit financing for non-banking financial institutions, and build financial models that account for regulatory and compliance realities."
         />
       </Helmet>
 
@@ -282,8 +282,8 @@ export default function Fintech() {
             description: "Helped a fintech company raise 2.5M in seed equity.",
           },
           {
-            metric: "Debt",
-            description: "Helped a non-banking financial institution raise debt financing to support its lending operations.",
+            metric: "Credit",
+            description: "Helped a non-banking financial institution raise credit financing to support its lending operations.",
           },
         ]}
       />

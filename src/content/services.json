@@ -10,7 +10,7 @@
     "audience": [
       {
         "label": "Consumer and embedded lenders",
-        "detail": "Platforms originating across one or more markets, moving past founder and family capital into institutional debt."
+        "detail": "Platforms originating across one or more markets, moving past founder and family capital into institutional credit."
       },
       {
         "label": "SME and working capital lenders",
@@ -95,7 +95,7 @@
         "answer": "USD 10m to USD 150m is the working range. Below USD 10m the institutional lender universe thins out and a forward-flow or a smaller structured line is usually the honest answer; above USD 150m the process becomes a syndicated one and the timetable extends accordingly."
       },
       {
-        "question": "How long does a debt placement process take?",
+        "question": "How long does a credit placement process take?",
         "answer": "Twelve to twenty weeks from mandate to first close, assuming the loan tape and the portfolio model exist. Where the reporting has to be rebuilt first, add four to eight weeks; and do that work before outreach rather than during it."
       },
       {
@@ -146,7 +146,7 @@
       },
       {
         "label": "Holding companies",
-        "detail": "Groups raising structurally subordinated debt against distributions, dividends or a stake in an operating entity."
+        "detail": "Groups raising structurally subordinated credit against distributions, dividends or a stake in an operating entity."
       }
     ],
     "phases": [
@@ -219,7 +219,7 @@
         "answer": "When the timetable is short, the structure is unusual, or the earnings profile does not fit a bank credit box. The trade is price against certainty and flexibility, and it is worth making explicitly rather than by default."
       },
       {
-        "question": "How much more expensive is it than bank debt?",
+        "question": "How much more expensive is it than bank credit?",
         "answer": "Materially, and the all-in number matters more than the margin: arrangement fees, undrawn fees, exit fees and any PIK element belong in the same calculation. We compare offers on cost to the company over the expected life, not on the coupon."
       },
       {
@@ -244,14 +244,14 @@
     "slug": "project-finance",
     "pillar": "investment-banking",
     "name": "Project and Structured Finance",
-    "h1": "Projects stall at debt sizing, not at equity.",
+    "h1": "Projects stall at credit sizing, not at equity.",
     "h1_mark": "not at equity.",
-    "answer_block": "Project finance is limited-recourse debt raised against the contracted cash flows of a single asset or project company rather than a sponsor's balance sheet. Zenith builds the financial model, tests bankability against lender criteria, structures the debt around DSCR and risk allocation, and runs the process through to financial close.",
-    "lede": "Limited-recourse debt for energy, infrastructure and contracted-revenue assets; sized against a model a lender's technical adviser can take apart and still agree with.",
+    "answer_block": "Project finance is limited-recourse credit raised against the contracted cash flows of a single asset or project company rather than a sponsor's balance sheet. Zenith builds the financial model, tests bankability against lender criteria, structures the credit around DSCR and risk allocation, and runs the process through to financial close.",
+    "lede": "Limited-recourse credit for energy, infrastructure and contracted-revenue assets; sized against a model a lender's technical adviser can take apart and still agree with.",
     "audience": [
       {
         "label": "Developers at financial close",
-        "detail": "Sponsors moving a project from development into construction and needing the debt sized, structured and committed."
+        "detail": "Sponsors moving a project from development into construction and needing the credit sized, structured and committed."
       },
       {
         "label": "Emerging-technology projects",
@@ -259,7 +259,7 @@
       },
       {
         "label": "Operating asset owners",
-        "detail": "Owners refinancing construction debt into long-term facilities or releasing equity from a performing asset."
+        "detail": "Owners refinancing construction credit into long-term facilities or releasing equity from a performing asset."
       },
       {
         "label": "Industrial off-takers",
@@ -272,8 +272,8 @@
         "title": "Bankability",
         "items": [
           "Contract review: offtake, EPC, O&M, fuel and grid",
-          "Financial model, base case and sculpted debt profile",
-          "Debt sizing against DSCR and lender sensitivities",
+          "Financial model, base case and sculpted credit profile",
+          "Credit sizing against DSCR and lender sensitivities",
           "Risk allocation map with the gaps named, not smoothed"
         ]
       },
@@ -313,7 +313,7 @@
       },
       {
         "parameter": "Gearing",
-        "range": "60 – 80% debt, technology and contract dependent"
+        "range": "60 – 80% credit, technology and contract dependent"
       },
       {
         "parameter": "DSCR",
@@ -341,7 +341,7 @@
       },
       {
         "question": "Will lenders finance merchant exposure?",
-        "answer": "Partly. Merchant revenue reduces the debt a lender will size, so structures usually blend contracted and merchant volumes with lower gearing and a stronger DSCR floor."
+        "answer": "Partly. Merchant revenue reduces the credit a lender will size, so structures usually blend contracted and merchant volumes with lower gearing and a stronger DSCR floor."
       },
       {
         "question": "How does ECA cover change the economics?",
@@ -353,7 +353,7 @@
       },
       {
         "question": "Do you replace the sponsor's internal team?",
-        "answer": "No. Zenith runs the debt workstream and the model, and coordinates the adviser set. The sponsor keeps the development and the relationships."
+        "answer": "No. Zenith runs the credit workstream and the model, and coordinates the adviser set. The sponsor keeps the development and the relationships."
       }
     ]
   },
@@ -422,7 +422,7 @@
       },
       {
         "parameter": "Tenor",
-        "range": "Fund life, not applicable as a debt tenor"
+        "range": "Fund life, not applicable as a credit tenor"
       },
       {
         "parameter": "Structures",
@@ -621,7 +621,7 @@
         "items": [
           "Normalised EBITDA bridge with every add-back evidenced",
           "Revenue, cohort and margin analysis",
-          "Working capital, net debt and debt-like items",
+          "Working capital, net borrowings and borrowing-like items",
           "Issue list produced early, with remediation owners"
         ]
       },
@@ -665,7 +665,7 @@
       },
       {
         "parameter": "Deliverables",
-        "range": "QoE report, EBITDA bridge, net debt and working capital analysis, data room, Q&A log"
+        "range": "QoE report, EBITDA bridge, net borrowings and working capital analysis, data room, Q&A log"
       },
       {
         "parameter": "Handover point",
@@ -697,7 +697,7 @@
       },
       {
         "question": "Can you act on the buy side?",
-        "answer": "Yes, and not on both sides of the same transaction. Buy-side scope covers earnings quality, working capital, net debt and the commercial assumptions behind the model."
+        "answer": "Yes, and not on both sides of the same transaction. Buy-side scope covers earnings quality, working capital, net borrowings and the commercial assumptions behind the model."
       },
       {
         "question": "What if the diligence finds something serious?",
@@ -852,7 +852,7 @@
       },
       {
         "label": "Non-dilutive candidates",
-        "detail": "Companies that should be running grant, venture debt or strategic capital in parallel with the equity, not after it."
+        "detail": "Companies that should be running grant, venture credit or strategic capital in parallel with the equity, not after it."
       }
     ],
     "phases": [
@@ -934,7 +934,7 @@
       },
       {
         "question": "Should we run non-dilutive capital in parallel?",
-        "answer": "Usually yes. Grant, venture debt and strategic capital take longer to arrive, so starting them after the equity closes wastes the window in which they were most useful."
+        "answer": "Usually yes. Grant, venture credit and strategic capital take longer to arrive, so starting them after the equity closes wastes the window in which they were most useful."
       },
       {
         "question": "What do investors ask for that companies never have ready?",
@@ -1183,7 +1183,7 @@
     "name": "Valuation and Quality of Earnings",
     "h1": "Numbers that hold up in diligence.",
     "h1_mark": "hold up in diligence.",
-    "answer_block": "A sell-side Quality of Earnings (QoE) review tests the earnings a buyer will pay for before the buyer tests them: normalised EBITDA, revenue quality, the working capital peg and net debt items. Zenith prepares the QoE and cleans up the underlying data so the numbers reconcile in buyer diligence, and provides independent valuations for raises, ESOPs and 409A, plus fairness views.",
+    "answer_block": "A sell-side Quality of Earnings (QoE) review tests the earnings a buyer will pay for before the buyer tests them: normalised EBITDA, revenue quality, the working capital peg and net borrowing items. Zenith prepares the QoE and cleans up the underlying data so the numbers reconcile in buyer diligence, and provides independent valuations for raises, ESOPs and 409A, plus fairness views.",
     "lede": "Every adjustment a buyer finds in diligence becomes a price chip. Find them first, explain them on your terms, and the multiple holds.",
     "audience": [
       {
@@ -1217,7 +1217,7 @@
           "Normalised EBITDA with every adjustment evidenced",
           "Revenue quality: concentration, recurrence, churn and pricing",
           "Working capital analysis and a defensible peg",
-          "Net debt and debt-like items identified before the buyer does"
+          "Net borrowings and borrowing-like items identified before the buyer does"
         ]
       },
       {
@@ -1242,7 +1242,7 @@
       },
       {
         "parameter": "Deliverables",
-        "range": "QoE report, normalised EBITDA bridge, working capital peg analysis, net debt schedule, valuation report"
+        "range": "QoE report, normalised EBITDA bridge, working capital peg analysis, net borrowings schedule, valuation report"
       },
       {
         "parameter": "Works with",
@@ -1254,7 +1254,7 @@
     "faq": [
       {
         "question": "What is a sell-side Quality of Earnings review?",
-        "answer": "A sell-side QoE is a review the seller commissions before an M&A process. It sets out normalised EBITDA, revenue quality, the working capital peg and net debt items, so the seller understands and can evidence the earnings a buyer will diligence."
+        "answer": "A sell-side QoE is a review the seller commissions before an M&A process. It sets out normalised EBITDA, revenue quality, the working capital peg and net borrowing items, so the seller understands and can evidence the earnings a buyer will diligence."
       },
       {
         "question": "Why prepare a QoE before going to market?",

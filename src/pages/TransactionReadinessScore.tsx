@@ -87,7 +87,7 @@ const QUESTIONS: Question[] = [
   },
   {
     dim: "timeline",
-    text: "How far out is your next transaction event (raise, debt facility, or exit)?",
+    text: "How far out is your next transaction event (raise, credit facility, or exit)?",
     options: [
       { label: "12–24 months out — we're preparing early", pts: 8 },
       { label: "6–12 months out", pts: 5 },
@@ -329,7 +329,7 @@ export default function TransactionReadinessScore() {
                   and acquirers check in due diligence — before you find out the expensive way.
                 </p>
                 <p className="body-md text-muted-foreground mt-4 max-w-2xl">
-                  Built for growth-stage founders preparing for an equity raise, debt facility,
+                  Built for growth-stage founders preparing for an equity raise, credit facility,
                   or exit. No signup required to start.
                 </p>
                 <div className="mt-8">

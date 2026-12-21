@@ -64,7 +64,7 @@
         "paragraphs": [
           "Senior secured is a label, not a fact, and we test it as one. A term sheet that references a general security agreement without identifying the specific collateral, its priority, and the jurisdiction of perfection is describing an intention rather than a security interest. We ask for the actual filed instrument, not a summary of it.",
           "Intercreditor position matters as much as the collateral itself. A note described as senior secured behind an undisclosed working capital facility with its own floating charge is not senior in any meaningful sense, and the intercreditor agreement; where one exists; is the only document that settles the point.",
-          "Where no security has actually been perfected at the time the term sheet is issued, we say so plainly, because a lender pricing the note as secured debt when it is functionally unsecured is pricing the wrong instrument.",
+          "Where no security has actually been perfected at the time the term sheet is issued, we say so plainly, because a lender pricing the note as secured credit when it is functionally unsecured is pricing the wrong instrument.",
           "We also check what constitutes an event of default under the security documents specifically, since default triggers under the note and under any security agreement do not always match."
         ]
       },
@@ -279,7 +279,7 @@
       {
         "heading": "Reconciling underwriting policy against observed behaviour",
         "paragraphs": [
-          "An originator's stated underwriting policy sets out criteria; minimum income thresholds, maximum debt-to-income ratios, required documentation; and a committee tests whether the loan tape's actual characteristics are consistent with that stated policy having been applied, rather than accepting the policy document as evidence of practice.",
+          "An originator's stated underwriting policy sets out criteria; minimum income thresholds, maximum loan-to-income ratios, required documentation; and a committee tests whether the loan tape's actual characteristics are consistent with that stated policy having been applied, rather than accepting the policy document as evidence of practice.",
           "Where a meaningful share of originated loans sit outside the stated policy parameters, that gap is investigated directly with the originator. It may reflect a documented and approved exception process, in which case the exception rate itself becomes a metric to track, or it may indicate the policy is not being consistently enforced.",
           "This reconciliation is one of the more time-consuming parts of the review, because it requires cross-referencing individual loan-level data against policy documents rather than relying on portfolio-level summaries, but it is also where the largest discrepancies between stated and actual practice tend to surface."
         ]
@@ -462,7 +462,7 @@
       {
         "heading": "What designations like 'issuer not cooperating' actually indicate",
         "paragraphs": [
-          "An issuer not cooperating designation is a statement about access, not a statement about credit quality. It means the rating agency could not obtain the information it needed to maintain surveillance, most commonly because the borrower stopped responding to requests, missed a covenant reporting deadline, or changed auditors without informing the agency in time. It says nothing directly about leverage, coverage or the borrower's ability to service debt, though a reader encountering it for the first time will often assume the opposite.",
+          "An issuer not cooperating designation is a statement about access, not a statement about credit quality. It means the rating agency could not obtain the information it needed to maintain surveillance, most commonly because the borrower stopped responding to requests, missed a covenant reporting deadline, or changed auditors without informing the agency in time. It says nothing directly about leverage, coverage or the borrower's ability to service its loans, though a reader encountering it for the first time will often assume the opposite.",
           "This distinction matters because lenders screen deals against rating actions before they read the credit memo. A flag of this kind sits in the same visual category as a downgrade in most systems, and the two are treated identically by anyone scanning a pipeline quickly. The borrower's actual financial position may be unchanged, but the designation behaves, in a lender's first pass, exactly like deterioration would.",
           "For an nbfc raising in a market where rating surveillance is standard practice, this gap between what the flag says and what it is read to say is the entire problem to be managed. The work is not to dispute the agency's process. It is to make sure the first thing a lender sees is Zenith's explanation, not the flag standing alone."
         ]
@@ -531,7 +531,7 @@
       {
         "heading": "How the standard ratio calculation goes wrong on staged projects",
         "paragraphs": [
-          "A standard debt-to-equity ratio applied at financial close treats the project as if it starts from zero, dividing new debt by new equity across the remaining scope. On a project built in phases, where an earlier acquisition or an initial construction phase was funded entirely by the sponsor's own capital, this arithmetic simply omits the money already spent.",
+          "A standard leverage ratio applied at financial close treats the project as if it starts from zero, dividing new credit by new equity across the remaining scope. On a project built in phases, where an earlier acquisition or an initial construction phase was funded entirely by the sponsor's own capital, this arithmetic simply omits the money already spent.",
           "The result is that a lender's model calls for fresh equity against the remaining capex at the target ratio, without netting off the equity value already embedded in the asset. A sponsor who has, in effect, already over-equitised the project relative to its stated target ends up being asked to contribute more, because the calculation only ever looks forward from the current balance sheet date.",
           "This is not a modelling error in the conventional sense. It is a scope error: the calculation answers the question 'what ratio applies to the remaining spend' when the sponsor needs it to answer 'what ratio applies to the project as a whole'."
         ]
@@ -547,17 +547,17 @@
       {
         "heading": "The analysis lenders need to accept a prior contribution",
         "paragraphs": [
-          "Lenders will not take a sponsor's assertion of prior equity contribution at face value. They need a reconciliation showing the source of each dollar spent on the earlier phase, confirmation that none of it was debt-funded at the project level, and evidence that the asset value attributable to that phase is being carried on a basis consistent with the project's overall valuation methodology.",
-          "Where the earlier phase generates its own cash flow, for example an operating asset acquired ahead of a co-located expansion, lenders will also want to see how that cash flow interacts with the dscr calculation for the combined project, since double-counting an asset's contribution to both equity and debt capacity is the error reviewers are trained to look for.",
+          "Lenders will not take a sponsor's assertion of prior equity contribution at face value. They need a reconciliation showing the source of each dollar spent on the earlier phase, confirmation that none of it was credit-funded at the project level, and evidence that the asset value attributable to that phase is being carried on a basis consistent with the project's overall valuation methodology.",
+          "Where the earlier phase generates its own cash flow, for example an operating asset acquired ahead of a co-located expansion, lenders will also want to see how that cash flow interacts with the dscr calculation for the combined project, since double-counting an asset's contribution to both equity and credit capacity is the error reviewers are trained to look for.",
           "The strongest version of this analysis ties the prior contribution to bank statements and audited accounts rather than to management schedules alone, because the credibility of the entire adjustment rests on the lender being able to verify the number independently."
         ]
       },
       {
         "heading": "A worked example: 33.8% equity already contributed against a stated 70/30 target",
         "paragraphs": [
-          "Consider a project with a total cost, across both phases, of $500 million, against a stated target structure of 70% debt and 30% equity. The sponsor has already spent $169 million of its own cash completing the first phase, equivalent to 33.8% of total project cost, funded without any project-level debt.",
+          "Consider a project with a total cost, across both phases, of $500 million, against a stated target structure of 70% credit and 30% equity. The sponsor has already spent $169 million of its own cash completing the first phase, equivalent to 33.8% of total project cost, funded without any project-level credit.",
           "Measured against remaining capex alone, a lender applying the 30% target to the $331 million left to spend would ask for a further $99.3 million of equity, on top of the $169 million already contributed, taking total sponsor equity to $268.3 million, or 53.7% of total project cost against a 30% target.",
-          "Measured correctly against total project cost, the sponsor has already exceeded the 30% target on a blended basis once the first phase is included, and the required additional contribution to reach exactly 30% of $500 million is $150 million minus $169 million, which is negative; meaning no further equity is required at all under the stated target, and the remaining $331 million can in principle be debt-funded in full."
+          "Measured correctly against total project cost, the sponsor has already exceeded the 30% target on a blended basis once the first phase is included, and the required additional contribution to reach exactly 30% of $500 million is $150 million minus $169 million, which is negative; meaning no further equity is required at all under the stated target, and the remaining $331 million can in principle be credit-funded in full."
         ]
       },
       {
@@ -571,8 +571,8 @@
   },
   {
     "slug": "debt-sculpting-and-what-it-costs-the-sponsor",
-    "title": "Debt sculpting and what it costs the sponsor",
-    "answerBlock": "Sculpting repayment to a target DSCR maximises debt capacity, which is usually what the sponsor wants. It also concentrates repayment in the years the model says cash flow is strongest, which transfers ramp-timing risk to the sponsor. The trade-off is worth making explicit before term sheets.",
+    "title": "Credit sculpting and what it costs the sponsor",
+    "answerBlock": "Sculpting repayment to a target DSCR maximises credit capacity, which is usually what the sponsor wants. It also concentrates repayment in the years the model says cash flow is strongest, which transfers ramp-timing risk to the sponsor. The trade-off is worth making explicit before term sheets.",
     "service": [
       "project-finance"
     ],
@@ -600,38 +600,38 @@
       {
         "heading": "Sculpted versus straight-line amortisation",
         "paragraphs": [
-          "Straight-line amortisation repays the same amount of principal each period regardless of how the project's cash flow is expected to move over time. Debt sculpting instead sizes each period's repayment to the cash flow the model projects for that period, holding a chosen dscr constant, so the repayment schedule mirrors the shape of projected cash generation rather than a fixed calendar.",
-          "Because sculpting extracts every dollar of projected surplus cash flow above the target coverage ratio in each period, it supports a larger initial debt quantum than a straight-line schedule at the same target ratio. This is the reason sponsors generally request it: for a given set of cash flow projections, sculpting maximises the debt a project can carry, which reduces the equity check required at close."
+          "Straight-line amortisation repays the same amount of principal each period regardless of how the project's cash flow is expected to move over time. Credit sculpting instead sizes each period's repayment to the cash flow the model projects for that period, holding a chosen dscr constant, so the repayment schedule mirrors the shape of projected cash generation rather than a fixed calendar.",
+          "Because sculpting extracts every dollar of projected surplus cash flow above the target coverage ratio in each period, it supports a larger initial credit quantum than a straight-line schedule at the same target ratio. This is the reason sponsors generally request it: for a given set of cash flow projections, sculpting maximises the credit a project can carry, which reduces the equity check required at close."
         ]
       },
       {
         "heading": "How a target DSCR translates into a repayment profile",
         "paragraphs": [
-          "The mechanics run in the opposite direction to how they are usually described. The sponsor and lender do not set a repayment schedule and then check the resulting dscr; they set the target dscr first, and the model solves backward for the principal repayment in each period that leaves exactly that coverage ratio, given the projected cash flow available for debt service.",
+          "The mechanics run in the opposite direction to how they are usually described. The sponsor and lender do not set a repayment schedule and then check the resulting dscr; they set the target dscr first, and the model solves backward for the principal repayment in each period that leaves exactly that coverage ratio, given the projected cash flow available for repayments.",
           "In periods where the model projects strong cash flow, this produces a large principal repayment. In periods where the model projects weaker cash flow, for example early in a ramp-up or during a planned maintenance outage, it produces a small one. The schedule is therefore entirely a function of the cash flow forecast on which it is built, which is the source of the risk sponsors need to understand before agreeing to it."
         ]
       },
       {
         "heading": "Where the sponsor absorbs timing risk",
         "paragraphs": [
-          "Because sculpted repayment concentrates principal in the years the base case model identifies as strongest, the sponsor is exposed if actual performance in those years falls short of the forecast, since the debt service obligation in that period does not fall with it. A straight-line schedule, by contrast, asks for the same amount regardless of how any given year performs, spreading the exposure to forecast error more evenly across the life of the facility.",
+          "Because sculpted repayment concentrates principal in the years the base case model identifies as strongest, the sponsor is exposed if actual performance in those years falls short of the forecast, since the repayment obligation in that period does not fall with it. A straight-line schedule, by contrast, asks for the same amount regardless of how any given year performs, spreading the exposure to forecast error more evenly across the life of the facility.",
           "This is most visible in projects with a ramp-up period, where the model typically assumes output or utilisation reaches steady state on a defined timetable. If ramp-up is delayed, a sculpted schedule that assumed strong early cash flow leaves the sponsor with less headroom precisely when performance is already below plan, which is the scenario in which headroom is most needed.",
-          "The sponsor is, in effect, underwriting the accuracy of its own base case in the years the model calls strongest, in exchange for a larger debt quantum at close. That trade is not disclosed by the repayment schedule itself; it has to be identified separately and discussed with the sponsor's own board before the term sheet is signed."
+          "The sponsor is, in effect, underwriting the accuracy of its own base case in the years the model calls strongest, in exchange for a larger credit quantum at close. That trade is not disclosed by the repayment schedule itself; it has to be identified separately and discussed with the sponsor's own board before the term sheet is signed."
         ]
       },
       {
         "heading": "Covenant headroom at 15% versus 30% production shortfall",
         "paragraphs": [
           "A useful way to size this risk is to test the sculpted schedule against a production shortfall relative to the base case, rather than against a single downside case in isolation. At a 15% shortfall in a given year, a sculpted schedule sized to a 1.30x target dscr in the base case might fall to roughly 1.10x in that year, which is within most standard lock-up test thresholds but leaves little further margin.",
-          "At a 30% shortfall in the same year, the same schedule can fall below 1.00x, meaning cash flow available for debt service is insufficient to meet the scheduled repayment without drawing on reserves or triggering a covenant breach. A straight-line schedule sized to the same base-case dscr typically retains more headroom at the 30% shortfall, because it did not concentrate repayment into the year now underperforming.",
-          "This comparison is what should be presented to the sponsor's board alongside the headline debt quantum, since the quantum alone does not communicate how much of the project's contingency has been spent in exchange for it."
+          "At a 30% shortfall in the same year, the same schedule can fall below 1.00x, meaning cash flow available for repayments is insufficient to meet the scheduled repayment without drawing on reserves or triggering a covenant breach. A straight-line schedule sized to the same base-case dscr typically retains more headroom at the 30% shortfall, because it did not concentrate repayment into the year now underperforming.",
+          "This comparison is what should be presented to the sponsor's board alongside the headline credit quantum, since the quantum alone does not communicate how much of the project's contingency has been spent in exchange for it."
         ]
       },
       {
         "heading": "When a lower leverage, flatter profile is the better deal",
         "paragraphs": [
           "A flatter, lower-leverage profile is generally the better deal where the underlying cash flow forecast carries meaningful uncertainty in its strongest projected years, for example where those years depend on a commodity price assumption, a regulatory tariff not yet finalised, or a ramp-up curve with no operating precedent at the relevant scale.",
-          "It is also the better deal where the sponsor's cost of equity is not materially higher than its cost of debt, since in that case the benefit of maximising leverage through sculpting is smaller than it would be for a sponsor facing a wide gap between the two, and the timing risk transferred is not adequately compensated by the reduction in equity required."
+          "It is also the better deal where the sponsor's cost of equity is not materially higher than its cost of credit, since in that case the benefit of maximising leverage through sculpting is smaller than it would be for a sponsor facing a wide gap between the two, and the timing risk transferred is not adequately compensated by the reduction in equity required."
         ]
       }
     ]
@@ -706,7 +706,7 @@
   {
     "slug": "when-eca-cover-is-structural-not-residual",
     "title": "When export credit agency cover is structural, not residual",
-    "answerBlock": "ECA cover is usually considered after the senior debt is sized. On projects with significant imported equipment it should shape the structure from the start; it changes effective cost of capital, available tenor, and sometimes senior lenders' willingness to participate at all.",
+    "answerBlock": "ECA cover is usually considered after the senior credit is sized. On projects with significant imported equipment it should shape the structure from the start; it changes effective cost of capital, available tenor, and sometimes senior lenders' willingness to participate at all.",
     "service": [
       "project-finance"
     ],
@@ -735,21 +735,21 @@
         "heading": "What an ECA covers and what it doesn't",
         "paragraphs": [
           "An export credit agency provides cover, in the form of guarantees or direct lending support, tied to the export of goods and services from its home country, most commonly equipment, engineering services or construction content supplied by a national contractor. Cover typically applies to the portion of the project's capital cost attributable to that qualifying export content, not to the project as a whole.",
-          "It does not cover locally sourced construction costs, land, working capital, or contingency, and it does not replace the need for commercial senior debt to fund the remainder of the capital structure. On a project with significant imported equipment, an export credit agency's cover can nonetheless apply to a substantial share of total project cost, which is what makes it structurally significant rather than a marginal addition.",
+          "It does not cover locally sourced construction costs, land, working capital, or contingency, and it does not replace the need for commercial senior credit to fund the remainder of the capital structure. On a project with significant imported equipment, an export credit agency's cover can nonetheless apply to a substantial share of total project cost, which is what makes it structurally significant rather than a marginal addition.",
           "Eligibility also depends on the agency's own country and sector policies, which change over time and are not uniform across agencies, so the scope of available cover has to be confirmed for the specific equipment package and country pairing rather than assumed from a prior project."
         ]
       },
       {
         "heading": "How cover changes tenor and pricing",
         "paragraphs": [
-          "Eca cover generally extends available tenor well beyond what commercial lenders will offer unsupported, often by several years, because the agency's guarantee substantially reduces the credit risk commercial lenders are being asked to carry on the covered portion. Longer tenor on a meaningful share of the debt stack lowers average annual debt service across the facility, which improves headroom on coverage covenants project-wide, not only on the covered tranche.",
-          "Pricing on the covered tranche is typically set with reference to the agency's minimum premium rules rather than to the project's own credit spread, and in many cases this produces an effective cost of capital on that portion below what the same project would achieve on a fully commercial basis. The blended effect on the project's overall cost of capital depends on what share of total debt the covered tranche represents, which is why sizing this early changes the entire capital structure discussion rather than adjusting it at the margin."
+          "Eca cover generally extends available tenor well beyond what commercial lenders will offer unsupported, often by several years, because the agency's guarantee substantially reduces the credit risk commercial lenders are being asked to carry on the covered portion. Longer tenor on a meaningful share of the credit stack lowers average annual repayments across the facility, which improves headroom on coverage covenants project-wide, not only on the covered tranche.",
+          "Pricing on the covered tranche is typically set with reference to the agency's minimum premium rules rather than to the project's own credit spread, and in many cases this produces an effective cost of capital on that portion below what the same project would achieve on a fully commercial basis. The blended effect on the project's overall cost of capital depends on what share of total credit the covered tranche represents, which is why sizing this early changes the entire capital structure discussion rather than adjusting it at the margin."
         ]
       },
       {
         "heading": "Interaction with commercial senior tranches",
         "paragraphs": [
-          "Commercial senior lenders providing the uncovered portion of the debt stack need to understand, from the outset, how the eca-covered tranche ranks and how it interacts with intercreditor arrangements, security sharing and cash flow waterfall priority, since an agency-guaranteed tranche often carries specific requirements around its own priority that differ from standard senior secured terms.",
+          "Commercial senior lenders providing the uncovered portion of the credit stack need to understand, from the outset, how the eca-covered tranche ranks and how it interacts with intercreditor arrangements, security sharing and cash flow waterfall priority, since an agency-guaranteed tranche often carries specific requirements around its own priority that differ from standard senior secured terms.",
           "In practice, commercial lenders are frequently more willing to participate at all once they see a meaningful ECA tranche in the structure, because the agency's due diligence and guarantee reduce perceived execution risk on the equipment side of the project, which is often the area commercial lenders are least equipped to assess independently. This is one of the reasons cover should be discussed with commercial lenders before terms are finalised, not disclosed to them afterward as a completed feature of the structure."
         ]
       },
@@ -763,7 +763,7 @@
       {
         "heading": "Sequencing: why this belongs in the first model, not the third",
         "paragraphs": [
-          "Sponsors commonly size senior commercial debt first, build the base case financial model around that structure, and only then approach export credit agencies to see what additional support might be layered on. Because cover changes tenor, pricing and, in some cases, whether commercial lenders participate at all, running the analysis in that order means the base case has to be substantially rebuilt once cover is confirmed, at a stage in the process when reworking the model is costly in both time and advisory fees.",
+          "Sponsors commonly size senior commercial credit first, build the base case financial model around that structure, and only then approach export credit agencies to see what additional support might be layered on. Because cover changes tenor, pricing and, in some cases, whether commercial lenders participate at all, running the analysis in that order means the base case has to be substantially rebuilt once cover is confirmed, at a stage in the process when reworking the model is costly in both time and advisory fees.",
           "Building eca-cover analysis into the first model, alongside an epc contract that identifies which portion of scope is eligible export content, means the capital structure presented to commercial lenders from the outset reflects the full range of financing available, rather than a structure that has to be renegotiated once the agency's terms are known. This sequencing typically shortens the overall time to financial close by several months on projects with substantial imported equipment content."
         ]
       }
@@ -919,8 +919,8 @@
   },
   {
     "slug": "running-non-dilutive-debt-in-parallel-with-an-equity-round",
-    "title": "Running non-dilutive debt in parallel with an equity round",
-    "answerBlock": "Companies with cleared products and contracted revenue often have a working capital requirement better served by debt than equity. Running that conversation alongside the equity process changes the equity negotiation; running it afterwards changes nothing, because the round is already priced.",
+    "title": "Running non-dilutive credit in parallel with an equity round",
+    "answerBlock": "Companies with cleared products and contracted revenue often have a working capital requirement better served by credit than equity. Running that conversation alongside the equity process changes the equity negotiation; running it afterwards changes nothing, because the round is already priced.",
     "service": [
       "fundraise-readiness",
       "private-credit"
@@ -930,7 +930,7 @@
     ],
     "outline": [
       "Which part of the requirement is genuinely equity",
-      "Venture debt, revenue-based and royalty structures compared",
+      "Venture credit, revenue-based and royalty structures compared",
       "What lenders need that equity investors don't",
       "Sequencing the two processes without confusing either",
       "What warrant coverage actually costs"
@@ -948,16 +948,16 @@
       {
         "heading": "Which part of the requirement is genuinely equity",
         "paragraphs": [
-          "Not every dollar a growing company needs is equity-shaped. Companies with cleared products and contracted revenue frequently have a working-capital requirement, tied to inventory, receivables or instrument roll-out, that is better matched to debt because it is backed by an identifiable, collectable asset rather than by unproven future growth.",
+          "Not every dollar a growing company needs is equity-shaped. Companies with cleared products and contracted revenue frequently have a working-capital requirement, tied to inventory, receivables or instrument roll-out, that is better matched to credit because it is backed by an identifiable, collectable asset rather than by unproven future growth.",
           "The equity requirement, by contrast, is the capital needed to fund activity that has no near-term collateral value: product development, market entry, regulatory work and the operating losses that accompany early commercial scaling. Conflating the two and raising the entire requirement as equity dilutes founders and early investors for a need that a lender would fund on better terms.",
-          "Separating the two requires a granular use-of-funds exercise before either process starts, so that the equity raise is sized to the genuinely equity-shaped portion of the plan and the debt conversation is scoped to the working-capital portion from the outset."
+          "Separating the two requires a granular use-of-funds exercise before either process starts, so that the equity raise is sized to the genuinely equity-shaped portion of the plan and the credit conversation is scoped to the working-capital portion from the outset."
         ]
       },
       {
-        "heading": "Venture debt, revenue-based and royalty structures compared",
+        "heading": "Venture credit, revenue-based and royalty structures compared",
         "paragraphs": [
-          "Venture debt is typically the closest fit for a company that has raised an equity round recently and needs extended runway or growth capital without further dilution; it is usually senior secured, carries warrant coverage, and is underwritten against the company's cash position and investor support rather than against contracted revenue alone.",
-          "Revenue-based financing ties repayment to a percentage of monthly revenue rather than to a fixed schedule, which suits businesses with variable but growing top-line and no desire to add a fixed debt-service obligation during a period of uncertain cash flow; it typically costs more than venture debt on a like-for-like basis but carries less covenant risk.",
+          "Venture credit is typically the closest fit for a company that has raised an equity round recently and needs extended runway or growth capital without further dilution; it is usually senior secured, carries warrant coverage, and is underwritten against the company's cash position and investor support rather than against contracted revenue alone.",
+          "Revenue-based financing ties repayment to a percentage of monthly revenue rather than to a fixed schedule, which suits businesses with variable but growing top-line and no desire to add a fixed repayment obligation during a period of uncertain cash flow; it typically costs more than venture credit on a like-for-like basis but carries less covenant risk.",
           "Royalty structures, more specific to life sciences and medtech, exchange upfront capital for a percentage of future product revenue over a defined period or cap, and suit companies with a specific, identifiable revenue stream, such as a licensed or commercialised product, against which a lender can underwrite without needing security over the whole business."
         ]
       },
@@ -965,16 +965,16 @@
         "heading": "What lenders need that equity investors don't",
         "paragraphs": [
           "Lenders underwrite repayment, not upside, and they need a clear, collectable path to getting their capital back on schedule: contracted revenue, a borrowing base of eligible receivables or inventory, and covenants that give them an early warning if the plan slips. This is a fundamentally different underwriting question from the growth-and-return question an equity investor asks.",
-          "A term sheet from a lender will typically specify a borrowing base formula, minimum liquidity or coverage covenants, and reporting obligations that are more frequent and more granular than anything an equity investor requires, and a company unprepared for this level of financial reporting discipline will find the debt process slower than expected.",
+          "A term sheet from a lender will typically specify a borrowing base formula, minimum liquidity or coverage covenants, and reporting obligations that are more frequent and more granular than anything an equity investor requires, and a company unprepared for this level of financial reporting discipline will find the credit process slower than expected.",
           "Warrant coverage aside, the lender's core question throughout is whether the collateral and cash flow support repayment in a downside case, not whether the company achieves its base case, and preparing materials that answer the downside question directly shortens the process considerably."
         ]
       },
       {
         "heading": "Sequencing the two processes without confusing either",
         "paragraphs": [
-          "Running the debt conversation alongside the equity process, rather than after it closes, allows the two to inform each other: a lender's willingness to fund working capital reduces the amount of equity capital required, which improves the terms achievable in the equity negotiation, because less capital is being asked for against the same business.",
-          "Running the debt conversation afterwards changes nothing, because by then the equity round is already priced and sized, and any subsequent debt facility simply extends runway rather than improving the terms the founders already accepted.",
-          "Sequencing correctly requires briefing both sets of counterparties on the existence of the other process, since lenders will ask about the equity round's structure and timing, and equity investors will want to understand any secured debt sitting ahead of them in the capital structure before they commit."
+          "Running the credit conversation alongside the equity process, rather than after it closes, allows the two to inform each other: a lender's willingness to fund working capital reduces the amount of equity capital required, which improves the terms achievable in the equity negotiation, because less capital is being asked for against the same business.",
+          "Running the credit conversation afterwards changes nothing, because by then the equity round is already priced and sized, and any subsequent credit facility simply extends runway rather than improving the terms the founders already accepted.",
+          "Sequencing correctly requires briefing both sets of counterparties on the existence of the other process, since lenders will ask about the equity round's structure and timing, and equity investors will want to understand any secured credit sitting ahead of them in the capital structure before they commit."
         ]
       },
       {
@@ -1195,7 +1195,7 @@
       {
         "heading": "The people and the plan for the money",
         "paragraphs": [
-          "Finally, a lender reads the management team and the use of proceeds. It wants to know who runs finance, whether the board sees the same numbers, and exactly what the money will do: refinance existing debt, fund working capital, finance assets or support an acquisition. Each use has a different natural lender, tenor and structure.",
+          "Finally, a lender reads the management team and the use of proceeds. It wants to know who runs finance, whether the board sees the same numbers, and exactly what the money will do: refinance existing credit, fund working capital, finance assets or support an acquisition. Each use has a different natural lender, tenor and structure.",
           "Matching the facility to the use is where most of the value sits. Short money funding long assets creates a refinancing problem later. A single-lender process hides what the market would actually offer. Comparing offers on the headline rate alone misses what fees, security and covenants cost over the life of the loan."
         ]
       },

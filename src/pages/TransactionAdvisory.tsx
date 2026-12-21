@@ -44,12 +44,12 @@ const painPoints = [
   },
   {
     icon: ShieldCheck,
-    text: "Founders navigate debt, equity, and M&A processes without anyone who's done all three",
+    text: "Founders navigate credit, equity, and M&A processes without anyone who's done all three",
   },
 ];
 
 const whatWeDo = [
-  "Structure and close debt raises",
+  "Structure and close credit raises",
   "Structure and close growth-stage equity raises",
   "Advise on M&A transactions, both buy-side and sell-side",
   "Prepare companies for pre-IPO readiness",
@@ -68,7 +68,7 @@ const caseStudies = [
 const capabilities = [
   {
     icon: Landmark,
-    title: "Debt",
+    title: "Credit",
     description: "Working capital facilities, term loans, refinancing, and structured credit.",
     href: "/debt",
   },
@@ -104,7 +104,7 @@ export default function TransactionAdvisory() {
         <title>Transaction Advisory | Zenith</title>
         <meta
           name="description"
-          content="Debt, equity, M&A, and pre-IPO execution for companies that need capital moving, not paperwork sitting."
+          content="Credit, equity, M&A, and pre-IPO execution for companies that need capital moving, not paperwork sitting."
         />
       </Helmet>
 
@@ -123,7 +123,7 @@ export default function TransactionAdvisory() {
               Transaction Advisory.
             </h1>
             <p className="text-foreground/80 mt-6 max-w-2xl text-lg leading-relaxed">
-              Debt, equity, M&A, and pre-IPO execution for companies that need capital moving, not paperwork sitting.
+              Credit, equity, M&A, and pre-IPO execution for companies that need capital moving, not paperwork sitting.
             </p>
           </motion.div>
 

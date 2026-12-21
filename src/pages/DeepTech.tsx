@@ -35,7 +35,7 @@ const whyZenith = [
   {
     title: "Cross-Industry Structuring",
     description:
-      "Debt, equity, and M&A expertise applied consistently, not reinvented per client",
+      "Credit, equity, and M&A expertise applied consistently, not reinvented per client",
   },
 ];
 

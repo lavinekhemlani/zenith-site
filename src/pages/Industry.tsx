@@ -107,7 +107,7 @@ const industries = [
     shortName: "Real Estate",
     icon: Building2,
     description: "From property portfolios to proptech platforms — financial clarity for real estate ventures.",
-    challenges: ["Portfolio valuation", "Cash flow projections", "Debt structuring", "Asset performance"],
+    challenges: ["Portfolio valuation", "Cash flow projections", "Credit structuring", "Asset performance"],
     stats: { raised: "$110M+", clients: "9+", exits: "2" },
     color: "from-cyan-500/20 to-sky-500/10",
     accentColor: "text-cyan-600",
