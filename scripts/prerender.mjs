@@ -93,6 +93,7 @@ const CRUMB_LABELS = {
   about: "About",
   services: "Services",
   pricing: "Pricing",
+  "us-private-credit-map": "US Private Credit Map",
   contact: "Contact",
   industry: "Industries",
   investors: "Investors",

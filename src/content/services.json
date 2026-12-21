@@ -118,6 +118,7 @@
   },
   {
     "slug": "private-credit",
+    "tool": { "path": "/us-private-credit-map", "label": "Who lends to what: the US private credit map" },
     "pillar": "investment-management",
     "name": "Private Credit",
     "h1": "Bank terms are a starting point, not a ceiling.",
