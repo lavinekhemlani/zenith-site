@@ -662,13 +662,14 @@
 @media (max-width: 1080px) { .zen .iq-nav, .zen .iq-right { display: none; } .zen .iq-toggle { display: block; } .zen .iq-logo { border-right: 0; } }
 
 /* footer */
-.zen .iq-footer { border-top: 1px solid var(--line); padding: 88px 0 40px; }
-.zen .iq-footer-grid { display: grid; gap: 40px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+.zen .iq-footer { border-top: 1px solid var(--line); padding: 64px 0 32px; }
+.zen .iq-footer-grid { display: grid; gap: 32px; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (max-width: 1000px) { .zen .iq-footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .zen .iq-footer ul { list-style: none; margin: 0; padding: 0; }
 .zen .iq-footer li { margin-bottom: 10px; }
 .zen .iq-footer li a { color: var(--ink-80); text-decoration: none; font-size: 15px; }
 .zen .iq-footer li a:hover { color: var(--ink); }
-.zen .iq-footer-base { margin-top: 72px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; gap: 24px; justify-content: space-between; flex-wrap: wrap; }
+.zen .iq-footer-base { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; gap: 24px; justify-content: space-between; flex-wrap: wrap; }
 .zen .iq-footer-base p { font-size: 13px; color: var(--muted); max-width: 80ch; }
 
 /* hero (text only) */
@@ -987,69 +988,58 @@
   .zen .lm-track span[aria-hidden="true"] { display: none; }
 }
 
-/* ---------- Pillars flywheel, refined (21 Dec 2026) ----------
-   One hairline ring, ink dots, hairline chevrons, spokes to a hairline hub carrying the Zenith wordmark,
-   a travelling dot with a fading trail. No pie segments, no boxes. Hover/tap opens blurb + services in deck type. */
-.zen .pring { position: relative; padding: 24px 0 8px; background-image: radial-gradient(rgba(22,22,22,0.05) 1px, transparent 1.2px); background-size: 22px 22px; }
-.zen .pring-stage { position: relative; width: min(640px, 100%); aspect-ratio: 1; margin: 0 auto; }
-.zen .pring-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.zen .pring-svg circle, .zen .pring-svg path, .zen .pring-svg line { fill: none; stroke: var(--ink); stroke-width: 1; vector-effect: non-scaling-stroke; }
-.zen .pring-svg .pring-ring { opacity: 0.5; stroke-dasharray: 1; stroke-dashoffset: 0; }
-.zen .pring-svg .pring-hub { opacity: 0.22; }
-.zen .pring-svg .pring-spoke { opacity: 0.22; stroke-dasharray: 1; stroke-dashoffset: 0; transition: opacity 250ms ease; }
-.zen .pring-svg .pring-chev { opacity: 0.7; stroke-linecap: round; stroke-linejoin: round; transition: opacity 250ms ease; }
-.zen .pring-svg .pring-dotnode { fill: var(--ink); stroke: none; }
-.zen .pring-svg .pring-halo { fill: var(--ink); stroke: none; opacity: 0; transform-box: fill-box; transform-origin: center; }
-.zen .pring-mark.pulse .pring-halo { animation: pring-pulse 900ms ease-out 1; }
-@keyframes pring-pulse { 0% { opacity: 0.16; transform: scale(0.6); } 100% { opacity: 0; transform: scale(1.6); } }
-.zen .pring-svg .pring-traveller, .zen .pring-svg .pring-trail { fill: var(--ink); stroke: none; }
-.zen .pring-centre { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); color: var(--ink); line-height: 1; pointer-events: none; }
-.zen .pring-node { position: absolute; width: 0; height: 0; }
-.zen .pring-label { position: absolute; display: flex; flex-direction: column; gap: 6px; white-space: nowrap; color: var(--ink); text-decoration: none; padding: 6px 2px; transition: opacity 250ms ease; }
-.zen .pring-node.k-0 .pring-label { left: 22px; top: -44px; }
-.zen .pring-node.k-1 .pring-label { left: 22px; top: -6px; }
-.zen .pring-node.k-2 .pring-label { right: 22px; top: -6px; align-items: flex-end; text-align: right; }
-.zen .pring-num { font-family: var(--font-mono); font-size: 11px; font-weight: 400; letter-spacing: 0.14em; color: var(--mute); }
-.zen .pring-name { font-family: var(--font-display); font-size: 20px; font-weight: 400; letter-spacing: -0.01em; line-height: 1.1; }
-/* the open panel: blurb in Inter Light 15, services in Plex Mono 12 caps (deck scale) */
-.zen .pring-panel { position: absolute; width: 264px; background: var(--paper); padding: 10px 0 4px; opacity: 0; pointer-events: none; transform: translateY(-4px); transition: opacity 250ms ease, transform 250ms ease; z-index: 2; }
-/* 01 sits at 12 o'clock: its panel opens to the right of the ring (stage is 640px on desktop, ring edge 224px from the node) */
-.zen .pring-node.k-0 .pring-panel { left: 264px; top: -40px; }
-.zen .pring-node.k-1 .pring-panel { left: 22px; top: 62px; }
-.zen .pring-node.k-2 .pring-panel { right: 22px; top: 62px; text-align: right; }
-.zen .pring-blurb { font-family: var(--font-body); font-size: 15px; font-weight: 300; line-height: 1.45; color: var(--ink-80); margin: 0 0 10px; white-space: normal; }
-.zen .pring-services { list-style: none; margin: 0; padding: 0; }
-.zen .pring-services li { padding: 7px 0; border-top: 1px solid var(--rule); }
-.zen .pring-services a, .zen .pring-below li a { font-family: var(--font-mono); font-size: 12px; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-80); text-decoration: none; }
-.zen .pring-services a { display: inline-block; line-height: 1.5; }
-.zen .pring-services a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
-.zen .pring-below { display: none; }
-/* active pillar: its spoke and chevron go full ink, the rest fade, its panel opens */
-.zen .pring.on-0 .pring-svg .pring-spoke, .zen .pring.on-1 .pring-svg .pring-spoke, .zen .pring.on-2 .pring-svg .pring-spoke,
-.zen .pring.on-0 .pring-svg .pring-chev, .zen .pring.on-1 .pring-svg .pring-chev, .zen .pring.on-2 .pring-svg .pring-chev { opacity: 0.15; }
-.zen .pring.on-0 .pring-svg .k-0, .zen .pring.on-1 .pring-svg .k-1, .zen .pring.on-2 .pring-svg .k-2 { opacity: 1; }
-.zen .pring.on-0 .pring-node:not(.k-0) .pring-label, .zen .pring.on-1 .pring-node:not(.k-1) .pring-label, .zen .pring.on-2 .pring-node:not(.k-2) .pring-label { opacity: 0.35; }
-.zen .pring.on-0 .pring-node.k-0 .pring-panel, .zen .pring.on-1 .pring-node.k-1 .pring-panel, .zen .pring.on-2 .pring-node.k-2 .pring-panel { opacity: 1; pointer-events: auto; transform: none; }
-/* draw-in, armed only when the section starts off screen; prerendered HTML is drawn */
-.zen .pring.armed .pring-ring, .zen .pring.armed .pring-spoke { stroke-dashoffset: 1; }
-.zen .pring.in .pring-ring { stroke-dashoffset: 0; transition: stroke-dashoffset 1400ms cubic-bezier(.2,.7,.2,1); }
-.zen .pring.in .pring-spoke { stroke-dashoffset: 0; transition: stroke-dashoffset 800ms cubic-bezier(.2,.7,.2,1) 600ms, opacity 250ms ease; }
-@media (prefers-reduced-motion: reduce) { .zen .pring-traveller, .zen .pring-trail { display: none; } .zen .pring-mark .pring-halo { animation: none; } .zen .pring-ring, .zen .pring-spoke { transition: none !important; } }
-/* phone: the ring scales down, centred; tap a pillar to show its blurb and services below */
-@media (max-width: 760px) {
-  .zen .pring-stage { width: min(300px, 74vw); margin-top: 40px; margin-bottom: 96px; }
-  .zen .pring-name { font-size: 15px; white-space: normal; width: 9em; }
-  .zen .pring-node.k-0 .pring-label { left: 50%; top: -64px; transform: translateX(-50%); align-items: center; text-align: center; }
-  .zen .pring-node.k-1 .pring-label { left: -30px; top: 30px; }
-  .zen .pring-node.k-2 .pring-label { right: -30px; top: 30px; text-align: right; align-items: flex-end; }
-  .zen .pring-centre .zenith-wordmark { font-size: 17px !important; }
-  .zen .pring-panel { display: none; }
-  .zen .pring-below { display: block; min-height: 24px; margin-top: 56px; }
-  .zen .pring-below-head { display: flex; gap: 12px; align-items: baseline; border-top: 2px solid var(--ink); padding-top: 16px; }
-  .zen .pring-below-head a { font-size: 20px; color: var(--ink); text-decoration: none; }
-  .zen .pring-below .pring-blurb { margin-top: 12px; }
-  .zen .pring-below ul { list-style: none; margin: 10px 0 0; padding: 0; }
-  .zen .pring-below li { border-top: 1px solid var(--rule); padding: 10px 0; }
+/* ---------- Pillars wheel (Lavine, 21 Dec 2026: "I like this style more for our connect platform") ----------
+   Ink disc with one line in white, light grey ring, outer hairline ring in three arc segments with letter-spaced
+   labels on the curve; the active segment is filled ink, a thin arrow arc in the grey ring shows the flow.
+   Services are "+" nodes on the outer ring with a tick into the grey ring and a two-line label outside. Inter only. */
+.zen .pwheel { position: relative; padding: 8px 0 0; }
+.zen .pwheel-stage { position: relative; width: min(600px, 46vw); aspect-ratio: 1; margin: 56px auto 72px; }
+.zen .pwheel-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.zen .pwheel-svg .pw-grey { fill: #ECEBE7; }
+.zen .pwheel-svg .pw-disc { fill: var(--ink); }
+.zen .pwheel-svg .pw-seg { cursor: pointer; outline: none; }
+.zen .pwheel-svg .pw-sector { fill: var(--paper); stroke: var(--ink); stroke-width: 1; vector-effect: non-scaling-stroke; transition: fill 600ms ease; }
+.zen .pwheel-svg .pw-seg:hover .pw-sector { fill: var(--panel); }
+.zen .pwheel-svg .pw-seg:focus-visible .pw-sector { stroke-width: 2; }
+.zen .pwheel-svg .pw-arc-text { font-family: "Inter"; font-size: 12px; font-weight: 500; letter-spacing: 0.16em; fill: var(--ink); transition: fill 600ms ease; pointer-events: none; }
+.zen .pwheel.on-0 .pw-seg.k-0 .pw-sector, .zen .pwheel.on-1 .pw-seg.k-1 .pw-sector, .zen .pwheel.on-2 .pw-seg.k-2 .pw-sector { fill: var(--ink); }
+.zen .pwheel.on-0 .pw-seg.k-0 .pw-arc-text, .zen .pwheel.on-1 .pw-seg.k-1 .pw-arc-text, .zen .pwheel.on-2 .pw-seg.k-2 .pw-arc-text { fill: #fff; }
+.zen .pwheel-svg .pw-arrow { transform-box: view-box; transform-origin: 320px 320px; transition: transform 900ms cubic-bezier(.4,0,.2,1), opacity 400ms ease; opacity: 0; }
+.zen .pwheel[class*="on-"] .pwheel-svg .pw-arrow { opacity: 1; }
+.zen .pwheel-svg .pw-arrow path { fill: none; stroke: var(--ink); stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.zen .pwheel-svg .pw-tick { stroke: var(--ink); stroke-width: 1; opacity: 0.55; vector-effect: non-scaling-stroke; }
+.zen .pwheel-svg .pw-hit { fill: transparent; }
+.zen .pwheel-svg .pw-plus-ring { fill: var(--paper); stroke: var(--ink); stroke-width: 1; vector-effect: non-scaling-stroke; transition: fill 300ms ease; }
+.zen .pwheel-svg .pw-plus { fill: none; stroke: var(--ink); stroke-width: 1; vector-effect: non-scaling-stroke; transition: stroke 300ms ease; }
+.zen .pwheel-svg .pw-node a { cursor: pointer; }
+.zen .pwheel-svg .pw-node a:hover .pw-plus-ring { fill: var(--ink); }
+.zen .pwheel-svg .pw-node a:hover .pw-plus { stroke: #fff; }
+.zen .pwheel-svg .pw-start { fill: var(--ink); }
+.zen .pwheel-centre { position: absolute; left: 50%; top: 50%; width: 40%; transform: translate(-50%, -50%); color: #fff; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; pointer-events: none; }
+.zen .pw-centre-name { margin: 0; font-family: var(--font-body); font-size: 11px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.7); }
+.zen .pw-centre-line { margin: 0; font-family: var(--font-body); font-size: 17px; font-weight: 300; line-height: 1.4; color: #fff; text-wrap: balance; }
+.zen .pw-label { position: absolute; width: max-content; max-width: 11em; font-family: var(--font-body); font-size: 15px; font-weight: 500; line-height: 1.25; letter-spacing: -0.005em; color: var(--ink); text-decoration: none; text-wrap: balance; transition: opacity 400ms ease; }
+.zen .pw-label.side-l { text-align: right; }
+.zen .pw-label:hover, .zen .pw-label:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+.zen .pwheel.on-0 .pw-label:not(.k-0), .zen .pwheel.on-1 .pw-label:not(.k-1), .zen .pwheel.on-2 .pw-label:not(.k-2) { opacity: 0.4; }
+.zen .pwheel-list { display: none; }
+@media (prefers-reduced-motion: reduce) { .zen .pwheel-svg .pw-sector, .zen .pwheel-svg .pw-arc-text, .zen .pwheel-svg .pw-arrow, .zen .pw-label { transition: none; } }
+/* phone and small tablets: the wheel takes the full width, service labels move into a clean list below */
+@media (max-width: 900px) {
+  .zen .pwheel-stage { width: min(100%, 440px); margin: 24px auto 32px; }
+  .zen .pw-label { display: none; }
+  .zen .pwheel-svg .pw-arc-text { font-size: 20px; letter-spacing: 0.12em; }
+  .zen .pwheel-centre { width: 46%; gap: 8px; }
+  .zen .pwheel-centre .zenith-wordmark { font-size: 17px !important; }
+  .zen .pw-centre-name { font-size: 11px; letter-spacing: 0.12em; }
+  .zen .pw-centre-line { font-size: 13px; line-height: 1.35; }
+  .zen .pwheel-list { display: grid; gap: 0; }
+  .zen .pw-list-item { border-top: 1px solid var(--rule); padding: 18px 0 14px; }
+  .zen .pw-list-item.is-on { border-top: 2px solid var(--ink); padding-top: 17px; }
+  .zen .pw-list-head { font-family: var(--font-body); font-size: 20px; font-weight: 400; color: var(--ink); text-decoration: none; }
+  .zen .pw-list-blurb { margin: 8px 0 6px; font-size: 15px; font-weight: 300; line-height: 1.45; color: var(--ink-80); }
+  .zen .pwheel-list ul { list-style: none; margin: 0; padding: 0; }
+  .zen .pwheel-list li a { display: block; padding: 9px 0; font-size: 13px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-80); text-decoration: none; }
 }
 
 /* ---------- Community and Impact: two separate bands, not pillars (21 Dec 2026) ---------- */

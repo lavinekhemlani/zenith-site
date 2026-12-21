@@ -1,219 +1,230 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { SERVICES } from "@/v2/data/taxonomy";
 import { Wordmark } from "@/components/Wordmark";
+import platform from "@/content/platform.json";
 
 type Pillar = { slug: string; name: string; path: string; blurb?: string };
 
 /**
- * The pillars flywheel (Lavine, 21 Dec 2026: "I like the flywheel idea", then "Can we make it better?").
- * Refined, not basic: one hairline ring, an ink dot at each pillar, small hairline chevrons on the ring
- * pointing clockwise in client-journey order (01 Office of the CFO at 12, 02 Investment Banking at 4,
- * 03 Investment Management at 8), hairline spokes to the hub, and the same Zenith wordmark as the header
- * at the hub. No pie segments, no boxes. A small ink dot with a fading trail runs the ring (9s a lap),
- * each node pulses as it passes, and scrolling through the section adds momentum.
- * Hover or tap a pillar: its blurb and services open in the deck type scale. Click opens the pillar page.
- * Phone: tap shows the blurb and services below the ring. History: v1 triangle 9c850e7, v2 ring b0ba7b5,
- * arrows c8385dd.
+ * The pillars wheel (Lavine, 21 Dec 2026: "I like this style more for our connect platform", an
+ * "Our investment process" wheel). An ink disc at the centre with one sentence in white, a light grey
+ * ring, and an outer hairline ring split into three arc segments (the pillars, clockwise from 12:
+ * Investment Banking, Office of the CFO, Investment Management) with letter-spaced labels on the curve.
+ * The active segment is filled ink, a thin arrow arc in the grey ring shows the clockwise flow, and the
+ * centre swaps to that pillar's blurb. Services sit as "+" nodes on the outer ring, each with a short
+ * tick into the grey ring and a two-line label outside. Idle: the active segment moves on slowly (off
+ * under prefers-reduced-motion). Phone: the wheel takes the full width and a list sits below it.
+ * History: flywheel 40ef423 (PillarRing with .pring-*), v1 triangle 9c850e7, v2 plain ring b0ba7b5.
  */
-const ORDER = ["office-of-the-cfo", "investment-banking", "investment-management"];
-const C = 300;
-const R = 210;
-const HUB = 64;
-const ANGLE = [-90, 30, 150]; // 12, 4 and 8 o'clock
-const LOOP = 9; // seconds per lap
-const TRAIL = 12; // trail dots behind the traveller
-const TRAIL_STEP = 1.9; // degrees between trail dots
+const ORDER = ["investment-banking", "office-of-the-cfo", "investment-management"];
+// Centre line at rest: an existing sentence, the first line of the Investment Banking page's second paragraph (platform.json).
+const IB = platform.pillars.find((p) => p.slug === "investment-banking");
+const REST_LINE = IB ? IB.body[1].split(". ")[0].replace(/\.?$/, ".") : "";
+const C = 320;
+const DISC = 172;
+const GREY_OUT = 244;
+const BAND_IN = 252;
+const BAND_OUT = 300;
+const NODE_R = 10;
+const ARROW_R = 208;
+const LABEL_R = 326;
+const STEP = 4200; // ms per segment when idle
 const rad = (deg: number) => (deg * Math.PI) / 180;
-const pt = (deg: number, r = R) => ({ x: C + r * Math.cos(rad(deg)), y: C + r * Math.sin(rad(deg)) });
+const pt = (deg: number, r: number) => ({ x: C + r * Math.cos(rad(deg)), y: C + r * Math.sin(rad(deg)) });
+const f = (n: number) => n.toFixed(2);
+const arc = (a0: number, a1: number, r: number, sweep: 0 | 1 = 1) => {
+  const p = pt(a0, r);
+  const q = pt(a1, r);
+  const large = Math.abs(a1 - a0) > 180 ? 1 : 0;
+  return `M ${f(p.x)} ${f(p.y)} A ${r} ${r} 0 ${large} ${sweep} ${f(q.x)} ${f(q.y)}`;
+};
+const sector = (a0: number, a1: number) => {
+  const o0 = pt(a0, BAND_OUT), o1 = pt(a1, BAND_OUT), i1 = pt(a1, BAND_IN), i0 = pt(a0, BAND_IN);
+  return `M ${f(o0.x)} ${f(o0.y)} A ${BAND_OUT} ${BAND_OUT} 0 0 1 ${f(o1.x)} ${f(o1.y)} L ${f(i1.x)} ${f(i1.y)} A ${BAND_IN} ${BAND_IN} 0 0 0 ${f(i0.x)} ${f(i0.y)} Z`;
+};
 
 export function PillarRing({ pillars }: { pillars: Pillar[] }) {
+  const navigate = useNavigate();
   const ref = useRef<HTMLDivElement>(null);
-  const dot = useRef<SVGCircleElement>(null);
-  const trail = useRef<(SVGCircleElement | null)[]>([]);
   const [active, setActive] = useState<number | null>(null);
+  const hover = useRef(false);
   const nodes = ORDER.map((slug) => pillars.find((p) => p.slug === slug)).filter((p): p is Pillar => Boolean(p));
-
-  // Draw-in on first scroll into view (left drawn when already on screen, e.g. screenshots).
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || typeof IntersectionObserver === "undefined") return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (el.getBoundingClientRect().top < window.innerHeight * 0.85) return;
-    el.classList.add("armed");
-    const io = new IntersectionObserver(
-      (es) => {
-        if (es.some((e) => e.isIntersecting)) {
-          el.classList.add("in");
-          io.disconnect();
-        }
-      },
-      { threshold: 0.3 },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
-  // Flywheel: one lap per LOOP seconds; scrolling through the section adds up to 2.5x, easing back over ~1.5s.
-  useEffect(() => {
-    const el = ref.current;
-    const d = dot.current;
-    if (!el || !d) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const base = 360 / LOOP;
-    const marks = Array.from(el.querySelectorAll<SVGGElement>(".pring-mark"));
-    let angle = -90;
-    let boost = 0;
-    let lastY = window.scrollY;
-    let last = performance.now();
-    let raf = 0;
-    const onScroll = () => {
-      const r = el.getBoundingClientRect();
-      const dy = Math.abs(window.scrollY - lastY);
-      lastY = window.scrollY;
-      if (r.bottom > 0 && r.top < window.innerHeight) boost = Math.min(1.5, boost + dy / 400);
-    };
-    const place = (c: SVGCircleElement | null, deg: number) => {
-      if (!c) return;
-      const p = pt(deg);
-      c.setAttribute("cx", p.x.toFixed(2));
-      c.setAttribute("cy", p.y.toFixed(2));
-    };
-    const tick = (now: number) => {
-      const dt = Math.min(0.05, (now - last) / 1000);
-      last = now;
-      boost *= Math.exp(-dt / 1.5);
-      const prev = angle;
-      angle += base * (1 + boost) * dt;
-      ANGLE.forEach((a0, i) => {
-        for (const a of [a0, a0 + 360]) {
-          if (prev < a && angle >= a) {
-            const m = marks[i];
-            if (m) {
-              m.classList.remove("pulse");
-              void m.getBoundingClientRect();
-              m.classList.add("pulse");
-            }
-          }
-        }
-      });
-      if (angle >= 270) angle -= 360;
-      place(d, angle);
-      trail.current.forEach((c, k) => place(c, angle - (k + 1) * TRAIL_STEP));
-      raf = requestAnimationFrame(tick);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    raf = requestAnimationFrame(tick);
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", onScroll);
-    };
-  }, []);
-
-  const P = ANGLE.map((a) => pt(a));
-  const isPhone = () => typeof window !== "undefined" && window.matchMedia("(max-width: 760px)").matches;
   const services = (slug: string) => SERVICES.filter((s) => s.pillar === slug);
-  const start = pt(-90);
+  const isTouch = () => typeof window !== "undefined" && window.matchMedia("(hover: none)").matches;
+
+  // Idle loop: the active segment moves on clockwise every few seconds while the wheel is on screen.
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let visible = false;
+    const io = typeof IntersectionObserver !== "undefined" ? new IntersectionObserver((es) => (visible = es.some((e) => e.isIntersecting)), { threshold: 0.25 }) : null;
+    io?.observe(el);
+    const id = window.setInterval(() => {
+      if (hover.current || !visible || document.hidden) return;
+      setActive((a) => (a === null ? 0 : (a + 1) % 3));
+    }, STEP);
+    return () => {
+      window.clearInterval(id);
+      io?.disconnect();
+    };
+  }, []);
+
+  const enter = (i: number) => {
+    hover.current = true;
+    setActive(i);
+  };
+  // Touch: the first tap shows the pillar, the second follows the link.
+  const tap = (i: number) => (e: React.MouseEvent) => {
+    if (isTouch() && active !== i) {
+      e.preventDefault();
+      hover.current = true;
+      setActive(i);
+    }
+  };
+
+  const cur = active !== null ? nodes[active] : null;
 
   return (
-    <div className={`pring${active !== null ? ` on-${active}` : ""}`} ref={ref} onMouseLeave={() => !isPhone() && setActive(null)}>
-      <div className="pring-stage">
-        <svg viewBox="0 0 600 600" className="pring-svg" aria-hidden="true">
-          {/* a path, not a <circle>: Chrome rounds pathLength on circles and leaves a gap in the hairline */}
-          <path className="pring-ring" d={`M ${C} ${C - R} A ${R} ${R} 0 1 1 ${C} ${C + R} A ${R} ${R} 0 1 1 ${C} ${C - R}`} pathLength={1} />
-          <circle className="pring-hub" cx={C} cy={C} r={HUB} />
-          {P.map((p, i) => {
-            const s = pt(ANGLE[i], HUB);
-            return <line key={`s${i}`} className={`pring-spoke k-${i}`} x1={p.x} y1={p.y} x2={s.x} y2={s.y} pathLength={1} />;
-          })}
-          {ANGLE.map((a0, i) => {
-            const mid = a0 + 60;
-            const at = pt(mid);
+    <div
+      className={`pwheel${active !== null ? ` on-${active}` : ""}`}
+      ref={ref}
+      onMouseLeave={() => {
+        hover.current = false;
+      }}
+    >
+      <div className="pwheel-stage">
+        <svg viewBox="0 0 640 640" className="pwheel-svg" role="group" aria-label="The three Zenith pillars and their services">
+          <defs>
+            {nodes.map((_, i) => {
+              const a0 = -90 + 120 * i;
+              const mid = a0 + 60;
+              const bottom = Math.sin(rad(mid)) > 0.3;
+              // bottom segment: the text path runs anticlockwise so the label reads upright
+              return (
+                <path
+                  key={i}
+                  id={`pw-arc-${i}`}
+                  d={bottom ? arc(a0 + 118, a0 + 2, 282, 0) : arc(a0 + 2, a0 + 118, 270, 1)}
+                />
+              );
+            })}
+          </defs>
+          <circle className="pw-grey" cx={C} cy={C} r={GREY_OUT} />
+          <circle className="pw-disc" cx={C} cy={C} r={DISC} />
+          {nodes.map((p, i) => {
+            const a0 = -90 + 120 * i;
             return (
-              <path
-                key={`c${i}`}
-                className={`pring-chev k-${i}`}
-                d="M -3.5 -5.5 L 2.5 0 L -3.5 5.5"
-                transform={`translate(${at.x.toFixed(2)} ${at.y.toFixed(2)}) rotate(${mid + 90})`}
-              />
+              <Link
+                key={p.slug}
+                to={p.path}
+                className={`pw-seg k-${i}`}
+                aria-label={`${p.name}${p.blurb ? `: ${p.blurb}` : ""}`}
+                onMouseEnter={() => enter(i)}
+                onFocus={() => setActive(i)}
+                onClick={tap(i)}
+              >
+                <path className="pw-sector" d={sector(a0 + 0.6, a0 + 119.4)} />
+                <text className="pw-arc-text" textAnchor="middle" aria-hidden="true">
+                  <textPath href={`#pw-arc-${i}`} startOffset="50%">
+                    {p.name.toUpperCase()}
+                  </textPath>
+                </text>
+              </Link>
             );
           })}
-          {P.map((p, i) => (
-            <g key={`m${i}`} className={`pring-mark k-${i}`}>
-              <circle cx={p.x} cy={p.y} r={14} className="pring-halo" />
-              <circle cx={p.x} cy={p.y} r={5} className="pring-dotnode" />
-            </g>
-          ))}
-          {Array.from({ length: TRAIL }, (_, k) => (
-            <circle
-              key={`t${k}`}
-              ref={(c) => (trail.current[k] = c)}
-              className="pring-trail"
-              r={3.2 - (k * 2.2) / TRAIL}
-              cx={start.x}
-              cy={start.y}
-              style={{ opacity: 0.42 * (1 - k / TRAIL) }}
-            />
-          ))}
-          <circle ref={dot} className="pring-traveller" r={3.6} cx={start.x} cy={start.y} />
+          {/* the clockwise flow: a thin arrow arc in the grey ring under the active segment */}
+          <g className="pw-arrow" style={{ transform: `rotate(${(active ?? 0) * 120}deg)` }} aria-hidden="true">
+            <path d={arc(-80, 20, ARROW_R)} />
+            <path d="M -5 -4.5 L 0 0 L -5 4.5" transform={`translate(${f(pt(20, ARROW_R).x)} ${f(pt(20, ARROW_R).y)}) rotate(${20 + 90})`} />
+          </g>
+          {nodes.map((p, i) =>
+            services(p.slug).map((s, j) => {
+              const a = -90 + 120 * i + 15 + 30 * j;
+              const n = pt(a, BAND_OUT);
+              const t0 = pt(a, BAND_IN);
+              const t1 = pt(a, GREY_OUT - 10);
+              return (
+                <g key={s.slug} className={`pw-node k-${i}`}>
+                  <line className="pw-tick" x1={t0.x} y1={t0.y} x2={t1.x} y2={t1.y} />
+                  <Link
+                    to={s.path}
+                    tabIndex={-1}
+                    aria-hidden="true"
+                    onMouseEnter={() => enter(i)}
+                    onClick={(e) => {
+                      if (isTouch() && active !== i) {
+                        e.preventDefault();
+                        setActive(i);
+                      } else {
+                        e.preventDefault();
+                        navigate(s.path);
+                      }
+                    }}
+                  >
+                    <circle className="pw-hit" cx={n.x} cy={n.y} r={NODE_R + 8} />
+                    <circle className="pw-plus-ring" cx={n.x} cy={n.y} r={NODE_R} />
+                    <path className="pw-plus" d={`M ${f(n.x - 4)} ${f(n.y)} H ${f(n.x + 4)} M ${f(n.x)} ${f(n.y - 4)} V ${f(n.y + 4)}`} />
+                  </Link>
+                </g>
+              );
+            }),
+          )}
+          {/* the start: a filled dot at 12 o'clock */}
+          <circle className="pw-start" cx={C} cy={C - BAND_OUT} r={5} aria-hidden="true" />
         </svg>
-        <div className="pring-centre">
-          <Wordmark size={24} />
+        <div className="pwheel-centre" aria-live="polite">
+          <Wordmark size={20} />
+          {cur ? (
+            <>
+              <p className="pw-centre-name">{cur.name}</p>
+              <p className="pw-centre-line">{cur.blurb}</p>
+            </>
+          ) : (
+            <p className="pw-centre-line">{REST_LINE}</p>
+          )}
         </div>
-        {nodes.map((p, i) => {
-          const at = P[i];
-          return (
-            <div
-              key={p.slug}
-              className={`pring-node k-${i}`}
-              style={{ left: `${(at.x / 600) * 100}%`, top: `${(at.y / 600) * 100}%` }}
-              onMouseEnter={() => !isPhone() && setActive(i)}
-            >
+        {nodes.map((p, i) =>
+          services(p.slug).map((s, j) => {
+            const a = -90 + 120 * i + 15 + 30 * j;
+            const at = pt(a, LABEL_R);
+            const cos = Math.cos(rad(a));
+            const sin = Math.sin(rad(a));
+            const side = cos >= 0 ? "r" : "l";
+            const ty = -50 * (1 - sin);
+            return (
               <Link
-                to={p.path}
-                className="pring-label"
+                key={s.slug}
+                to={s.path}
+                className={`pw-label side-${side} k-${i}`}
+                style={{ left: `${(at.x / 640) * 100}%`, top: `${(at.y / 640) * 100}%`, transform: `translate(${side === "r" ? 0 : -100}%, ${ty.toFixed(1)}%)` }}
+                onMouseEnter={() => enter(i)}
                 onFocus={() => setActive(i)}
-                onClick={(e) => {
-                  if (isPhone() && active !== i) {
-                    e.preventDefault();
-                    setActive(i);
-                  }
-                }}
+                aria-label={`${s.name}, ${p.name}`}
               >
-                <span className="pring-num">{String(i + 1).padStart(2, "0")}</span>
-                <span className="pring-name">{p.name}</span>
+                {s.name}
               </Link>
-              <div className="pring-panel">
-                {p.blurb && <p className="pring-blurb">{p.blurb}</p>}
-                <ul className="pring-services">
-                  {services(p.slug).map((s) => (
-                    <li key={s.slug}>
-                      <Link to={s.path}>{s.name}</Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          );
-        })}
+            );
+          }),
+        )}
       </div>
-      <div className="pring-below" aria-live="polite">
-        {active !== null && nodes[active] && (
-          <div>
-            <p className="pring-below-head">
-              <span className="pring-num">{String(active + 1).padStart(2, "0")}</span>
-              <Link to={nodes[active].path}>{nodes[active].name} →</Link>
-            </p>
-            {nodes[active].blurb && <p className="pring-blurb">{nodes[active].blurb}</p>}
+      {/* phone: the wheel stays on top, the pillars and services as a clean list below */}
+      <div className="pwheel-list">
+        {nodes.map((p, i) => (
+          <div key={p.slug} className={`pw-list-item k-${i}${active === i ? " is-on" : ""}`}>
+            <Link to={p.path} className="pw-list-head">
+              {p.name} →
+            </Link>
+            {p.blurb && <p className="pw-list-blurb">{p.blurb}</p>}
             <ul>
-              {services(nodes[active].slug).map((s) => (
+              {services(p.slug).map((s) => (
                 <li key={s.slug}>
                   <Link to={s.path}>{s.name}</Link>
                 </li>
               ))}
             </ul>
           </div>
-        )}
+        ))}
       </div>
     </div>
   );

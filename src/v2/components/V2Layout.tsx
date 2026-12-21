@@ -142,17 +142,22 @@ function Footer() {
     <footer className="iq-footer">
       <div className="container">
         <div className="iq-footer-grid">
-          {platform.pillars.map((p) => (
+          {/* Lavine 21 Dec 2026, footer "does not" make sense: one row, pillars + Industries + Firm; no duplicates. */}
+          {platform.pillars.filter((p) => p.slug !== "community").map((p) => (
             <div key={p.slug}>
               {col(p.name, [
                 { path: p.path, name: "Overview" },
                 ...SERVICES.filter((s) => s.pillar === p.slug),
-                ...(p.slug === "community" ? [{ path: "/community#nextgen", name: "NextGen" }] : []),
               ])}
             </div>
           ))}
           {col("Industries", INDUSTRIES)}
-          {col("Explore", [...platform.secondary, CASE_STUDIES, { path: "/pricing", name: "Pricing" }])}
+          {col("Firm", [
+            { path: "/community", name: "Community" },
+            { path: "/community#nextgen", name: "NextGen" },
+            CASE_STUDIES,
+            ...platform.secondary.filter((s) => s.path !== "/industries"),
+          ])}
         </div>
         <div className="iq-footer-base">
           <Link to="/" className="iq-wordmark" aria-label="Zenith home">
