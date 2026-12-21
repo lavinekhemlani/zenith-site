@@ -4,6 +4,7 @@ import { Link, useLocation } from "react-router-dom";
 import { V2Layout } from "@/v2/components/V2Layout";
 import { MonoLink, Section } from "@/v2/components/kit";
 import type { FAQ } from "@/v2/data/types";
+import { Closing, Hero } from "@/v2/components/editorial";
 
 export function V2Page({
   title,
@@ -51,12 +52,15 @@ function renderMarked(title: string, mark?: string) {
   );
 }
 
+/**
+ * Page hero. Text only: the full-bleed photographic hero was retired in the
+ * Dec 2026 editorial redesign. `image` is accepted for compatibility and ignored.
+ */
 export function PageHero({
   eyebrow,
   title,
   mark,
   lede,
-  image,
   crumbs,
 }: {
   eyebrow: string;
@@ -66,57 +70,7 @@ export function PageHero({
   image?: string;
   crumbs?: { to: string; label: string }[];
 }) {
-  return (
-    <section
-      style={{
-        position: "relative",
-        borderBottom: "1px solid var(--line)",
-        minHeight: image ? "52vh" : undefined,
-        display: "flex",
-        alignItems: "flex-end",
-        overflow: "hidden",
-      }}
-    >
-      {image && (
-        <>
-          <img
-            src={image}
-            alt=""
-            loading="eager"
-            style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}
-          />
-          <div
-            style={{
-              position: "absolute",
-              inset: 0,
-              background:
-                "linear-gradient(90deg, rgba(255,255,255,0.94) 0%, rgba(255,255,255,0.72) 55%, rgba(255,255,255,0.25) 100%)",
-            }}
-          />
-        </>
-      )}
-      <div className="container" style={{ position: "relative", padding: "72px 0 56px" }}>
-        {crumbs && crumbs.length > 0 && (
-          <nav style={{ display: "flex", gap: 10, marginBottom: 18, flexWrap: "wrap" }}>
-            {crumbs.map((c) => (
-              <MonoLink key={c.to} to={c.to}>
-                {c.label} /
-              </MonoLink>
-            ))}
-          </nav>
-        )}
-        <p className="mono" style={{ marginBottom: 16 }}>
-          {eyebrow}
-        </p>
-        <h1 style={{ maxWidth: "18ch" }}>{renderMarked(title, mark)}</h1>
-        {lede && (
-          <p className="lede" style={{ maxWidth: "60ch", marginTop: 20 }}>
-            {lede}
-          </p>
-        )}
-      </div>
-    </section>
-  );
+  return <Hero eyebrow={eyebrow} title={renderMarked(title, mark)} lede={lede} crumbs={crumbs} />;
 }
 
 export function LinkRows({
@@ -189,21 +143,7 @@ export function CTASection({
   title?: string;
   body?: string;
 }) {
-  return (
-    <Section tone="dark">
-      <div style={{ display: "grid", gap: 24, gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))" }}>
-        <h2 style={{ maxWidth: "16ch" }}>{title}</h2>
-        <div>
-          <p className="lede" style={{ maxWidth: "48ch" }}>
-            {body}
-          </p>
-          <div style={{ marginTop: 24 }}>
-            <MonoLink to="/contact">Contact Zenith →</MonoLink>
-          </div>
-        </div>
-      </div>
-    </Section>
-  );
+  return <Closing title={title} body={body} />;
 }
 
 /**

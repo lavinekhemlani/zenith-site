@@ -65,8 +65,8 @@ export default function InsightDetail() {
               to: serviceBySlug(s)?.path ?? "/",
               label: serviceBySlug(s)?.name ?? s,
             }))}
-            sectors={post.sector.map((s) => ({
-              to: `/industries/${s}`,
+            sectors={post.sector.filter((s, i, all) => all.findIndex((o) => industryBySlug(o)?.slug === industryBySlug(s)?.slug) === i).map((s) => ({
+              to: industryBySlug(s)?.path ?? "/industries",
               label: industryBySlug(s)?.name ?? s,
             }))}
           />

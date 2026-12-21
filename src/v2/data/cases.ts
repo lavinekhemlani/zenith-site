@@ -32,7 +32,11 @@ function sections(c: Case): BodySection[] {
     }));
 }
 
-export const cases: Tombstone[] = jsonCases.map((c) => ({
+/** US-first ordering; otherwise the order in cases.json. Facts are unchanged. */
+const isUS = (c: Case) => /United States/.test(c.geography);
+const ordered = [...jsonCases.filter(isUS), ...jsonCases.filter((c) => !isUS(c))];
+
+export const cases: Tombstone[] = ordered.map((c) => ({
   slug: c.slug,
   amount: c.amount ?? null,
   currency: c.currency ?? "USD",

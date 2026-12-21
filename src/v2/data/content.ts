@@ -1,5 +1,6 @@
 import type { GlossaryTerm, IndustrySlug, Insight, Person, ServiceSlug, Tombstone } from "./types";
 import { cases } from "./cases";
+import { inDivision } from "./taxonomy";
 import { glossary as glossaryJson, insights as insightsJson } from "@/content";
 
 /**
@@ -56,11 +57,11 @@ export function tombstonesByIndustry(industry: IndustrySlug, limit?: number) {
   return typeof limit === "number" ? rows.slice(0, limit) : rows;
 }
 
-export function filterTombstones(opts: { service?: ServiceSlug; industry?: IndustrySlug }) {
+export function filterTombstones(opts: { service?: ServiceSlug; industry?: string }) {
   return tombstones.filter(
     (t) =>
       (!opts.service || t.service.includes(opts.service)) &&
-      (!opts.industry || t.sector.includes(opts.industry))
+      (!opts.industry || inDivision(t.sector, opts.industry))
   );
 }
 

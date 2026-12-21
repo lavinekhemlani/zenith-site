@@ -17,7 +17,7 @@
           "name": "Shreyas Manchanda",
           "role": "Co-Founder and Chief Growth Officer",
           "image": "shreyas",
-          "bio": "Leads FIG and Debt Capital Markets. Has worked with 100+ founders on finance and led a US$250M emerging market consumer lending raise. Started in a Hong Kong family office and worked on raising a Greater Bay Area venture fund alongside former KKR, Google and US DoD executives."
+          "bio": "Leads FIG and Credit. Has worked with 100+ founders on finance and led a US$250M emerging market consumer lending raise. Started in a Hong Kong family office and worked on raising a Greater Bay Area venture fund alongside former KKR, Google and US DoD executives."
         }
       ]
     },
@@ -60,6 +60,13 @@
       "title": "Division Heads",
       "people": [
         {
+          "name": "Lavine Hemlani",
+          "role": "Head of Office of the CFO",
+          "coverage": "Office of the CFO",
+          "image": "lavine",
+          "bio": "Built and sold Xccelerate Global to a private equity buyer. Formerly in M&A at Lazard."
+        },
+        {
           "name": "Shreyas Manchanda",
           "role": "Head of Financial Institutions and Credit",
           "coverage": "FIG",
@@ -99,8 +106,9 @@
         {
           "name": "Kate Boyer",
           "role": "Co-Head of Consumer and Retail",
-          "bio": "",
-          "coverage": "Consumer and Retail"
+          "bio": "Co-founder and former CEO of Anatomie, the designer travel-wear brand she led for 18 years and grew into an Inc. 5000 omnichannel business across owned retail, wholesale and e-commerce. Founder and CEO of Success by Design, advising consumer brands on growth and capital raises, and a Certified Exit Guide with STS Capital Partners. Co-founder of La Leyenda and Board Chair of Rosi Dreams. MBA, Montpellier University. Based in Miami.",
+          "coverage": "Consumer and Retail",
+          "bioStatus": "draft: awaiting Lavine's confirmation"
         },
         {
           "name": "Josh Kriesel, Ph.D.",
@@ -110,10 +118,11 @@
           "image": "josh"
         },
         {
-          "name": "Charles Wong",
+          "name": "Charles Wong, MBA, ICD.D",
           "role": "Co-Head of Life Sciences Investment Banking",
-          "bio": "",
-          "coverage": "Life Sciences and Healthcare"
+          "bio": "Founder and CEO of CarePros, a B Corp and CARF-accredited provider of children's and disability services across Alberta and British Columbia and a four-time Globe and Mail Top Growing Company. He built it from US$5,000 with no outside capital to more than US$100M in contract revenue and 320+ staff. Co-founder and Executive Chair of Nurture Technology Solutions and Managing Director of Purposeful Property Investments. Formerly a leader at Tim Hortons, with roles across healthcare, technology, retail and private equity. BSc, University of Alberta; MBA, Ivey Business School; Harvard Business School OPM; ICD.D.",
+          "coverage": "Life Sciences and Healthcare",
+          "bioStatus": "draft: awaiting Lavine's confirmation"
         }
       ]
     }

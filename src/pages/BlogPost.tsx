@@ -1,5 +1,6 @@
 import { Layout } from "@/components/Layout";
 import blogPosts from "@/data/blogPosts.json";
+import hiddenPosts from "@/data/hiddenPosts.json";
 import { motion } from "framer-motion";
 import { Link, useParams, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
@@ -76,6 +77,7 @@ export default function BlogPost() {
     <Layout>
       <Helmet>
         <title>{post.title} | Zenith Resources</title>
+        {hiddenPosts.includes(post.slug) && <meta name="robots" content="noindex, follow" />}
         <meta name="description" content={post.description} />
         <meta property="og:title" content={post.title} />
         <meta property="og:description" content={post.description} />

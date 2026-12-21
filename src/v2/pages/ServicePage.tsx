@@ -24,6 +24,9 @@ import { PILLARS, SERVICES, industryBySlug } from "@/v2/data/taxonomy";
 import { caseCount, insightsByService, tombstonesByService } from "@/v2/data/content";
 import { IMG } from "@/v2/pages/homes/parts";
 import type { PillarSlug } from "@/v2/data/types";
+import { Head, IndexRows, PeopleGrid } from "@/v2/components/editorial";
+import { pillarLeads } from "@/v2/data/people";
+import platform from "@/content/platform.json";
 
 const SERVICE_IMAGE: Record<string, string> = {
   "debt-placement": IMG.towers,
@@ -42,13 +45,19 @@ export default function ServicePage({ pillar }: { pillar: PillarSlug }) {
   if (!service || service.pillar !== pillar) return <Navigate to={PILLARS[pillar].path} replace />;
 
   const siblings = SERVICES.filter((s) => s.pillar === pillar && s.slug !== service.slug);
-  const links = crossLinksForService(service.slug);
+  // One tile per division: older sector tags fold into their division (highest weight first).
+  const links = crossLinksForService(service.slug).filter(
+    (l, i, all) => all.findIndex((o) => industryBySlug(o.industry)?.slug === industryBySlug(l.industry)?.slug) === i,
+  );
   const insights = insightsByService(service.slug, 3);
   const isCapital = pillar === "investment-banking";
+  // Named lead only where the business has a designated head (e.g. Office of the CFO).
+  const pillarCopy = platform.pillars.find((p) => p.slug === pillar) as { leads?: string[]; leadCoverage?: string } | undefined;
+  const leads = pillarCopy?.leadCoverage ? pillarLeads(pillarCopy.leads, pillarCopy.leadCoverage) : [];
 
   return (
     <V2Page
-      title={`${service.name} | Zenith`}
+      title={`${service.name} | ${PILLARS[pillar].name} | Zenith`}
       description={service.answer_block.slice(0, 155)}
     >
       <FaqSchema faq={service.faq} />
@@ -67,7 +76,24 @@ export default function ServicePage({ pillar }: { pillar: PillarSlug }) {
           <MonoLink to={`/work?service=${service.slug}`}>See the case studies →</MonoLink>
         </div>
         <AnswerBlock>{service.answer_block}</AnswerBlock>
+        {service.pricing && (
+          <div className="note" style={{ marginTop: 40 }}>
+            <p style={{ color: "var(--ink)" }}>{service.pricing}</p>
+            <p style={{ marginTop: 14 }}>
+              <MonoLink to="/contact">Discuss a mandate →</MonoLink>
+            </p>
+          </div>
+        )}
       </Section>
+
+      {leads.length > 0 && (
+        <Section tone="band">
+          <Head eyebrow="Leadership" title={`Led by ${leads.map((l) => l.name).join(" and ")}`} />
+          <div className="lead-heads">
+            <PeopleGrid people={leads} bio="open" />
+          </div>
+        </Section>
+      )}
 
       <Section tone="band">
         <SectionHead title="Who this is for" />
@@ -157,6 +183,14 @@ export default function ServicePage({ pillar }: { pillar: PillarSlug }) {
         </>
       )}
 
+      {service.related && service.related.length > 0 && (
+        <Section>
+          <Head eyebrow="Related" title="Where this connects." />
+          <IndexRows items={service.related.map((r) => ({ to: r.to, name: r.label, detail: r.detail }))} />
+        </Section>
+      )}
+
+      {links.length > 0 && (
       <Section>
         <SectionHead
           title="Sectors"
@@ -167,13 +201,14 @@ export default function ServicePage({ pillar }: { pillar: PillarSlug }) {
           items={links.map((l) => ({
             anchor: l.industry,
             name: industryBySlug(l.industry)?.name ?? l.industry,
-            to: `/industries/${l.industry}#${service.slug}`,
+            to: `${industryBySlug(l.industry)?.path ?? "/industries"}#${service.slug}`,
             copy: l.copy,
             count: caseCount(service.slug, l.industry),
             countHref: `/work?service=${service.slug}&industry=${l.industry}`,
           }))}
         />
       </Section>
+      )}
 
       {tombstonesByService(service.slug).length > 0 && (
         <Section tone="band">

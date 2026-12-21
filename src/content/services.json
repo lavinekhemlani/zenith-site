@@ -2,11 +2,11 @@
   {
     "slug": "debt-placement",
     "pillar": "investment-banking",
-    "name": "Debt Capital Markets",
-    "h1": "Debt for companies that lend.",
+    "name": "Credit Placement",
+    "h1": "Credit for companies that lend.",
     "h1_mark": "that lend.",
-    "answer_block": "Debt placement is the process of structuring a credit facility and taking it to the lenders most likely to fund it. It applies to lending businesses and asset-backed originators that have outgrown their existing funding. Zenith structures warehouse, onward-lending and corporate facilities from USD 10m to USD 150m and runs the placement process across banks, private credit funds and development finance institutions.",
-    "lede": "Lending businesses live and die by their facilities. Zenith structures the debt, builds what credit funds actually diligence, and runs the reporting the facility requires; so the first tranche is never the last.",
+    "answer_block": "Credit placement is the process of structuring a credit facility and taking it to the lenders most likely to fund it. It applies to lending businesses and asset-backed originators that have outgrown their existing funding. Zenith structures warehouse, onward-lending and corporate facilities from USD 10m to USD 150m and runs the placement process across banks, private credit funds and development finance institutions.",
+    "lede": "Lending businesses live and die by their facilities. Zenith structures the facility, builds what credit funds actually diligence, and runs the reporting the facility requires; so the first tranche is never the last.",
     "audience": [
       {
         "label": "Consumer and embedded lenders",
@@ -83,7 +83,7 @@
         "range": "12 – 20 weeks from mandate to first close"
       }
     ],
-    "commercial_model": "A monthly retainer covers the desk; facility strategy, lender relationships, and the diligence pack maintained live. A success fee is paid on closed tranches. Banks staff a debt capital markets desk; lenders at this scale rent one.",
+    "commercial_model": "Scope and fees are agreed in writing before work begins.",
     "industries": [
       "lending-and-fintech",
       "real-assets-and-shipping",
@@ -200,7 +200,7 @@
         "range": "12 – 24 weeks from mandate to funding"
       }
     ],
-    "commercial_model": "A monthly retainer covers structuring, the fund process and diligence management. A success fee is paid on capital drawn. Where a bank facility turns out to be the better answer, we say so and the retainer stands on its own.",
+    "commercial_model": "Scope and fees are agreed in writing before work begins.",
     "industries": [
       "lending-and-fintech",
       "industrials-and-materials",
@@ -317,7 +317,7 @@
         "range": "6 – 18 months from mandate to financial close"
       }
     ],
-    "commercial_model": "A retainer through bankability and structuring, where most of the work sits, and a success fee at financial close. Pre-bankability work is priced as a fixed scope; it is considerably cheaper than a failed process.",
+    "commercial_model": "Scope and fees are agreed in writing before work begins.",
     "industries": [
       "infrastructure-and-energy",
       "industrials-and-materials",
@@ -430,7 +430,7 @@
         "range": "6 – 18 months to final close"
       }
     ],
-    "commercial_model": "A monthly work fee through readiness and process, plus a placement fee on capital closed, subject to local licensing and agreed in writing before any investor is approached.",
+    "commercial_model": "Scope and fees are agreed in writing before work begins.",
     "industries": [
       "asset-managers-and-funds",
       "lending-and-fintech",
@@ -578,7 +578,8 @@
         "question": "Will you work alongside our existing finance team?",
         "answer": "Almost always. The team keeps the ledger; the operator owns the model, the pack and the external relationships, and lifts the standard of both over the term."
       }
-    ]
+    ],
+    "pricing": "Monthly engagements from US$6K, scoped to the stage of the company."
   },
   {
     "slug": "transaction-advisory",
@@ -664,7 +665,7 @@
         "range": "Signing, or completion accounts where the mandate extends to them"
       }
     ],
-    "commercial_model": "A fixed fee by scope, agreed before work begins, with process support priced monthly where the deal runs long. No success fee on a diligence mandate; the analysis has to be capable of telling the client not to proceed.",
+    "commercial_model": "Scope and fees are agreed in writing before work begins.",
     "industries": [
       "industrials-and-materials",
       "life-sciences-and-medtech",
@@ -694,6 +695,13 @@
       {
         "question": "What if the diligence finds something serious?",
         "answer": "It gets written down plainly and early. The value of the exercise is the client deciding what to do with a finding on their own timetable, rather than responding to it in a call with the counterparty."
+      }
+    ],
+    "related": [
+      {
+        "to": "/office-of-the-cfo/valuation-and-quality-of-earnings",
+        "label": "Before a sale: Quality of Earnings",
+        "detail": "A sell-side QoE and data clean-up before the process, so the buyer's diligence confirms the price rather than chipping it."
       }
     ]
   },
@@ -1159,6 +1167,220 @@
       {
         "question": "What does Platform Acquisitions cover?",
         "answer": "Zenith explores opportunities to acquire and scale underperforming lending businesses. Assessment focuses on the quality of the loan book, operating performance, funding arrangements and a practical improvement plan. Opportunities remain subject to diligence and relevant requirements. No fund, capital commitment or investment return is represented."
+      }
+    ]
+  },
+  {
+    "slug": "valuation-and-quality-of-earnings",
+    "pillar": "office-of-the-cfo",
+    "name": "Valuation and Quality of Earnings",
+    "h1": "Numbers that hold up in diligence.",
+    "h1_mark": "hold up in diligence.",
+    "answer_block": "A sell-side Quality of Earnings (QoE) review tests the earnings a buyer will pay for before the buyer tests them: normalised EBITDA, revenue quality, the working capital peg and net debt items. Zenith prepares the QoE and cleans up the underlying data so the numbers reconcile in buyer diligence, and provides independent valuations for raises, ESOPs and 409A, plus fairness views.",
+    "lede": "Every adjustment a buyer finds in diligence becomes a price chip. Find them first, explain them on your terms, and the multiple holds.",
+    "audience": [
+      {
+        "label": "Owners 12 to 24 months from a sale",
+        "detail": "Businesses that want the earnings, adjustments and working capital story settled before an M&A process starts, not during it."
+      },
+      {
+        "label": "Companies before a raise",
+        "detail": "Founders who need an independent valuation and numbers that reconcile before investors open the data room."
+      },
+      {
+        "label": "Sponsors preparing a portfolio exit",
+        "detail": "Investors who want a sell-side QoE in hand so the buyer's diligence confirms the case rather than rebuilding it."
+      }
+    ],
+    "phases": [
+      {
+        "label": "Phase",
+        "title": "Clean-up",
+        "items": [
+          "Reconcile the general ledger, management accounts and bank records",
+          "Restate inconsistent periods onto one basis",
+          "Document revenue recognition, cut-off and accrual policies",
+          "Build a diligence-ready data set by month, customer and product"
+        ]
+      },
+      {
+        "label": "Phase",
+        "title": "Quality of Earnings",
+        "items": [
+          "Normalised EBITDA with every adjustment evidenced",
+          "Revenue quality: concentration, recurrence, churn and pricing",
+          "Working capital analysis and a defensible peg",
+          "Net debt and debt-like items identified before the buyer does"
+        ]
+      },
+      {
+        "label": "Phase",
+        "title": "Valuation",
+        "items": [
+          "Independent valuation for a raise or a transaction",
+          "ESOP and 409A valuations",
+          "Fairness views for boards and shareholders",
+          "Support through buyer and investor diligence questions"
+        ]
+      }
+    ],
+    "parameters_table": [
+      {
+        "parameter": "Typical timing",
+        "range": "12 to 24 months before a sale; ahead of a raise or a portfolio exit"
+      },
+      {
+        "parameter": "Scope",
+        "range": "Data clean-up, sell-side QoE, valuation, or any combination"
+      },
+      {
+        "parameter": "Deliverables",
+        "range": "QoE report, normalised EBITDA bridge, working capital peg analysis, net debt schedule, valuation report"
+      },
+      {
+        "parameter": "Works with",
+        "range": "Investment Banking on the sale or raise; Fractional CFO on the monthly close"
+      }
+    ],
+    "commercial_model": "Scoped per engagement and agreed in writing before work begins. The QoE and valuation are independent work products: the fee does not depend on a transaction closing or on the number the work produces.",
+    "industries": [],
+    "faq": [
+      {
+        "question": "What is a sell-side Quality of Earnings review?",
+        "answer": "A sell-side QoE is a review the seller commissions before an M&A process. It sets out normalised EBITDA, revenue quality, the working capital peg and net debt items, so the seller understands and can evidence the earnings a buyer will diligence."
+      },
+      {
+        "question": "Why prepare a QoE before going to market?",
+        "answer": "A buyer's diligence team looks for adjustments that reduce the price. A cleaner QoE, prepared in advance, means fewer price chips in diligence and supports a better exit multiple, because issues are found and explained by the seller first."
+      },
+      {
+        "question": "When should an owner start?",
+        "answer": "Ideally 12 to 24 months before a sale. That leaves time to clean up the data, fix reporting issues and show a clean run of periods, rather than explaining gaps during diligence."
+      },
+      {
+        "question": "What does QoE data clean-up involve?",
+        "answer": "Reconciling the books: matching the ledger, management accounts and bank records, restating periods onto one consistent basis, and documenting the accounting policies, so the numbers hold up when a buyer tests them."
+      },
+      {
+        "question": "What valuations does Zenith provide?",
+        "answer": "Independent valuations for capital raises, ESOP and 409A purposes, and fairness views for boards and shareholders on a proposed transaction."
+      },
+      {
+        "question": "How does this connect to the rest of Zenith?",
+        "answer": "The QoE feeds directly into an Investment Banking sale or raise, and the Fractional CFO team can keep the monthly close at the same standard afterwards. Each mandate is scoped separately."
+      }
+    ]
+  },
+  {
+    "slug": "restructuring-and-special-situations",
+    "pillar": "investment-banking",
+    "name": "Restructuring and Special Situations",
+    "h1": "Time, liquidity and a credible plan.",
+    "h1_mark": "a credible plan.",
+    "answer_block": "Restructuring and special situations advice helps a company, sponsor or lender through covenant pressure, a looming maturity or a liquidity squeeze. Zenith advises on refinancing and maturity extensions, lender and creditor negotiations, covenant resets and amend-and-extend transactions, rescue and bridge financing, and distressed M&A and asset sales, starting from a 13-week cash flow that every party can rely on.",
+    "lede": "Stress compresses every timetable. The first job is to buy time with numbers creditors believe; the second is to use that time to fix the capital structure.",
+    "audience": [
+      {
+        "label": "Companies under covenant or liquidity pressure",
+        "detail": "Businesses facing a covenant breach, a maturity they cannot refinance on current terms, or a cash runway measured in weeks."
+      },
+      {
+        "label": "Sponsors with a struggling portfolio company",
+        "detail": "Investors who need an independent view of the options: amend-and-extend, new money, a sale of assets or of the business."
+      },
+      {
+        "label": "Lenders on a stressed credit",
+        "detail": "Credit providers that need an independent adviser to test the borrower's cash forecast, plan and recovery options."
+      }
+    ],
+    "phases": [
+      {
+        "label": "Phase",
+        "title": "Triage",
+        "items": [
+          "13-week cash flow built from actuals",
+          "Liquidity runway and covenant headroom",
+          "Map of creditors, maturities and security",
+          "Immediate cash levers and stakeholder communication plan"
+        ]
+      },
+      {
+        "label": "Phase",
+        "title": "Negotiate",
+        "items": [
+          "Options analysis: refinance, amend-and-extend, new money or sale",
+          "Covenant reset and maturity extension proposals",
+          "Lender and creditor negotiations",
+          "Rescue and bridge financing processes"
+        ]
+      },
+      {
+        "label": "Phase",
+        "title": "Execute",
+        "items": [
+          "Refinancing or amended facility closed",
+          "Distressed M&A and asset sale processes",
+          "Reporting to creditors through the agreed plan",
+          "Handover to a stable finance function"
+        ]
+      }
+    ],
+    "parameters_table": [
+      {
+        "parameter": "Situations",
+        "range": "Covenant pressure, approaching maturities, liquidity shortfalls, underperforming portfolio companies"
+      },
+      {
+        "parameter": "Tools",
+        "range": "Refinancing, maturity extension, amend-and-extend, covenant reset, rescue and bridge financing, distressed M&A and asset sales"
+      },
+      {
+        "parameter": "Counterparties",
+        "range": "Banks, private credit funds, asset-based lenders, sponsors and strategic buyers"
+      },
+      {
+        "parameter": "Works with",
+        "range": "Office of the CFO for the 13-week cash flow; Investment Management on platform acquisitions"
+      }
+    ],
+    "commercial_model": "Scope and fees are agreed in writing before work begins.",
+    "industries": [],
+    "related": [
+      {
+        "to": "/office-of-the-cfo/fractional-cfo",
+        "label": "Cash and liquidity triage: Office of the CFO",
+        "detail": "The 13-week cash flow, weekly cash monitoring and the monthly close that creditors rely on during a restructuring."
+      },
+      {
+        "to": "/investment-management/platform-acquisitions",
+        "label": "Buying distressed lenders and platforms: Investment Management",
+        "detail": "Assessing underperforming lending businesses and platforms for acquisition and scaling."
+      }
+    ],
+    "faq": [
+      {
+        "question": "What does restructuring and special situations advice cover?",
+        "answer": "Refinancing and maturity extensions, lender and creditor negotiations, covenant resets and amend-and-extend transactions, rescue and bridge financing, distressed M&A and asset sales, and the cash and liquidity triage that underpins all of them."
+      },
+      {
+        "question": "Why start with a 13-week cash flow?",
+        "answer": "Creditors negotiate on liquidity. A 13-week cash flow built from actuals shows how long the business can run, what it needs and when, and it becomes the shared set of numbers every party works from. Zenith's Office of the CFO builds and maintains it."
+      },
+      {
+        "question": "What is an amend-and-extend?",
+        "answer": "An amend-and-extend changes the terms of an existing credit facility, typically extending its maturity and resetting covenants, in exchange for concessions such as a higher margin, a fee or tighter reporting. It can buy time without a full refinancing."
+      },
+      {
+        "question": "Do you advise lenders as well as companies?",
+        "answer": "Yes. Lenders on a stressed credit may need an independent adviser to test the borrower's forecast, plan and recovery options. On any mandate, Zenith acts for one side, set out in the engagement letter."
+      },
+      {
+        "question": "Can Zenith arrange rescue or bridge financing?",
+        "answer": "Zenith runs the process with private credit funds and other lending partners. Financing depends on each lender's diligence and requirements and is never guaranteed."
+      },
+      {
+        "question": "Does Zenith buy distressed lenders?",
+        "answer": "Zenith's Investment Management business explores the acquisition and scaling of underperforming lending businesses and platforms. Opportunities are assessed individually."
       }
     ]
   }

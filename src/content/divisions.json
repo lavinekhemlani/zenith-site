@@ -1,0 +1,62 @@
+[
+  {
+    "slug": "fig-and-credit",
+    "name": "FIG and Credit",
+    "short": "FIG and Credit",
+    "lede": "Credit for lenders, specialty finance and fund managers, structured around the loan book and the fund.",
+    "coverage": "Non-bank and fintech lenders, trade and supply-chain finance, specialty finance, asset and fund managers, insurance and reinsurance, and digital assets.",
+    "heads": ["Shreyas Manchanda"],
+    "legacy": ["lending-and-fintech", "asset-managers-and-funds"],
+    "image": "towers"
+  },
+  {
+    "slug": "power-energy-resources-and-infrastructure",
+    "name": "PERI: Power, Energy, Resources and Infrastructure",
+    "short": "PERI",
+    "lede": "Project and structured finance for power, energy, resources and infrastructure, sized to the contracts lenders underwrite.",
+    "coverage": "Power and energy transition projects, processing and materials, resources, and contracted infrastructure.",
+    "heads": ["Shalen Shivpuri", "Thierry Olive"],
+    "legacy": ["infrastructure-and-energy", "industrials-and-materials"],
+    "image": "bridge"
+  },
+  {
+    "slug": "real-estate",
+    "name": "Real Estate",
+    "short": "Real Estate",
+    "lede": "Acquisitions, joint ventures, divestments and financings for real estate and real assets.",
+    "coverage": "Real estate investment and corporate finance, leasehold and operating real assets, and asset-backed financings.",
+    "heads": ["Elle Xu, CFA"],
+    "legacy": ["real-assets-and-shipping"],
+    "image": "stair"
+  },
+  {
+    "slug": "sports-media-and-entertainment",
+    "name": "Sports, Media and Entertainment",
+    "short": "Sports, Media and Entertainment",
+    "lede": "Capital and transactions for businesses in sport, media and entertainment.",
+    "coverage": "Sports, media and entertainment businesses and the investors behind them.",
+    "heads": ["Sanjeet Sahni"],
+    "legacy": [],
+    "image": "skyline"
+  },
+  {
+    "slug": "consumer-and-retail",
+    "name": "Consumer and Retail",
+    "short": "Consumer and Retail",
+    "lede": "Working capital, growth facilities and M&A for consumer brands, retailers and online businesses.",
+    "coverage": "Branded consumer businesses, retail, e-commerce and direct-to-consumer.",
+    "heads": ["Lavine Hemlani", "Kate Boyer"],
+    "legacy": ["consumer-and-cpg", "ecommerce-and-dtc"],
+    "image": "atrium"
+  },
+  {
+    "slug": "life-sciences-and-healthcare",
+    "name": "Life Sciences and Healthcare",
+    "short": "Life Sciences and Healthcare",
+    "lede": "Capital raising, M&A and finance functions for life sciences, medtech and healthcare companies.",
+    "coverage": "Pharmaceuticals, biotechnology, medical devices, diagnostics, healthcare services and healthcare technology.",
+    "heads": ["Josh Kriesel, Ph.D.", "Charles Wong, MBA, ICD.D"],
+    "legacy": ["life-sciences-and-medtech"],
+    "image": "desk"
+  }
+]

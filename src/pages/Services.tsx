@@ -1,5 +1,6 @@
 import { Layout } from "@/components/Layout";
 import blogPosts from "@/data/blogPosts.json";
+import hiddenPosts from "@/data/hiddenPosts.json";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
@@ -36,7 +37,7 @@ interface BlogPost {
 export default function Services() {
   const { data: posts } = useQuery({
     queryKey: ["featured-blog-posts"],
-    queryFn: async () => (blogPosts as unknown as BlogPost[]).slice(0, 3),
+    queryFn: async () => (blogPosts as unknown as BlogPost[]).filter((p) => !hiddenPosts.includes(p.slug)).slice(0, 3),
   });
 
   return (

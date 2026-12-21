@@ -49,7 +49,7 @@
       "debt-placement"
     ],
     "geography": "Southeast Asia · South Asia",
-    "role": "Debt advisory",
+    "role": "Credit advisory",
     "counterpartyType": "International banks · private credit funds · special situations desks",
     "status": "secured",
     "body": {
@@ -74,7 +74,7 @@
   },
   {
     "slug": "mena-green-hydrogen-ammonia-programme",
-    "headline": "Debt structuring for a green hydrogen and ammonia production programme",
+    "headline": "Credit structuring for a green hydrogen and ammonia production programme",
     "structureLine": "Project finance debt sizing, sculpting and DSCR covenant design for a Gulf hydrogen and ammonia programme",
     "sector": [
       "infrastructure-and-energy"
@@ -287,8 +287,8 @@
   },
   {
     "slug": "flex-office-operator-debt-diligence",
-    "headline": "Debt diligence on a business whose asset base is entirely leasehold",
-    "structureLine": "Buy-side debt diligence on a multi-site flexible workspace operator; group structure, site-level unit economics, lease book, and pledgeable security",
+    "headline": "Credit diligence on a business whose asset base is entirely leasehold",
+    "structureLine": "Buy-side credit diligence on a multi-site flexible workspace operator; group structure, site-level unit economics, lease book, and pledgeable security",
     "sector": [
       "real-assets-and-shipping"
     ],
@@ -317,7 +317,7 @@
   {
     "slug": "greater-china-trade-finance-receivables-platforms",
     "headline": "Facilities for platforms lending against trade documents, not balance sheets",
-    "structureLine": "Debt placement mandates for trade finance and commodity receivables platforms; facility structuring and lender engagement",
+    "structureLine": "Credit placement mandates for trade finance and commodity receivables platforms; facility structuring and lender engagement",
     "sector": [
       "lending-and-fintech"
     ],
@@ -325,7 +325,7 @@
       "debt-placement"
     ],
     "geography": "Hong Kong · Greater China",
-    "role": "Debt advisory",
+    "role": "Credit advisory",
     "status": "advised",
     "body": {
       "situation": "Platforms financing trade receivables and commodity flows, each seeking facilities to scale a book that turns over rapidly and is secured against underlying trade documents rather than against a balance sheet.",

@@ -1,133 +1,123 @@
-import { Navigate, useParams } from "react-router-dom";
-import {
-  AnswerBlock,
-  LastReviewed,
-  MonoLink,
-  Section,
-  SectionHead,
-  TombstoneGrid,
-} from "@/v2/components/kit";
-import {
-  CTASection,
-  CrossLinkTiles,
-  FaqAccordion,
-  FaqSchema,
-  LinkRows,
-  PageHero,
-  V2Page,
-} from "@/v2/components/pagekit";
-import { INDUSTRY_IMAGE, industryContentBySlug } from "@/v2/data/industries-content";
-import { crossLinksForIndustry } from "@/v2/data/crosslinks";
-import { serviceBySlug } from "@/v2/data/taxonomy";
-import { caseCount, insightsByIndustry, tombstonesByIndustry } from "@/v2/data/content";
+import { Link, Navigate, useParams } from "react-router-dom";
+import { MonoLink, Section } from "@/v2/components/kit";
+import { FaqAccordion, FaqSchema, V2Page } from "@/v2/components/pagekit";
+import { Closing, Head, Hero, IndexRows, PeopleGrid, WorkGrid } from "@/v2/components/editorial";
 import { Prose } from "@/v2/components/autolink";
-import { lastReviewed } from "@/content";
+import { industryContentBySlug } from "@/v2/data/industries-content";
+import { crossLinksForIndustry } from "@/v2/data/crosslinks";
+import { divisionBySlug, divisionFor, serviceBySlug } from "@/v2/data/taxonomy";
+import { filterTombstones, insights as allInsights } from "@/v2/data/content";
+import { divisionHeads } from "@/v2/data/people";
+import { inDivision } from "@/v2/data/taxonomy";
+import type { IndustryRecord } from "@/content";
 
 /**
- * Industries are routers, not services. Nothing here describes a new offering ;
- * it re-presents the same eight services in one sector's language and routes to
- * the canonical service pages.
- *
- * Where a filtered block returns nothing, it renders nothing. No empty state.
+ * A division page. Led by its named heads; the sector perspective, services,
+ * case studies and insights come from the finer sector records the division
+ * absorbs. Where a block has nothing, it renders nothing.
  */
 export default function IndustryPage() {
   const { slug = "" } = useParams();
-  const industry = industryContentBySlug(slug);
-  if (!industry) return <Navigate to="/industries" replace />;
+  const division = divisionBySlug(slug);
+  if (!division) {
+    // Older sector URLs move permanently to their division.
+    const target = divisionFor(slug);
+    return <Navigate to={target ? target.path : "/industries"} replace />;
+  }
 
-  // Ordered by the record's `services` array, not by weight.
-  const all = crossLinksForIndustry(industry.slug);
-  const links = industry.services
-    .map((s) => all.find((l) => l.service === s))
-    .filter((l): l is NonNullable<typeof l> => Boolean(l));
-  const insights = insightsByIndustry(industry.slug, 3);
-  const cases = tombstonesByIndustry(industry.slug, 3);
+  const records = division.legacy.map((l) => industryContentBySlug(l)).filter((r): r is IndustryRecord => Boolean(r));
+  const heads = divisionHeads(division.heads);
+  const faq = records.flatMap((r) => r.faq);
+
+  // Services in record order, one row per service.
+  const serviceRows: { to: string; name: string; detail?: string }[] = [];
+  for (const r of records) {
+    const links = crossLinksForIndustry(r.slug);
+    for (const s of r.services) {
+      const svc = serviceBySlug(s);
+      if (!svc || serviceRows.some((x) => x.to === svc.path)) continue;
+      serviceRows.push({ to: svc.path, name: svc.name, detail: links.find((l) => l.service === s)?.copy ?? svc.oneLine });
+    }
+  }
+
+  const work = filterTombstones({ industry: division.slug });
+  const notes = allInsights.filter((i) => inDivision(i.sector, division.slug)).slice(0, 3);
 
   return (
-    <V2Page
-      title={`${industry.name} | Zenith`}
-      description={industry.answerBlock.slice(0, 155)}
-    >
-      <FaqSchema faq={industry.faq} />
+    <V2Page title={`${division.name} | Industries | Zenith`} description={`${division.lede} Led by ${heads.map((h) => h.name).join(" and ")}.`}>
+      {faq.length > 0 && <FaqSchema faq={faq} />}
+      <Hero eyebrow="Industries" title={division.name} lede={division.lede} crumbs={[{ to: "/industries", label: "Industries" }]} />
 
-      <PageHero
-        eyebrow={`Sector / ${industry.name}`}
-        title={industry.h1}
-        mark={industry.highlight}
-        lede={industry.lede}
-        image={INDUSTRY_IMAGE[industry.slug]}
-      />
+      {heads.length > 0 && (
+        <Section>
+          <Head eyebrow="Division heads" title={heads.length > 1 ? "Co-heads" : "Head of division"} support={division.coverage} />
+          <PeopleGrid people={heads} variant="large" bio="open" />
+        </Section>
+      )}
 
-      <Section>
-        <div style={{ display: "flex", gap: 28, flexWrap: "wrap", marginBottom: 40 }}>
-          <MonoLink to="/contact">Discuss a mandate →</MonoLink>
-          <MonoLink to={`/work?industry=${industry.slug}`}>See the case studies →</MonoLink>
-        </div>
-        <AnswerBlock>{industry.answerBlock}</AnswerBlock>
-      </Section>
-
-      <Section tone="band">
-        <SectionHead
-          title="The capital problem in this sector"
-          support="Where financings in this sector are won, and where they stall."
-        />
-        <div style={{ display: "grid", gap: 44, maxWidth: "68ch" }}>
-          {industry.pov.map((p) => (
-            <div key={p.heading}>
-              <h2 style={{ fontSize: 26, margin: 0 }}>{p.heading}</h2>
-              <Prose text={p.body} />
+      {records.map((r) => (
+        <Section tone="band" key={r.slug}>
+          <div className="two-col">
+            <p className="mono">{r.name.replace(/&/g, "and")}</p>
+            <div>
+              <p className="statement">{r.h1}</p>
+              <p className="lede" style={{ marginTop: 28, maxWidth: "62ch" }}>
+                {r.answerBlock}
+              </p>
+              <div style={{ marginTop: 40, borderTop: "1px solid var(--ink)" }}>
+                {r.pov.map((p) => (
+                  <details key={p.heading} className="faq-item" style={{ borderBottom: "1px solid var(--line)" }}>
+                    <summary style={{ cursor: "pointer", listStyle: "none", padding: "20px 0", display: "flex", justifyContent: "space-between", gap: 20 }}>
+                      <h3 style={{ fontSize: 19, margin: 0 }}>{p.heading}</h3>
+                      <span aria-hidden>+</span>
+                    </summary>
+                    <div style={{ paddingBottom: 24, maxWidth: "64ch" }}>
+                      <Prose text={p.body} />
+                    </div>
+                  </details>
+                ))}
+              </div>
             </div>
-          ))}
-        </div>
-      </Section>
+          </div>
+        </Section>
+      ))}
 
-      {links.length > 0 && (
+      {serviceRows.length > 0 && (
         <Section>
-          <SectionHead
-            title="Where Zenith fits"
-            support="The same services, in this sector's terms. Each routes to the canonical page."
-          />
-          <CrossLinkTiles
-            mode="industry"
-            items={links.map((l) => ({
-              anchor: l.service,
-              name: serviceBySlug(l.service)?.name ?? l.service,
-              to: `${serviceBySlug(l.service)?.path ?? "/"}#${industry.slug}`,
-              copy: l.copy,
-              count: caseCount(l.service, industry.slug),
-              countHref: `/work?service=${l.service}&industry=${industry.slug}`,
-            }))}
-          />
+          <Head eyebrow="Services" title="Where Zenith fits." />
+          <IndexRows items={serviceRows} />
         </Section>
       )}
 
-      {cases.length > 0 && (
+      {work.length > 0 && (
         <Section tone="band">
-          <SectionHead title="Selected transactions" support="Tagged to this sector." />
-          <TombstoneGrid items={cases} />
+          <Head eyebrow="Selected work" title="Recent mandates." action={<MonoLink to={`/work?industry=${division.slug}`}>All case studies →</MonoLink>} />
+          <WorkGrid items={work} />
         </Section>
       )}
 
-      {insights.length > 0 && (
+      {notes.length > 0 && (
         <Section>
-          <SectionHead title="Insights" support="Written for this sector." />
-          <LinkRows
-            items={insights.map((i) => ({
-              to: `/insights/${i.slug}`,
-              name: i.title,
-              detail: i.answer_block,
-            }))}
-          />
+          <Head eyebrow="Insights" title="Notes from the division." />
+          <div className="insight-grid">
+            {notes.map((x) => (
+              <Link key={x.slug} to={`/insights/${x.slug}`} className="insight-card">
+                <p className="mono">Insight</p>
+                <h3>{x.title}</h3>
+              </Link>
+            ))}
+          </div>
         </Section>
       )}
 
-      <Section tone={insights.length > 0 ? "band" : undefined}>
-        <SectionHead title="Questions we are asked" />
-        <FaqAccordion faq={industry.faq} />
-        <LastReviewed date={lastReviewed(industry.updatedAt)} />
-      </Section>
+      {faq.length > 0 && (
+        <Section tone="band">
+          <Head eyebrow="Questions" title="Questions we are asked." />
+          <FaqAccordion faq={faq} />
+        </Section>
+      )}
 
-      <CTASection />
+      <Closing title={`Talk to ${division.short}.`} />
     </V2Page>
   );
 }

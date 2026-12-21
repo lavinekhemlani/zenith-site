@@ -27,7 +27,7 @@ export default function WorkDetail() {
         ] as [string, string][])
       : []),
     ["Role", item.role],
-    ["Sector", item.sector.map((s) => industryBySlug(s)?.name ?? s).join(" · ")],
+    ["Sector", [...new Set(item.sector.map((s) => industryBySlug(s)?.name ?? s))].join(" · ")],
     ["Service", item.service.map((s) => serviceBySlug(s)?.name ?? s).join(" · ")],
     ["Geography", item.geography],
     ["Counterparty", item.counterparty_type],
@@ -74,7 +74,7 @@ export default function WorkDetail() {
                     </MonoLink>
                   ) : null;
                 })}
-                {item.sector.map((s) => {
+                {item.sector.filter((s, i, all) => all.findIndex((o) => industryBySlug(o)?.slug === industryBySlug(s)?.slug) === i).map((s) => {
                   const ind = industryBySlug(s);
                   return ind ? (
                     <MonoLink key={s} to={ind.path}>

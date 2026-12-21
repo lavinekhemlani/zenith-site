@@ -5,7 +5,7 @@ import { Section, FilterRow, TombstoneGrid } from "@/v2/components/kit";
 import { CTASection, PageHero, V2Page } from "@/v2/components/pagekit";
 import { filterTombstones } from "@/v2/data/content";
 import { INDUSTRIES, SERVICES } from "@/v2/data/taxonomy";
-import type { IndustrySlug, ServiceSlug } from "@/v2/data/types";
+import type { ServiceSlug } from "@/v2/data/types";
 import { IMG } from "@/v2/pages/homes/parts";
 
 /** Filters compose and are crawlable: /work?service=x&industry=y */
@@ -25,7 +25,7 @@ export default function WorkIndex() {
     () =>
       filterTombstones({
         service: (service as ServiceSlug) || undefined,
-        industry: (industry as IndustrySlug) || undefined,
+        industry: industry || undefined,
       }),
     [service, industry],
   );
@@ -33,7 +33,7 @@ export default function WorkIndex() {
   return (
     <V2Page
       title="Case studies | Zenith"
-      description="Selected mandates across debt placement, private credit, project finance, fund placement and advisory."
+      description="Selected mandates across credit placement, private credit, project finance, fund placement and advisory."
     >
       {/* Filtered views are canonicalised to the unfiltered parent. */}
       <Helmet>

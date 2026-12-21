@@ -15,7 +15,6 @@ import V2Team from "./v2/pages/firm/Team";
 import V2Offices from "./v2/pages/firm/Offices";
 import V2Careers from "./v2/pages/firm/Careers";
 import V2Contact from "./v2/pages/Contact";
-import V2Pricing from "./v2/pages/Pricing";
 import NotFound from "./pages/NotFound";
 import { ScrollToTop } from "./components/ScrollToTop";
 
@@ -50,7 +49,8 @@ const AppRoutes = () => (
       <Route path="/office-of-the-cfo/:slug" element={<V2ServicePage pillar="office-of-the-cfo" />} />
       <Route path="/investment-management" element={<PillarPage pillar="investment-management" />} />
       <Route path="/investment-management/:slug" element={<V2ServicePage pillar="investment-management" />} />
-      <Route path="/community" element={<PillarPage pillar="community" />} />
+      <Route path="/nextgen" element={<PillarPage pillar="community" />} />
+      <Route path="/community" element={<Navigate to="/nextgen" replace />} />
       <Route path="/capital-markets" element={<OldPillarRedirect pillar="investment-banking" />} />
       <Route path="/capital-markets/:slug" element={<OldPillarRedirect pillar="investment-banking" />} />
       <Route path="/advisory" element={<OldPillarRedirect pillar="office-of-the-cfo" />} />
@@ -75,7 +75,8 @@ const AppRoutes = () => (
       <Route path="/firm/offices" element={<V2Offices />} />
       <Route path="/firm/careers" element={<V2Careers />} />
       <Route path="/contact" element={<V2Contact />} />
-      <Route path="/pricing" element={<V2Pricing />} />
+      {/* Pricing is a single line on the Office of the CFO pages; the old tier page redirects there. */}
+      <Route path="/pricing" element={<Navigate to="/office-of-the-cfo" replace />} />
 
       {/* Resources + admin still run on the legacy chrome */}
       <Route path="/blog" element={<LegacyRedirect />} />

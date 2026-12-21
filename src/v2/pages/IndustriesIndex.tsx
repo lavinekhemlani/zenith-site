@@ -1,47 +1,43 @@
 import { Link } from "react-router-dom";
-import { Section, SectionHead } from "@/v2/components/kit";
-import { CTASection, PageHero, V2Page } from "@/v2/components/pagekit";
-import { INDUSTRY_CONTENT, INDUSTRY_IMAGE } from "@/v2/data/industries-content";
-import { IMG } from "@/v2/pages/homes/parts";
+import { Section } from "@/v2/components/kit";
+import { V2Page } from "@/v2/components/pagekit";
+import { Closing, Hero, PeopleGrid } from "@/v2/components/editorial";
+import { DIVISIONS } from "@/v2/data/taxonomy";
+import { divisionHeads } from "@/v2/data/people";
 
 export default function IndustriesIndex() {
   return (
     <V2Page
       title="Industries | Zenith"
-      description="Sector coverage across lending and fintech, infrastructure and energy, life sciences, real assets, fund managers, industrials, e-commerce and consumer."
+      description="Six industry divisions: FIG and Credit; PERI (Power, Energy, Resources and Infrastructure); Real Estate; Sports, Media and Entertainment; Consumer and Retail; Life Sciences and Healthcare."
     >
-      <PageHero
-        eyebrow="Coverage"
-        title="Eight sectors we work in."
-        lede="Coverage is deliberately narrow. We work where we can read the collateral, the contracts and the counterparties without a learning curve."
-        image={IMG.harbour}
+      <Hero
+        eyebrow="Industries"
+        title="Six industry divisions."
+        lede="Each division is led by its own heads and draws on Investment Banking, the Office of the CFO and Investment Management."
       />
-
       <Section>
-        <SectionHead
-          title="Sectors"
-          support="Each page carries the sector thesis and the services that route into it."
-        />
-        <div className="ind-grid">
-          {INDUSTRY_CONTENT.map((i) => (
-            <Link key={i.slug} to={`/industries/${i.slug}`} className="ind-tile">
-              <img src={INDUSTRY_IMAGE[i.slug]} alt={i.name} loading="lazy" />
-              <span className="ind-scrim" />
+        {DIVISIONS.map((d, i) => (
+          <div className="div-row" key={d.slug}>
+            <div>
+              <p className="mono" style={{ marginBottom: 16 }}>
+                {String(i + 1).padStart(2, "0")}
+              </p>
               <h3>
-                {i.name}
-                <span
-                  className="small"
-                  style={{ display: "block", fontWeight: 400, marginTop: 8, opacity: 0.86 }}
-                >
-                  {i.lede}
-                </span>
+                <Link to={d.path}>{d.name}</Link>
               </h3>
-            </Link>
-          ))}
-        </div>
+              <p style={{ color: "var(--ink-80)", marginTop: 14, maxWidth: "40ch" }}>{d.lede}</p>
+              <p style={{ marginTop: 20 }}>
+                <Link className="mlink" to={d.path}>
+                  {d.short} →
+                </Link>
+              </p>
+            </div>
+            <PeopleGrid people={divisionHeads(d.heads)} bio="none" />
+          </div>
+        ))}
       </Section>
-
-      <CTASection />
+      <Closing />
     </V2Page>
   );
 }

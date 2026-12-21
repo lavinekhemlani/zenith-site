@@ -15,7 +15,9 @@ export type ServiceSlug =
   | "finance-operations-and-bookkeeping"
   | "lp-liquidity-and-nav-financing"
   | "gp-financing"
-  | "platform-acquisitions";
+  | "platform-acquisitions"
+  | "valuation-and-quality-of-earnings"
+  | "restructuring-and-special-situations";
 
 export type IndustrySlug =
   | "lending-and-fintech"
@@ -35,8 +37,8 @@ export type OfficeSlug = "hong-kong" | "dubai" | "new-york";
  */
 export type MandateRole =
   | "Financial modelling lead"
-  | "Debt advisory"
-  | "Debt advisory · placement"
+  | "Credit advisory"
+  | "Credit advisory · placement"
   | "Placement agent"
   | "Placement support"
   | "Transaction finance partner"
@@ -150,6 +152,8 @@ export interface Service {
   commercial_model: string;
   industries: IndustrySlug[];
   faq: FAQ[];
+  related?: { to: string; label: string; detail?: string }[];
+  pricing?: string;
 }
 
 export interface ServiceRoute {

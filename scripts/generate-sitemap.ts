@@ -1,15 +1,15 @@
 import { writeFileSync } from "fs";
 import { resolve } from "path";
-import { createClient } from "@supabase/supabase-js";
 import { programmaticPaths } from "../src/data/programmatic-pages";
 import { cases } from "../src/v2/data/cases";
 import insightsJson from "../src/content/insights.json";
 import platform from "../src/content/platform.json";
+import divisions from "../src/content/divisions.json";
+import blogPostsJson from "../src/data/blogPosts.json";
+import hiddenPosts from "../src/data/hiddenPosts.json";
 
 const BASE_URL = "https://zenithglobal.io";
 
-const SUPABASE_URL = process.env.VITE_SUPABASE_URL || "https://bvvrmgiqvemyomylbhqo.supabase.co";
-const SUPABASE_KEY = process.env.VITE_SUPABASE_PUBLISHABLE_KEY || "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ2dnJtZ2lxdmVteW9teWxiaHFvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjY5MzM1NjgsImV4cCI6MjA4MjUwOTU2OH0.VEncMR3iG-lgzBu0AJxLD5ligOngz6UEqDRRmjxKEMI";
 
 interface SitemapEntry {
   path: string;
@@ -78,14 +78,9 @@ const mainRoutes: SitemapEntry[] = [
     (s): SitemapEntry => ({ path: s.path, changefreq: "monthly", priority: "0.7" }),
   ),
   { path: "/industries", changefreq: "monthly", priority: "0.8" },
-  { path: "/industries/lending-and-fintech", changefreq: "monthly", priority: "0.7" },
-  { path: "/industries/infrastructure-and-energy", changefreq: "monthly", priority: "0.7" },
-  { path: "/industries/life-sciences-and-medtech", changefreq: "monthly", priority: "0.7" },
-  { path: "/industries/real-assets-and-shipping", changefreq: "monthly", priority: "0.7" },
-  { path: "/industries/asset-managers-and-funds", changefreq: "monthly", priority: "0.7" },
-  { path: "/industries/industrials-and-materials", changefreq: "monthly", priority: "0.7" },
-  { path: "/industries/ecommerce-and-dtc", changefreq: "monthly", priority: "0.7" },
-  { path: "/industries/consumer-and-cpg", changefreq: "monthly", priority: "0.7" },
+  ...divisions.map(
+    (d): SitemapEntry => ({ path: `/industries/${d.slug}`, changefreq: "monthly", priority: "0.7" }),
+  ),
   { path: "/blog", changefreq: "weekly", priority: "0.8" },
   { path: "/work", changefreq: "monthly", priority: "0.8" },
   { path: "/insights", changefreq: "monthly", priority: "0.8" },
@@ -113,30 +108,16 @@ const mainRoutes: SitemapEntry[] = [
 ];
 
 
+/** Blog posts come from the repo (src/data/blogPosts.json). Hidden posts keep their URL (noindex) but are left out. */
 async function fetchBlogPosts(): Promise<SitemapEntry[]> {
-  try {
-    const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
-    const { data, error } = await supabase
-      .from("blog_posts")
-      .select("slug, published_at, updated_at")
-      .eq("published", true)
-      .order("published_at", { ascending: false });
-
-    if (error) {
-      console.warn("Could not fetch blog posts for sitemap:", error.message);
-      return [];
-    }
-
-    return (data || []).map((post) => ({
+  return (blogPostsJson as { slug: string; published?: boolean | string; published_at?: string; updated_at?: string }[])
+    .filter((post) => String(post.published) !== "false" && !hiddenPosts.includes(post.slug))
+    .map((post) => ({
       path: `/v1/blog/${post.slug}`,
       lastmod: post.updated_at || post.published_at,
       changefreq: "monthly",
       priority: "0.6",
     }));
-  } catch (err) {
-    console.warn("Could not fetch blog posts for sitemap:", err);
-    return [];
-  }
 }
 
 function generateSitemap(entries: SitemapEntry[]) {

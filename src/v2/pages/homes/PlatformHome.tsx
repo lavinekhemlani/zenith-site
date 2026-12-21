@@ -1,102 +1,145 @@
 import { Link } from "react-router-dom";
-import { MonoLink, Section, SectionHead } from "@/v2/components/kit";
-import { CTASection, FaqList, FaqSchema, V2Page } from "@/v2/components/pagekit";
-import { HeroMedia, IMG, StatBar } from "./parts";
+import { MonoLink, Section } from "@/v2/components/kit";
+import { FaqAccordion, FaqSchema, V2Page } from "@/v2/components/pagekit";
+import { Closing, Head, Hero, JsonLd, PeopleGrid, WhereWeWorked, WorkGrid } from "@/v2/components/editorial";
+import { IMG } from "./parts";
 import platform from "@/content/platform.json";
 import { insightsByDate } from "@/content";
+import { tombstones } from "@/v2/data/content";
+import { DIVISIONS } from "@/v2/data/taxonomy";
+import { divisionHeads, LINKEDIN } from "@/v2/data/people";
 
 const home = platform.home;
+const BASE = "https://zenithglobal.io";
 
-/** Headline with the single marker highlight, driven by platform.json. */
-function Headline() {
-  const { headline, highlight } = home;
-  if (!highlight || !headline.includes(highlight)) return <>{headline}</>;
-  const [before, ...rest] = headline.split(highlight);
-  return (
-    <>
-      {before}
-      <mark className="hl">{highlight}</mark>
-      {rest.join(highlight)}
-    </>
-  );
-}
+/** Editorial image per business; rendered in black and white. */
+const BUSINESS_IMAGE: Record<string, string> = {
+  "investment-banking": IMG.towers,
+  "office-of-the-cfo": IMG.atrium,
+  "investment-management": IMG.bridge,
+  community: IMG.desk,
+};
 
-/** Opening of the answer block: one sentence, or two when the first is very short. */
 function firstSentence(text: string) {
   const parts = text.match(/[^.!?]+[.!?]+(\s|$)/g) ?? [text];
   const one = parts[0].trim();
   return one.length < 60 && parts[1] ? `${one} ${parts[1].trim()}` : one;
 }
 
-/** Promoted homepage: four-pillar platform positioning. All copy lives in platform.json. */
+const ORG = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": `${BASE}/#organization`,
+  name: "Zenith Group",
+  alternateName: "Zenith",
+  url: BASE,
+  logo: `${BASE}/favicon.png`,
+  description: home.description,
+  founder: [
+    { "@type": "Person", name: "Lavine Hemlani", sameAs: LINKEDIN["Lavine Hemlani"] },
+    { "@type": "Person", name: "Shreyas Manchanda" },
+  ],
+  department: platform.pillars.map((p) => ({ "@type": "Organization", name: `Zenith ${p.name}`, url: `${BASE}${p.path}` })),
+  knowsAbout: [
+    "M&A advisory",
+    "credit placement",
+    "fund placement",
+    "project finance",
+    "fractional CFO",
+    "private credit",
+    "LP liquidity and NAV financing",
+    "GP financing",
+  ],
+};
+
+/** Homepage: one statement, four businesses, proof, people, work, insights. */
 export default function PlatformHome() {
   const featured = insightsByDate().slice(0, 3);
+  const heads = DIVISIONS.flatMap((d) => divisionHeads(d.heads));
   return (
     <V2Page title={home.title} description={home.description}>
       <FaqSchema faq={home.faq} />
-      <HeroMedia
-        src={IMG.harbour}
-        alt="Harbour skyline at dusk"
-        minHeight="86vh"
-        overlay="linear-gradient(0deg, rgba(255,255,255,0.95) 8%, rgba(255,255,255,0.6) 42%, rgba(255,255,255,0.12) 100%)"
-      >
-        <div style={{ paddingBottom: 56, maxWidth: 980 }}>
-          <h1 style={{ marginTop: 0, fontSize: "clamp(36px,5.2vw,76px)", lineHeight: 1.02 }}>
-            <Headline />
-          </h1>
-          <p className="lede" style={{ marginTop: 26, maxWidth: "52ch" }}>{home.subline}</p>
-          <div style={{ marginTop: 30, display: "flex", gap: 28, flexWrap: "wrap" }}>
-            <MonoLink to="/contact">Start a conversation →</MonoLink>
-            <MonoLink to="/work">Case studies →</MonoLink>
-          </div>
-        </div>
-      </HeroMedia>
+      <JsonLd data={ORG} />
+
+      <Hero home eyebrow="Zenith" title={home.headline} lede={home.subline} />
 
       <Section>
-        <StatBar />
-      </Section>
-
-      <Section tone="band">
-        <SectionHead title={home.pillarTitle} support={home.pillarSupport} />
-        <div className="platform-card-grid">
+        <Head eyebrow="Our businesses" title={home.pillarTitle} support={home.pillarSupport} />
+        <div className="biz-grid">
           {platform.pillars.map((p, i) => (
-            <Link key={p.slug} to={p.path} className="pillar-tile">
-              <p className="mono">{String(i + 1).padStart(2, "0")}</p>
+            <Link key={p.slug} to={p.path} className="biz-tile">
+              <div className="biz-media">
+                <img src={BUSINESS_IMAGE[p.slug]} alt="" loading={i < 2 ? "eager" : "lazy"} />
+              </div>
+              <div className="biz-meta">
+                <p className="mono">{String(i + 1).padStart(2, "0")}</p>
+                <p className="mono">Explore →</p>
+              </div>
               <h3>{p.name}</h3>
               <p>{p.blurb}</p>
-              <p className="mono">Explore →</p>
             </Link>
           ))}
         </div>
       </Section>
 
+      <Section tone="band">
+        <Head eyebrow="Track record" title="Selected facts." />
+        <div className="facts">
+          {home.proof.map(([value, label]) => (
+            <div className="fact" key={label}>
+              <p className="fact-value">{value}</p>
+              <p className="fact-label">{label}</p>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      <WhereWeWorked />
+
+      <Section tone="band">
+        <Head
+          eyebrow="Selected work"
+          title="The mandates are confidential. The work is not."
+          support="Anonymised where the client requires it."
+          action={<MonoLink to="/work">All case studies →</MonoLink>}
+        />
+        <WorkGrid items={tombstones} />
+      </Section>
+
+      <Section>
+        <Head
+          eyebrow="Division heads"
+          title="Six industry divisions, each led by its own heads."
+          action={<MonoLink to="/firm/team">Meet our people →</MonoLink>}
+        />
+        <PeopleGrid
+          people={heads}
+          bio="none"
+          linkFor={(p) => DIVISIONS.find((d) => d.heads.includes(p.name) && divisionHeads(d.heads).includes(p))?.path}
+        />
+      </Section>
+
       {featured.length > 0 && (
-        <Section>
-          <SectionHead title={home.insightsTitle} />
-          <div className="featured-insight-grid">
+        <Section tone="band">
+          <Head eyebrow="Insights" title={home.insightsTitle} action={<MonoLink to="/insights">All insights →</MonoLink>} />
+          <div className="insight-grid">
             {featured.map((x) => (
-              <Link key={x.slug} to={`/insights/${x.slug}`} className="insight-platform-card">
+              <Link key={x.slug} to={`/insights/${x.slug}`} className="insight-card">
                 <p className="mono">Insight</p>
                 <h3>{x.title}</h3>
-                <p className="small" style={{ color: "var(--muted)" }}>{firstSentence(x.answerBlock)}</p>
+                <p>{firstSentence(x.answerBlock)}</p>
               </Link>
             ))}
-          </div>
-          <div style={{ marginTop: 32 }}>
-            <MonoLink to="/insights">All insights →</MonoLink>
           </div>
         </Section>
       )}
 
-      <Section tone="band">
-        <SectionHead title="Questions" />
-        <FaqList faq={home.faq} />
+      <Section>
+        <Head eyebrow="Questions" title="About Zenith." />
+        <FaqAccordion faq={home.faq} />
       </Section>
 
-      <CTASection
-        title={home.cta}
-        body="Tell us where the business is today and what it needs next. We will say where Zenith can help."
-      />
+      <Closing title={home.cta} />
     </V2Page>
   );
 }

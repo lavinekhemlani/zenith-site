@@ -4,8 +4,8 @@ import { useSearchParams } from "react-router-dom";
 import { Section, SectionHead, FilterRow, LastReviewed } from "@/v2/components/kit";
 import { CTASection, LinkRows, PageHero, V2Page } from "@/v2/components/pagekit";
 import { insights } from "@/v2/data/content";
-import { INDUSTRIES, SERVICES } from "@/v2/data/taxonomy";
-import type { IndustrySlug, ServiceSlug } from "@/v2/data/types";
+import { INDUSTRIES, SERVICES, inDivision } from "@/v2/data/taxonomy";
+import type { ServiceSlug } from "@/v2/data/types";
 import { IMG } from "@/v2/pages/homes/parts";
 import { lastReviewed } from "@/content";
 
@@ -27,7 +27,7 @@ export default function InsightsIndex() {
       insights.filter(
         (i) =>
           (!service || i.service.includes(service as ServiceSlug)) &&
-          (!industry || i.sector.includes(industry as IndustrySlug)),
+          (!industry || inDivision(i.sector, industry)),
       ),
     [service, industry],
   );

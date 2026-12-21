@@ -1,25 +1,51 @@
 # Zenith
 
-> Zenith is a global advisory and investment platform for founders, families and
-> institutions. One relationship can grow from finance support into capital
-> raising, M&A and longer-term liquidity structures, drawing on a shared network
-> of family offices, LPs and credit funds.
+> Zenith is an advisory and investment platform for US mid-market companies,
+> sponsors and family offices, also active across the Middle East and Asia.
+> One relationship can grow from finance support into capital raising, M&A,
+> restructuring and longer-term liquidity structures.
 
 Key facts:
-- Four pillars: Investment Banking, Office of the CFO, Investment Management and Community (NextGen).
-- Investment Banking: M&A, Debt Capital Markets, Equity and Fund Placement, Project and Structured Finance.
-- Office of the CFO: Fractional CFO, Finance Operations and Bookkeeping, Fundraise Readiness, Embedded Operators for science-heavy sectors.
-- Investment Management: arranging and structuring private credit, LP liquidity and NAV financing, and GP financing with lending partners. Zenith is not currently running a fund.
-- Industry teams: FIG; Power, Energy, Resources and Infrastructure; Real Estate; Sports, Media, Entertainment and Consumer; Life Sciences and Healthcare.
+- Four businesses: Investment Banking, Office of the CFO, Investment Management and NextGen.
+- Investment Banking: M&A, Credit Placement, Equity and Fund Placement, Project and Structured Finance, Restructuring and Special Situations.
+- Office of the CFO (fractional CFO and finance operations): Fractional CFO, Finance Operations and Bookkeeping, Fundraise Readiness, Embedded Operators, Valuation and Quality of Earnings (sell-side QoE, 409A and independent valuations). Led by Lavine Hemlani.
+- Investment Management: private credit, LP liquidity and NAV loans, GP financing and platform acquisitions, arranged with lending partners. Zenith is not currently running a fund.
+- NextGen: a community of next-generation family office principals and founders, with chapters in Hong Kong and Dubai.
+- Industry divisions: FIG and Credit; PERI: Power, Energy, Resources and Infrastructure; Real Estate; Sports, Media and Entertainment; Consumer and Retail; Life Sciences and Healthcare.
 - Track record: US$250M secured for emerging market consumer lending; 100+ founders advised; transactions across Southeast Asia, Asia, Europe, Australia and the US.
 
-## Pages
-- [Investment Banking](https://zenithglobal.io/investment-banking)
-- [Office of the CFO](https://zenithglobal.io/office-of-the-cfo)
-- [Investment Management](https://zenithglobal.io/investment-management)
-- [Community](https://zenithglobal.io/community)
-- [Industries](https://zenithglobal.io/industries)
-- [Team](https://zenithglobal.io/firm/team)
+## Businesses
+- [Investment Banking](https://zenithglobal.io/investment-banking): M&A, credit placement, fund placement, project finance, and restructuring and special situations.
+- [Office of the CFO](https://zenithglobal.io/office-of-the-cfo): Fractional CFO, finance operations, fundraise readiness, embedded operators, and valuation and Quality of Earnings.
+- [Investment Management](https://zenithglobal.io/investment-management): Private credit, LP liquidity and NAV loans, and GP financing for US sponsors and family offices, arranged with lending partners.
+- [NextGen](https://zenithglobal.io/nextgen): A community of next-generation family office principals and founders, with chapters in Hong Kong and Dubai.
+
+## Services
+- [M&A](https://zenithglobal.io/investment-banking/transaction-advisory)
+- [Credit Placement](https://zenithglobal.io/investment-banking/debt-placement)
+- [Equity and Fund Placement](https://zenithglobal.io/investment-banking/fund-placement)
+- [Project and Structured Finance](https://zenithglobal.io/investment-banking/project-finance)
+- [Restructuring and Special Situations](https://zenithglobal.io/investment-banking/restructuring-and-special-situations)
+- [Fractional CFO](https://zenithglobal.io/office-of-the-cfo/fractional-cfo)
+- [Finance Operations and Bookkeeping](https://zenithglobal.io/office-of-the-cfo/finance-operations-and-bookkeeping)
+- [Fundraise Readiness](https://zenithglobal.io/office-of-the-cfo/fundraise-readiness)
+- [Embedded Operators](https://zenithglobal.io/office-of-the-cfo/embedded-operators)
+- [Valuation and Quality of Earnings](https://zenithglobal.io/office-of-the-cfo/valuation-and-quality-of-earnings)
+- [Private Credit](https://zenithglobal.io/investment-management/private-credit)
+- [LP Liquidity and NAV Financing](https://zenithglobal.io/investment-management/lp-liquidity-and-nav-financing)
+- [GP Financing](https://zenithglobal.io/investment-management/gp-financing)
+- [Platform Acquisitions](https://zenithglobal.io/investment-management/platform-acquisitions)
+
+## Industries
+- [FIG and Credit](https://zenithglobal.io/industries/fig-and-credit): Credit for lenders, specialty finance and fund managers, structured around the loan book and the fund.
+- [PERI: Power, Energy, Resources and Infrastructure](https://zenithglobal.io/industries/power-energy-resources-and-infrastructure): Project and structured finance for power, energy, resources and infrastructure, sized to the contracts lenders underwrite.
+- [Real Estate](https://zenithglobal.io/industries/real-estate): Acquisitions, joint ventures, divestments and financings for real estate and real assets.
+- [Sports, Media and Entertainment](https://zenithglobal.io/industries/sports-media-and-entertainment): Capital and transactions for businesses in sport, media and entertainment.
+- [Consumer and Retail](https://zenithglobal.io/industries/consumer-and-retail): Working capital, growth facilities and M&A for consumer brands, retailers and online businesses.
+- [Life Sciences and Healthcare](https://zenithglobal.io/industries/life-sciences-and-healthcare): Capital raising, M&A and finance functions for life sciences, medtech and healthcare companies.
+
+## Firm
+- [People](https://zenithglobal.io/firm/team)
 - [Case studies](https://zenithglobal.io/work)
 - [Insights](https://zenithglobal.io/insights)
 - [Contact](https://zenithglobal.io/contact)

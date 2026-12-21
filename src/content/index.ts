@@ -25,7 +25,9 @@ export type Service =
   | "finance-operations-and-bookkeeping"
   | "lp-liquidity-and-nav-financing"
   | "gp-financing"
-  | "platform-acquisitions";
+  | "platform-acquisitions"
+  | "valuation-and-quality-of-earnings"
+  | "restructuring-and-special-situations";
 
 export type Industry =
   | "lending-and-fintech"

@@ -31,31 +31,24 @@ const EXCLUDE = new Set(["/admin"]);
 const ORG_JSONLD = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "FinancialService",
+  "@id": `${BASE_URL}/#organization`,
   name: "Zenith Group",
   alternateName: "Zenith",
   url: BASE_URL,
   logo: `${BASE_URL}/favicon.png`,
   image: DEFAULT_OG_IMAGE,
   description:
-    "Strategic finance, capital and transaction advisory for growth-stage companies — equity raises, debt raises, and M&A exits — plus industry-matched fractional CFO services.",
-  areaServed: ["US"],
+    "Advisory and investment platform for US mid-market companies, sponsors and family offices, also active across the Middle East and Asia: Investment Banking, the Office of the CFO, Investment Management and the NextGen community.",
+  areaServed: ["US", "Middle East", "Asia"],
   serviceType: [
-    "Transaction Advisory",
     "M&A Advisory",
-    "Fundraising Advisory",
-    "Due Diligence Preparation",
+    "Credit Placement",
+    "Fund Placement",
+    "Project Finance",
+    "Restructuring and Special Situations",
     "Fractional CFO Services",
-    "Financial Modeling",
-  ],
-  knowsAbout: [
-    "equity fundraising",
-    "debt raising",
-    "mergers and acquisitions",
-    "due diligence",
-    "financial modeling",
-    "life sciences finance",
-    "SaaS metrics",
-    "exit readiness",
+    "Valuation and Quality of Earnings",
+    "Private Credit Arranging",
   ],
 });
 
@@ -172,16 +165,12 @@ function escapeHtml(s) {
     .replace(/"/g, "&quot;");
 }
 
+// Blog posts live in the repo (src/data/blogPosts.json); no network fetch.
+const BLOG_POSTS = JSON.parse(readFileSync(resolve(ROOT, "src/data/blogPosts.json"), "utf8"));
+// Posts kept at their URL but out of listings and the sitemap, served with noindex.
+const HIDDEN_POSTS = JSON.parse(readFileSync(resolve(ROOT, "src/data/hiddenPosts.json"), "utf8"));
 async function fetchBlogMeta(slug) {
-  try {
-    const url = `${SUPABASE_URL}/rest/v1/blog_posts?slug=eq.${encodeURIComponent(slug)}&published=eq.true&select=*`;
-    const res = await fetch(url, { headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` } });
-    if (!res.ok) return null;
-    const rows = await res.json();
-    return rows[0] || null;
-  } catch {
-    return null;
-  }
+  return BLOG_POSTS.find((p) => p.slug === slug) || null;
 }
 
 const DEFAULT_TITLE = "Zenith | Financial infrastructure that scales with you.";
@@ -218,6 +207,7 @@ function buildHead({ path, helmetHead, blogPost }) {
     return [
       `<title>${t}</title>`,
       `<meta name="description" content="${d}">`,
+      HIDDEN_POSTS.includes(blogPost.slug) ? `<meta name="robots" content="noindex, follow">` : null,
       `<link rel="canonical" href="${canonical}">`,
       `<meta property="og:type" content="article">`,
       `<meta property="og:title" content="${t}">`,
@@ -309,13 +299,15 @@ async function main() {
     throw new Error("dist/index.html is missing the seo markers or empty #root — template out of sync");
   }
 
-  const routes = routesFromSitemap();
+  // Sitemap routes, plus hidden posts that keep their URL (noindex) without being listed.
+  const routes = [...new Set([...routesFromSitemap(), ...HIDDEN_POSTS.map((slug) => `/v1/blog/${slug}`)])];
   let ok = 0;
   const failed = [];
 
   for (const path of routes) {
     try {
-      const blogSlug = path.startsWith("/blog/") ? path.slice("/blog/".length) : null;
+      const blogMatch = path.match(/^(?:\/v1)?\/blog\/([^/]+)$/);
+      const blogSlug = blogMatch ? blogMatch[1] : null;
       const blogPost = blogSlug ? await fetchBlogMeta(blogSlug) : null;
       const { appHtml, head, ssrData } = render(path, { blogPost });
       const seoBlock = buildHead({ path, helmetHead: head, blogPost });

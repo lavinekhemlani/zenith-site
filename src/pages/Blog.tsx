@@ -1,5 +1,6 @@
 import { Layout } from "@/components/Layout";
 import blogPosts from "@/data/blogPosts.json";
+import hiddenPosts from "@/data/hiddenPosts.json";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
@@ -24,7 +25,7 @@ interface BlogPost {
 export default function Blog() {
   const { data: posts, isLoading } = useQuery({
     queryKey: ["blog-posts"],
-    queryFn: async () => blogPosts as unknown as BlogPost[],
+    queryFn: async () => (blogPosts as unknown as BlogPost[]).filter((p) => !hiddenPosts.includes(p.slug)),
   });
 
   return (
