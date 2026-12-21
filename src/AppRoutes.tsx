@@ -16,6 +16,7 @@ import V2Offices from "./v2/pages/firm/Offices";
 import V2Careers from "./v2/pages/firm/Careers";
 import V2Contact from "./v2/pages/Contact";
 import V2Pricing from "./v2/pages/Pricing";
+import { LegalDisclaimer, Privacy, Terms } from "./v2/pages/legal/LegalPage";
 import NotFound from "./pages/NotFound";
 import { ScrollToTop } from "./components/ScrollToTop";
 
@@ -76,6 +77,9 @@ const AppRoutes = () => (
       <Route path="/firm/careers" element={<V2Careers />} />
       <Route path="/contact" element={<V2Contact />} />
       <Route path="/pricing" element={<V2Pricing />} />
+      <Route path="/legal" element={<LegalDisclaimer />} />
+      <Route path="/privacy" element={<Privacy />} />
+      <Route path="/terms" element={<Terms />} />
 
       {/* Resources + admin still run on the legacy chrome */}
       <Route path="/blog" element={<LegacyRedirect />} />

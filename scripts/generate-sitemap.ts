@@ -94,6 +94,9 @@ const mainRoutes: SitemapEntry[] = [
   { path: "/firm/offices", changefreq: "monthly", priority: "0.7" },
   { path: "/firm/careers", changefreq: "monthly", priority: "0.7" },
   { path: "/contact", changefreq: "monthly", priority: "0.8" },
+  { path: "/legal", changefreq: "yearly", priority: "0.3" },
+  { path: "/privacy", changefreq: "yearly", priority: "0.3" },
+  { path: "/terms", changefreq: "yearly", priority: "0.3" },
   ...cases.map(
     (c): SitemapEntry => ({
       path: `/work/${c.slug}`,

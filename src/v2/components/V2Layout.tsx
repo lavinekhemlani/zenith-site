@@ -163,7 +163,18 @@ function Footer() {
           <Link to="/" className="iq-wordmark" aria-label="Zenith home">
             <Wordmark size={24} />
           </Link>
+          <nav className="iq-legal" aria-label="Legal">
+            <span>© {new Date().getFullYear()} Zenith Group</span>
+            <Link to="/legal">Legal</Link>
+            <Link to="/privacy">Privacy</Link>
+            <Link to="/terms">Terms</Link>
+          </nav>
         </div>
+        {/* Approved by Lavine, 21 Dec 2026 */}
+        <p className="iq-disclaimer">
+          Nothing on this site is an offer, a solicitation or investment advice. Where a credit or equity placement
+          requires a licence, it is carried out by or through licensed partners.
+        </p>
       </div>
     </footer>
   );
