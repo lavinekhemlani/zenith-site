@@ -2,10 +2,11 @@ import { Link } from "react-router-dom";
 import { Section } from "@/v2/components/kit";
 import { V2Page, FaqList, FaqSchema } from "@/v2/components/pagekit";
 import platform from "@/content/platform.json";
+import { MeetMap } from "@/v2/components/MeetMap";
 
 /**
  * Community (NextGen) as a visual story (Lavine, 21 Dec 2026: "Every page needs a story", "Community looks very dull").
- * Why, who, what happens, the rule, where Zenith fits, join. All copy lives in platform.json (pillars.community.story).
+ * Why, who, what happens, where we meet (map), the rule, where Zenith fits, join. All copy lives in platform.json (pillars.community.story).
  * The photo band shows a real NextGen photo only. Until one is supplied (story.photo.src empty) it shows a marked slot.
  */
 const copy = platform.pillars.find((p) => p.slug === "community")!;
@@ -177,6 +178,11 @@ export default function CommunityPage() {
             </li>
           ))}
         </ol>
+      </Section>
+
+      <Section tone="band">
+        <Chapter {...s.where} />
+        <MeetMap cities={s.where.cities} legend={s.where.legend} />
       </Section>
 
       <section className="section dark cm-rule">
