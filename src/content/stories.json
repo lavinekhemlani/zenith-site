@@ -10,41 +10,44 @@
         ]
       },
       "visual": {
-        "type": "split",
+        "type": "group",
         "title": "One group, two credits",
-        "columns": [
+        "entities": [
           {
-            "kicker": "Holdco · Singapore",
-            "title": "USD senior facility",
-            "rows": [
-              "International credit funds",
-              "English or Singapore law",
-              "Share pledges and intercompany loans"
+            "name": "Holdco · Singapore",
+            "facility": "USD senior facility",
+            "lenders": "International credit funds",
+            "notes": [
+              "English or Singapore law"
             ]
           },
           {
-            "kicker": "Operating NBFC · India",
-            "title": "Local-currency or ECB facility",
-            "rows": [
+            "name": "Operating NBFC · India",
+            "facility": "Local-currency or ECB facility",
+            "lenders": "A different lender universe",
+            "notes": [
               "A different regulatory perimeter",
-              "A different lender universe",
               "Different pricing logic"
             ]
           }
-        ]
+        ],
+        "link": "Share pledges and intercompany loans"
       },
       "steps": [
         {
           "label": "Place entity by entity",
-          "line": "The placement has to be built entity by entity, with a separate lender universe, a separate diligence pack, and a separate negotiation for each."
+          "line": "The placement has to be built entity by entity, with a separate lender universe, a separate diligence pack, and a separate negotiation for each.",
+          "icon": "layers"
         },
         {
           "label": "Prove the loan tape",
-          "line": "Every loan, every field, every month."
+          "line": "Every loan, every field, every month.",
+          "icon": "tape"
         },
         {
           "label": "Run the facility reporting",
-          "line": "Every clean monthly report is diligence for the next raise, done in advance."
+          "line": "Every clean monthly report is diligence for the next raise, done in advance.",
+          "icon": "report"
         }
       ]
     },

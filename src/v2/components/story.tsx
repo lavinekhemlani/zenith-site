@@ -24,14 +24,20 @@ export type StoryVisual =
     }
   | { type: "timeline"; title: string; tracks: { label: string; marker: string; at: number }[]; gap: string; caption?: string }
   | { type: "flow"; title: string; nodes: { title: string; sub?: string }[]; gap?: string; caption?: string }
-  | { type: "markets"; title: string; items: string[] };
+  | { type: "markets"; title: string; items: string[] }
+  | {
+      type: "group";
+      title: string;
+      entities: { name: string; facility: string; lenders: string; notes?: string[] }[];
+      link?: string;
+    };
 
 export type StoryRecord = {
   thesis?: string;
   problem: { heading: string; lines: string[] };
   stat?: { value: string; label: string };
   visual: StoryVisual;
-  steps?: { label: string; line: string }[];
+  steps?: { label: string; line: string; icon?: StepIcon }[];
   stepsTitle?: string;
 };
 
@@ -250,6 +256,66 @@ export function StoryVisualView({ v }: { v: StoryVisual }) {
           <Caption text={v.caption} />
         </>
       );
+    case "group":
+      // Group structure diagram (Lavine, 22 Dec 2026: "need more visuals and diagrams ... eg group"):
+      // lenders -> facility -> entity per row, entities joined by the intra-group link. Words come from stories.json only.
+      return (
+        <>
+          <p className="mono st-fig-title">{v.title}</p>
+          <div
+            className="st-group"
+            role="img"
+            aria-label={v.entities.map((e) => `${e.lenders} lend a ${e.facility} to ${e.name}`).join(". ")}
+          >
+            {v.entities.map((e, i) => {
+              const last = i === v.entities.length - 1;
+              const notes =
+                e.notes && e.notes.length > 0 ? (
+                  <ul className="st-group-notes">
+                    {e.notes.map((n) => (
+                      <li key={n} className="small">
+                        {n}
+                      </li>
+                    ))}
+                  </ul>
+                ) : null;
+              return (
+                <Fragment key={e.name}>
+                  <div className={`st-group-row${i === 0 ? " st-group-row-top" : ""}`}>
+                    <div className="st-group-lender">
+                      <span className="st-group-icon" aria-hidden>
+                        <GroupIcon kind="lender" />
+                      </span>
+                      <span className="small">{e.lenders}</span>
+                    </div>
+                    <div className="st-group-arrow" aria-hidden>
+                      <span className="small st-group-facility">{e.facility}</span>
+                      <span className="st-group-shaft" />
+                    </div>
+                    <div className="st-group-entity">
+                      <span className="st-group-icon" aria-hidden>
+                        <GroupIcon kind="entity" />
+                      </span>
+                      <span className="st-group-name">{e.name}</span>
+                    </div>
+                  </div>
+                  {last ? (
+                    notes
+                  ) : (
+                    <div className="st-group-link">
+                      <div className="st-group-link-side">
+                        {notes}
+                        {v.link && <span className="mono st-group-link-label">{v.link}</span>}
+                      </div>
+                      <span className="st-group-link-line" aria-hidden />
+                    </div>
+                  )}
+                </Fragment>
+              );
+            })}
+          </div>
+        </>
+      );
     case "markets":
       return (
         <>
@@ -267,14 +333,67 @@ export function StoryVisualView({ v }: { v: StoryVisual }) {
   }
 }
 
+/* ---------------- icons (monoline, 1.25px, B&W) ---------------- */
+
+export type StepIcon = "layers" | "tape" | "report";
+
+function GroupIcon({ kind }: { kind: "lender" | "entity" }) {
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
+      {kind === "lender" ? (
+        <>
+          <path d="M3 9.5 12 4l9 5.5" />
+          <path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8" />
+          <path d="M3 20h18" />
+        </>
+      ) : (
+        <>
+          <rect x="5" y="3.5" width="14" height="17" />
+          <path d="M9 7.5h2M13 7.5h2M9 11h2M13 11h2M9 14.5h2M13 14.5h2M11 20.5v-3h2v3" />
+        </>
+      )}
+    </svg>
+  );
+}
+
+function StepIconView({ kind }: { kind: StepIcon }) {
+  return (
+    <svg className="st-step-icon" viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      {kind === "layers" && (
+        <>
+          <path d="M16 5 28 11 16 17 4 11Z" />
+          <path d="M4 16l12 6 12-6" />
+          <path d="M4 21l12 6 12-6" />
+        </>
+      )}
+      {kind === "tape" && (
+        <>
+          <rect x="4" y="6" width="24" height="20" />
+          <path d="M4 11h24M4 16h24M4 21h24M11 6v20M19 6v20" />
+        </>
+      )}
+      {kind === "report" && (
+        <>
+          <rect x="5" y="7" width="22" height="20" />
+          <path d="M5 12h22M10 4v5M22 4v5" />
+          <path d="M10 22l4-4 3 2 5-5" />
+        </>
+      )}
+    </svg>
+  );
+}
+
 /* ---------------- how Zenith helps ---------------- */
 
-export function StorySteps({ steps }: { steps: { label: string; line?: string; to?: string }[] }) {
+export function StorySteps({ steps }: { steps: { label: string; line?: string; to?: string; icon?: StepIcon }[] }) {
   return (
     <ol className="st-steps" style={{ ["--n" as string]: steps.length }}>
       {steps.map((s, i) => (
         <li key={s.label} className="st-step">
-          <span className="st-step-num">{String(i + 1).padStart(2, "0")}</span>
+          <span className="st-step-head">
+            <span className="st-step-num">{String(i + 1).padStart(2, "0")}</span>
+            {s.icon && <StepIconView kind={s.icon} />}
+          </span>
           <h3 className="st-step-label">{s.to ? <Link to={s.to}>{s.label} →</Link> : s.label}</h3>
           {s.line && <p className="small st-step-line">{s.line}</p>}
         </li>
