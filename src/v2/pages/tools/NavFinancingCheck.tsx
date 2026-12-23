@@ -156,7 +156,7 @@ const FAQ: ToolFaq[] = [
   {
     question: "What LTV do NAV lenders typically offer?",
     answer:
-      "Low. In Proskauer's survey of 2025 deals, most primary private equity NAV facilities closed below 25% LTV, with the largest share between 5% and 10%; secondaries facilities mostly closed at 25% to 50%. Callan (2025) frames a single primary fund at 10% to 20%. This tool uses 10% to 20% as an illustrative base case.",
+      "Low. In Proskauer's survey of 2025 deals, most primary NAV facilities closed below 25% LTV, with the largest share between 5% and 10%; secondaries facilities mostly closed at 25% to 50%. Callan (2025) frames a single primary fund at 10% to 20%. This tool uses 10% to 20% as an illustrative base case.",
   },
   {
     question: "How is NAV financing different from a subscription line?",
@@ -530,7 +530,7 @@ export default function NavFinancingCheck() {
         <div className="t-cards">
           {[
             ["What it is", "A loan to a fund, or to an LP, sized on the net asset value of the portfolio. If the loan grows past the agreed LTV, the borrower repays part of it or cash from the assets is swept to bring it back, and LTV tends to fall as assets are sold (ILPA, 2024)."],
-            ["Typical LTV", "Low. Most primary PE facilities closed below 25% LTV in 2025, the largest share at 5% to 10%. Secondaries facilities mostly closed at 25% to 50% (Proskauer, 2026). Callan frames a single primary fund at 10% to 20%."],
+            ["Typical LTV", "Low. Most primary NAV facilities closed below 25% LTV in 2025, the largest share at 5% to 10%. Secondaries facilities mostly closed at 25% to 50% (Proskauer, 2026). Callan frames a single primary fund at 10% to 20%."],
             ["Pricing", "Primary facilities mostly under 5% over three-month Term SOFR, clustered at 4% to 5%; upfront fees or OID mostly 1% to 2%. Secondaries priced tighter, mostly under 3% (Proskauer, 2026). Tenors are typically 3 to 5 years (Callan, 2025)."],
             ["Who lends", "Mainly specialist private credit funds: stand-alone NAV managers and large private credit platforms. Banks have largely pulled back because of capital requirements; insurers lend to larger funds (Callan, 2025)."],
             ["Market size", "Estimates depend on the definition. Callan put the market at around US$50 billion in early 2025, growing about 20% a year towards US$150 billion by 2030. Other published estimates run higher."],
@@ -615,7 +615,7 @@ export default function NavFinancingCheck() {
             <span className="f">Score = (sum of nine factor points ÷ 27) × 100</span>
             <span className="f">Read: 75 or more = strong candidate; 55 to 74 = possible, with conditions; below 55 = unlikely today</span>
             <span className="f">Indicative facility = NAV × LTV band (10% to 20% base case; capped at 10% for concentrated portfolios)</span>
-            <span className="f">Secondaries or private credit: 20% to 30% scores 3 and over 30% scores 2, sized at 30% to 50%; other strategies above 30% fall back to the 10% to 20% base case</span>
+            <span className="f">Secondaries or private credit: 20% to 30% scores 3 and over 30% scores 2 and is sized at 30% to 50%; other strategies above 30% fall back to the 10% to 20% base case</span>
           </>
         }
         example={

@@ -352,10 +352,10 @@ export default function ValuationMultiples() {
           Ranges used by the estimator are spreads around the published figures and are illustrative: the averages are
           from <a href={SRC.bizbuysell.url}>BizBuySell</a> (2025 small business sales),{" "}
           <a href={SRC.gfdata.url}>GF Data</a> (2025, US$10M to US$500M enterprise value) and{" "}
-          <a href={SRC.saascap.url}>SaaS Capital</a> (January 2025 model). The EBITDA band slides with size between
-          two anchors: around <a href={SRC.gfsize.url}>GF Data's sub-US$25M deal tiers</a> (6.3x and 6.9x) and its 7.2x
-          average at the large end. Below about US$3M of EBITDA there is no single public data set, so the bottom of the
-          slide is illustrative.
+          <a href={SRC.saascap.url}>SaaS Capital</a> (January 2025 model). The EBITDA band slides with size through three
+          anchors: 4x to 6.5x at US$1M of EBITDA (illustrative), 6x to 9x at US$10M (around{" "}
+          <a href={SRC.gfsize.url}>GF Data's sub-US$25M deal tiers</a> of 6.3x and 6.9x and its 7.2x average) and 8x to
+          12x from US$25M (around GF Data's 10.0x for US$100M to US$250M deals).
         </ToolFine>
       </Block>
 
@@ -613,7 +613,7 @@ export default function ValuationMultiples() {
           { label: `${SRC.saascap.label}: predicted 4.8x ARR (bootstrapped), 5.3x (equity-backed)`, url: SRC.saascap.url, year: SRC.saascap.year },
           { label: SRC.damodaran.label, url: SRC.damodaran.url, year: SRC.damodaran.year },
         ]}
-        note="The ranges used by the estimator are illustrative spreads around these figures. The EBITDA band slides smoothly between its two anchors; its small-company end is illustrative."
+        note="The ranges used by the estimator are illustrative spreads around these figures. The EBITDA band slides smoothly through its three anchors; its small-company end is illustrative."
       />
 
       <HowZenithHelps to="/investment-banking/transaction-advisory" linkLabel="M&A at Zenith">
