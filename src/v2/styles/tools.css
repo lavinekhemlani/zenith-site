@@ -181,7 +181,7 @@
 
 /* charts */
 .lmt .t-chart { margin: 28px 0 0; }
-.lmt .t-chart svg { width: 100%; height: auto; display: block; font-family: "Inter", "Helvetica Neue", Arial, sans-serif; }
+.lmt .t-chart svg { width: 100%; max-width: 640px; height: auto; display: block; font-family: "Inter", "Helvetica Neue", Arial, sans-serif; }
 .lmt .t-chart .t-ch-l { font-size: 13px; fill: var(--t-mute); }
 .lmt .t-chart .t-ch-v { font-size: 13px; fill: var(--t-ink); font-weight: 500; font-variant-numeric: tabular-nums; }
 .lmt .t-chart figcaption, .lmt .t-flow figcaption, .lmt figure figcaption { margin-top: 10px; }

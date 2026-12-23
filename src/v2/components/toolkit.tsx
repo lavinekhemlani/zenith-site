@@ -247,7 +247,8 @@ export function SourcesBlock({ sources, note }: { sources: Source[]; note?: stri
 
 const SHADES = ["#161616", "#474747", "#6b6b6b", "#9a9893", "#c4c2bc"];
 
-/** Horizontal bar chart that redraws from props. Values share one scale. */
+/** Horizontal bar chart that redraws from props. Values share one scale. Label sits above each bar so the
+ *  360-wide viewBox stays readable on a 390px phone (13px text renders near 13px). */
 export function BarChart({
   rows,
   format = (n: number) => String(Math.round(n)),
@@ -262,26 +263,32 @@ export function BarChart({
   marker?: { value: number; label: string };
 }) {
   const m = Math.max(max ?? 0, ...rows.map((r) => r.value), marker?.value ?? 0, 1e-9);
-  const rowH = 44;
-  const H = rows.length * rowH + (marker ? 28 : 8);
+  const W = 360, BAR = 270, rowH = 46;
+  const H = rows.length * rowH + (marker ? 26 : 6);
+  const x = (v: number) => (Math.max(0, v) / m) * BAR;
   return (
     <figure className="t-chart">
-      <svg viewBox={`0 0 640 ${H}`} role="img" aria-label={`${title}: ${rows.map((r) => `${r.label} ${format(r.value)}`).join("; ")}`}>
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${title}: ${rows.map((r) => `${r.label} ${format(r.value)}`).join("; ")}`}>
+        <title>{title}</title>
         {rows.map((r, i) => {
-          const w = Math.max(2, (Math.max(0, r.value) / m) * 400);
-          const y = i * rowH + 6;
+          const y = i * rowH;
+          const w = Math.max(2, x(r.value));
           return (
-            <g key={r.label}>
-              <text x="0" y={y + 19} className="t-ch-l">{r.label}</text>
-              <rect x="200" y={y + 6} width={w} height="20" fill={r.highlight ? SHADES[0] : SHADES[3]} />
-              <text x={Math.min(200 + w + 8, 600)} y={y + 21} className="t-ch-v">{format(r.value)}</text>
+            <g key={r.label + i}>
+              <text x="0" y={y + 15} className="t-ch-l">{r.label}</text>
+              <rect x="0" y={y + 22} width={w} height="16" fill={r.highlight ? SHADES[0] : SHADES[3]} />
+              {w > W - 70 ? (
+                <text x={w - 6} y={y + 35} textAnchor="end" className="t-ch-v" style={{ fill: r.highlight ? "#fff" : "#161616" }}>{format(r.value)}</text>
+              ) : (
+                <text x={w + 6} y={y + 35} className="t-ch-v">{format(r.value)}</text>
+              )}
             </g>
           );
         })}
         {marker && (
           <g>
-            <line x1={200 + (marker.value / m) * 400} x2={200 + (marker.value / m) * 400} y1="0" y2={H - 18} stroke="#161616" strokeDasharray="3 3" />
-            <text x={200 + (marker.value / m) * 400} y={H - 4} textAnchor="middle" className="t-ch-l">{marker.label}</text>
+            <line x1={x(marker.value)} x2={x(marker.value)} y1="18" y2={H - 20} stroke="#161616" strokeDasharray="3 3" />
+            <text x={Math.min(Math.max(x(marker.value), 30), W - 30)} y={H - 4} textAnchor="middle" className="t-ch-l">{marker.label}</text>
           </g>
         )}
       </svg>

@@ -68,7 +68,7 @@ dd { margin:0; padding:5px 0; border-top:1px solid var(--rule); font-size:9.5pt;
 <p class="label">Start with the need</p>
 <table>${needs}</table>
 ${cards}
-<p class="fine">Zenith arranges and structures credit with lending partners. Zenith is not currently running a fund and does not lend its own balance sheet. This guide describes lender types in general terms; it is not an offer, a quote or advice, and individual lenders vary widely. zenithglobal.io/us-private-credit-map &nbsp;·&nbsp; lavine@zenith-grp.co</p>
+<p class="fine">Zenith arranges and structures credit with lending partners. Zenith is not running a fund and does not lend its own balance sheet. This guide describes lender types in general terms; it is not an offer, a quote or advice, and individual lenders vary widely. Ranges marked typical or commonly are illustrative descriptions of market practice, not survey data. Sources: SBA 7(a) maximum of US$5M, sba.gov/funding-programs/loans/7a-loans (2026); owner guarantees at 20% or more, 13 CFR 120.160. zenithglobal.io/us-private-credit-map &nbsp;·&nbsp; lavine@zenith-grp.co</p>
 </body></html>`;
 
 const dir = mkdtempSync(join(tmpdir(), "zen-pcm-"));

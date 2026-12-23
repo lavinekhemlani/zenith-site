@@ -1,20 +1,45 @@
 {
   "updated": "December 2026",
   "needs": [
-    { "id": "working", "label": "Working capital" },
-    { "id": "equipment", "label": "Equipment and hard assets" },
-    { "id": "acquisition", "label": "An acquisition or buyout" },
-    { "id": "growth", "label": "Growth before profit" },
-    { "id": "loanbook", "label": "A loan book" },
-    { "id": "fund", "label": "Fund-level liquidity" },
-    { "id": "complex", "label": "A complex or urgent situation" }
+    {
+      "id": "working",
+      "label": "Working capital"
+    },
+    {
+      "id": "equipment",
+      "label": "Equipment and hard assets"
+    },
+    {
+      "id": "acquisition",
+      "label": "An acquisition or buyout"
+    },
+    {
+      "id": "growth",
+      "label": "Growth before profit"
+    },
+    {
+      "id": "loanbook",
+      "label": "A loan book"
+    },
+    {
+      "id": "fund",
+      "label": "Fund-level liquidity"
+    },
+    {
+      "id": "complex",
+      "label": "A complex or urgent situation"
+    }
   ],
   "lenders": [
     {
       "id": "banks",
       "name": "Banks",
       "kind": "Commercial, regional and community banks",
-      "uses": ["working", "equipment", "acquisition"],
+      "uses": [
+        "working",
+        "equipment",
+        "acquisition"
+      ],
       "funds": "Working capital lines, term loans for equipment and acquisitions, and commercial real estate.",
       "ticket": "Typically from about US$1M to US$100M or more; larger loans are often syndicated across several banks.",
       "tenor": "Revolving lines typically 1 to 3 years, often renewed annually; term loans typically 3 to 7 years; real estate longer.",
@@ -26,7 +51,11 @@
       "id": "sba",
       "name": "SBA lenders",
       "kind": "Banks and non-bank lenders using US Small Business Administration programs",
-      "uses": ["working", "equipment", "acquisition"],
+      "uses": [
+        "working",
+        "equipment",
+        "acquisition"
+      ],
       "funds": "Small business acquisitions, working capital, equipment and owner-occupied real estate, with a partial US government guarantee to the lender.",
       "ticket": "Up to US$5M under the main SBA 7(a) program.",
       "tenor": "Commonly up to 10 years, and up to 25 years for real estate.",
@@ -38,7 +67,10 @@
       "id": "abl",
       "name": "Asset-based lenders",
       "kind": "Bank ABL groups and non-bank asset-based lenders",
-      "uses": ["working", "complex"],
+      "uses": [
+        "working",
+        "complex"
+      ],
       "funds": "Working capital against receivables and inventory, with equipment and real estate sometimes added.",
       "ticket": "Typically from a few million dollars to several hundred million.",
       "tenor": "Revolving facilities typically 3 to 5 years.",
@@ -50,7 +82,9 @@
       "id": "equipment",
       "name": "Equipment finance and leasing",
       "kind": "Bank-owned, captive and independent equipment finance companies",
-      "uses": ["equipment"],
+      "uses": [
+        "equipment"
+      ],
       "funds": "Machinery, vehicles, technology and other hard assets.",
       "ticket": "From tens of thousands of dollars to tens of millions per transaction.",
       "tenor": "Usually matched to the useful life of the equipment, commonly 3 to 7 years.",
@@ -62,7 +96,9 @@
       "id": "direct",
       "name": "Direct lenders",
       "kind": "Private credit funds lending directly to companies",
-      "uses": ["acquisition"],
+      "uses": [
+        "acquisition"
+      ],
       "funds": "Buyouts, acquisitions, recapitalizations, refinancings and growth, mainly against cash flow.",
       "ticket": "Typically from about US$10M to US$500M or more; lower middle market lenders go smaller.",
       "tenor": "Commonly 5 to 7 years, often with limited amortization.",
@@ -74,19 +110,23 @@
       "id": "mezz",
       "name": "Mezzanine and junior capital",
       "kind": "Mezzanine funds and junior capital providers",
-      "uses": ["acquisition", "growth"],
-      "funds": "The gap between senior debt and equity: buyouts, recapitalizations, growth and shareholder liquidity.",
+      "uses": [
+        "acquisition"
+      ],
+      "funds": "The gap between senior loans and equity: buyouts, recapitalizations, growth and shareholder liquidity.",
       "ticket": "Typically US$5M to US$100M.",
       "tenor": "Commonly 5 to 8 years, repaid after the senior lender, usually in one payment at maturity.",
       "structures": "Subordinated notes, second lien loans and holding company PIK notes, often with warrants or an equity co-investment.",
-      "needs": "Enough enterprise value above the senior debt, sustained cash flow, and an intercreditor agreement with the senior lender.",
-      "watch": "Less dilutive than equity but more expensive than senior debt, and PIK interest compounds."
+      "needs": "Enough enterprise value above the senior loans, sustained cash flow, and an intercreditor agreement with the senior lender.",
+      "watch": "Less dilutive than equity but more expensive than senior loans, and PIK interest compounds."
     },
     {
       "id": "venture",
       "name": "Venture debt lenders",
       "kind": "Specialist venture lenders and bank venture groups",
-      "uses": ["growth"],
+      "uses": [
+        "growth"
+      ],
       "funds": "Runway and growth for venture-backed companies, between equity rounds.",
       "ticket": "Typically from a few million to tens of millions of dollars, often sized as a fraction of the latest equity round.",
       "tenor": "Commonly 3 to 4 years, often with an interest-only period first.",
@@ -98,7 +138,10 @@
       "id": "rbf",
       "name": "Revenue-based financing",
       "kind": "Revenue-based and recurring-revenue financing providers",
-      "uses": ["growth", "working"],
+      "uses": [
+        "growth",
+        "working"
+      ],
       "funds": "Marketing, inventory and growth for companies with recurring or predictable revenue.",
       "ticket": "Typically from about US$100K to a few million dollars.",
       "tenor": "Commonly 12 to 36 months, repaid as a share of monthly revenue or in fixed installments.",
@@ -110,7 +153,9 @@
       "id": "warehouse",
       "name": "Warehouse and specialty finance lenders",
       "kind": "Banks, private credit funds and specialty finance investors funding lenders",
-      "uses": ["loanbook"],
+      "uses": [
+        "loanbook"
+      ],
       "funds": "Lending businesses: consumer, small business, auto, equipment and real estate loan books.",
       "ticket": "Typically from about US$10M to several hundred million, growing with the loan book.",
       "tenor": "Commonly 2 to 3 year revolving periods, sometimes followed by an amortization period.",
@@ -122,7 +167,11 @@
       "id": "fo",
       "name": "Family offices",
       "kind": "Single- and multi-family offices investing directly",
-      "uses": ["acquisition", "growth", "complex"],
+      "uses": [
+        "acquisition",
+        "growth",
+        "complex"
+      ],
       "funds": "Whatever fits the family's mandate: direct loans, structured equity, real estate and special situations.",
       "ticket": "Wide: from a few million dollars to large single investments at the biggest offices.",
       "tenor": "Flexible, set deal by deal.",
@@ -134,7 +183,9 @@
       "id": "specsits",
       "name": "Special situations lenders",
       "kind": "Opportunistic and special situations credit funds",
-      "uses": ["complex"],
+      "uses": [
+        "complex"
+      ],
       "funds": "Rescue financing, turnarounds, covenant breaches and complex or time-critical situations.",
       "ticket": "Typically US$10M and up.",
       "tenor": "Short to medium, commonly 1 to 5 years.",
@@ -146,7 +197,9 @@
       "id": "fundfin",
       "name": "Fund finance lenders",
       "kind": "Banks and private credit funds lending to funds, GPs and LPs",
-      "uses": ["fund"],
+      "uses": [
+        "fund"
+      ],
       "funds": "Private equity, credit and real asset funds, their general partners and their limited partners.",
       "ticket": "Typically from tens of millions of dollars upward.",
       "tenor": "Subscription lines commonly 1 to 3 years; NAV facilities commonly 3 to 5 years.",

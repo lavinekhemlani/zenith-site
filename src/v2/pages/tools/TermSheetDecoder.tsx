@@ -5,9 +5,11 @@ import {
   Block,
   FaqBlock,
   HowZenithHelps,
+  MethodBlock,
   NumField,
   QuestionList,
   SendPanel,
+  SourcesBlock,
   ToolCTA,
   ToolFine,
   ToolPage,
@@ -48,8 +50,8 @@ const TERMS: Term[] = [
     options: [
       { label: "Floating: SOFR plus a spread, low or no floor", rag: "g", note: "Standard structure." },
       { label: "Floating with a SOFR floor above 1%", rag: "a", note: "A high floor keeps the rate up if base rates fall." },
-      { label: "Fixed rate", rag: "g", note: "Certainty on cost; check the prepayment terms, which are often stiffer on fixed-rate debt." },
-      { label: "Part or all of the interest is PIK", rag: "r", note: "PIK compounds onto the balance; the debt grows if it is not paid in cash." },
+      { label: "Fixed rate", rag: "g", note: "Certainty on cost; check the prepayment terms, which are often stiffer on fixed-rate loans." },
+      { label: "Part or all of the interest is PIK", rag: "r", note: "PIK compounds onto the balance; the balance grows if it is not paid in cash." },
     ],
   },
   {
@@ -121,7 +123,7 @@ const TERMS: Term[] = [
     aggressive: "Personal guarantees from owners, or liens on assets outside the company.",
     negotiate: "No personal guarantees, or a capped guarantee that falls away once leverage or performance targets are met.",
     options: [
-      { label: "First lien on company assets", rag: "g", note: "Standard for senior debt." },
+      { label: "First lien on company assets", rag: "g", note: "Standard for senior loans." },
       { label: "First lien plus a share pledge and subsidiary guarantees", rag: "g", note: "Standard package." },
       { label: "Plus a personal guarantee from an owner", rag: "a", note: "Puts personal assets at risk; negotiate a cap and a fall-away." },
       { label: "Plus liens on owners' personal or other assets", rag: "r", note: "Unusual for corporate private credit; push back." },
@@ -132,12 +134,12 @@ const TERMS: Term[] = [
     title: "Warrants and equity kickers",
     text: "Does the lender get any equity?",
     means: "Warrants give the lender the right to buy shares at a set price. Equity kickers raise the lender's return if the company does well.",
-    typical: "Senior private credit commonly has no equity. Warrants are more common in venture debt and junior or mezzanine capital.",
+    typical: "Senior private credit commonly has no equity. Warrants are more common in venture lending and junior or mezzanine capital.",
     aggressive: "Meaningful equity on top of a full cash rate, or governance rights such as a board seat for a senior lender.",
     negotiate: "Remove equity in exchange for price, cap the coverage, or swap warrants for an exit fee.",
     options: [
-      { label: "None", rag: "g", note: "Normal for senior debt." },
-      { label: "Small warrant coverage", rag: "a", note: "Common in venture debt; question it in senior debt." },
+      { label: "None", rag: "g", note: "Normal for senior loans." },
+      { label: "Small warrant coverage", rag: "a", note: "Common in venture lending; question it in a senior loan." },
       { label: "Meaningful warrants or equity", rag: "r", note: "Real dilution on top of interest; price it as equity." },
       { label: "Board seat or other governance rights", rag: "r", note: "Unusual for a senior lender; push back." },
     ],
@@ -175,15 +177,15 @@ const TERMS: Term[] = [
   {
     id: "crossdefault",
     title: "Cross-default",
-    text: "Does a default on other debt trigger a default on this loan?",
-    means: "Cross-default makes a default on another debt a default here. Cross-acceleration triggers only if the other lender actually accelerates its debt.",
-    typical: "Commonly limited to other debt above a dollar threshold.",
+    text: "Does a default on other borrowings trigger a default on this loan?",
+    means: "Cross-default makes a default on other borrowings a default here. Cross-acceleration triggers only if the other lender actually accelerates its loan.",
+    typical: "Commonly limited to other borrowings above a dollar threshold.",
     aggressive: "Any default on any obligation, with no threshold, or defaults of owners or affiliates outside the company.",
-    negotiate: "Cross-acceleration instead of cross-default, a meaningful dollar threshold, and only debt of the borrower group.",
+    negotiate: "Cross-acceleration instead of cross-default, a meaningful dollar threshold, and only borrowings of the borrower group.",
     options: [
       { label: "Cross-acceleration only, above a dollar threshold", rag: "g", note: "Borrower-friendly." },
       { label: "Cross-default above a dollar threshold", rag: "g", note: "Common." },
-      { label: "Cross-default to any debt, no threshold", rag: "a", note: "A small dispute could trigger a default; ask for a threshold." },
+      { label: "Cross-default to any borrowing, no threshold", rag: "a", note: "A small dispute could trigger a default; ask for a threshold." },
       { label: "Includes owners, affiliates or personal obligations", rag: "r", note: "Reaches outside the company; push back." },
     ],
   },
@@ -207,16 +209,16 @@ const GLOSSARY: { term: string; def: string }[] = [
   { term: "Maintenance covenant", def: "A financial test checked regularly, often quarterly, such as maximum leverage." },
   { term: "Incurrence covenant", def: "A test checked only when the borrower takes an action, such as borrowing more or paying a dividend." },
   { term: "Covenant-lite", def: "A loan with incurrence covenants only and no regular maintenance tests." },
-  { term: "Leverage ratio", def: "Debt divided by EBITDA; the most common private credit covenant." },
+  { term: "Leverage ratio", def: "Total borrowings divided by EBITDA; the most common private credit covenant." },
   { term: "Fixed charge coverage ratio", def: "Cash flow divided by fixed charges such as interest, scheduled principal and leases." },
   { term: "Covenant cushion (headroom)", def: "How far performance can fall from the base-case model before a covenant is breached." },
   { term: "EBITDA add-backs", def: "Adjustments added to EBITDA in the loan definition; they decide how covenants are measured." },
   { term: "Equity cure", def: "The right to fix a covenant breach by injecting equity, treated as if it were EBITDA." },
   { term: "Excess cash flow sweep", def: "A required repayment of a share of each year's excess cash flow." },
   { term: "First lien", def: "The most senior claim on the borrower's assets in an enforcement." },
-  { term: "Unitranche", def: "A single loan combining senior and junior debt at one blended rate." },
+  { term: "Unitranche", def: "A single loan combining senior and junior tranches at one blended rate." },
   { term: "Intercreditor agreement", def: "The contract that sets priority and rights between lenders to the same borrower." },
-  { term: "Cross-default", def: "A clause making a default on other debt a default on this loan." },
+  { term: "Cross-default", def: "A clause making a default on other borrowings a default on this loan." },
   { term: "Cross-acceleration", def: "A narrower version: triggered only if another lender actually demands early repayment." },
   { term: "Warrants", def: "Rights for the lender to buy shares at a set price, adding equity upside to the loan." },
   { term: "Personal guarantee", def: "An owner's personal promise to repay if the company cannot." },
@@ -317,11 +319,13 @@ export default function TermSheetDecoder() {
 
   return (
     <ToolPage
-      title="Private Credit Term Sheet Decoder: All-in Cost and Red Flags | Zenith"
-      description="Decode a private credit term sheet: rate, OID and fees, amortization, call protection, covenants, security, warrants, reporting, cash sweep and cross-default. All-in cost and a red, amber, green summary."
+      path={TOOL_PATH}
+      title="Private Credit Term Sheet Decoder and All-in Cost | Zenith"
+      description="Decode a private credit term sheet: the all-in cost from rate, OID and fees, plus red, amber and green flags on covenants, call protection and security."
       eyebrow="Free tool / Credit"
       h1="Private Credit Term Sheet Decoder"
-      intro="A private credit term sheet costs more than its headline rate once OID, fees and structure are counted, and the terms that matter most are often not the rate. Pick what your term sheet says on ten terms to get an all-in cost estimate, a red, amber and green summary, and what to negotiate on each."
+      intro="A private credit term sheet costs more than its headline rate once OID, fees and structure are counted, and the terms that matter most are often outside the rate. Pick what your term sheet says on ten terms to get an all-in cost estimate, a red, amber and green summary, and what to negotiate on each."
+      answer="Read a private credit term sheet in two passes. First the all-in cost: the cash rate (SOFR or its floor, plus the spread), plus annual fees, plus OID and upfront fees divided by the years you expect to hold the loan. Then the terms that set your flexibility: covenants, call protection, amortization, security, guarantees and equity."
       meta={["10 terms", "All-in cost", "Glossary of 30 terms", "No sign-up"]}
     >
       <Helmet>
@@ -338,7 +342,7 @@ export default function TermSheetDecoder() {
         />
       </Block>
 
-      <Block tone="panel" label="Step 2" title="The all-in cost." lead="Example inputs, not market quotes. Replace them with the numbers in your term sheet.">
+      <Block tone="panel" label="Step 2" title="The all-in cost." lead="Example inputs, illustrative only. Replace them with the numbers in your term sheet.">
         <div className="t-split">
           <div style={{ display: "grid", gap: 20, alignContent: "start" }}>
             <NumField label="Facility amount" prefix="US$" step={1000000} value={amount} onChange={setAmount} />
@@ -346,7 +350,7 @@ export default function TermSheetDecoder() {
               <NumField label="Fixed interest rate" suffix="%" step={0.25} value={fixedRate} onChange={setFixedRate} />
             ) : (
               <div className="t-fields">
-                <NumField label="Base rate (SOFR)" suffix="%" step={0.05} value={base} onChange={setBase} note="Assumption: enter today's rate" />
+                <NumField label="Base rate (SOFR)" suffix="%" step={0.05} value={base} onChange={setBase} note="Illustrative. Enter today's SOFR from the New York Fed (see Sources)." />
                 <NumField label="SOFR floor" suffix="%" step={0.25} value={floor} onChange={setFloor} />
                 <NumField label="Spread" suffix="%" step={0.25} value={spread} onChange={setSpread} />
               </div>
@@ -398,12 +402,20 @@ export default function TermSheetDecoder() {
                 </tbody>
               </table>
             </div>
+            <CostStack
+              parts={[
+                { label: isFixed ? "Fixed rate" : Math.max(base, floor) > base ? "SOFR floor" : "Base rate (SOFR)", value: isFixed ? fixedRate : Math.max(base, floor) },
+                ...(isFixed ? [] : [{ label: "Spread", value: spread }]),
+                { label: `OID and fees ÷ ${years} years`, value: feeDrag },
+                { label: "Annual fees", value: annualFee },
+              ]}
+            />
             {answers.rate === 3 && (
               <p className="t-small" style={{ marginTop: 14 }}>
                 <strong>PIK.</strong> Any PIK portion compounds onto the balance, so the true cost is higher than this simple estimate.
               </p>
             )}
-            <ToolFine>A simple estimate: rate plus fees spread over the hold, not a yield-to-maturity calculation.</ToolFine>
+            <ToolFine>A straight-line estimate of rate plus fees over the hold; a lender's yield-to-maturity will differ slightly.</ToolFine>
           </div>
         </div>
       </Block>
@@ -481,12 +493,66 @@ export default function TermSheetDecoder() {
 
       <HowZenithHelps to="/investment-banking/debt-placement" linkLabel="Credit placement at Zenith">
         <p>
-          Zenith runs credit placements: the lender pack, a parallel process across lender types, and a
+          Zenith arranges credit facilities: the lender pack, a parallel process across lender types, and a
           line-by-line comparison of term sheets so you negotiate covenants, call protection, security and fees
-          together, not just the rate.
+          together with the rate.
         </p>
         <p className="t-mute">We act as adviser and arranger with lending partners. We do not lend our own balance sheet.</p>
       </HowZenithHelps>
+
+      <MethodBlock
+        title="How the decoder works."
+        diagram={<Anatomy />}
+        how={
+          <>
+            <p>
+              Step 1 matches each of ten terms in your term sheet to the closest common form and marks it green
+              (commonly seen), amber (test it against a second lender) or red (push back). Each term shows what it
+              means, how it commonly looks, what an aggressive version looks like and what to negotiate.
+            </p>
+            <p>
+              Step 2 turns the pricing lines into one all-in cost per year, in percent and in dollars, so two offers
+              with different rates, floors and fees can be compared on one number.
+            </p>
+          </>
+        }
+        formula={
+          <>
+            <span className="f">{"Cash rate = max(SOFR, floor) + spread, or the fixed rate"}</span>
+            <span className="f">{"Fee drag = (OID + upfront fees) ÷ expected years held (minimum 0.5)"}</span>
+            <span className="f">{"All-in cost = cash rate + fee drag + annual fees"}</span>
+            <span className="f">{"Dollars per year = facility × all-in cost"}</span>
+          </>
+        }
+        example={
+          <>
+            <p>
+              A US$25M facility at SOFR plus 6.00% with a 1.00% floor, 2.00% OID, a 1.00% upfront fee and 0.25% annual
+              fees, using an illustrative SOFR of 4.00%. The cash rate is 10.00%. The 3.00% of fees spread over a
+              three-year hold adds 1.00%, so the all-in cost is 11.25%: about US$2,812,500 a year and US$8,437,500 over
+              three years.
+            </p>
+            <p>
+              Repay after 18 months instead and the same 3.00% of fees is spread over 1.5 years, adding 2.00%. The
+              all-in cost rises to 12.25%. That is why OID and call protection matter most to a borrower who expects to
+              refinance early.
+            </p>
+          </>
+        }
+        limits={
+          <>
+            <p>
+              The cost is a straight-line shortcut. A lender's yield calculation discounts cash flows and lands
+              slightly differently, and it ignores amortization, which reduces the balance interest is charged on.
+            </p>
+            <p>
+              Any PIK interest compounds onto the balance, so the true cost is higher than shown. The green, amber and
+              red ranges are general descriptions of US private credit, illustrative and not market data. Have counsel
+              review the credit agreement.
+            </p>
+          </>
+        }
+      />
 
       <Block label="Glossary" title="Thirty private credit terms, in plain English." narrow>
         <div className="t-faq">
@@ -506,11 +572,97 @@ export default function TermSheetDecoder() {
 
       <FaqBlock faq={FAQ} />
 
+      <SourcesBlock
+        sources={[
+          { label: "Federal Reserve Bank of New York: Secured Overnight Financing Rate data (published each business day)", url: "https://www.newyorkfed.org/markets/reference-rates/sofr", year: "2026" },
+        ]}
+        note="The SOFR, spread, floor and fee figures in the calculator are illustrative inputs. Replace them with the numbers in your term sheet and today's published SOFR."
+      />
+
       <ToolCTA
         toolName={NAME}
-        title="Negotiate the whole document, not the rate."
+        title="Send us the term sheet before you sign."
         body="Send us the term sheet summary. We will tell you which points are worth pushing on and what a competing lender would likely offer."
       />
     </ToolPage>
+  );
+}
+
+/* ---------------- visuals ---------------- */
+
+const INK = "#161616";
+const MUTE = "#6b6b6b";
+const RULE = "#CFCDC7";
+const PANEL = "#F4F3F0";
+const STACK = ["#161616", "#474747", "#9a9893", "#c4c2bc"];
+
+/** Results chart: the all-in cost as a stack of its parts, redrawn from the inputs. */
+function CostStack({ parts }: { parts: { label: string; value: number }[] }) {
+  const total = parts.reduce((s, p) => s + Math.max(0, p.value), 0) || 1;
+  let x = 0;
+  const rowsY = 56;
+  return (
+    <figure style={{ marginTop: 28, maxWidth: 480 }}>
+      <svg viewBox={`-1 0 362 ${rowsY + parts.length * 26}`} width="100%" role="img" aria-labelledby="tsd-stack-t">
+        <title id="tsd-stack-t">{`All-in cost ${total.toFixed(2)}% a year: ${parts.map((p) => `${p.label} ${p.value.toFixed(2)}%`).join("; ")}`}</title>
+        {parts.map((p, i) => {
+          const w = (Math.max(0, p.value) / total) * 360;
+          const r = <rect key={p.label} x={x} y="8" width={w} height="28" fill={STACK[i % STACK.length]} stroke="#fff" strokeWidth="1" />;
+          x += w;
+          return r;
+        })}
+        {parts.map((p, i) => (
+          <g key={`l-${p.label}`}>
+            <rect x="0" y={rowsY + i * 26} width="12" height="12" fill={STACK[i % STACK.length]} />
+            <text x="22" y={rowsY + i * 26 + 11} fontSize="13" fill={MUTE}>{p.label}</text>
+            <text x="360" y={rowsY + i * 26 + 11} fontSize="13" fontWeight="500" fill={INK} textAnchor="end">{`${p.value.toFixed(2)}%`}</text>
+          </g>
+        ))}
+      </svg>
+      <figcaption className="t-note">Where the all-in cost comes from. The bar redraws as you change the inputs.</figcaption>
+    </figure>
+  );
+}
+
+/** Method diagram: anatomy of a term sheet. The pricing lines stack into the all-in cost; the other terms set flexibility. */
+function Anatomy() {
+  const price: [string, string][] = [
+    ["Base rate", "SOFR, or the floor if higher"],
+    ["+ Spread", "The lender's price for risk"],
+    ["+ OID and upfront fees", "Divided by years you hold the loan"],
+    ["+ Annual fees", "Agency, unused line"],
+  ];
+  const terms = ["Covenants", "Call protection", "Amortization", "Cash sweep", "Security", "Guarantees", "Warrants", "Reporting", "Cross-default"];
+  return (
+    <figure style={{ maxWidth: 560, margin: "0 auto" }}>
+      <svg viewBox="-1 -1 362 502" width="100%" role="img" aria-labelledby="tsd-anat-t">
+        <title id="tsd-anat-t">Anatomy of a private credit term sheet: base rate, spread, OID and upfront fees spread over the hold, and annual fees add up to the all-in cost; covenants, call protection, amortization, cash sweep, security, guarantees, warrants, reporting and cross-default set the loan's flexibility.</title>
+        <text x="0" y="14" fontSize="12" fontWeight="500" fill={MUTE} letterSpacing="1.2">PRICING · WHAT IT COSTS</text>
+        {price.map(([t, d], i) => (
+          <g key={t}>
+            <rect x="0" y={26 + i * 50} width="360" height="42" fill={i === 0 ? PANEL : "#fff"} stroke={INK} />
+            <text x="14" y={26 + i * 50 + 18} fontSize="13" fontWeight="500" fill={INK}>{t}</text>
+            <text x="14" y={26 + i * 50 + 34} fontSize="12" fill={MUTE}>{d}</text>
+          </g>
+        ))}
+        <line x1="180" x2="180" y1="226" y2="244" stroke={INK} strokeWidth="1.25" />
+        <path d="M175 239 L180 245 L185 239" fill="none" stroke={INK} strokeWidth="1.25" />
+        <rect x="0" y="250" width="360" height="44" fill={INK} />
+        <text x="14" y="277" fontSize="15" fontWeight="500" fill="#fff">= All-in cost per year</text>
+        <line x1="0" x2="360" y1="316" y2="316" stroke={RULE} />
+        <text x="0" y="342" fontSize="12" fontWeight="500" fill={MUTE} letterSpacing="1.2">TERMS · WHAT IT LETS YOU DO</text>
+        {terms.map((t, i) => {
+          const x = (i % 3) * 122;
+          const y = 354 + Math.floor(i / 3) * 46;
+          return (
+            <g key={t}>
+              <rect x={x} y={y} width="116" height="36" fill="#fff" stroke={INK} />
+              <text x={x + 10} y={y + 23} fontSize="13" fill={INK}>{t}</text>
+            </g>
+          );
+        })}
+      </svg>
+      <figcaption className="t-note">Price the loan with the top half; negotiate the bottom half before you sign.</figcaption>
+    </figure>
   );
 }

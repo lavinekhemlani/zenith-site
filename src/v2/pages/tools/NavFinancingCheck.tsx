@@ -1,19 +1,23 @@
 import { useState } from "react";
 import {
+  BarChart,
   Block,
   Chips,
   FaqBlock,
   HowZenithHelps,
+  MethodBlock,
   NumField,
   QuestionList,
   SendPanel,
   ToolCTA,
   ToolFine,
   ToolPage,
+  SourcesBlock,
   answerLines,
   usdShort,
   useExample,
   type Question,
+  type Source,
   type ToolFaq,
 } from "@/v2/components/toolkit";
 
@@ -66,7 +70,7 @@ const QUESTIONS: Q[] = [
     text: "What is the strategy of the underlying assets?",
     options: [
       { label: "Buyout or private credit", pts: 3, note: "The deepest NAV lending market: cash-generating assets with established valuation practice." },
-      { label: "Infrastructure or real estate", pts: 2, note: "Financeable with lenders who know real assets; asset-level debt is taken into account." },
+      { label: "Infrastructure or real estate", pts: 2, note: "Financeable with lenders who know real assets; asset-level borrowing is taken into account." },
       { label: "Growth equity", pts: 2, note: "Financeable, usually at lower LTVs than buyout portfolios." },
       { label: "Early-stage venture", pts: 0, note: "Hard to finance: valuations move, cash flows are distant. Few NAV lenders are active here." },
       { label: "Secondaries or fund of funds", pts: 3, note: "Diversified exposure that NAV lenders know well." },
@@ -120,6 +124,13 @@ const QUESTIONS: Q[] = [
   },
 ];
 
+const SOURCES: Source[] = [
+  { label: "Macfarlanes, NAV facilities to private equity and private credit borrowers: PE NAV LTV covenants generally set below 30%; private credit NAV can reach up to 70%", url: "https://www.macfarlanes.com/insights/102lofm/nav-facilities-to-private-equity-and-private-credit-borrowers", year: "2024" },
+  { label: "OakNorth, A complete guide to NAV finance: one lender's typical LTV support of about 10% to 15%", url: "https://oaknorth.co.uk/fund-finance/what-is-nav-finance/", year: "2026" },
+  { label: "Ropes & Gray, NAV financing: a terrific tool for savvy fund sponsors (LTV test in place of a borrowing base)", url: "https://www.ropesgray.com/en/newsroom/alerts/2022/october/nav-financing-a-terrific-tool-for-savvy-fund-sponsors", year: "2022" },
+];
+
+/** Requested LTV bands, as a share of NAV. Illustrative, anchored on the sources above. */
 const LTV_BAND: [number, number][] = [
   [0.05, 0.1],
   [0.1, 0.2],
@@ -136,7 +147,7 @@ const FAQ: ToolFaq[] = [
   {
     question: "What LTV do NAV lenders typically offer?",
     answer:
-      "NAV facilities are generally conservative, commonly in the range of about 10% to 20% of NAV, with some lenders going higher for diversified, mature portfolios at a higher cost. Concentration, strategy and fund documents all move the number.",
+      "Private equity NAV facilities are conservative: Macfarlanes (2024) notes LTV covenants generally set below 30%, and individual lenders publish typical support of about 10% to 15%. This tool uses 10% to 20% as an illustrative base case. Concentration, strategy and fund documents all move the number.",
   },
   {
     question: "How is NAV financing different from a subscription line?",
@@ -151,9 +162,90 @@ const FAQ: ToolFaq[] = [
   {
     question: "Does Zenith lend or run a fund?",
     answer:
-      "No. Zenith arranges and structures NAV and LP financing with lending partners and is not currently running a fund. Any financing depends on diligence, fund documents and each lending partner's requirements.",
+      "No. Zenith arranges and structures NAV and LP financing with lending partners and is not running a fund. Any financing depends on diligence, fund documents and each lending partner's requirements.",
   },
 ];
+
+/** Structure diagram: LPs → fund → holdco holding the portfolio, with the NAV lender secured on the holdco. */
+function NavStructure() {
+  const box = (x: number, y: number, w: number, h: number, t: string, sub?: string, ink?: boolean) => (
+    <g>
+      <rect x={x} y={y} width={w} height={h} fill={ink ? "#161616" : "#FBFBF8"} stroke="#161616" strokeWidth="1" />
+      <text x={x + w / 2} y={y + (sub ? h / 2 - 3 : h / 2 + 5)} textAnchor="middle" fontSize="15" fontWeight="500" fill={ink ? "#FBFBF8" : "#161616"}>{t}</text>
+      {sub && <text x={x + w / 2} y={y + h / 2 + 16} textAnchor="middle" fontSize="12" fill={ink ? "#c4c2bc" : "#6b6b6b"}>{sub}</text>}
+    </g>
+  );
+  const arrow = (x1: number, y1: number, x2: number, y2: number, dash?: boolean) => (
+    <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="#161616" strokeWidth="1.25" strokeDasharray={dash ? "4 4" : undefined} markerEnd="url(#nav-ah)" />
+  );
+  const desc =
+    "NAV financing structure: LPs commit to the fund; the fund owns a holdco that holds the portfolio companies; the NAV lender lends to the fund or holdco, secured on the holdco shares and distributions. Facility equals NAV times LTV, for example US$400M NAV at 15% is a US$60M facility.";
+  return (
+    <figure className="nav-struct">
+      <style>{`.nav-struct .nav-phone{display:none}@media (max-width:640px){.nav-struct .nav-desk{display:none}.nav-struct .nav-phone{display:block}}`}</style>
+      <svg className="nav-desk" viewBox="0 0 760 400" role="img" aria-labelledby="nav-t">
+        <title id="nav-t">{desc}</title>
+        <defs>
+          <marker id="nav-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10" fill="none" stroke="#161616" strokeWidth="1.25" />
+          </marker>
+        </defs>
+        {box(40, 20, 200, 56, "LPs", "Commitments, mostly called")}
+        {arrow(140, 76, 140, 122)}
+        {box(40, 124, 200, 56, "The fund", "GP manages")}
+        {arrow(140, 180, 140, 226)}
+        {box(40, 228, 200, 56, "Holdco or SPV", "Owns the portfolio")}
+        {[0, 1, 2, 3].map((i) => (
+          <g key={i}>
+            <line x1={140} y1={284} x2={40 + i * 66 + 22} y2={326} stroke="#9a9893" strokeWidth="1" />
+            <rect x={40 + i * 66} y={326} width={44} height={36} fill="#F4F3F0" stroke="#9a9893" />
+            <text x={40 + i * 66 + 22} y={349} textAnchor="middle" fontSize="12" fill="#474747">{["Co A", "Co B", "Co C", "…"][i]}</text>
+          </g>
+        ))}
+        {box(500, 124, 220, 56, "NAV lender", "Bank or private credit fund", true)}
+        {arrow(500, 152, 244, 152)}
+        <text x="372" y="142" textAnchor="middle" fontSize="13" fill="#161616">Facility = NAV × LTV</text>
+        {arrow(500, 170, 244, 248, true)}
+        <text x="400" y="232" textAnchor="middle" fontSize="12" fill="#6b6b6b">Secured on holdco shares</text>
+        <text x="400" y="248" textAnchor="middle" fontSize="12" fill="#6b6b6b">and distribution accounts</text>
+        <rect x="500" y="228" width="220" height="134" fill="#F4F3F0" />
+        <text x="516" y="252" fontSize="12" fontWeight="500" fill="#6b6b6b" letterSpacing="1">WORKED EXAMPLE</text>
+        <text x="516" y="280" fontSize="15" fill="#161616">NAV US$400M</text>
+        <text x="516" y="304" fontSize="15" fill="#161616">× LTV 15%</text>
+        <line x1="516" x2="704" y1="316" y2="316" stroke="#161616" />
+        <text x="516" y="342" fontSize="17" fontWeight="500" fill="#161616">= US$60M facility</text>
+      </svg>
+      <svg className="nav-phone" viewBox="0 0 340 520" role="img" aria-label={desc}>
+        <defs>
+          <marker id="nav-ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10" fill="none" stroke="#161616" strokeWidth="1.25" />
+          </marker>
+        </defs>
+        {[
+          ["LPs", "Commitments, mostly called", false],
+          ["The fund", "GP manages", false],
+          ["Holdco or SPV", "Owns the portfolio companies", false],
+          ["NAV lender", "Lends against the holdco, NAV × LTV", true],
+        ].map(([t, sub, ink], i) => (
+          <g key={String(t)}>
+            <rect x="20" y={10 + i * 96} width="300" height="60" fill={ink ? "#161616" : "#FBFBF8"} stroke="#161616" />
+            <text x="170" y={36 + i * 96} textAnchor="middle" fontSize="17" fontWeight="500" fill={ink ? "#FBFBF8" : "#161616"}>{String(t)}</text>
+            <text x="170" y={56 + i * 96} textAnchor="middle" fontSize="13" fill={ink ? "#c4c2bc" : "#6b6b6b"}>{String(sub)}</text>
+            {i < 3 && <line x1="170" y1={72 + i * 96} x2="170" y2={102 + i * 96} stroke="#161616" strokeWidth="1.25" markerEnd="url(#nav-ah2)" markerStart={i === 2 ? "url(#nav-ah2)" : undefined} />}
+          </g>
+        ))}
+        <rect x="20" y="404" width="300" height="104" fill="#F4F3F0" />
+        <text x="36" y="428" fontSize="12" fontWeight="500" fill="#6b6b6b" letterSpacing="1">WORKED EXAMPLE</text>
+        <text x="36" y="456" fontSize="15" fill="#161616">NAV US$400M × LTV 15%</text>
+        <text x="36" y="488" fontSize="20" fontWeight="500" fill="#161616">= US$60M facility</text>
+      </svg>
+      <figcaption className="t-note">
+        A typical fund-level NAV facility. LP financing works the same way one level up: the borrower is the LP and
+        the collateral is its fund interests.
+      </figcaption>
+    </figure>
+  );
+}
 
 const EXAMPLE: Record<string, number> = { vintage: 1, count: 2, largest: 2, strategy: 0, ltv: 1, docs: 2, purpose: 0, valuation: 1 };
 
@@ -182,15 +274,26 @@ export default function NavFinancingCheck() {
   const max = QUESTIONS.length * 3 + 3;
   const pct = Math.round((pts / max) * 100);
   const blocked = complete && QUESTIONS.some((q) => opt(q).block || (q.id === "valuation" && opt(q).pts === 0));
+  // Disqualifying shapes cap the read: very few assets, one asset over 40%, or early-stage venture.
+  const capped = complete && (answers.count === 0 || answers.largest === 0 || answers.strategy === 3);
   const read = blocked
     ? { label: "Not eligible as structured", sub: "Something in the answers rules out NAV financing today. The next steps below show what would need to change, and the alternatives." }
-    : pct >= 75
+    : pct >= 75 && !capped
       ? { label: "Strong candidate", sub: "The portfolio and documents look like what NAV lenders finance. The work now is the pack and a competitive lender process." }
       : pct >= 55
-        ? { label: "Possible, with conditions", sub: "Financeable, but expect a lower LTV, tighter concentration tests or conditions on documents or valuations." }
+        ? {
+          label: "Possible, with conditions",
+          sub: capped
+            ? "The rest of the profile is strong, but the portfolio's shape (very few assets, one dominant asset, or early-stage venture) limits NAV lending to a few lenders at low LTVs. A secondary sale or a facility on a diversified subset may fit better."
+            : "Financeable, but expect a lower LTV, tighter concentration tests or conditions on documents or valuations.",
+        }
         : { label: "Unlikely today", sub: "Several factors work against NAV lending. Alternatives such as a secondary sale or preferred equity may fit better." };
 
-  const band = complete ? LTV_BAND[answers.ltv] : LTV_BAND[1];
+  // Over 30% is beyond typical NAV lending: show the 10-20% base case. Concentrated portfolios are capped at 10%.
+  const overReach = complete && answers.ltv === 3;
+  const concentrated = complete && (answers.count <= 1 || answers.largest <= 1);
+  let band: [number, number] = complete ? (overReach ? LTV_BAND[1] : LTV_BAND[answers.ltv]) : LTV_BAND[1];
+  if (concentrated) band = [Math.min(band[0], 0.05), Math.min(band[1], 0.1)];
   const facLo = navM * 1e6 * band[0];
   const facHi = navM * 1e6 * band[1];
 
@@ -215,17 +318,19 @@ export default function NavFinancingCheck() {
 
   const qsForLines = QUESTIONS as Question[];
   const resultText = complete
-    ? `${NAME}: ${read.label} (${pct}/100). ${role === "gp" ? "GP" : "LP"}, NAV ${usdShort(navM * 1e6)}. Indicative facility at requested LTV: ${usdShort(facLo)} to ${usdShort(facHi)}.`
+    ? `${NAME}: ${read.label} (${pct}/100). ${role === "gp" ? "GP" : "LP"}, NAV ${usdShort(navM * 1e6)}. Indicative facility: ${usdShort(facLo)} to ${usdShort(facHi)} (${Math.round(band[0] * 100)}% to ${Math.round(band[1] * 100)}% of NAV).`
     : "";
 
   return (
     <ToolPage
-      title="NAV Financing Eligibility Check for GPs and LPs | Zenith"
-      description="Free NAV financing eligibility check for GPs and LPs. Enter fund size, vintage, diversification and LTV appetite to get an eligibility read, an indicative facility size and next steps."
-      eyebrow="Free tool / Investment Management"
+      path={TOOL_PATH}
+      title="NAV Financing Check: Eligibility and LTV for GPs | Zenith"
+      description="Free NAV financing check for GPs and LPs: an eligibility read across nine factors, an indicative facility size from NAV and LTV, and next steps."
+      eyebrow="Free tool / Fund finance"
       h1="NAV Financing Eligibility Check"
-      intro="NAV financing lends against the value of a fund's portfolio, and lenders mainly look at size, fund life, diversification, strategy, documents and the LTV you want. Answer ten questions to get an eligibility read, an indicative facility size and next steps, for GPs and LPs."
-      meta={["For GPs and LPs", "10 questions", "No sign-up"]}
+      intro="NAV financing lends against the value of a fund's portfolio, and lenders mainly look at size, fund life, diversification, strategy, documents and the LTV you want. Enter the NAV and answer eight questions to get an eligibility read, an indicative facility size and next steps, for GPs and LPs."
+      answer="NAV financing is a loan to a private fund, or to an investor in funds, secured on the value of the portfolio rather than on uncalled LP commitments. Lenders look at fund life, diversification, concentration, strategy, valuations and fund documents. Private equity NAV facilities keep loan-to-value low, with covenants generally set below 30%."
+      meta={["For GPs and LPs", "NAV plus 8 questions", "No sign-up"]}
     >
       <Block narrow label="The check" title="Tell us about the portfolio.">
         <div style={{ display: "grid", gap: 24, borderTop: "2px solid var(--t-ink)", paddingTop: 22, marginBottom: 28 }}>
@@ -281,16 +386,41 @@ export default function NavFinancingCheck() {
               {!blocked && (
                 <div className="t-cards" style={{ marginTop: 32 }}>
                   <div className="t-card">
-                    <p className="t-label">Indicative facility at your requested LTV</p>
+                    <p className="t-label">
+                      {overReach || concentrated ? "Indicative facility, base case" : "Indicative facility at your requested LTV"}
+                    </p>
                     <p className="t-big" style={{ fontSize: "clamp(32px, 5vw, 48px)" }}>
                       {usdShort(facLo)} to {usdShort(facHi)}
                     </p>
                     <p className="t-mute t-small">
-                      {Math.round(band[0] * 100)}% to {Math.round(band[1] * 100)}% of {usdShort(navM * 1e6)} NAV. Illustrative
-                      only; lenders size on their own haircuts and tests.
+                      {Math.round(band[0] * 100)}% to {Math.round(band[1] * 100)}% of {usdShort(navM * 1e6)} NAV.
+                      {overReach && " Your requested LTV is beyond typical NAV lending, so this shows the 10% to 20% base case."}
+                      {concentrated && " Capped at 10% because the portfolio is concentrated."} Illustrative only; lenders
+                      size on their own haircuts and tests.
                     </p>
                   </div>
                 </div>
+              )}
+
+              <BarChart
+                title="Factor scores out of 3. Darker bars are the factors that hold the read back."
+                max={3}
+                format={(n) => `${n}/3`}
+                rows={[
+                  { label: "Size", value: sizePts, highlight: sizePts <= 1 },
+                  ...QUESTIONS.map((q) => ({ label: q.factor, value: opt(q).pts, highlight: opt(q).pts <= 1 })),
+                ]}
+              />
+              {!blocked && (
+                <BarChart
+                  title={`Facility against NAV: the indicative range is ${Math.round(band[0] * 100)}% to ${Math.round(band[1] * 100)}% of ${usdShort(navM * 1e6)}.`}
+                  format={(n) => usdShort(n)}
+                  rows={[
+                    { label: "Fund NAV", value: navM * 1e6 },
+                    { label: "Facility, high end", value: facHi, highlight: true },
+                    { label: "Facility, low end", value: facLo, highlight: true },
+                  ]}
+                />
               )}
 
               <div style={{ marginTop: 44 }}>
@@ -346,13 +476,68 @@ export default function NavFinancingCheck() {
               </div>
               <ToolFine>
                 A self-assessment, not an offer or a commitment to finance. Zenith arranges with lending partners and
-                is not currently running a fund. Any financing is subject to diligence, fund documents and each
+                is not running a fund. Any financing is subject to diligence, fund documents and each
                 lending partner's requirements.
               </ToolFine>
             </div>
           )}
         </div>
       </Block>
+
+      <MethodBlock
+        title="How the check works."
+        diagram={<NavStructure />}
+        how={
+          <>
+            <p>
+              The check scores nine factors from 0 to 3: size, from the NAV you enter, and eight answers on fund life,
+              diversification, concentration, strategy, the LTV you want, fund documents, use of proceeds and
+              valuations. Each answer carries a short note on how NAV lenders usually read it.
+            </p>
+            <p>
+              Two answers block the read outright: fund documents that restrict borrowing or transfer, and assets that
+              are not formally valued. Three shapes cap the read at "Possible, with conditions" however strong the rest
+              is: one to three assets, a single asset over 40% of NAV, or an early-stage venture portfolio.
+            </p>
+          </>
+        }
+        formula={
+          <>
+            <span className="f">Score = (sum of nine factor points ÷ 27) × 100</span>
+            <span className="f">Read: 75 or more = strong candidate; 55 to 74 = possible, with conditions; below 55 = unlikely today</span>
+            <span className="f">Indicative facility = NAV × LTV band (10% to 20% base case; capped at 10% for concentrated portfolios)</span>
+          </>
+        }
+        example={
+          <>
+            <p>
+              A GP with a US$400M buyout fund in its harvest years, 10 to 19 companies, the largest at 10% to 25% of
+              NAV, asking for 10% to 20% LTV to fund follow-ons, with LPAC consent still to obtain and quarterly GP
+              valuations audited annually.
+            </p>
+            <p>
+              Points: size 3, fund life 3, diversification 2, concentration 2, strategy 3, LTV 3, documents 1, use of
+              proceeds 3, valuations 2. That is 22 of 27, a score of 81: a strong candidate. The indicative facility is
+              US$400M × 10% to 20% = US$40M to US$80M, and the first next step is counsel's read of the LPA and the
+              LPAC consent plan.
+            </p>
+          </>
+        }
+        limits={
+          <>
+            <p>
+              This is a self-assessment against how NAV lenders commonly look at a portfolio. Real sizing depends on
+              each lender's haircuts by asset, concentration limits, eligibility rules and cash sweep, and on the
+              valuations a lender is prepared to rely on.
+            </p>
+            <p>
+              The LTV bands are illustrative and anchored on public law-firm and lender material, not on a survey of
+              closed deals. Private credit NAV facilities can run far higher LTVs than private equity ones, so a
+              credit fund should treat the bands here as conservative.
+            </p>
+          </>
+        }
+      />
 
       <HowZenithHelps to="/investment-management/lp-liquidity-and-nav-financing" linkLabel="LP Liquidity and NAV Financing at Zenith">
         <p>
@@ -361,12 +546,17 @@ export default function NavFinancingCheck() {
           on one timeline and compare LTV, tests and pricing side by side.
         </p>
         <p className="t-mute">
-          Zenith is not currently running a fund. This is arranging and structuring with lending partners, not a
+          Zenith is not running a fund. This is arranging and structuring with lending partners, not a
           pooled investment product or a promise of financing.
         </p>
       </HowZenithHelps>
 
       <FaqBlock faq={FAQ} />
+
+      <SourcesBlock
+        sources={SOURCES}
+        note="The LTV bands and the 0 to 3 factor scores are Zenith's illustrative method, anchored on the sources above; they are not a survey of closed facilities."
+      />
 
       <ToolCTA
         toolName={NAME}

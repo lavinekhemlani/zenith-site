@@ -1,7 +1,10 @@
 import { useState } from "react";
 import {
+  BarChart,
   Block,
   FaqBlock,
+  MethodBlock,
+  SourcesBlock,
   HowZenithHelps,
   QuestionList,
   SendPanel,
@@ -105,9 +108,9 @@ const QUESTIONS: Q[] = [
     help: "Rent paid to an owner's property company, family members on payroll, shared services with another business you own.",
     options: [
       { label: "None", sev: 0 },
-      { label: "Yes, documented and priced at market", sev: 0 },
+      { label: "Yes, small, documented and priced at market", sev: 0 },
       { label: "Yes, but not documented or not at market", sev: 2 },
-      { label: "Yes, and significant", sev: 1 },
+      { label: "Yes, large in size, documented and priced at market", sev: 1 },
     ],
     finding: "Diligence reprices related-party costs to market and asks whether they continue after closing. Below-market rent from an owner's property is the classic negative adjustment.",
     fix: "Paper every related-party arrangement at market terms now, with a lease or service agreement that can survive the sale.",
@@ -136,8 +139,8 @@ const QUESTIONS: Q[] = [
       { label: "Over 15%", sev: 2 },
       { label: "We do not track aging", sev: 2 },
     ],
-    finding: "Old receivables are tested for collectability. Uncollectable balances are reserved, which cuts both EBITDA and the working capital you are credited with at closing. Stale inventory gets the same treatment.",
-    fix: "Run a monthly AR aging, chase or write off balances over 90 days, and count and reconcile inventory with a reserve for slow-moving stock.",
+    finding: "Old receivables are tested for collectability. Uncollectable balances are reserved, which cuts both EBITDA and the working capital you are credited with at closing.",
+    fix: "Run a monthly AR aging, chase or write off balances over 90 days, and record a bad-debt reserve you can defend.",
   },
   {
     id: "topcustomer",
@@ -149,7 +152,7 @@ const QUESTIONS: Q[] = [
       { label: "20% to 35%", sev: 2 },
       { label: "Over 35%", sev: 2 },
     ],
-    finding: "Concentration is flagged in every QoE report. Buyers respond with a lower multiple, an earnout tied to the customer staying, or a customer call before signing.",
+    finding: "Concentration is a standard section of a QoE report. Buyers respond with a lower multiple, an earnout tied to the customer staying, or a customer call before signing.",
     fix: "Show contract length, renewal history and relationship depth for top customers. Every point of share you move to new customers before the sale reduces the discount.",
   },
   {
@@ -207,12 +210,17 @@ const FAQ: ToolFaq[] = [
   {
     question: "Should a seller commission their own QoE?",
     answer:
-      "Many sellers commission a sell-side QoE before going to market so findings surface on their timetable, not the buyer's. This pre-check helps you see what such a review would likely flag first.",
+      "Many sellers commission a sell-side QoE before going to market so findings surface on the seller's timetable. This pre-check helps you see what such a review would likely flag first.",
   },
   {
     question: "Is this pre-check a substitute for a QoE?",
     answer:
       "No. It is a self-assessment that points to likely diligence findings based on your answers. A real QoE is performed by an accounting firm on your actual records.",
+  },
+  {
+    question: "How much can a QoE finding cost me?",
+    answer:
+      "Each dollar removed from adjusted EBITDA comes off the price at the deal multiple. GF Data reports an average of 7.2x trailing adjusted EBITDA for US deals of US$10M to US$500M in 2025, so at that average a rejected US$100,000 add-back is about US$720,000 of enterprise value.",
   },
   {
     question: "What is a working capital peg?",
@@ -226,6 +234,77 @@ const EXAMPLE: Record<string, number> = {
 };
 
 const SEV_LABEL = ["Clean", "Watch", "Likely finding"] as const;
+
+/** Illustrative EBITDA bridge: how diligence moves adjusted EBITDA, and what that does to price at the GF Data 2025 average. */
+const BRIDGE: { label: string; v: number; kind: "total" | "down" }[] = [
+  { label: "Your adjusted EBITDA", v: 3.0, kind: "total" },
+  { label: "Revenue cut-off restated", v: -0.12, kind: "down" },
+  { label: "Unsupported add-backs", v: -0.18, kind: "down" },
+  { label: "Owner pay to market", v: -0.15, kind: "down" },
+  { label: "Related-party rent", v: -0.05, kind: "down" },
+  { label: "After diligence", v: 2.5, kind: "total" },
+];
+
+function EbitdaBridge() {
+  const X0 = 168;
+  const BASE = 2.0; // axis starts at US$2.0M so the adjustments are visible
+  const S = 180; // px per US$1M above the base
+  const px = (v: number) => X0 + (v - BASE) * S;
+  const rowH = 46;
+  let run = 0;
+  const H = BRIDGE.length * rowH + 64;
+  return (
+    <figure style={{ maxWidth: 620 }}>
+      <svg viewBox={`0 0 360 ${H}`} role="img" aria-labelledby="qoe-bridge-t" style={{ width: "100%", height: "auto", display: "block" }}>
+        <title id="qoe-bridge-t">
+          Illustrative EBITDA bridge: US$3.0M adjusted EBITDA falls to US$2.5M after four diligence adjustments, about US$3.6M of price at 7.2x.
+        </title>
+        {BRIDGE.map((r, i) => {
+          const y = i * rowH + 8;
+          let x: number, w: number;
+          if (r.kind === "total") {
+            x = X0;
+            w = px(r.v) - X0;
+            run = r.v;
+          } else {
+            const next = run + r.v;
+            x = px(next);
+            w = -r.v * S;
+            run = next;
+          }
+          const total = r.kind === "total";
+          return (
+            <g key={r.label}>
+              <text x="0" y={y + 15} fontSize="13" fontWeight={total ? 500 : 400} fill="#161616">
+                {r.label}
+              </text>
+              <text x="0" y={y + 32} fontSize="12" fill="#6b6b6b">
+                {total ? `US$${r.v.toFixed(2)}M` : `minus US$${(-r.v).toFixed(2)}M`}
+              </text>
+              <rect x={x} y={y + 6} width={Math.max(2, w)} height="22" fill={total ? "#161616" : "#c4c2bc"} />
+              {i < BRIDGE.length - 1 && (
+                <line x1={px(run)} x2={px(run)} y1={y + 28} y2={y + rowH + 6} stroke="#9a9893" strokeDasharray="2 3" />
+              )}
+            </g>
+          );
+        })}
+        <line x1="0" x2="360" y1={BRIDGE.length * rowH + 14} y2={BRIDGE.length * rowH + 14} stroke="#161616" strokeWidth="2" />
+        <text x="0" y={BRIDGE.length * rowH + 36} fontSize="13" fontWeight={500} fill="#161616">
+          US$0.50M less EBITDA x 7.2 = about US$3.6M less price
+        </text>
+        <text x="0" y={BRIDGE.length * rowH + 54} fontSize="12" fill="#6b6b6b">
+          Illustrative. Bars start at US$2.0M. 7.2x = GF Data 2025.
+        </text>
+      </svg>
+      <figcaption className="t-note">
+        How a quality of earnings review moves price: each finding lowers the EBITDA a buyer prices, and the multiple
+        applies to every dollar. Illustrative figures; the multiple is the GF Data 2025 average for US deals of US$10M
+        to US$500M.
+      </figcaption>
+    </figure>
+  );
+}
+
 
 export default function QoePrecheck() {
   const [answers, setAnswers] = useState<Record<string, number>>({});
@@ -243,7 +322,9 @@ export default function QoePrecheck() {
   const likely = findings.filter((q) => sev(q) === 2).length;
   const watch = findings.length - likely;
   const headline =
-    likely === 0 && watch <= 2
+    findings.length === 0
+      ? "Diligence-ready on these answers"
+      : likely === 0 && watch <= 2
       ? "Diligence-ready, with small items"
       : likely <= 3
         ? "A few findings to fix before going to market"
@@ -256,10 +337,12 @@ export default function QoePrecheck() {
 
   return (
     <ToolPage
-      title="Quality of Earnings Pre-check for Business Owners | Zenith"
-      description="Free 12-question quality of earnings pre-check for US owners 12 to 24 months from a sale. See the likely diligence findings on revenue, add-backs, working capital, concentration and close."
+      path={TOOL_PATH}
+      title="Quality of Earnings Checklist and Pre-check | Zenith"
+      description="Free 12-question quality of earnings checklist for owners selling in 12 to 24 months: the likely diligence findings by area and what to fix first."
       eyebrow="Free tool / Sell-side readiness"
-      h1="Quality of Earnings Pre-check"
+      h1="Quality of Earnings Checklist: the 12-question Pre-check"
+      answer="To prepare for a quality of earnings review, move to accrual accounting, close the books monthly, back every EBITDA add-back with evidence, pay owners at market, document related-party deals, track net working capital monthly and put top customers on contracts. Start 12 to 24 months before a sale, because a buyer prices the trailing twelve months."
       intro="A quality of earnings pre-check shows what a buyer's accountants are likely to find before they find it. Answer 12 questions to see the likely diligence findings across revenue quality, add-backs, working capital, customer concentration and close discipline, with what to fix first."
       meta={["12 questions", "For owners 12 to 24 months from a sale", "No sign-up"]}
     >
@@ -299,6 +382,17 @@ export default function QoePrecheck() {
                   </div>
                 ))}
               </div>
+
+              <BarChart
+                title="Diligence risk points by area: 2 per likely finding, 1 per watch item. Dark bars carry a likely finding."
+                max={6}
+                format={(n) => `${n} pts`}
+                rows={(Object.keys(AREAS) as Area[]).map((a) => ({
+                  label: AREAS[a],
+                  value: QUESTIONS.filter((q) => q.area === a).reduce((t, q) => t + sev(q), 0),
+                  highlight: areaSev(a) === 2,
+                }))}
+              />
 
               <div style={{ marginTop: 48 }}>
                 <p className="t-label" style={{ marginBottom: 14 }}>
@@ -371,6 +465,70 @@ export default function QoePrecheck() {
         </div>
       </Block>
 
+      <MethodBlock
+        title="How the pre-check scores your answers."
+        diagram={<EbitdaBridge />}
+        how={
+          <>
+            <p>
+              Each of the 12 questions maps to one of the five areas a quality of earnings (QoE) provider tests: revenue
+              quality, add-backs, working capital, customer concentration and close discipline. Every answer is graded
+              Clean, Watch or Likely finding, based on how accounting firms commonly treat that fact pattern in
+              buy-side diligence.
+            </p>
+            <p>
+              The result lists each likely finding with what the reviewer is expected to do with it and the fix to make
+              in the next 12 months, ordered from most to least severe. The chart adds up the points in each area so
+              you can see where diligence will spend its time.
+            </p>
+          </>
+        }
+        formula={
+          <>
+            <span className="f">{"Points per answer: Clean = 0, Watch = 1, Likely finding = 2\nArea status: any Likely finding = Likely; else any Watch = Watch; else Clean\nHeadline: 0 findings = Diligence-ready; 0 likely and up to 2 watch = small items;\n1 to 3 likely = a few findings to fix; 4 or more likely = heavy diligence"}</span>
+            <p>Price effect of a finding = EBITDA removed x deal multiple.</p>
+          </>
+        }
+        example={
+          <>
+            <p>
+              The built-in example is a services company with accrual books but no written policy, 10% to 40% recurring
+              revenue, many judgment-based add-backs, owners paid below market, undocumented related-party rent,
+              working capital tracked only at year-end and a largest customer at 20% to 35% of revenue on purchase
+              orders.
+            </p>
+            <p>
+              It scores 6 likely findings and 6 watch items: add-backs 6 points (Likely), customer concentration 4
+              (Likely), working capital 3 (Likely), revenue quality 3 (Watch) and close discipline 2 (Watch). The
+              headline is "Expect a heavy diligence process". The first fixes are the add-back schedule, owner pay at
+              market and written contracts with the top five customers.
+            </p>
+          </>
+        }
+        limits={
+          <>
+            <p>
+              The pre-check grades what you tell it. It does not read your ledger, so it cannot find a cut-off error or
+              an unrecorded liability, and it does not size each adjustment in dollars.
+            </p>
+            <p>
+              Severity follows common practice in US lower middle market deals. A buyer, lender or sector (for example
+              a regulated healthcare business) can weigh items differently. A real QoE is performed by an accounting
+              firm on your records.
+            </p>
+          </>
+        }
+      />
+
+      <SourcesBlock
+        sources={[
+          { label: "GF Data Q4 2025 M&A report, via ACG: average 7.2x trailing adjusted EBITDA, US$10M to US$500M deals", url: "https://www.acg.org/news-trends/news/gf-data-releases-q4-2025-ma-and-leverage-reports", year: "2026" },
+          { label: "CBIZ, Sell-Side Quality of Earnings: A Critical Part of Due Diligence", url: "https://www.cbiz.com/insights/article/sell-side-quality-of-earnings-a-critical-part-of-due-diligence", year: "2023" },
+          { label: "Eide Bailly, Understanding Quality of Earnings When Selling a Business", url: "https://www.eidebailly.com/insights/articles/2019/2/quality-of-earnings-when-selling-a-business", year: "2026" },
+        ]}
+        note="The bridge figures are illustrative. Answer thresholds (for example receivables over 90 days, largest customer share) are screening bands chosen for this tool."
+      />
+
       <HowZenithHelps to="/investment-banking/transaction-advisory" linkLabel="M&A at Zenith">
         <p>
           Zenith prepares owners for a sale twelve to 24 months out: a clean monthly close, an adjusted EBITDA with
@@ -387,7 +545,7 @@ export default function QoePrecheck() {
 
       <ToolCTA
         toolName={NAME}
-        title="Fix the findings on your timetable, not the buyer's."
+        title="Fix the findings before a buyer finds them."
         body="Send us your pre-check and your target sale window. We will tell you which findings matter most for your price and how long each takes to fix."
       />
     </ToolPage>

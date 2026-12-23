@@ -4,6 +4,7 @@ import {
   Block,
   FaqBlock,
   HowZenithHelps,
+  MethodBlock,
   QuestionList,
   SendPanel,
   ToolCTA,
@@ -24,9 +25,17 @@ const NAME = "Credit Readiness Score";
 
 type Lender = "pcf" | "abl" | "bank" | "fo";
 type Opt = { label: string; pts?: number; fit?: Partial<Record<Lender, number>> };
-type Q = Question & { options: Opt[]; scored: boolean; fix?: { title: string; push: string; act: string } };
+type Q = Question & {
+  options: Opt[];
+  scored: boolean;
+  /** "lender" = one of the 8 areas a lender tests (the score); "process" = how you run the raise (shown on its own). */
+  area?: "lender" | "process";
+  short?: string;
+  fix?: { title: string; push: string; act: string };
+};
 
-/* Scoring: 10 scored questions x 10 points = 100. Two profile questions (use, size) only drive lender fit. */
+/* Scoring: 8 lender areas x 10 points = 80, scaled to 0-100. Two process questions (20 points) are shown on their own.
+   Two profile questions (use, size) only drive lender fit. */
 const QUESTIONS: Q[] = [
   {
     id: "use",
@@ -53,6 +62,8 @@ const QUESTIONS: Q[] = [
   {
     id: "tenor",
     scored: true,
+    area: "lender",
+    short: "Tenor match",
     text: "How does the repayment term you want compare with the life of what it funds?",
     options: [
       { label: "Matched: short money for receivables, longer money for equipment or an acquisition", pts: 10 },
@@ -69,6 +80,8 @@ const QUESTIONS: Q[] = [
   {
     id: "process",
     scored: true,
+    area: "process",
+    short: "Lender process",
     text: "How many lenders will see this deal?",
     options: [
       { label: "Only our current bank", pts: 2 },
@@ -85,6 +98,8 @@ const QUESTIONS: Q[] = [
   {
     id: "terms",
     scored: true,
+    area: "process",
+    short: "Terms read",
     text: "When you compare offers, what do you read first?",
     options: [
       { label: "The interest rate", pts: 2 },
@@ -101,6 +116,8 @@ const QUESTIONS: Q[] = [
   {
     id: "contracts",
     scored: true,
+    area: "lender",
+    short: "Contracted revenue",
     text: "What backs your revenue forecast?",
     options: [
       { label: "Signed contracts, or recurring revenue with a track record", pts: 10 },
@@ -109,14 +126,16 @@ const QUESTIONS: Q[] = [
       { label: "Projections only", pts: 0 },
     ],
     fix: {
-      title: "Bring contracts, not a pipeline",
-      push: "A lender sizes the loan on cash it can see. Pipeline is equity language; a credit committee will haircut it to near zero and size the facility on what is signed.",
+      title: "Lead with signed contracts",
+      push: "A lender sizes the loan on cash it can see. Pipeline is equity language; a credit committee haircuts it to near zero and sizes the facility on what is signed.",
       act: "Lead the lender pack with signed contracts, renewal history and backlog. Show pipeline separately, as upside, never as the repayment source.",
     },
   },
   {
     id: "deposits",
     scored: true,
+    area: "lender",
+    short: "Customer deposits",
     text: "Do customers pay you before you deliver?",
     options: [
       { label: "Yes: deposits, prepayments or annual upfront billing are standard", pts: 10 },
@@ -133,6 +152,8 @@ const QUESTIONS: Q[] = [
   {
     id: "concentration",
     scored: true,
+    area: "lender",
+    short: "Concentration",
     text: "What share of revenue comes from your largest customer?",
     options: [
       { label: "Under 10%", pts: 10 },
@@ -149,6 +170,8 @@ const QUESTIONS: Q[] = [
   {
     id: "timing",
     scored: true,
+    area: "lender",
+    short: "Timing and relationships",
     text: "When do you need the money, and do you already know lenders?",
     options: [
       { label: "Six months or more away, and we already talk to lenders", pts: 10 },
@@ -165,6 +188,8 @@ const QUESTIONS: Q[] = [
   {
     id: "reporting",
     scored: true,
+    area: "lender",
+    short: "Reporting",
     text: "What financials could you send a lender this week?",
     options: [
       { label: "Reviewed or audited annuals, plus monthly accounts closed within 15 days", pts: 10, fit: { bank: 1, pcf: 1 } },
@@ -181,6 +206,8 @@ const QUESTIONS: Q[] = [
   {
     id: "coverage",
     scored: true,
+    area: "lender",
+    short: "Cash flow coverage",
     text: "How does trailing 12-month cash flow (EBITDA) compare with the new loan payments?",
     options: [
       { label: "Covers them comfortably, 1.5 times or more", pts: 10, fit: { bank: 2, pcf: 1 } },
@@ -191,13 +218,15 @@ const QUESTIONS: Q[] = [
     fix: {
       title: "Show how the loan gets repaid",
       push: "Cash-flow lenders size the loan on coverage. With thin or negative cash flow, they fall back to collateral, structure, or a no.",
-      act: "Model debt service against a downside case. If coverage is thin, borrow against collateral (receivables, inventory, equipment) rather than enterprise value, or borrow less.",
+      act: "Model repayments against a downside case. If coverage is thin, borrow against collateral (receivables, inventory, equipment) rather than enterprise value, or borrow less.",
     },
   },
   {
     id: "existing",
     scored: true,
-    text: "What does your existing debt look like?",
+    area: "lender",
+    short: "Existing borrowings",
+    text: "What do your existing borrowings look like?",
     options: [
       { label: "None, or small and in good standing", pts: 10 },
       { label: "Meaningful, in good standing, with covenant headroom", pts: 7 },
@@ -205,9 +234,9 @@ const QUESTIONS: Q[] = [
       { label: "Not sure of the terms, or personal guarantees on most of it", pts: 3 },
     ],
     fix: {
-      title: "Know your existing debt",
+      title: "Know your existing borrowings",
       push: "A new lender reads every existing lien, guarantee and covenant first. Tight headroom or unclear terms is the first thing a credit committee asks about.",
-      act: "Build a one-page debt schedule: lender, balance, rate, maturity, security, covenants and headroom, guarantees. Fix or refinance any covenant problem before going out.",
+      act: "Build a one-page schedule of borrowings: lender, balance, rate, maturity, security, covenants and headroom, guarantees. Fix or refinance any covenant problem before going out.",
     },
   },
 ];
@@ -234,14 +263,14 @@ const LENDERS: Record<Lender, { name: string; looks: string }> = {
 const BANDS = [
   { min: 75, label: "Lender-ready", sub: "A lender will find little to push back on. The work now is running a process that turns that into the best terms." },
   { min: 50, label: "Fundable, with pushback", sub: "You can get credit, but the gaps below are where a lender will tighten terms, shrink the facility or slow the process." },
-  { min: 0, label: "Not lender-ready yet", sub: "Going out today invites a no, or terms you would regret. Fix the top items below first; most of them take weeks, not years." },
+  { min: 0, label: "Not lender-ready yet", sub: "Going out today invites a no, or terms you would regret. Fix the top items below first; most take weeks." },
 ];
 
 const FAQ: ToolFaq[] = [
   {
     question: "What is a credit readiness score?",
     answer:
-      "It is a 0 to 100 read of how a lender will see your business before you ask for money. This one scores ten areas lenders test: tenor match, lender process, terms, contracted revenue, customer deposits, concentration, timing, reporting, cash flow coverage and existing debt.",
+      "It is a 0 to 100 read of how a lender will see your business before you ask for money. This one scores the eight areas a credit committee tests: tenor match, contracted revenue, customer deposits, concentration, timing, reporting, cash flow coverage and existing borrowings. How you run the raise is scored separately, out of 20.",
   },
   {
     question: "Which lenders fit a business that is not yet profitable?",
@@ -275,7 +304,11 @@ export default function CreditReadinessScore() {
   const complete = QUESTIONS.every((q) => answers[q.id] !== undefined);
 
   const opt = (q: Q) => (answers[q.id] !== undefined ? q.options[answers[q.id]] : undefined);
-  const score = QUESTIONS.filter((q) => q.scored).reduce((s, q) => s + (opt(q)?.pts ?? 0), 0);
+  const lenderQs = QUESTIONS.filter((q) => q.area === "lender");
+  const processQs = QUESTIONS.filter((q) => q.area === "process");
+  const lenderPts = lenderQs.reduce((s, q) => s + (opt(q)?.pts ?? 0), 0);
+  const processPts = processQs.reduce((s, q) => s + (opt(q)?.pts ?? 0), 0);
+  const score = Math.round((lenderPts / (lenderQs.length * 10)) * 100);
   const band = BANDS.find((b) => score >= b.min) ?? BANDS[BANDS.length - 1];
 
   const fit: Record<Lender, number> = { pcf: 0, abl: 0, bank: 0, fo: 0 };
@@ -285,25 +318,29 @@ export default function CreditReadinessScore() {
   });
   const ranked = (Object.keys(LENDERS) as Lender[]).sort((a, b) => fit[b] - fit[a]);
   const fitLabel = (k: Lender, i: number) =>
-    i === 0 ? "Best fit" : fit[k] >= 3 ? "Strong fit" : fit[k] >= 1 ? "Possible" : "Less likely";
+    i === 0 && fit[k] >= 1 ? "Best fit" : fit[k] >= 3 ? "Strong fit" : fit[k] >= 1 ? "Possible" : "Less likely";
 
-  const pushbacks = QUESTIONS.filter((q) => q.scored && (opt(q)?.pts ?? 10) < 7).sort(
+  const pushbacks = lenderQs.filter((q) => (opt(q)?.pts ?? 10) < 7).sort(
     (a, b) => (opt(a)?.pts ?? 0) - (opt(b)?.pts ?? 0),
   );
+  const processFixes = processQs.filter((q) => (opt(q)?.pts ?? 10) < 7);
 
   const resultText = [
     `${NAME}: ${score}/100 (${band.label}).`,
     `Lender fit: ${ranked.map((k, i) => `${LENDERS[k].name} (${fitLabel(k, i)})`).join(", ")}.`,
     pushbacks.length ? `Pushback: ${pushbacks.map((p) => p.fix!.title).join("; ")}.` : "No major pushback flagged.",
+    `Your process: ${processPts}/20${processFixes.length ? ` (fix before going out: ${processFixes.map((p) => p.fix!.title).join("; ")})` : ""}.`,
   ].join("\n");
 
   return (
     <ToolPage
-      title="Credit Readiness Score: How Will a Lender See You? | Zenith"
-      description="Free 12-question credit readiness score for US founders and owners. Get a 0-100 score, what a lender will push back on, and which lender types fit."
+      path={TOOL_PATH}
+      title="Business Loan Readiness Checklist and Score | Zenith"
+      description="A free business loan readiness checklist that scores you 0 to 100 the way a credit committee would, with lender pushback and the lender types that fit."
       eyebrow="Free tool / Credit"
-      h1="Credit Readiness Score"
-      intro="A credit readiness score shows how a lender will read your business before you ask for money. Answer 12 questions to get a 0 to 100 score, the points a lender will push back on, and the lender types that fit."
+      h1="Credit Readiness Score: a business loan readiness check"
+      intro="A credit readiness score shows how a lender will read your business before you ask for money. Answer 12 questions to get a 0 to 100 score, the points a lender will push back on, how well your process is set up, and the lender types that fit."
+      answer="A business is ready for a loan when a lender can see how it gets repaid: cash flow covering repayments about 1.5 times, signed contracts behind revenue, current reviewed accounts, no customer above a quarter of sales, clean existing borrowings and a term matched to what the money funds. This score tests those eight areas from 0 to 100."
       meta={["12 questions", "About 4 minutes", "No sign-up", "Full report on screen"]}
     >
       <Block narrow label="The assessment" title="Answer as you would to a credit committee.">
@@ -320,7 +357,7 @@ export default function CreditReadinessScore() {
             <div className="t-result">
               <p className="t-label">Your score</p>
               <p className="t-mute" style={{ marginTop: 10 }}>
-                Answer all {QUESTIONS.length} questions to see your score, the pushback list and your lender fit.
+                Answer all {QUESTIONS.length} questions to see your score, the pushback list, your process and your lender fit.
               </p>
             </div>
           ) : (
@@ -346,7 +383,7 @@ export default function CreditReadinessScore() {
                       <span className="n">--</span>
                       <div>
                         <h3>No major pushback</h3>
-                        <p>Every area scored 7 or more out of 10. Your leverage now comes from the process: several lender types, one timeline, full terms compared.</p>
+                        <p>Every lender area scored 7 or more out of 10. Your leverage now comes from the process: several lender types, one timeline, full terms compared.</p>
                       </div>
                     </div>
                   </div>
@@ -384,7 +421,7 @@ export default function CreditReadinessScore() {
                       <div>
                         <h3>
                           {LENDERS[k].name}
-                          <span className={`t-tag${i === 0 ? " solid" : ""}`}>{fitLabel(k, i)}</span>
+                          <span className={`t-tag${fitLabel(k, i) === "Best fit" ? " solid" : ""}`}>{fitLabel(k, i)}</span>
                         </h3>
                         <p>{LENDERS[k].looks}</p>
                       </div>
@@ -395,20 +432,49 @@ export default function CreditReadinessScore() {
 
               <div style={{ marginTop: 48 }}>
                 <p className="t-label" style={{ marginBottom: 14 }}>
-                  Score by area
+                  Points by lender area
                 </p>
-                <div className="t-table-wrap">
-                  <table className="t-table">
-                    <tbody>
-                      {QUESTIONS.filter((q) => q.scored).map((q) => (
-                        <tr key={q.id}>
-                          <td>{q.fix!.title}</td>
-                          <td className="num">{opt(q)?.pts}/10</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
+                <AreaChart rows={lenderQs.map((q) => ({ label: q.short!, value: opt(q)?.pts ?? 0 }))} />
+              </div>
+
+              <div style={{ marginTop: 48 }}>
+                <p className="t-label" style={{ marginBottom: 14 }}>
+                  Your process: {processPts} / 20
+                </p>
+                <p className="t-mute t-small" style={{ marginBottom: 14 }}>
+                  Not part of the score above. A lender does not test this; it decides the terms you end up with.
+                </p>
+                {processFixes.length === 0 ? (
+                  <div className="t-rows">
+                    <div className="t-row">
+                      <span className="n">--</span>
+                      <div>
+                        <h3>Your process is set up well</h3>
+                        <p>Several lender types on one timeline, with full terms compared. Keep it that way through closing.</p>
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="t-rows">
+                    {processFixes.map((q, i) => (
+                      <div className="t-row" key={q.id}>
+                        <span className="n">{String(i + 1).padStart(2, "0")}</span>
+                        <div>
+                          <h3>
+                            {q.fix!.title}
+                            <span className="t-tag">{opt(q)?.pts}/10</span>
+                          </h3>
+                          <p>
+                            <strong>Why it matters.</strong> {q.fix!.push}
+                          </p>
+                          <p>
+                            <strong>What to fix before you go out.</strong> {q.fix!.act}
+                          </p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
 
               <div style={{ marginTop: 48 }}>
@@ -435,13 +501,68 @@ export default function CreditReadinessScore() {
         </div>
       </Block>
 
+      <MethodBlock
+        title="How the score works."
+        diagram={<ScoreMap />}
+        how={
+          <>
+            <p>
+              You answer 12 questions. Eight cover what a credit committee tests: tenor match, contracted revenue,
+              customer deposits, customer concentration, timing and lender relationships, reporting, cash flow coverage
+              and existing borrowings. Each scores 0 to 10.
+            </p>
+            <p>
+              Two more cover how you run the raise: how many lenders see the deal and how you compare offers. They are
+              scored out of 20 and shown on their own, because a lender does not test them. They decide the terms you
+              end up with. The last two, use of funds and size, only feed lender fit.
+            </p>
+          </>
+        }
+        formula={
+          <>
+            <span className="f">{"Score = (points across the 8 lender areas ÷ 80) × 100, rounded"}</span>
+            <span className="f">{"Bands: 75 to 100 lender-ready · 50 to 74 fundable, with pushback · 0 to 49 not lender-ready yet"}</span>
+            <span className="f">{"Pushback = any lender area under 7 of 10, lowest first"}</span>
+            <span className="f">{"Lender fit = fit points from your answers per lender type; Best fit needs a total of 1 or more"}</span>
+          </>
+        }
+        example={
+          <>
+            <p>
+              A company raising US$10M to US$50M for an acquisition. Tenor matched, signed contracts, cash flow covering
+              repayments 1.5 times or more (10 each). CPA-prepared accounts and meaningful borrowings with headroom (7
+              each). No deposits but some customers would pay early (4). Largest customer at 25% to 50% and money
+              needed within 90 days (3 each).
+            </p>
+            <p>
+              That is 54 of 80 points, a score of 68: fundable, with pushback on concentration, timing and deposits. Two
+              or three lenders approached informally and rate plus fees read first gives a process score of 10 of 20.
+              Lender fit: private credit funds 6 (best fit), family offices 3, asset-based lenders 2, banks 2.
+            </p>
+          </>
+        }
+        limits={
+          <>
+            <p>
+              It is a self-assessment on your own answers. The eight areas carry equal weight, while a real credit
+              committee weights them by lender type and sector.
+            </p>
+            <p>
+              Thresholds such as 1.5 times coverage, a 15-day month-end close and a 25% customer share are typical
+              working benchmarks, illustrative and not any lender's policy. The score does not see collateral values,
+              owners' credit history or sector risk, and lender fit reflects general market practice.
+            </p>
+          </>
+        }
+      />
+
       <Block tone="panel" label="Behind the score" title="Seven rules lenders reward.">
         <div className="t-cards">
           {[
             ["Match tenor to asset life", "Short money for things that turn into cash fast; long money for things that pay back slowly."],
             ["Run a multi-lender process", "Several lender types, one timeline, one pack. Competition sets terms."],
             ["Read terms before rate", "Covenants, guarantees, amortization and prepayment cost more than a few basis points."],
-            ["Bring contracts, not a pipeline", "Lenders size on cash they can see. Pipeline is upside, not repayment."],
+            ["Lead with signed contracts", "Lenders size on cash they can see. Pipeline is upside only."],
             ["Customer deposits are cheapest capital", "Every dollar collected early is a dollar you do not borrow."],
             ["Check concentration", "One large customer is one point of failure, and lenders price it."],
             ["Meet lenders before you need them", "Urgency is visible and it costs terms."],
@@ -457,9 +578,9 @@ export default function CreditReadinessScore() {
         </div>
       </Block>
 
-      <HowZenithHelps to="/investment-banking/debt-placement" linkLabel="Debt Capital Markets at Zenith">
+      <HowZenithHelps to="/investment-banking/debt-placement" linkLabel="Credit placement at Zenith">
         <p>
-          Zenith structures credit facilities and runs the lender process for founders, sponsors and owners: the
+          Zenith arranges credit facilities and runs the lender process for founders, sponsors and owners: the
           lender pack, a shortlist across banks, asset-based lenders, private credit funds and family offices, one
           timeline, and a line-by-line comparison of term sheets.
         </p>
@@ -476,5 +597,94 @@ export default function CreditReadinessScore() {
         body="Send us your result and the use of funds. We will tell you which lender types to approach first, and if credit is the wrong answer, we will say so."
       />
     </ToolPage>
+  );
+}
+
+/* ---------------- visuals ---------------- */
+
+const INK = "#161616";
+const MUTE = "#6b6b6b";
+const RULE = "#CFCDC7";
+const PANEL = "#F4F3F0";
+
+/** Results chart: points per lender area, redrawn from the answers. Dark bars are under 7, where a lender pushes back. */
+function AreaChart({ rows }: { rows: { label: string; value: number }[] }) {
+  const rowH = 38;
+  const H = rows.length * rowH + 4;
+  return (
+    <figure style={{ maxWidth: 480 }}>
+      <svg viewBox={`-1 0 362 ${H}`} width="100%" role="img" aria-labelledby="crs-chart-t">
+        <title id="crs-chart-t">{`Points by lender area: ${rows.map((r) => `${r.label} ${r.value} of 10`).join("; ")}`}</title>
+        {rows.map((r, i) => {
+          const y = i * rowH;
+          const w = (r.value / 10) * 300;
+          const weak = r.value < 7;
+          return (
+            <g key={r.label}>
+              <text x="0" y={y + 13} fontSize="12" fill={MUTE}>{r.label}</text>
+              <rect x="0" y={y + 19} width="300" height="10" fill={PANEL} />
+              <rect x="0" y={y + 19} width={Math.max(2, w)} height="10" fill={weak ? INK : "#9a9893"} />
+              <line x1={210} x2={210} y1={y + 16} y2={y + 32} stroke={RULE} />
+              <text x="360" y={y + 29} fontSize="12" fontWeight="500" fill={INK} textAnchor="end">{`${r.value}/10`}</text>
+            </g>
+          );
+        })}
+      </svg>
+      <figcaption className="t-note">Dark bars are under 7 of 10, where a lender will push back. The tick marks 7.</figcaption>
+    </figure>
+  );
+}
+
+/** Method diagram: 8 lender areas into one score and three bands; process and lender fit shown alongside. */
+function ScoreMap() {
+  const areas = ["Tenor match", "Contracted revenue", "Customer deposits", "Concentration", "Timing", "Reporting", "Cash flow coverage", "Existing borrowings"];
+  const arrow = (y: number) => (
+    <g>
+      <line x1="180" x2="180" y1={y} y2={y + 18} stroke={INK} strokeWidth="1.25" />
+      <path d={`M175 ${y + 13} L180 ${y + 19} L185 ${y + 13}`} fill="none" stroke={INK} strokeWidth="1.25" />
+    </g>
+  );
+  return (
+    <figure style={{ maxWidth: 560, margin: "0 auto" }}>
+      <svg viewBox="-1 -1 362 522" width="100%" role="img" aria-labelledby="crs-map-t">
+        <title id="crs-map-t">How the Credit Readiness Score is built: eight lender areas of 10 points each become a 0 to 100 score and a band; your process is scored separately out of 20; your answers also rank four lender types.</title>
+        <text x="0" y="14" fontSize="12" fontWeight="500" fill={MUTE} letterSpacing="1.2">8 LENDER AREAS · 10 POINTS EACH</text>
+        {areas.map((a, i) => {
+          const x = (i % 2) * 184;
+          const y = 26 + Math.floor(i / 2) * 40;
+          return (
+            <g key={a}>
+              <rect x={x} y={y} width="176" height="32" fill="#fff" stroke={INK} />
+              <text x={x + 10} y={y + 21} fontSize="13" fill={INK}>{a}</text>
+            </g>
+          );
+        })}
+        {arrow(188)}
+        <rect x="0" y="212" width="360" height="52" fill={INK} />
+        <text x="16" y="235" fontSize="15" fontWeight="500" fill="#fff">Score = points ÷ 80 × 100</text>
+        <text x="16" y="254" fontSize="12" fill="#c4c2bc">Any area under 7 becomes a pushback point</text>
+        {arrow(268)}
+        {[
+          ["75 to 100", "Lender-ready"],
+          ["50 to 74", "With pushback"],
+          ["0 to 49", "Not ready yet"],
+        ].map(([r, l], i) => (
+          <g key={r}>
+            <rect x={i * 122} y="292" width="116" height="52" fill={i === 0 ? PANEL : "#fff"} stroke={INK} />
+            <text x={i * 122 + 10} y="313" fontSize="13" fontWeight="500" fill={INK}>{r}</text>
+            <text x={i * 122 + 10} y="332" fontSize="12" fill={MUTE}>{l}</text>
+          </g>
+        ))}
+        <line x1="0" x2="360" y1="366" y2="366" stroke={RULE} />
+        <rect x="0" y="380" width="360" height="52" fill="#fff" stroke={INK} strokeDasharray="4 3" />
+        <text x="16" y="402" fontSize="13" fontWeight="500" fill={INK}>Your process · 20 points, shown apart</text>
+        <text x="16" y="421" fontSize="12" fill={MUTE}>Lenders approached · how offers are compared</text>
+        <rect x="0" y="444" width="360" height="72" fill={PANEL} stroke={INK} />
+        <text x="16" y="466" fontSize="13" fontWeight="500" fill={INK}>Lender fit · from use, size and answers</text>
+        <text x="16" y="486" fontSize="12" fill={MUTE}>Private credit funds · Asset-based lenders</text>
+        <text x="16" y="504" fontSize="12" fill={MUTE}>Banks · Family offices</text>
+      </svg>
+      <figcaption className="t-note">The score is the lender's view only. Process and lender fit sit beside it.</figcaption>
+    </figure>
   );
 }
