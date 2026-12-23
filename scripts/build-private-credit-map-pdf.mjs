@@ -39,13 +39,13 @@ const needs = map.needs
   .join("");
 
 const html = `<!doctype html><html><head><meta charset="utf-8"><title>Who Lends to What: US Private Credit Map | Zenith</title>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 @page { size: Letter; margin: 0.6in 0.6in 0.7in; }
 :root { --ink:#161616; --paper:#FBFBF8; --panel:#F4F3F0; --mute:#5E5D59; --rule:#CFCDC7; }
 * { box-sizing: border-box; }
 body { margin:0; font-family: Inter, Arial, sans-serif; font-weight:300; color:var(--ink); font-size:10.5pt; line-height:1.45; }
-.label { font-family:"IBM Plex Mono", monospace; font-size:7.5pt; letter-spacing:.12em; text-transform:uppercase; color:var(--mute); margin:0; }
+.label { font-family:Inter, Arial, sans-serif; font-weight:500; font-size:7.5pt; letter-spacing:.12em; text-transform:uppercase; color:var(--mute); margin:0; }
 h1 { font-weight:300; font-size:30pt; letter-spacing:-.02em; line-height:1.08; margin:14px 0 12px; }
 h2 { font-weight:500; font-size:14pt; margin:8px 0 10px; letter-spacing:-.01em; }
 .lead { color:var(--mute); font-size:12pt; max-width:6.4in; margin:0; }
@@ -55,7 +55,7 @@ td { border-bottom:1px solid var(--rule); padding:7px 10px 7px 0; vertical-align
 td:first-child { width:2.1in; font-weight:500; }
 .lender { border-top:2px solid var(--ink); padding-top:12px; margin-top:22px; break-inside:avoid; }
 dl { display:grid; grid-template-columns:1.8in 1fr; margin:0; }
-dt { font-family:"IBM Plex Mono", monospace; font-size:7.5pt; letter-spacing:.1em; text-transform:uppercase; color:var(--mute); padding:6px 0; border-top:1px solid var(--rule); }
+dt { font-family:Inter, Arial, sans-serif; font-weight:500; font-size:7.5pt; letter-spacing:.1em; text-transform:uppercase; color:var(--mute); padding:6px 0; border-top:1px solid var(--rule); }
 dd { margin:0; padding:5px 0; border-top:1px solid var(--rule); font-size:9.5pt; }
 .fine { color:var(--mute); font-size:8pt; margin-top:26px; border-top:1px solid var(--rule); padding-top:10px; }
 .brk { break-before:page; }

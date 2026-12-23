@@ -42,28 +42,92 @@ export function whatsappHref(text?: string) {
   return text ? `${WHATSAPP}?text=${encodeURIComponent(text.slice(0, 600))}` : WHATSAPP;
 }
 
+/* ---------------- registry: names, services, related tools ---------------- */
+
+export type ToolInfo = { path: string; name: string; line: string; service: { path: string; label: string }; related: string[] };
+
+/** One source of truth for cross-links. Every tool links to its Zenith service and two related tools. */
+export const TOOLS: ToolInfo[] = [
+  { path: "/credit-readiness-score", name: "Credit Readiness Score", line: "A 0-100 read of how a lender will see your business.", service: { path: "/investment-banking/debt-placement", label: "Credit Placement" }, related: ["/term-sheet-decoder", "/us-private-credit-map"] },
+  { path: "/quality-of-earnings-precheck", name: "Quality of Earnings Pre-check", line: "The findings a buyer's diligence team is likely to raise.", service: { path: "/investment-banking/transaction-advisory", label: "M&A" }, related: ["/valuation-multiples", "/13-week-cash-flow-template"] },
+  { path: "/fractional-cfo-cost-calculator", name: "Fractional CFO Cost Calculator", line: "Full-time CFO and team against a fractional engagement.", service: { path: "/office-of-the-cfo/fractional-cfo", label: "Fractional CFO" }, related: ["/13-week-cash-flow-template", "/quality-of-earnings-precheck"] },
+  { path: "/13-week-cash-flow-template", name: "13-Week Cash Flow Template", line: "Free Excel with working formulas and minimum-cash flags.", service: { path: "/office-of-the-cfo/finance-operations-and-bookkeeping", label: "Finance Operations and Bookkeeping" }, related: ["/fractional-cfo-cost-calculator", "/credit-readiness-score"] },
+  { path: "/valuation-multiples", name: "Valuation Multiples by Industry", line: "SDE, EBITDA and revenue multiple ranges with an estimator.", service: { path: "/investment-banking/transaction-advisory", label: "M&A" }, related: ["/quality-of-earnings-precheck", "/credit-readiness-score"] },
+  { path: "/us-private-credit-map", name: "US Private Credit Map", line: "Twelve US lender types: what each funds and needs to see.", service: { path: "/investment-management/private-credit", label: "Private Credit" }, related: ["/credit-readiness-score", "/term-sheet-decoder"] },
+  { path: "/nav-financing-check", name: "NAV Financing Eligibility Check", line: "Eligibility and indicative facility size for GPs and LPs.", service: { path: "/investment-management/lp-liquidity-and-nav-financing", label: "LP Liquidity and NAV Financing" }, related: ["/us-private-credit-map", "/term-sheet-decoder"] },
+  { path: "/term-sheet-decoder", name: "Private Credit Term Sheet Decoder", line: "All-in cost and red, amber, green pushback on ten terms.", service: { path: "/investment-banking/debt-placement", label: "Credit Placement" }, related: ["/credit-readiness-score", "/us-private-credit-map"] },
+];
+export const toolInfo = (path: string) => TOOLS.find((t) => t.path === path);
+
+const SITE = "https://zenithglobal.io";
+const ORG = { "@type": "Organization", "@id": `${SITE}/#organization`, name: "Zenith", url: SITE, logo: `${SITE}/favicon.png` };
+
 /* ---------------- page shell ---------------- */
 
 export function ToolPage({
+  path,
   title,
   description,
   eyebrow,
   h1,
   intro,
+  answer,
   meta,
+  schema = "WebApplication",
+  howTo,
   children,
 }: {
+  /** TOOL_PATH of the page (drives og:image, schema url, related links). */
+  path: string;
   title: string;
   description: string;
   eyebrow: string;
   h1: string;
   /** Answer-first intro: two sentences. Prerendered. */
   intro: string;
+  /** 40-60 word direct answer to the target query, quotable by AI engines. */
+  answer: string;
   meta?: string[];
+  schema?: "WebApplication" | "HowTo";
+  /** Steps for HowTo schema. */
+  howTo?: { name: string; text: string }[];
   children: ReactNode;
 }) {
+  const info = toolInfo(path);
+  const url = `${SITE}${path}`;
+  const image = `${SITE}/og/tools${path}.png`;
+  const app = {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "@id": `${url}#app`,
+    name: info?.name ?? h1,
+    url,
+    description,
+    image,
+    applicationCategory: "FinanceApplication",
+    operatingSystem: "Any (web browser)",
+    isAccessibleForFree: true,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    author: ORG,
+    publisher: ORG,
+    inLanguage: "en",
+  };
+  const how = howTo && {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name: h1,
+    description,
+    image,
+    author: ORG,
+    publisher: ORG,
+    step: howTo.map((st, i) => ({ "@type": "HowToStep", position: i + 1, name: st.name, text: st.text })),
+  };
   return (
-    <V2Page title={title} description={description}>
+    <V2Page title={title} description={description} image={image}>
+      <Helmet>
+        <script type="application/ld+json">{JSON.stringify(app)}</script>
+        {how && <script type="application/ld+json">{JSON.stringify(how)}</script>}
+      </Helmet>
       <div className="lmt">
         <section className="t-hero">
           <div className="t-wrap">
@@ -79,11 +143,179 @@ export function ToolPage({
                 ))}
               </div>
             )}
+            <div className="t-answer" id="answer">
+              <p className="t-label">The short answer</p>
+              <p>{answer}</p>
+            </div>
           </div>
         </section>
         {children}
+        {info && <RelatedTools info={info} />}
       </div>
     </V2Page>
+  );
+}
+
+function RelatedTools({ info }: { info: ToolInfo }) {
+  const rel = info.related.map(toolInfo).filter((t): t is ToolInfo => Boolean(t));
+  return (
+    <Block label="Related" title="Keep going.">
+      <div className="t-cards">
+        <Link className="t-card t-rel" to={info.service.path}>
+          <p className="t-label">Zenith service</p>
+          <h3>{info.service.label}</h3>
+          <p className="t-mute t-small">How Zenith does this work with you.</p>
+        </Link>
+        {rel.map((t) => (
+          <Link key={t.path} className="t-card t-rel" to={t.path}>
+            <p className="t-label">Free tool</p>
+            <h3>{t.name}</h3>
+            <p className="t-mute t-small">{t.line}</p>
+          </Link>
+        ))}
+      </div>
+    </Block>
+  );
+}
+
+/* ---------------- method, sources ---------------- */
+
+export type Source = { label: string; url: string; year: string };
+
+/** Plain-text method section: how it works, the formula, a worked example, the limits. Prerendered for search and AI engines. */
+export function MethodBlock({
+  title = "How it works",
+  how,
+  formula,
+  example,
+  limits,
+  diagram,
+}: {
+  title?: string;
+  how: ReactNode;
+  formula?: ReactNode;
+  example: ReactNode;
+  limits: ReactNode;
+  diagram?: ReactNode;
+}) {
+  return (
+    <Block label="Method" title={title}>
+      {diagram && <div className="t-diagram">{diagram}</div>}
+      <div className="t-method">
+        <div>
+          <h3>How the tool works</h3>
+          <div className="t-prose">{how}</div>
+        </div>
+        {formula && (
+          <div>
+            <h3>The formula</h3>
+            <div className="t-prose t-formula">{formula}</div>
+          </div>
+        )}
+        <div>
+          <h3>A worked example</h3>
+          <div className="t-prose">{example}</div>
+        </div>
+        <div>
+          <h3>Limits of the method</h3>
+          <div className="t-prose">{limits}</div>
+        </div>
+      </div>
+    </Block>
+  );
+}
+
+export function SourcesBlock({ sources, note }: { sources: Source[]; note?: string }) {
+  return (
+    <Block label="Sources" narrow>
+      <ol className="t-sources">
+        {sources.map((s) => (
+          <li key={s.url + s.label}>
+            <a href={s.url} target="_blank" rel="noopener noreferrer">
+              {s.label}
+            </a>{" "}
+            <span className="t-mute">({s.year})</span>
+          </li>
+        ))}
+      </ol>
+      {note && <p className="t-fine">{note}</p>}
+    </Block>
+  );
+}
+
+/* ---------------- charts and diagrams (inline SVG, Inter, ink scale) ---------------- */
+
+const SHADES = ["#161616", "#474747", "#6b6b6b", "#9a9893", "#c4c2bc"];
+
+/** Horizontal bar chart that redraws from props. Values share one scale. */
+export function BarChart({
+  rows,
+  format = (n: number) => String(Math.round(n)),
+  title,
+  max,
+  marker,
+}: {
+  rows: { label: string; value: number; highlight?: boolean; note?: string }[];
+  format?: (n: number) => string;
+  title: string;
+  max?: number;
+  marker?: { value: number; label: string };
+}) {
+  const m = Math.max(max ?? 0, ...rows.map((r) => r.value), marker?.value ?? 0, 1e-9);
+  const rowH = 44;
+  const H = rows.length * rowH + (marker ? 28 : 8);
+  return (
+    <figure className="t-chart">
+      <svg viewBox={`0 0 640 ${H}`} role="img" aria-label={`${title}: ${rows.map((r) => `${r.label} ${format(r.value)}`).join("; ")}`}>
+        {rows.map((r, i) => {
+          const w = Math.max(2, (Math.max(0, r.value) / m) * 400);
+          const y = i * rowH + 6;
+          return (
+            <g key={r.label}>
+              <text x="0" y={y + 19} className="t-ch-l">{r.label}</text>
+              <rect x="200" y={y + 6} width={w} height="20" fill={r.highlight ? SHADES[0] : SHADES[3]} />
+              <text x={Math.min(200 + w + 8, 600)} y={y + 21} className="t-ch-v">{format(r.value)}</text>
+            </g>
+          );
+        })}
+        {marker && (
+          <g>
+            <line x1={200 + (marker.value / m) * 400} x2={200 + (marker.value / m) * 400} y1="0" y2={H - 18} stroke="#161616" strokeDasharray="3 3" />
+            <text x={200 + (marker.value / m) * 400} y={H - 4} textAnchor="middle" className="t-ch-l">{marker.label}</text>
+          </g>
+        )}
+      </svg>
+      <figcaption className="t-note">{title}</figcaption>
+    </figure>
+  );
+}
+
+/** Step diagram: boxes joined by arrows, left to right; stacks on phones via viewBox switch in CSS. */
+export function FlowDiagram({
+  steps,
+  title,
+}: {
+  steps: { k: string; title: string; text: string }[];
+  title: string;
+}) {
+  return (
+    <figure className="t-flow" aria-label={title}>
+      <ol>
+        {steps.map((st, i) => (
+          <li key={st.title}>
+            <span className="t-flow-k">{st.k}</span>
+            <strong>{st.title}</strong>
+            <span>{st.text}</span>
+            {i < steps.length - 1 && (
+              <svg className="t-flow-arrow" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 12h15M14 7l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.25" />
+              </svg>
+            )}
+          </li>
+        ))}
+      </ol>
+      <figcaption className="t-note">{title}</figcaption>
+    </figure>
   );
 }
 
@@ -252,7 +484,7 @@ export function NumField({
           min={min}
           step={step}
           value={Number.isFinite(value) ? value : 0}
-          onChange={(e) => onChange(e.target.value === "" ? 0 : Number(e.target.value))}
+          onChange={(e) => { const n = e.target.value === "" ? 0 : Number(e.target.value); onChange(Number.isFinite(n) ? Math.max(min ?? 0, n) : 0); }}
         />
         {suffix && <span className="suf">{suffix}</span>}
       </span>
@@ -351,7 +583,7 @@ export function SendPanel({
       {state === "sent" ? (
         <div style={{ marginTop: 24 }} aria-live="polite">
           <p>
-            <strong>Sent.</strong> Lavine or Shreyas will reply from a zenith-grp.co address, usually within one
+            <strong>Sent.</strong> A Zenith partner will reply from a zenith-grp.co address, usually within one
             business day.
           </p>
         </div>
@@ -395,7 +627,7 @@ export function SendPanel({
             </a>
           </div>
           <p className="t-note" style={{ marginTop: 4 }}>
-            Your answers and result go to Lavine and Shreyas at Zenith only. No mailing list.
+            Your answers and result go to the Zenith partners only. No mailing list.
           </p>
         </form>
       )}

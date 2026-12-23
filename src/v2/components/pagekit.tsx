@@ -8,10 +8,13 @@ import type { FAQ } from "@/v2/data/types";
 export function V2Page({
   title,
   description,
+  image,
   children,
 }: {
   title: string;
   description: string;
+  /** Absolute URL of a 1200x630 share image (og:image / twitter:image). */
+  image?: string;
   children: ReactNode;
 }) {
   const { pathname } = useLocation();
@@ -29,6 +32,10 @@ export function V2Page({
         <meta name="twitter:title" content={title} />
         <meta name="twitter:description" content={description} />
         <meta name="twitter:card" content="summary_large_image" />
+        {image && <meta property="og:image" content={image} />}
+        {image && <meta property="og:image:width" content="1200" />}
+        {image && <meta property="og:image:height" content="630" />}
+        {image && <meta name="twitter:image" content={image} />}
       </Helmet>
       {children}
     </V2Layout>
