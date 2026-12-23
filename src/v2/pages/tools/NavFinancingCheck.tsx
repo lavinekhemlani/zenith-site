@@ -69,11 +69,12 @@ const QUESTIONS: Q[] = [
     factor: "Strategy",
     text: "What is the strategy of the underlying assets?",
     options: [
-      { label: "Buyout or private credit", pts: 3, note: "The deepest NAV lending market: cash-generating assets with established valuation practice." },
+      { label: "Buyout", pts: 3, note: "The deepest NAV lending market: cash-generating assets with established valuation practice." },
       { label: "Infrastructure or real estate", pts: 2, note: "Financeable with lenders who know real assets; asset-level borrowing is taken into account." },
       { label: "Growth equity", pts: 2, note: "Financeable, usually at lower LTVs than buyout portfolios." },
       { label: "Early-stage venture", pts: 0, note: "Hard to finance: valuations move, cash flows are distant. Few NAV lenders are active here." },
-      { label: "Secondaries or fund of funds", pts: 3, note: "Diversified exposure that NAV lenders know well." },
+      { label: "Secondaries or fund of funds", pts: 3, note: "Diversified exposure that NAV lenders know well. Secondaries facilities run higher LTVs than primary ones." },
+      { label: "Private credit (loan portfolios)", pts: 3, note: "Contractual cash flows; private credit NAV facilities can run far higher LTVs than private equity ones." },
     ],
   },
   {
@@ -85,7 +86,7 @@ const QUESTIONS: Q[] = [
       { label: "Under 10%", pts: 3, note: "Conservative. Widely available for a suitable portfolio." },
       { label: "10% to 20%", pts: 3, note: "Within the range NAV lenders commonly provide." },
       { label: "20% to 30%", pts: 1, note: "Possible for diversified, mature portfolios, usually at a higher cost and with tighter tests." },
-      { label: "Over 30%", pts: 0, note: "Beyond typical NAV lending. Preferred equity, a secondary sale or a continuation vehicle may fit better." },
+      { label: "Over 30%", pts: 0, note: "Beyond typical for primary private equity NAV. Preferred equity, a secondary sale or a continuation vehicle may fit better; secondaries and private credit facilities are the exception." },
     ],
   },
   {
@@ -119,7 +120,7 @@ const QUESTIONS: Q[] = [
       { label: "Quarterly, with independent valuation support, audited annually", pts: 3, note: "The standard lenders like to see." },
       { label: "Quarterly by the GP, audited annually", pts: 2, note: "Acceptable to most lenders; expect them to apply their own haircuts." },
       { label: "Annually or ad hoc", pts: 1, note: "Lenders will ask for more frequent valuations as a condition." },
-      { label: "Not formally valued", pts: 0, note: "A blocker until there is a valuation process a lender can rely on." },
+      { label: "Not formally valued", pts: 0, block: true, note: "A blocker until there is a valuation process a lender can rely on." },
     ],
   },
 ];
@@ -279,7 +280,23 @@ export default function NavFinancingCheck() {
   useExample(example);
 
   const complete = QUESTIONS.every((q) => answers[q.id] !== undefined);
-  const opt = (q: Q) => q.options[answers[q.id]];
+  const opt0 = (q: Q) => q.options[answers[q.id]];
+  /* Secondaries and private credit portfolios close at higher LTVs (Proskauer 2026: secondaries mostly 25% to 50%;
+     Macfarlanes 2024: private credit up to 70%), so 20%+ requests are scored as typical for them. */
+  const highLtvOK = answers.strategy === 4 || answers.strategy === 5;
+  const opt = (q: Q): Opt => {
+    const o = opt0(q);
+    if (q.id === "ltv" && highLtvOK && answers.ltv >= 2)
+      return {
+        ...o,
+        pts: answers.ltv === 2 ? 3 : 2,
+        note:
+          answers.ltv === 2
+            ? "Typical for a secondaries or private credit portfolio: Proskauer's 2025 survey found most secondaries facilities closed at 25% to 50% LTV."
+            : "Possible for a secondaries or private credit portfolio (most secondaries facilities closed at 25% to 50% in 2025; private credit NAV can reach about 70%), with tighter tests above that.",
+      };
+    return o;
+  };
   const navM = Math.max(0, nav);
   const sizePts = navM >= 250 ? 3 : navM >= 50 ? 2 : navM >= 20 ? 1 : 0;
   const sizeNote =
@@ -308,9 +325,15 @@ export default function NavFinancingCheck() {
         : { label: "Unlikely today", sub: "Several factors work against NAV lending. Alternatives such as a secondary sale or preferred equity may fit better." };
 
   // Over 30% is beyond typical NAV lending: show the 10-20% base case. Concentrated portfolios are capped at 10%.
-  const overReach = complete && answers.ltv === 3;
+  const overReach = complete && answers.ltv === 3 && !highLtvOK;
   const concentrated = complete && (answers.count <= 1 || answers.largest <= 1);
-  let band: [number, number] = complete ? (overReach ? LTV_BAND[1] : LTV_BAND[answers.ltv]) : LTV_BAND[1];
+  let band: [number, number] = complete
+    ? overReach
+      ? LTV_BAND[1]
+      : highLtvOK && answers.ltv === 3
+        ? [0.3, 0.5]
+        : LTV_BAND[answers.ltv]
+    : LTV_BAND[1];
   if (concentrated) band = [Math.min(band[0], 0.05), Math.min(band[1], 0.1)];
   const facLo = navM * 1e6 * band[0];
   const facHi = navM * 1e6 * band[1];
@@ -326,7 +349,8 @@ export default function NavFinancingCheck() {
     if (answers.docs === 3) steps.push("The documents restrict it today. Consider an LPA amendment with LP consent, a different borrower structure, or a secondary sale instead.");
     if (answers.vintage === 0) steps.push("While the fund is still calling capital, compare a subscription line or a hybrid facility with a NAV facility.");
     if (answers.count <= 1 || answers.largest <= 1) steps.push("Expect concentration limits. Model the facility with the largest assets haircut or excluded, and consider financing a diversified subset.");
-    if (answers.ltv >= 2) steps.push("Model the facility at 10% to 20% LTV as the base case. Above that, compare the cost with preferred equity or a continuation vehicle.");
+    if (answers.ltv >= 2 && highLtvOK) steps.push("Approach lenders who specialise in secondaries or private credit NAV: they size at higher LTVs than primary private equity lenders, with tighter LTV tests and cash sweeps.");
+    if (answers.ltv >= 2 && !highLtvOK) steps.push("Model the facility at 10% to 20% LTV as the base case. Above that, compare the cost with preferred equity or a continuation vehicle.");
     if (answers.strategy === 3) steps.push("Early-stage venture NAV is hard to finance. A secondary sale of fund interests or of a strip of the portfolio may be the practical route.");
     if (answers.valuation >= 2) steps.push("Move to quarterly valuations with independent support; most lenders will make it a condition.");
     if (answers.purpose === 1) steps.push("Prepare the LP communication: why borrowing to distribute is in the LPs' interest, and how the facility is repaid.");
@@ -347,7 +371,7 @@ export default function NavFinancingCheck() {
       eyebrow="Free tool / Fund finance"
       h1="NAV Financing Eligibility Check"
       intro="NAV financing lends against the value of a fund's portfolio, and lenders mainly look at size, fund life, diversification, strategy, documents and the LTV you want. Enter the NAV and answer eight questions to get an eligibility read, an indicative facility size and next steps, for GPs and LPs."
-      answer="NAV financing is a loan to a private fund, or to an investor in funds, secured on the value of the portfolio rather than on uncalled LP commitments. Most private equity NAV facilities closed below 25% loan-to-value in 2025, often at 5% to 10%, mostly priced under 5% over SOFR. Specialist private credit funds provide most of it."
+      answer="NAV financing is a loan to a private fund, or to an investor in funds, secured on the value of the portfolio rather than on uncalled LP commitments. Most primary NAV facilities closed below 25% loan-to-value in 2025, often at 5% to 10%, mostly priced under 5% over SOFR. Specialist private credit funds provide most of it."
       meta={["For GPs and LPs", "NAV plus 8 questions", "No sign-up"]}
     >
       <Block narrow label="The check" title="Tell us about the portfolio.">
@@ -591,6 +615,7 @@ export default function NavFinancingCheck() {
             <span className="f">Score = (sum of nine factor points ÷ 27) × 100</span>
             <span className="f">Read: 75 or more = strong candidate; 55 to 74 = possible, with conditions; below 55 = unlikely today</span>
             <span className="f">Indicative facility = NAV × LTV band (10% to 20% base case; capped at 10% for concentrated portfolios)</span>
+            <span className="f">Secondaries or private credit: 20% to 30% scores 3 and over 30% scores 2, sized at 30% to 50%; other strategies above 30% fall back to the 10% to 20% base case</span>
           </>
         }
         example={
@@ -617,9 +642,10 @@ export default function NavFinancingCheck() {
               valuations a lender is prepared to rely on.
             </p>
             <p>
-              The LTV bands are illustrative and anchored on public law-firm and lender material, not on a survey of
-              closed deals. Private credit NAV facilities can run far higher LTVs than private equity ones, so a
-              credit fund should treat the bands here as conservative.
+              The LTV bands are illustrative, anchored on Proskauer's survey of 2025 facilities and on public law-firm
+              and lender material, not on any lender's credit policy. Secondaries and private credit portfolios are
+              scored for higher LTVs, in line with the same sources (30% to 50% for a request above 30%), but private
+              credit facilities can run higher still, so a credit fund should treat those bands as conservative.
             </p>
           </>
         }

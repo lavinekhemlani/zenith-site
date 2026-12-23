@@ -326,7 +326,9 @@ export default function QoePrecheck() {
       ? "Diligence-ready on these answers"
       : likely === 0 && watch <= 2
       ? "Diligence-ready, with small items"
-      : likely <= 3
+      : likely === 0
+        ? "Several items to tidy before a sale"
+        : likely <= 3
         ? "A few findings to fix before going to market"
         : "Expect a heavy diligence process";
 
@@ -485,7 +487,7 @@ export default function QoePrecheck() {
         }
         formula={
           <>
-            <span className="f">{"Points per answer: Clean = 0, Watch = 1, Likely finding = 2\nArea status: any Likely finding = Likely; else any Watch = Watch; else Clean\nHeadline: 0 findings = Diligence-ready; 0 likely and up to 2 watch = small items;\n1 to 3 likely = a few findings to fix; 4 or more likely = heavy diligence"}</span>
+            <span className="f">{"Points per answer: Clean = 0, Watch = 1, Likely finding = 2\nArea status: any Likely finding = Likely; else any Watch = Watch; else Clean\nHeadline: 0 findings = Diligence-ready; 0 likely and up to 2 watch = small items;\n0 likely and 3 or more watch = several items to tidy;\n1 to 3 likely = a few findings to fix; 4 or more likely = heavy diligence"}</span>
             <p>Price effect of a finding = EBITDA removed x deal multiple.</p>
           </>
         }
@@ -524,7 +526,7 @@ export default function QoePrecheck() {
         sources={[
           { label: "GF Data Q4 2025 M&A report, via ACG: average 7.2x trailing adjusted EBITDA, US$10M to US$500M deals", url: "https://www.acg.org/news-trends/news/gf-data-releases-q4-2025-ma-and-leverage-reports", year: "2026" },
           { label: "CBIZ, Sell-Side Quality of Earnings: A Critical Part of Due Diligence", url: "https://www.cbiz.com/insights/article/sell-side-quality-of-earnings-a-critical-part-of-due-diligence", year: "2023" },
-          { label: "Eide Bailly, Understanding Quality of Earnings When Selling a Business", url: "https://www.eidebailly.com/insights/articles/2019/2/quality-of-earnings-when-selling-a-business", year: "2019" },
+          { label: "Eide Bailly, Understanding Quality of Earnings When Selling a Business", url: "https://www.eidebailly.com/insights/articles/2019/2/quality-of-earnings-when-selling-a-business", year: "first published 2019, updated October 2026" },
         ]}
         note="The bridge figures are illustrative. Answer thresholds (for example receivables over 90 days, largest customer share) are screening bands chosen for this tool."
       />
