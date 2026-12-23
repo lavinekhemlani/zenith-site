@@ -52,7 +52,7 @@ export const TOOLS: ToolInfo[] = [
   { path: "/quality-of-earnings-precheck", name: "Quality of Earnings Pre-check", line: "The findings a buyer's diligence team is likely to raise.", service: { path: "/investment-banking/transaction-advisory", label: "M&A" }, related: ["/valuation-multiples", "/13-week-cash-flow-template"] },
   { path: "/fractional-cfo-cost-calculator", name: "Fractional CFO Cost Calculator", line: "Full-time CFO and team against a fractional engagement.", service: { path: "/office-of-the-cfo/fractional-cfo", label: "Fractional CFO" }, related: ["/13-week-cash-flow-template", "/quality-of-earnings-precheck"] },
   { path: "/13-week-cash-flow-template", name: "13-Week Cash Flow Template", line: "Free Excel with working formulas and minimum-cash flags.", service: { path: "/office-of-the-cfo/finance-operations-and-bookkeeping", label: "Finance Operations and Bookkeeping" }, related: ["/fractional-cfo-cost-calculator", "/credit-readiness-score"] },
-  { path: "/valuation-multiples", name: "Valuation Multiples by Industry", line: "SDE, EBITDA and revenue multiple ranges with an estimator.", service: { path: "/investment-banking/transaction-advisory", label: "M&A" }, related: ["/quality-of-earnings-precheck", "/credit-readiness-score"] },
+  { path: "/valuation-multiples", name: "Valuation Multiples", line: "SDE, EBITDA and revenue multiple ranges with an estimator.", service: { path: "/investment-banking/transaction-advisory", label: "M&A" }, related: ["/quality-of-earnings-precheck", "/credit-readiness-score"] },
   { path: "/us-private-credit-map", name: "US Private Credit Map", line: "Twelve US lender types: what each funds and needs to see.", service: { path: "/investment-management/private-credit", label: "Private Credit" }, related: ["/credit-readiness-score", "/term-sheet-decoder"] },
   { path: "/nav-financing-check", name: "NAV Financing Eligibility Check", line: "Eligibility and indicative facility size for GPs and LPs.", service: { path: "/investment-management/lp-liquidity-and-nav-financing", label: "LP Liquidity and NAV Financing" }, related: ["/us-private-credit-map", "/term-sheet-decoder"] },
   { path: "/term-sheet-decoder", name: "Private Credit Term Sheet Decoder", line: "All-in cost and red, amber, green pushback on ten terms.", service: { path: "/investment-banking/debt-placement", label: "Credit Placement" }, related: ["/credit-readiness-score", "/us-private-credit-map"] },
@@ -60,7 +60,7 @@ export const TOOLS: ToolInfo[] = [
 export const toolInfo = (path: string) => TOOLS.find((t) => t.path === path);
 
 const SITE = "https://zenithglobal.io";
-const ORG = { "@type": "Organization", "@id": `${SITE}/#organization`, name: "Zenith", url: SITE, logo: `${SITE}/favicon.png` };
+const ORG = { "@type": "Organization", name: "Zenith Group", alternateName: "Zenith", url: SITE, logo: `${SITE}/favicon.png` };
 
 /* ---------------- page shell ---------------- */
 
