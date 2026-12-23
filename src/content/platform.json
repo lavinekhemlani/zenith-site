@@ -66,10 +66,6 @@
         "Focus markets are India, Dubai, Singapore, Hong Kong, London and Abu Dhabi. Each opportunity is assessed against the underlying assets, fund documentation, cash flows and the lending partner’s requirements.",
         "Zenith is not currently running a fund. This pillar describes arranging and structuring with lending partners, not a pooled investment product or a promise of financing. Availability depends on transaction-specific diligence, permissions and partner requirements."
       ],
-      "acquisitions": {
-        "title": "Platform acquisitions",
-        "body": "Zenith explores the acquisition and scaling of underperforming lending businesses. The focus is on operating performance, credit discipline, funding structure and a practical improvement plan. Opportunities are assessed individually."
-      },
       "faq": [
         {
           "question": "Does Zenith run an investment fund?",
@@ -356,13 +352,6 @@
       "pillar": "investment-management",
       "path": "/investment-management/gp-financing",
       "oneLine": "Commitment financing assessed around the general partner’s obligations and cash flows."
-    },
-    {
-      "slug": "platform-acquisitions",
-      "name": "Platform Acquisitions",
-      "pillar": "investment-management",
-      "path": "/investment-management/platform-acquisitions",
-      "oneLine": "Assessing underperforming lending businesses for acquisition and scaling."
     }
   ],
   "secondary": [
