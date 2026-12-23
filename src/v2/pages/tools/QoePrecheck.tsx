@@ -500,8 +500,8 @@ export default function QoePrecheck() {
             <p>
               It scores 6 likely findings and 6 watch items: add-backs 6 points (Likely), customer concentration 4
               (Likely), working capital 3 (Likely), revenue quality 3 (Watch) and close discipline 2 (Watch). The
-              headline is "Expect a heavy diligence process". The first fixes are the add-back schedule, owner pay at
-              market and written contracts with the top five customers.
+              headline is "Expect a heavy diligence process". The first three fixes listed are the add-back schedule, owner pay at
+              market and market-rate paperwork for the related-party rent.
             </p>
           </>
         }
@@ -524,7 +524,7 @@ export default function QoePrecheck() {
         sources={[
           { label: "GF Data Q4 2025 M&A report, via ACG: average 7.2x trailing adjusted EBITDA, US$10M to US$500M deals", url: "https://www.acg.org/news-trends/news/gf-data-releases-q4-2025-ma-and-leverage-reports", year: "2026" },
           { label: "CBIZ, Sell-Side Quality of Earnings: A Critical Part of Due Diligence", url: "https://www.cbiz.com/insights/article/sell-side-quality-of-earnings-a-critical-part-of-due-diligence", year: "2023" },
-          { label: "Eide Bailly, Understanding Quality of Earnings When Selling a Business", url: "https://www.eidebailly.com/insights/articles/2019/2/quality-of-earnings-when-selling-a-business", year: "2026" },
+          { label: "Eide Bailly, Understanding Quality of Earnings When Selling a Business", url: "https://www.eidebailly.com/insights/articles/2019/2/quality-of-earnings-when-selling-a-business", year: "2019" },
         ]}
         note="The bridge figures are illustrative. Answer thresholds (for example receivables over 90 days, largest customer share) are screening bands chosen for this tool."
       />

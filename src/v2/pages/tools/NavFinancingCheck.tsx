@@ -124,7 +124,15 @@ const QUESTIONS: Q[] = [
   },
 ];
 
+const SRC = {
+  ilpa: { label: "ILPA, NAV-Based Facilities: Guidance for Limited Partners and General Partners", url: "https://ilpa.org/wp-content/uploads/2024/07/ILPA-Guidance-on-NAV-Facilities-2024.pdf", year: "July 2024" },
+  proskauer: { label: "Proskauer, Insights on the NAV Financing Market, Full Year 2025 (survey of banks, non-bank lenders and borrowers)", url: "https://www.proskauer.com/report/insights-on-the-nav-financing-market-full-year-2025", year: "February 2026" },
+  callan: { label: "Callan, NAV Loan Lenders: What Private Credit Investors Should Know (market estimate, LTV framework, lender types)", url: "https://www.callan.com/blog/nav-loan-lenders/", year: "March 2025" },
+};
 const SOURCES: Source[] = [
+  SRC.ilpa,
+  SRC.proskauer,
+  SRC.callan,
   { label: "Macfarlanes, NAV facilities to private equity and private credit borrowers: PE NAV LTV covenants generally set below 30%; private credit NAV can reach up to 70%", url: "https://www.macfarlanes.com/insights/102lofm/nav-facilities-to-private-equity-and-private-credit-borrowers", year: "2024" },
   { label: "OakNorth, A complete guide to NAV finance: one lender's typical LTV support of about 10% to 15%", url: "https://oaknorth.co.uk/fund-finance/what-is-nav-finance/", year: "2026" },
   { label: "Ropes & Gray, NAV financing: a terrific tool for savvy fund sponsors (LTV test in place of a borrowing base)", url: "https://www.ropesgray.com/en/newsroom/alerts/2022/october/nav-financing-a-terrific-tool-for-savvy-fund-sponsors", year: "2022" },
@@ -147,7 +155,7 @@ const FAQ: ToolFaq[] = [
   {
     question: "What LTV do NAV lenders typically offer?",
     answer:
-      "Private equity NAV facilities are conservative: Macfarlanes (2024) notes LTV covenants generally set below 30%, and individual lenders publish typical support of about 10% to 15%. This tool uses 10% to 20% as an illustrative base case. Concentration, strategy and fund documents all move the number.",
+      "Low. In Proskauer's survey of 2025 deals, most primary private equity NAV facilities closed below 25% LTV, with the largest share between 5% and 10%; secondaries facilities mostly closed at 25% to 50%. Callan (2025) frames a single primary fund at 10% to 20%. This tool uses 10% to 20% as an illustrative base case.",
   },
   {
     question: "How is NAV financing different from a subscription line?",
@@ -158,6 +166,16 @@ const FAQ: ToolFaq[] = [
     question: "Can an LP borrow against fund interests?",
     answer:
       "Often, yes, subject to the fund documents, transfer restrictions and GP consent. The lender assesses the underlying funds, their diversification and expected distributions. A secondary sale is the alternative when financing does not fit.",
+  },
+  {
+    question: "What does NAV financing cost?",
+    answer:
+      "In Proskauer's 2025 survey, primary NAV facilities mostly priced under 5% over three-month Term SOFR, clustered at 4% to 5%, with upfront fees or OID mostly 1% to 2%. Secondaries facilities priced tighter, mostly under 3%. Pricing rises with LTV and concentration.",
+  },
+  {
+    question: "Do LPs have to approve a NAV facility?",
+    answer:
+      "ILPA's 2024 guidance recommends that GPs seek LPAC consent before putting a NAV facility in place unless the LPA explicitly permits it, and seek LPAC consent for any facility used to fund a distribution, whatever the LPA says. It also recommends standard disclosures once a facility is in place.",
   },
   {
     question: "Does Zenith lend or run a fund?",
@@ -329,7 +347,7 @@ export default function NavFinancingCheck() {
       eyebrow="Free tool / Fund finance"
       h1="NAV Financing Eligibility Check"
       intro="NAV financing lends against the value of a fund's portfolio, and lenders mainly look at size, fund life, diversification, strategy, documents and the LTV you want. Enter the NAV and answer eight questions to get an eligibility read, an indicative facility size and next steps, for GPs and LPs."
-      answer="NAV financing is a loan to a private fund, or to an investor in funds, secured on the value of the portfolio rather than on uncalled LP commitments. Lenders look at fund life, diversification, concentration, strategy, valuations and fund documents. Private equity NAV facilities keep loan-to-value low, with covenants generally set below 30%."
+      answer="NAV financing is a loan to a private fund, or to an investor in funds, secured on the value of the portfolio rather than on uncalled LP commitments. Most private equity NAV facilities closed below 25% loan-to-value in 2025, often at 5% to 10%, mostly priced under 5% over SOFR. Specialist private credit funds provide most of it."
       meta={["For GPs and LPs", "NAV plus 8 questions", "No sign-up"]}
     >
       <Block narrow label="The check" title="Tell us about the portfolio.">
@@ -484,6 +502,73 @@ export default function NavFinancingCheck() {
         </div>
       </Block>
 
+      <Block tone="panel" label="NAV financing explained" title="What it is, what it costs, who lends." lead="The market in numbers, from ILPA's 2024 guidance, Proskauer's survey of 2025 deals and Callan's 2025 lender review. Figures describe the market, not any facility Zenith is arranging.">
+        <div className="t-cards">
+          {[
+            ["What it is", "A loan to a fund, or to an LP, sized on the net asset value of the portfolio. If the loan grows past the agreed LTV, the borrower repays part of it or cash from the assets is swept to bring it back, and LTV tends to fall as assets are sold (ILPA, 2024)."],
+            ["Typical LTV", "Low. Most primary PE facilities closed below 25% LTV in 2025, the largest share at 5% to 10%. Secondaries facilities mostly closed at 25% to 50% (Proskauer, 2026). Callan frames a single primary fund at 10% to 20%."],
+            ["Pricing", "Primary facilities mostly under 5% over three-month Term SOFR, clustered at 4% to 5%; upfront fees or OID mostly 1% to 2%. Secondaries priced tighter, mostly under 3% (Proskauer, 2026). Tenors are typically 3 to 5 years (Callan, 2025)."],
+            ["Who lends", "Mainly specialist private credit funds: stand-alone NAV managers and large private credit platforms. Banks have largely pulled back because of capital requirements; insurers lend to larger funds (Callan, 2025)."],
+            ["Market size", "Estimates depend on the definition. Callan put the market at around US$50 billion in early 2025, growing about 20% a year towards US$150 billion by 2030. Other published estimates run higher."],
+            ["What it funds", "Follow-on investments are the most cited use in primary facilities, with portfolio company debt a distant second; secondaries facilities mainly fund portfolio acquisitions. The most common primary facility size was US$100M to US$250M (Proskauer, 2026)."],
+          ].map(([t, d], i) => (
+            <div className="t-card" key={t}>
+              <p className="t-label">{String(i + 1).padStart(2, "0")}</p>
+              <h3 style={{ marginTop: 10 }}>{t}</h3>
+              <p className="t-mute t-small" style={{ marginTop: 8 }}>
+                {d}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <div className="t-table-wrap" style={{ marginTop: 40 }}>
+          <table className="t-table">
+            <thead>
+              <tr>
+                <th>Compared on</th>
+                <th>Subscription line</th>
+                <th>NAV facility</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ["Secured on", "Uncalled LP commitments", "The portfolio's value: holdco shares, distributions"],
+                ["Fund stage", "Investment period, while capital is still being called", "Built portfolio, harvest years or later"],
+                ["Sized by", "Commitments of eligible LPs", "NAV × LTV, with concentration haircuts"],
+                ["Repaid from", "Capital calls", "Distributions and exits, often with a cash sweep"],
+                ["Typical use", "Bridging capital calls", "Follow-ons, portfolio debt, liquidity"],
+              ].map(([k, a, b]) => (
+                <tr key={k}>
+                  <td><strong style={{ fontWeight: 500 }}>{k}</strong></td>
+                  <td>{a}</td>
+                  <td>{b}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div className="t-card" style={{ marginTop: 40 }}>
+          <p className="t-label">ILPA guidance, July 2024</p>
+          <ul className="t-list" style={{ marginTop: 12 }}>
+            <li>Seek LPAC consent before putting a NAV facility in place, unless the LPA explicitly permits one.</li>
+            <li>Seek LPAC consent for any facility used to fund a distribution, whatever the LPA says.</li>
+            <li>New LPAs should define NAV facilities and set guardrails on their use.</li>
+            <li>Once a facility is in place, disclose its rationale, size, amounts drawn and LTV at first drawing.</li>
+          </ul>
+          <p className="t-note" style={{ marginTop: 12 }}>
+            The guidance covers private equity funds borrowing at fund level, not secondaries, private credit or
+            closed-end real estate funds.
+          </p>
+        </div>
+        <ToolFine>
+          Sources: <a href={SRC.ilpa.url}>ILPA (July 2024)</a>, <a href={SRC.proskauer.url}>Proskauer (February 2026)</a>,{" "}
+          <a href={SRC.callan.url}>Callan (March 2025)</a>. Survey results describe respondents' facilities and may not
+          match the whole market.
+        </ToolFine>
+      </Block>
+
       <MethodBlock
         title="How the check works."
         diagram={<NavStructure />}
@@ -518,8 +603,9 @@ export default function NavFinancingCheck() {
             <p>
               Points: size 3, fund life 3, diversification 2, concentration 2, strategy 3, LTV 3, documents 1, use of
               proceeds 3, valuations 2. That is 22 of 27, a score of 81: a strong candidate. The indicative facility is
-              US$400M × 10% to 20% = US$40M to US$80M, and the first next step is counsel's read of the LPA and the
-              LPAC consent plan.
+              US$400M × 10% to 20% = US$40M to US$80M. The tool lists three next steps, in this order: assemble the
+              lender pack, have counsel read the LPA's borrowing and pledge limits and plan the LPAC consent (the step
+              triggered by the consent answer), then run a competitive process with several NAV lenders.
             </p>
           </>
         }

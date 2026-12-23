@@ -24,6 +24,19 @@ const NAME = "Fractional CFO Cost Calculator";
 /** Fractional engagements start from US$6,000 a month. Scope and cadence set the final fee. */
 const FRACTIONAL_FROM = 6000;
 
+/** Published US fractional CFO fee ranges (US$ a month). Provider guides, so each is one firm's read of the market. */
+const MARKET: { who: string; lo: number; hi: number; typical?: [number, number]; hourly?: [number, number]; url: string; date: string }[] = [
+  { who: "Pilot, Fractional CFO cost guide", lo: 3000, hi: 12000, typical: [5000, 8000], url: "https://pilot.com/blog/fractional-cfo-cost-guide", date: "August 2025" },
+  { who: "Preferred CFO, How much does a fractional CFO cost?", lo: 3000, hi: 10000, typical: [5000, 7000], url: "https://preferredcfo.com/how-much-does-a-fractional-cfo-cost", date: "June 2025" },
+  { who: "Kruze Consulting, How much do startup CFOs charge?", lo: 8000, hi: 16000, hourly: [250, 350], url: "https://kruzeconsulting.com/blog/startup-cfo-charges/", date: "August 2024" },
+];
+const MARKET_LO = Math.min(...MARKET.map((m) => m.lo));
+const MARKET_HI = Math.max(...MARKET.map((m) => m.hi));
+const TYPICAL: [number, number] = [5000, 8000];
+const HOURLY: [number, number] = [250, 350];
+/** A full-time year: 40 hours x 52 weeks, before holidays. Used only for the per-hour comparison. */
+const FT_HOURS = 2080;
+
 type Role = { id: string; name: string; salary: number; count: number };
 
 /* Defaults: illustrative US figures, all editable on the page. Context from public sources in SOURCES below.
@@ -45,6 +58,11 @@ const SOURCES: Source[] = [
   { label: "US Bureau of Labor Statistics, Occupational Outlook Handbook: Financial Analysts (median US$103,570)", url: "https://www.bls.gov/ooh/business-and-financial/financial-analysts.htm", year: "May 2025 data" },
   { label: "US Bureau of Labor Statistics, Occupational Outlook Handbook: Accountants and Auditors (median US$83,680)", url: "https://www.bls.gov/ooh/business-and-financial/accountants-and-auditors.htm", year: "May 2025 data" },
   { label: "US Bureau of Labor Statistics, Employer Costs for Employee Compensation: private industry wages US$33.17 and benefits US$14.22 per hour worked", url: "https://www.bls.gov/news.release/ecec.nr0.htm", year: "September 2026" },
+  ...MARKET.map((m) => ({
+    label: `${m.who}: US$${m.lo / 1000}K to US$${m.hi / 1000}K a month${m.typical ? `, most often US$${m.typical[0] / 1000}K to US$${m.typical[1] / 1000}K` : ""}${m.hourly ? `; US$${m.hourly[0]} to US$${m.hourly[1]} an hour` : ""}`,
+    url: m.url,
+    year: m.date,
+  })),
   { label: "CTPartners Executive Search, Form 10-K: retained search fee typically 33% of first-year total cash compensation", url: "https://www.sec.gov/Archives/edgar/data/0001439199/000095012311028494/l42220e10vk.htm", year: "fiscal 2010" },
 ];
 
@@ -57,7 +75,7 @@ const FAQ: ToolFaq[] = [
   {
     question: "What does a fractional CFO cost?",
     answer:
-      "Zenith fractional CFO engagements start from US$6,000 a month, or US$72,000 a year. The final fee depends on scope and cadence, and is agreed in writing before work begins.",
+      "Published US provider guides put fractional CFO fees between US$3,000 and US$16,000 a month, most often US$5,000 to US$8,000 (Pilot 2025, Preferred CFO 2025, Kruze 2024), with hourly rates of about US$250 to US$350. Zenith fractional CFO engagements start from US$6,000 a month. Scope and cadence set the final fee.",
   },
   {
     question: "Does a fractional CFO replace my controller or bookkeeper?",
@@ -82,6 +100,7 @@ export default function FractionalCfoCost() {
   const [benefitsPct, setBenefitsPct] = useState(DEFAULTS.benefitsPct);
   const [recruitPct, setRecruitPct] = useState(DEFAULTS.recruitPct);
   const [team, setTeam] = useState<Role[]>(DEFAULTS.team);
+  const [fee, setFee] = useState(FRACTIONAL_FROM);
 
   const setRole = (id: string, patch: Partial<Role>) =>
     setTeam((t) => t.map((r) => (r.id === id ? { ...r, ...patch } : r)));
@@ -91,6 +110,7 @@ export default function FractionalCfoCost() {
     setBenefitsPct(DEFAULTS.benefitsPct);
     setRecruitPct(DEFAULTS.recruitPct);
     setTeam(DEFAULTS.team);
+    setFee(FRACTIONAL_FROM);
   };
 
   const cfoBonus = (cfoSalary * bonusPct) / 100;
@@ -116,18 +136,21 @@ export default function FractionalCfoCost() {
   const cfoYear1 = cfoOngoing + cfoRecruit;
   const teamOngoing = teamSalary + teamBenefits;
   const teamYear1 = teamOngoing + teamRecruit;
-  const fractionalYear = FRACTIONAL_FROM * 12;
+  const fractionalYear = Math.max(0, fee) * 12;
+  const ftHourly = cfoOngoing / FT_HOURS;
+  const hoursLo = fee / HOURLY[1];
+  const hoursHi = fee / HOURLY[0];
   const gapYear1 = cfoYear1 - fractionalYear;
   const gapLater = cfoOngoing - fractionalYear;
   const teamHeads = team.reduce((s, r) => s + r.count, 0);
 
   const resultText = [
     `${NAME}: a full-time CFO costs ${usd(cfoYear1)} in year one and ${usd(cfoOngoing)} a year after that, before equity.`,
-    `Zenith fractional CFO from ${usd(FRACTIONAL_FROM)} a month (${usd(fractionalYear)} a year). Year-one difference: ${usd(Math.max(0, gapYear1))}.`,
+    `Fractional CFO at ${usd(fee)} a month (${usd(fractionalYear)} a year); published market range US$3K to US$16K a month. Year-one difference: ${usd(Math.max(0, gapYear1))}.`,
     teamHeads ? `Finance team (${teamHeads} people, needed with either option): ${usd(teamYear1)} in year one.` : "",
   ].filter(Boolean).join("\n");
   const answers = [
-    `CFO base salary ${usd(cfoSalary)}; bonus ${bonusPct}%; benefits and payroll taxes ${benefitsPct}%; recruiting fee ${recruitPct}%.`,
+    `Fractional fee ${usd(fee)} a month. CFO base salary ${usd(cfoSalary)}; bonus ${bonusPct}%; benefits and payroll taxes ${benefitsPct}%; recruiting fee ${recruitPct}%.`,
     ...team.map((r) => `${r.name}: ${r.count} x ${usd(r.salary)}`),
   ].join("\n");
 
@@ -144,7 +167,9 @@ export default function FractionalCfoCost() {
   const chartRows = [
     { label: "Full-time CFO, year one", value: cfoYear1, highlight: true },
     { label: "Full-time CFO, later years", value: cfoOngoing },
-    { label: "Zenith fractional, a year", value: fractionalYear, highlight: true },
+    { label: `Fractional at ${usdShort(fee)} a month, a year`, value: fractionalYear, highlight: true },
+    { label: "Fractional at US$8K a month, top of the typical band", value: TYPICAL[1] * 12 },
+    { label: "Fractional at US$16K a month, top of the published range", value: MARKET_HI * 12 },
     ...(teamHeads ? [{ label: "Finance team, either way", value: teamYear1 }] : []),
   ];
 
@@ -152,16 +177,27 @@ export default function FractionalCfoCost() {
     <ToolPage
       path={TOOL_PATH}
       title="Fractional CFO Cost vs Full-Time CFO Calculator | Zenith"
-      description="What a fractional CFO costs against a full-time US CFO: salary, bonus, benefits and a one-third search fee, with BLS pay data. Free, editable, no sign-up."
+      description="What a fractional CFO costs (published US range US$3K to US$16K a month) against a full-time CFO's salary, bonus, benefits and search fee. Free calculator."
       eyebrow="Free tool / Office of the CFO"
       h1="Fractional CFO Cost Calculator"
-      intro="A full-time CFO costs well above the salary once bonus, benefits and a search fee are added. Zenith fractional CFO engagements start from US$6K a month. Set your own numbers below to compare one CFO with one CFO, in year one and every year after."
-      answer="A fractional CFO is paid a monthly fee instead of a salary package. On this page's illustrative defaults, a full-time US CFO costs about US$474,000 in year one once a 20% bonus, 30% benefits and a one-third search fee are added, then US$375,000 a year. Zenith fractional CFO engagements start from US$6,000 a month, or US$72,000 a year."
-      meta={["CFO against CFO", "BLS pay data", "No sign-up", "Updates as you type"]}
+      intro="A full-time CFO costs well above the salary once bonus, benefits and a search fee are added. Published US guides put fractional fees at US$3K to US$16K a month. Enter any fractional quote, including Zenith's from US$6K, to compare one CFO with one CFO, per year and per hour."
+      answer="A fractional CFO typically costs US$3,000 to US$16,000 a month in published US provider guides, most often US$5,000 to US$8,000, or about US$250 to US$350 an hour. A full-time US CFO costs about US$474,000 in year one on this page's illustrative defaults, with bonus, benefits and a search fee, then US$375,000 a year."
+      meta={["CFO against CFO", "Published market fee range", "BLS pay data", "No sign-up"]}
     >
       <Block label="Your inputs" title="The full-time hire." lead="Defaults are illustrative figures for a US growth-stage company, with public pay data alongside. Change any of them.">
         <div className="t-split">
           <div style={{ display: "grid", gap: 22 }}>
+            <p className="t-label" style={{ borderTop: "2px solid var(--t-ink)", paddingTop: 14 }}>
+              Fractional CFO quote
+            </p>
+            <NumField
+              label="Fractional fee per month"
+              prefix="US$"
+              step={500}
+              value={fee}
+              onChange={setFee}
+              note="Default US$6,000, Zenith's entry fee. Published US range US$3,000 to US$16,000; most often US$5,000 to US$8,000."
+            />
             <p className="t-label" style={{ borderTop: "2px solid var(--t-ink)", paddingTop: 14 }}>
               Chief Financial Officer
             </p>
@@ -236,10 +272,11 @@ export default function FractionalCfoCost() {
             <p className="t-mute t-small">{usd(cfoOngoing * 3 + cfoRecruit)} over three years, before equity and raises.</p>
           </div>
           <div className="t-card">
-            <p className="t-label">Zenith fractional CFO</p>
-            <p className="t-big">From {usd(FRACTIONAL_FROM)}</p>
+            <p className="t-label">Fractional CFO, your quote</p>
+            <p className="t-big">{usd(fee)}</p>
             <p className="t-mute t-small">
-              A month ({usd(fractionalYear)} a year). Scope and cadence set the final fee, agreed in writing.
+              A month ({usd(fractionalYear)} a year). {fee >= TYPICAL[0] && fee <= TYPICAL[1] ? "Inside" : fee >= MARKET_LO && fee <= MARKET_HI ? "Inside the published range, outside" : "Outside"} the most common
+              published band of US$5K to US$8K a month.
             </p>
           </div>
         </div>
@@ -249,7 +286,16 @@ export default function FractionalCfoCost() {
             <p className="t-label">Year-one difference, CFO against CFO</p>
             <p className="t-big">{usd(Math.max(0, gapYear1))}</p>
             <p className="t-mute t-small">
-              Full-time CFO year one, less twelve months at the US$6K entry engagement. Later years: {usd(Math.max(0, gapLater))}.
+              Full-time CFO year one, less twelve months of your fractional quote. Later years: {usd(Math.max(0, gapLater))}.
+            </p>
+          </div>
+          <div className="t-card">
+            <p className="t-label">Like for like, per hour</p>
+            <p className="t-big">{usd(ftHourly)}</p>
+            <p className="t-mute t-small">
+              Full-time CFO cost per hour over a {FT_HOURS.toLocaleString("en-US")}-hour year, before equity. At
+              published fractional rates of US$250 to US$350 an hour, your quote buys about {Math.round(hoursLo)} to{" "}
+              {Math.round(hoursHi)} hours a month.
             </p>
           </div>
           {teamHeads > 0 && (
@@ -327,6 +373,51 @@ export default function FractionalCfoCost() {
         </div>
       </Block>
 
+      <Block label="The market" title="What fractional CFOs charge in the US." lead="Fee ranges published by three US providers. Each is one firm's read of the market, not an independent survey, so the table shows all three side by side.">
+        <div className="t-table-wrap">
+          <table className="t-table">
+            <thead>
+              <tr>
+                <th>Published by</th>
+                <th className="num">Monthly range</th>
+                <th className="num">Most common</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody>
+              {MARKET.map((m) => (
+                <tr key={m.who}>
+                  <td>
+                    <a href={m.url} target="_blank" rel="noopener noreferrer">
+                      {m.who}
+                    </a>
+                    {m.hourly && <div className="t-note" style={{ marginTop: 4 }}>Hourly: US${m.hourly[0]} to US${m.hourly[1]}</div>}
+                  </td>
+                  <td className="num">
+                    {usdShort(m.lo)} to {usdShort(m.hi)}
+                  </td>
+                  <td className="num">{m.typical ? `${usdShort(m.typical[0])} to ${usdShort(m.typical[1])}` : "not stated"}</td>
+                  <td>{m.date}</td>
+                </tr>
+              ))}
+              <tr className="total">
+                <td>Across the three</td>
+                <td className="num">
+                  {usdShort(MARKET_LO)} to {usdShort(MARKET_HI)}
+                </td>
+                <td className="num">US$5K to US$8K</td>
+                <td>2024 to 2025</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <ToolFine>
+          A year at the market range is US$36K to US$192K, against US$375K a year for the full-time default. Like for
+          like: a fractional fee buys a share of a senior CFO's time, so compare cost per hour (shown above) as well as
+          cost per year. Zenith engagements start from US$6K a month, inside the most common published band.
+        </ToolFine>
+      </Block>
+
       <MethodBlock
         title="How the comparison is built."
         diagram={<CostStackDiagram />}
@@ -352,7 +443,9 @@ Search fee = (base salary + bonus) x recruiting %
 CFO ongoing = base salary + bonus + benefits
 CFO year one = CFO ongoing + search fee
 Fractional year = monthly fee x 12
-Year-one difference = CFO year one - fractional year`}</span>
+Year-one difference = CFO year one - fractional year
+Full-time cost per hour = CFO ongoing / 2,080 hours
+Fractional hours bought = monthly fee / US$350 to US$250 an hour`}</span>
           </>
         }
         example={
@@ -363,8 +456,10 @@ Year-one difference = CFO year one - fractional year`}</span>
               US$474,000, or US$39,500 a month.
             </p>
             <p>
-              Twelve months of a Zenith engagement at US$6,000 is US$72,000. The year-one difference is US$402,000,
-              and US$303,000 in each later year.
+              Twelve months at US$6,000, Zenith's entry fee and inside the most common published band of US$5,000 to
+              US$8,000, is US$72,000. The year-one difference is US$402,000, and US$303,000 in each later year. Per hour,
+              the full-time CFO costs US$375,000 / 2,080 = about US$180; at published rates of US$250 to US$350 an
+              hour, US$6,000 buys about 17 to 24 hours a month.
             </p>
           </>
         }
@@ -372,7 +467,8 @@ Year-one difference = CFO year one - fractional year`}</span>
           <>
             <p>
               Hours differ. A full-time CFO works every week; a fractional CFO works the days the scope needs. The
-              comparison is cost for a senior finance lead, not hours bought.
+              yearly comparison is cost for a senior finance lead; the per-hour card shows the same comparison per hour
+              worked. The market fee ranges come from provider guides, not an independent survey.
             </p>
             <p>
               Equity is left out, and at growth-stage companies it can be the largest part of a CFO package. BLS pay data
@@ -439,7 +535,7 @@ const STACK_TITLE =
 function CostStackDiagram() {
   // US$ thousands, defaults: 250 base, 50 bonus, 75 benefits, 99 search fee; fractional 72.
   const scale = 0.62; // px per US$1K
-  const base = 300; // baseline y
+  const base = 330; // baseline y, leaves room for the total label above the stack
   const parts = [
     { k: "Base salary", v: 250, fill: "#161616", text: "#fff" },
     { k: "Bonus 20%", v: 50, fill: "#474747", text: "#fff" },
@@ -483,7 +579,7 @@ function CostStackDiagram() {
         <rect x="12" y="196" width={72 * 0.66} height="26" fill="#fff" stroke="#161616" />
         <text x="12" y="244" fontSize="12" fill="#6b6b6b">Illustrative defaults. Later years: US$375K.</text>
       </svg>
-      <svg className="cfo-d" viewBox="0 0 640 360" role="img" aria-labelledby="cfo-stack-t" style={{ width: "100%", height: "auto", maxWidth: 760 }}>
+      <svg className="cfo-d" viewBox="0 0 640 390" role="img" aria-labelledby="cfo-stack-t" style={{ width: "100%", height: "auto", maxWidth: 760 }}>
         <title id="cfo-stack-t">{STACK_TITLE}</title>
         <line x1="40" x2="600" y1={base} y2={base} stroke="#161616" strokeWidth="1" />
         {blocks.map((b) => (
@@ -511,7 +607,7 @@ function CostStackDiagram() {
         <text x="515" y={base + 26} textAnchor="middle" fontSize="13" fill="#6b6b6b">
           Fractional, 12 x US$6K
         </text>
-        <text x="40" y="350" fontSize="12" fill="#6b6b6b">
+        <text x="40" y="382" fontSize="12" fill="#6b6b6b">
           Illustrative defaults. Later years drop the search fee: US$375K.
         </text>
       </svg>

@@ -24,12 +24,25 @@ const NAME = "Valuation Multiples: SDE, EBITDA and Revenue";
 /** Public sources behind every number on this page. */
 const SRC = {
   bizbuysell: { label: "BizBuySell, 2025 Year in Review (Insight Report)", url: "https://www.bizbuysell.com/blog/2025-year-in-review/", year: "2026" },
-  gfdata: { label: "GF Data Q4 2025 M&A report, via ACG", url: "https://www.acg.org/news-trends/news/gf-data-releases-q4-2025-ma-and-leverage-reports", year: "2026" },
+  gfdata: { label: "GF Data Q4 2025 M&A report, via ACG", url: "https://www.acg.org/news-trends/news/gf-data-releases-q4-2025-ma-and-leverage-reports", year: "February 2026" },
+  gfsize: { label: "GF Data H1 2025 report, via ACG Middle Market Growth", url: "https://middlemarketgrowth.org/gf-data-report-h1-2025/", year: "September 2025" },
   saascap: { label: "SaaS Capital, 2025 Private SaaS Company Valuations", url: "https://www.saas-capital.com/blog-posts/private-saas-company-valuations-multiples/", year: "2025" },
-  damodaran: { label: "Aswath Damodaran, EV/EBITDA by industry (US), January 2026", url: "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/vebitda.html", year: "2026" },
+  damodaran: { label: "Aswath Damodaran, NYU Stern, EV/EBITDA by industry (US), January 2026 dataset", url: "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/vebitda.html", year: "January 2026" },
 };
 
-type Basis = "sde" | "ebitdaS" | "ebitdaL" | "revenue" | "saas";
+type Basis = "sde" | "ebitda" | "revenue" | "saas";
+
+/* Team-run EBITDA band: slides smoothly with size, no step. Anchored at US$1M and US$10M of EBITDA and
+   interpolated on a log scale in between (clamped outside). The US$10M end sits around GF Data's 2025 average
+   (7.2x); the middle runs through GF Data's sub-US$25M deal tiers (6.3x and 6.9x, H1 2025); the US$1M end is
+   below GF Data's coverage and is illustrative. */
+const EB_SMALL = { e: 1e6, lo: 4, hi: 6.5 };
+const EB_LARGE = { e: 1e7, lo: 6, hi: 9 };
+function ebitdaBand(e: number): [number, number] {
+  const t = Math.min(1, Math.max(0, Math.log10(Math.max(e, 1) / EB_SMALL.e)));
+  return [EB_SMALL.lo + (EB_LARGE.lo - EB_SMALL.lo) * t, EB_SMALL.hi + (EB_LARGE.hi - EB_SMALL.hi) * t];
+}
+
 const BASES: Record<Basis, { who: string; metric: string; short: string; lo: number; hi: number; range: string; anchor: string; note: string }> = {
   sde: {
     who: "Small, owner-operated businesses",
@@ -41,25 +54,15 @@ const BASES: Record<Basis, { who: string; metric: string; short: string; lo: num
     anchor: "BizBuySell 2025 average: 2.61x cash flow (SDE)",
     note: "Adds the owner's salary and perks back to profit, because a new owner could take that compensation.",
   },
-  ebitdaS: {
-    who: "Team-run companies with EBITDA under US$2M",
+  ebitda: {
+    who: "Team-run companies, valued on EBITDA",
     metric: "EBITDA",
     short: "EBITDA",
-    lo: 3,
-    hi: 6,
-    range: "3x to 6x EBITDA",
-    anchor: "Illustrative rule of thumb: below the deal sizes GF Data tracks",
-    note: "Too large for SDE, smaller than most private equity platform deals. Pricing sits between the two data sets.",
-  },
-  ebitdaL: {
-    who: "Team-run companies with EBITDA of US$2M or more",
-    metric: "EBITDA",
-    short: "EBITDA",
-    lo: 5,
-    hi: 8.5,
-    range: "5x to 8.5x EBITDA",
-    anchor: "GF Data 2025 average: 7.2x adjusted EBITDA (US$10M to US$500M deals)",
-    note: "A management team runs the business. Scale, recurring revenue and clean books push toward the top.",
+    lo: EB_SMALL.lo,
+    hi: EB_LARGE.hi,
+    range: "4x to 6.5x at US$1M EBITDA, sliding to 6x to 9x at US$10M",
+    anchor: "GF Data: 6.3x and 6.9x for sub-US$25M deal tiers (H1 2025); 7.2x average across US$10M to US$500M deals (2025)",
+    note: "A management team runs the business. The band rises smoothly with EBITDA: there is no single size where the multiple jumps.",
   },
   revenue: {
     who: "Businesses reinvesting profit into growth",
@@ -82,7 +85,7 @@ const BASES: Record<Basis, { who: string; metric: string; short: string; lo: num
     note: "Retention and growth set the position. Weak retention or slowing growth pulls toward the bottom.",
   },
 };
-const LADDER: Basis[] = ["sde", "ebitdaS", "ebitdaL", "revenue", "saas"];
+const LADDER: Basis[] = ["sde", "ebitda", "revenue", "saas"];
 
 /** Damodaran, January 2026, US public companies, EV/EBITDA for positive-EBITDA firms. Context for relative standing only. */
 const SECTORS: { name: string; x: number }[] = [
@@ -147,29 +150,34 @@ function BasisLadder({ active }: { active: Basis }) {
   const rowH = 60;
   const gapLabel = 30;
   const y0 = 26;
-  const yOf = (i: number) => y0 + i * rowH + (i >= 3 ? gapLabel : 0);
+  const yOf = (i: number) => y0 + i * rowH + (i >= 2 ? gapLabel : 0);
   const H = yOf(LADDER.length - 1) + 50 + 34;
   const short: Record<Basis, string> = {
     sde: "Owner-run",
-    ebitdaS: "Team-run, EBITDA under US$2M",
-    ebitdaL: "Team-run, EBITDA US$2M or more",
+    ebitda: "Team-run: band slides with EBITDA size",
     revenue: "Reinvesting profit",
     saas: "Recurring software (SaaS)",
+  };
+  const rangeTxt: Record<Basis, string> = {
+    sde: BASES.sde.range,
+    ebitda: "4x to 6.5x at US$1M, up to 6x to 9x at US$10M",
+    revenue: BASES.revenue.range,
+    saas: BASES.saas.range,
   };
   return (
     <figure style={{ maxWidth: 620 }}>
       <svg viewBox={`0 0 360 ${H}`} role="img" aria-labelledby="vm-ladder-t" style={{ width: "100%", height: "auto", display: "block" }}>
         <title id="vm-ladder-t">
-          The earnings-basis ladder. Owner-run: 1.5x to 3.5x SDE. Team-run under US$2M EBITDA: 3x to 6x. Team-run US$2M or more: 5x to 8.5x EBITDA. Reinvesting profit: 0.4x to 1.5x revenue. Private SaaS: 3x to 8x ARR.
+          The earnings-basis ladder. Owner-run: 1.5x to 3.5x SDE. Team-run: an EBITDA band that slides from 4x to 6.5x at US$1M of EBITDA to 6x to 9x at US$10M. Reinvesting profit: 0.4x to 1.5x revenue. Private SaaS: 3x to 8x ARR.
         </title>
         <text x="28" y="15" fontSize="12" fontWeight={500} fill="#6b6b6b" letterSpacing="1.2">
           VALUED ON EARNINGS
         </text>
-        <text x="28" y={yOf(3) - 11} fontSize="12" fontWeight={500} fill="#6b6b6b" letterSpacing="1.2">
+        <text x="28" y={yOf(2) - 11} fontSize="12" fontWeight={500} fill="#6b6b6b" letterSpacing="1.2">
           VALUED ON REVENUE
         </text>
         {/* ladder order: top rung = largest earnings basis, so draw earnings rungs reversed */}
-        {[2, 1, 0, 3, 4].map((li, slot) => {
+        {[1, 0, 2, 3].map((li, slot) => {
           const k = LADDER[li];
           const b = BASES[k];
           const y = yOf(slot);
@@ -181,12 +189,12 @@ function BasisLadder({ active }: { active: Basis }) {
                 {short[k]}
               </text>
               <text x="40" y={y + 39} fontSize="12" fill={on ? "#c4c2bc" : "#6b6b6b"}>
-                {b.range}
+                {rangeTxt[k]}
               </text>
             </g>
           );
         })}
-        <path d={`M12 ${yOf(2) + 44} L12 ${yOf(0) + 6}`} stroke="#161616" strokeWidth="1.25" fill="none" />
+        <path d={`M12 ${yOf(1) + 44} L12 ${yOf(0) + 6}`} stroke="#161616" strokeWidth="1.25" fill="none" />
         <path d={`M7 ${yOf(0) + 13} L12 ${yOf(0) + 5} L17 ${yOf(0) + 13}`} stroke="#161616" strokeWidth="1.25" fill="none" />
         <text x="28" y={H - 10} fontSize="12" fill="#6b6b6b">
           Up the ladder: less owner dependence, more scale.
@@ -194,8 +202,44 @@ function BasisLadder({ active }: { active: Basis }) {
       </svg>
       <figcaption className="t-note">
         Which multiple applies to you. The dark rung follows your answers in the estimator. Ranges are anchored on
-        BizBuySell, GF Data and SaaS Capital data (sources below); the US$2M EBITDA band is an illustrative rule of thumb.
+        BizBuySell, GF Data and SaaS Capital data (sources below). The EBITDA band has no step: it moves smoothly with size.
       </figcaption>
+    </figure>
+  );
+}
+
+/** The team-run EBITDA band against size, on a log axis: smooth, with no step. The dot is the user's EBITDA. */
+function BandCurve({ earnings, low, high }: { earnings: number; low: number; high: number }) {
+  const W = 360, H = 210, L = 34, R = 350, T = 12, B = 170;
+  const eMin = 5e5, eMax = 2e7, xMin = 3, xMax = 10;
+  const px = (e: number) => L + ((Math.log10(e) - Math.log10(eMin)) / (Math.log10(eMax) - Math.log10(eMin))) * (R - L);
+  const py = (m: number) => B - ((m - xMin) / (xMax - xMin)) * (B - T);
+  const pts = Array.from({ length: 41 }, (_, i) => eMin * Math.pow(eMax / eMin, i / 40));
+  const lo = pts.map((e) => `${px(e).toFixed(1)},${py(ebitdaBand(e)[0]).toFixed(1)}`);
+  const hi = pts.map((e) => `${px(e).toFixed(1)},${py(ebitdaBand(e)[1]).toFixed(1)}`);
+  const e = Math.min(eMax, Math.max(eMin, earnings));
+  const ticks: [number, string][] = [[1e6, "US$1M"], [3e6, "US$3M"], [1e7, "US$10M"]];
+  return (
+    <figure style={{ marginTop: 28 }}>
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="vm-curve-t" style={{ width: "100%", height: "auto", display: "block" }}>
+        <title id="vm-curve-t">{`EBITDA multiple band by company size: 4x to 6.5x at US$1M of EBITDA rising smoothly to 6x to 9x at US$10M. At ${usdShort(earnings)} your range is ${fmtX(low)} to ${fmtX(high)}.`}</title>
+        <polygon points={[...hi, ...lo.slice().reverse()].join(" ")} fill="#e4e2dc" />
+        <polyline points={hi.join(" ")} fill="none" stroke="#161616" strokeWidth="1.25" />
+        <polyline points={lo.join(" ")} fill="none" stroke="#9a9893" strokeWidth="1.25" />
+        {[4, 6, 8, 10].map((m) => (
+          <g key={m}>
+            <line x1={L} x2={R} y1={py(m)} y2={py(m)} stroke="#CFCDC7" strokeWidth="0.5" />
+            <text x={L - 6} y={py(m) + 4} fontSize="11" textAnchor="end" fill="#6b6b6b">{`${m}x`}</text>
+          </g>
+        ))}
+        {ticks.map(([v, t]) => (
+          <text key={t} x={px(v)} y={B + 16} fontSize="11" textAnchor="middle" fill="#6b6b6b">{t}</text>
+        ))}
+        <line x1={px(e)} x2={px(e)} y1={py(high) - 3} y2={py(low) + 3} stroke="#161616" strokeWidth="5" />
+        <circle cx={px(e)} cy={py((low + high) / 2)} r="4" fill="#fff" stroke="#161616" strokeWidth="1.5" />
+        <text x={L} y={H - 6} fontSize="11" fill="#6b6b6b">EBITDA, log scale. Shaded: the band. Dark bar: your range.</text>
+      </svg>
+      <figcaption className="t-note">The band rises smoothly with size, so no single dollar of EBITDA moves you into a different band.</figcaption>
     </figure>
   );
 }
@@ -213,8 +257,13 @@ export default function ValuationMultiples() {
   });
 
   const basis: Basis =
-    model === "saas" ? "saas" : model === "reinvest" ? "revenue" : runBy === "owner" ? "sde" : earnings >= 2000000 ? "ebitdaL" : "ebitdaS";
-  const b = BASES[basis];
+    model === "saas" ? "saas" : model === "reinvest" ? "revenue" : runBy === "owner" ? "sde" : "ebitda";
+  const b0 = BASES[basis];
+  const [eLo, eHi] = ebitdaBand(earnings);
+  const b =
+    basis === "ebitda"
+      ? { ...b0, lo: eLo, hi: eHi, range: `${fmtX(eLo)} to ${fmtX(eHi)} EBITDA` }
+      : b0;
   const yes = FACTORS.filter((f) => factors[f.id]).length;
   const q = yes / FACTORS.length;
 
@@ -243,15 +292,15 @@ export default function ValuationMultiples() {
   return (
     <ToolPage
       path={TOOL_PATH}
-      title="Valuation Multiples 2026: SDE, EBITDA, Revenue | Zenith"
-      description="What private businesses sell for: SDE, EBITDA and revenue multiples from BizBuySell, GF Data and SaaS Capital, plus a free value estimator."
+      title="Valuation Multiples 2025: SDE, EBITDA and Revenue | Zenith"
+      description="What private businesses sold for in 2025: SDE, EBITDA and revenue multiples from BizBuySell, GF Data, SaaS Capital and Damodaran, with a free estimator."
       eyebrow="Free tool / Valuation"
-      h1="Valuation Multiples: SDE, EBITDA and Revenue"
+      h1="Valuation Multiples: SDE, EBITDA and Revenue (2025 data)"
       intro="Private businesses sell for a multiple of earnings, and which earnings depends on size and model: SDE for owner-run firms, EBITDA for team-run companies, revenue or ARR when profit is reinvested. See the published ranges, then place your own business within them."
       answer="Most US private businesses sell for a multiple of earnings. Small owner-run firms averaged 2.61x seller's discretionary earnings in 2025 (BizBuySell). Companies worth US$10M to US$500M averaged 7.2x adjusted EBITDA (GF Data). Revenue multiples apply when profit is reinvested; SaaS Capital's 2025 model puts private SaaS near 4.8x to 5.3x ARR."
-      meta={["Sources: BizBuySell, GF Data, SaaS Capital, Damodaran", "No sign-up"]}
+      meta={["2025 data", "Sources: BizBuySell, GF Data, SaaS Capital, Damodaran", "No sign-up"]}
     >
-      <Block label="The table" title="Which multiple applies, and what the data says." lead="Five earnings bases, each with the published figure it is anchored on.">
+      <Block label="The table" title="Which multiple applies, and what the data says." lead="Four earnings bases, each with the published 2025 figure it is anchored on.">
         <div className="t-table-wrap">
           <table className="t-table">
             <thead>
@@ -286,8 +335,10 @@ export default function ValuationMultiples() {
           Ranges used by the estimator are spreads around the published figures and are illustrative: the averages are
           from <a href={SRC.bizbuysell.url}>BizBuySell</a> (2025 small business sales),{" "}
           <a href={SRC.gfdata.url}>GF Data</a> (2025, US$10M to US$500M enterprise value) and{" "}
-          <a href={SRC.saascap.url}>SaaS Capital</a> (January 2025 model). The band for EBITDA under US$2M is an
-          illustrative rule of thumb with no single public data set behind it.
+          <a href={SRC.saascap.url}>SaaS Capital</a> (January 2025 model). The EBITDA band slides with size between
+          two anchors: around <a href={SRC.gfsize.url}>GF Data's sub-US$25M deal tiers</a> (6.3x and 6.9x) and its 7.2x
+          average at the large end. Below about US$3M of EBITDA there is no single public data set, so the bottom of the
+          slide is illustrative.
         </ToolFine>
       </Block>
 
@@ -372,6 +423,8 @@ export default function ValuationMultiples() {
                   ]}
                 />
 
+                {basis === "ebitda" && <BandCurve earnings={earnings} low={low} high={high} />}
+
                 {gap > 0 && (
                   <div className="t-card" style={{ marginTop: 28 }}>
                     <p className="t-label">Preparation gap</p>
@@ -418,9 +471,10 @@ export default function ValuationMultiples() {
           <>
             <p>
               Two answers pick the earnings basis: who runs the business and how it makes money. An owner-run,
-              profitable business is valued on SDE. A team-run business is valued on EBITDA, in a lower band under
-              US$2M of EBITDA and a higher band above it. A business reinvesting its profit is valued on revenue, and
-              recurring software on ARR.
+              profitable business is valued on SDE. A team-run business is valued on EBITDA, on a band that slides up
+              smoothly with size: 4x to 6.5x at US$1M of EBITDA, 6x to 9x at US$10M, on a log scale in between. There is
+              no cut-off where one more dollar of EBITDA changes the band. A business reinvesting its profit is valued on
+              revenue, and recurring software on ARR.
             </p>
             <p>
               Five value drivers then place you inside that range. Each one a buyer can verify (recurring revenue, low
@@ -432,20 +486,22 @@ export default function ValuationMultiples() {
         }
         formula={
           <>
-            <span className="f">{"Position q = drivers present / 5\nCentre = bottom + (top - bottom) x q\nYour range = centre +/- 20% of the band, kept inside the band\nValue = earnings x multiple\nPreparation gap = earnings x top - earnings x midpoint (shown only when drags exist)"}</span>
+            <span className="f">{"Team-run EBITDA band: t = log10(EBITDA / US$1M), kept between 0 and 1\nBottom = 4 + 2 x t;  top = 6.5 + 2.5 x t  (no step at any size)\nPosition q = drivers present / 5\nCentre = bottom + (top - bottom) x q\nYour range = centre +/- 20% of the band, kept inside the band\nValue = earnings x multiple\nPreparation gap = earnings x top - earnings x midpoint (shown only when drags exist)"}</span>
           </>
         }
         example={
           <>
             <p>
               A team-run, profitable company with US$2.4M of EBITDA, recurring revenue, clean books and a management
-              team, but one large customer and lumpy growth, has 3 of 5 drivers. It sits in the 5x to 8.5x band: centre
-              7.1x, range 6.4x to 7.8x, so about US$15.4M to US$18.7M. The top of the band, 8.5x, is US$20.4M, which
-              puts the preparation gap at about US$3.4M.
+              team, but one large customer and lumpy growth, has 3 of 5 drivers. At US$2.4M of EBITDA the band is 4.8x
+              to 7.5x (t = 0.38). Centre 6.4x, range 5.8x to 6.9x, so about US$14.0M to US$16.6M. The top of the band,
+              7.5x, is about US$17.9M, which puts the preparation gap at about US$2.6M.
             </p>
             <p>
               An owner-run business with US$400,000 of SDE and only clean books in place has 1 of 5 drivers: 1.5x to
-              2.3x SDE, or US$600,000 to US$920,000. Building a team that runs without the owner is the biggest lever,
+              2.3x SDE, or US$600,000 to US$920,000. There is no cliff on the EBITDA side: at US$1.99M and US$2.01M of
+              EBITDA the band differs by under 0.01x, so US$20,000 of extra EBITDA adds US$20,000 times the multiple (about
+              US$90,000 to US$145,000 across the band), not millions. Building a team that runs without the owner is the biggest lever,
               because it moves the business onto an EBITDA basis.
             </p>
           </>
@@ -500,10 +556,11 @@ export default function ValuationMultiples() {
         sources={[
           { label: `${SRC.bizbuysell.label}: average 2.61x cash flow (SDE) and 0.69x revenue for 2025`, url: SRC.bizbuysell.url, year: SRC.bizbuysell.year },
           { label: `${SRC.gfdata.label}: average 7.2x trailing adjusted EBITDA in 2025, US$10M to US$500M deals`, url: SRC.gfdata.url, year: SRC.gfdata.year },
+          { label: `${SRC.gfsize.label}: sub-US$25M enterprise value tiers averaged 6.3x and 6.9x in the first half of 2025`, url: SRC.gfsize.url, year: SRC.gfsize.year },
           { label: `${SRC.saascap.label}: predicted 4.8x ARR (bootstrapped), 5.3x (equity-backed)`, url: SRC.saascap.url, year: SRC.saascap.year },
           { label: SRC.damodaran.label, url: SRC.damodaran.url, year: SRC.damodaran.year },
         ]}
-        note="The ranges used by the estimator are illustrative spreads around these figures. The US$2M EBITDA band is a rule of thumb."
+        note="The ranges used by the estimator are illustrative spreads around these figures. The EBITDA band slides smoothly between its two anchors; its small-company end is illustrative."
       />
 
       <HowZenithHelps to="/investment-banking/transaction-advisory" linkLabel="M&A at Zenith">

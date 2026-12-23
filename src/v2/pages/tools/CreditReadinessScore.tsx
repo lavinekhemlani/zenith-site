@@ -1,7 +1,10 @@
 import { useState } from "react";
+import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import {
   Block,
+  SourcesBlock,
+  type Source,
   FaqBlock,
   HowZenithHelps,
   MethodBlock,
@@ -36,6 +39,104 @@ type Q = Question & {
 
 /* Scoring: 8 lender areas x 10 points = 80, scaled to 0-100. Two process questions (20 points) are shown on their own.
    Two profile questions (use, size) only drive lender fit. */
+/* ---------------- the documents a lender will ask for ---------------- */
+
+const CHECKLIST_FILE = "/downloads/zenith-business-loan-document-checklist.xlsx";
+
+const DOC_SOURCES: Record<string, Source> = {
+  chase: { label: "JPMorgan Chase, Business loan application checklist (proposal, three years of tax returns, financial statements, bank statements, credit reports, legal and collateral documents)", url: "https://www.chase.com/business/knowledge-center/start/business-loan-application-checklist", year: "page read December 2026" },
+  f1919: { label: "U.S. Small Business Administration, SBA Form 1919 Borrower Information Form (applicant, owners, loan request and existing indebtedness)", url: "https://www.sba.gov/document/sba-form-1919-borrower-information-form", year: "effective 19 March 2025" },
+  f413: { label: "U.S. Small Business Administration, SBA Form 413 Personal Financial Statement (repayment ability and creditworthiness of applicants)", url: "https://www.sba.gov/document/sba-form-413-personal-financial-statement", year: "effective 13 February 2025" },
+  cfr: { label: "13 CFR 120.160: holders of at least 20% ownership generally must guarantee an SBA loan (Cornell LII)", url: "https://www.law.cornell.edu/cfr/text/13/120.160", year: "2026" },
+  sba7a: { label: "U.S. Small Business Administration, 7(a) loans: the application contents vary with loan size and the lender's processing method", url: "https://www.sba.gov/loans/7a-loans/", year: "page read December 2026" },
+};
+
+/** The lender pack. src = the public source that lists the item; "practice" = common lender request, not from a published list. */
+const DOCS: { doc: string; detail: string; area: string; src: (keyof typeof DOC_SOURCES | "practice")[] }[] = [
+  { doc: "Loan proposal", detail: "Amount, use of funds, how and when it is repaid, and expected cash in and out.", area: "Tenor match, coverage", src: ["chase"] },
+  { doc: "Business tax returns, last three years", detail: "Signed federal returns. Most loan programs ask for three years.", area: "Reporting", src: ["chase"] },
+  { doc: "Personal tax returns for each principal, last three years", detail: "For you and the other principals of the business.", area: "Existing borrowings", src: ["chase"] },
+  { doc: "Year-end financial statements", detail: "Income statement and balance sheet for each of the last three years, reviewed or audited if you have them.", area: "Reporting", src: ["chase"] },
+  { doc: "Current year-to-date profit and loss and balance sheet", detail: "Dated to the same month-end, so the lender sees this year as well as last year.", area: "Reporting, coverage", src: ["chase"] },
+  { doc: "Bank statements", detail: "Business accounts, plus personal statements for owners with more than a 20% stake.", area: "Coverage", src: ["chase"] },
+  { doc: "Schedule of existing borrowings", detail: "Each lender, balance, rate, payment, maturity, security and covenant headroom.", area: "Existing borrowings", src: ["f1919", "practice"] },
+  { doc: "Personal financial statement for each major owner", detail: "Assets, liabilities and income. Owners of 20% or more generally guarantee an SBA loan.", area: "Existing borrowings", src: ["f413", "cfr"] },
+  { doc: "Business and personal credit reports", detail: "Pull your own first, so nothing in them surprises you in credit committee.", area: "Existing borrowings", src: ["chase"] },
+  { doc: "Legal documents", detail: "Articles of incorporation, operating or partnership agreement, licenses and registrations, and the lease or deed for your premises.", area: "Process", src: ["chase"] },
+  { doc: "Collateral documents", detail: "What secures the loan: property details, equipment lists, and receivables and inventory reports for an asset-based lender.", area: "Coverage", src: ["chase", "practice"] },
+  { doc: "Receivables and payables aging, and top customer contracts", detail: "Asked for by asset-based and cash-flow lenders to test collateral, concentration and contracted revenue.", area: "Contracted revenue, concentration", src: ["practice"] },
+  { doc: "Financial projections", detail: "At least the next 12 months, monthly, with the loan payments in them and a downside case.", area: "Coverage, tenor match", src: ["chase", "practice"] },
+];
+
+const docSrcLabel = (k: keyof typeof DOC_SOURCES | "practice") =>
+  k === "practice" ? "Common lender request" : k === "chase" ? "Chase" : k === "f1919" ? "SBA Form 1919" : k === "f413" ? "SBA Form 413" : k === "cfr" ? "13 CFR 120.160" : "SBA";
+
+function DocumentsBlock() {
+  const list = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "@id": "https://zenithglobal.io/credit-readiness-score#documents",
+    name: "Documents a lender will ask for in a business loan application",
+    numberOfItems: DOCS.length,
+    itemListElement: DOCS.map((d, i) => ({ "@type": "ListItem", position: i + 1, name: d.doc, description: d.detail })),
+  };
+  return (
+    <Block
+      id="documents"
+      label="The checklist"
+      title="The documents a lender will ask for."
+      lead="Have these ready before the first lender call. The list follows Chase's published checklist and the SBA's 7(a) forms; each row shows where the item comes from. Every lender adds its own requests, and the SBA says the contents vary with loan size and the lender's process."
+    >
+      <Helmet>
+        <script type="application/ld+json">{JSON.stringify(list)}</script>
+      </Helmet>
+      <div className="t-table-wrap">
+        <table className="t-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Document</th>
+              <th>What it shows the lender</th>
+            </tr>
+          </thead>
+          <tbody>
+            {DOCS.map((d, i) => (
+              <tr key={d.doc}>
+                <td className="num">{String(i + 1).padStart(2, "0")}</td>
+                <td>
+                  <strong style={{ fontWeight: 500 }}>{d.doc}</strong>
+                  <div className="t-note" style={{ marginTop: 4 }}>Score area: {d.area}</div>
+                </td>
+                <td>
+                  {d.detail}
+                  <div className="t-note" style={{ marginTop: 4 }}>
+                    Source:{" "}
+                    {d.src.map((k, j) => (
+                      <span key={k}>
+                        {j > 0 && ", "}
+                        {k === "practice" ? docSrcLabel(k).toLowerCase() : <a href={DOC_SOURCES[k].url} target="_blank" rel="noopener noreferrer">{docSrcLabel(k)}</a>}
+                      </span>
+                    ))}
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div className="t-btns" style={{ marginTop: 28 }}>
+        <a className="t-btn" href={CHECKLIST_FILE} download>
+          Download the checklist (.xlsx) →
+        </a>
+      </div>
+      <p className="t-note" style={{ marginTop: 12 }}>
+        Free, no sign-up. One row per document with a status column, the period to cover and notes, for Excel, Google
+        Sheets or Numbers. The score below then tests whether those documents show a loan that gets repaid.
+      </p>
+    </Block>
+  );
+}
+
 const QUESTIONS: Q[] = [
   {
     id: "use",
@@ -268,6 +369,11 @@ const BANDS = [
 
 const FAQ: ToolFaq[] = [
   {
+    question: "What documents do I need for a business loan?",
+    answer:
+      "Usually a loan proposal, three years of business and personal tax returns, year-end financial statements plus a current profit and loss and balance sheet, bank statements, a schedule of existing borrowings, a personal financial statement for each major owner, credit reports, and legal and collateral documents. Chase and the SBA publish lists along these lines; each lender adds its own requests.",
+  },
+  {
     question: "What is a credit readiness score?",
     answer:
       "It is a 0 to 100 read of how a lender will see your business before you ask for money. This one scores the eight areas a credit committee tests: tenor match, contracted revenue, customer deposits, concentration, timing, reporting, cash flow coverage and existing borrowings. How you run the raise is scored separately, out of 20.",
@@ -336,14 +442,16 @@ export default function CreditReadinessScore() {
     <ToolPage
       path={TOOL_PATH}
       title="Business Loan Readiness Checklist and Score | Zenith"
-      description="A free business loan readiness checklist that scores you 0 to 100 the way a credit committee would, with lender pushback and the lender types that fit."
+      description="Business loan readiness checklist: the 13 documents a lender asks for (free .xlsx), then a 0 to 100 score with lender pushback and the lenders that fit."
       eyebrow="Free tool / Credit"
       h1="Credit Readiness Score: a business loan readiness check"
-      intro="A credit readiness score shows how a lender will read your business before you ask for money. Answer 12 questions to get a 0 to 100 score, the points a lender will push back on, how well your process is set up, and the lender types that fit."
-      answer="A business is ready for a loan when a lender can see how it gets repaid: cash flow covering repayments about 1.5 times, signed contracts behind revenue, current reviewed accounts, no customer above a quarter of sales, clean existing borrowings and a term matched to what the money funds. This score tests those eight areas from 0 to 100."
-      meta={["12 questions", "About 4 minutes", "No sign-up", "Full report on screen"]}
+      intro="Start with the 13 documents a lender will ask for, sourced to Chase and the SBA, as a free checklist download. Then answer 12 questions for a 0 to 100 score of how a credit committee will read those documents, the points it will push back on, and the lender types that fit."
+      answer="A lender will ask for a loan proposal, three years of business and personal tax returns, year-end and year-to-date financial statements, bank statements, a schedule of existing borrowings, a personal financial statement for each major owner, credit reports, and legal and collateral documents. Being ready means those papers show how the loan gets repaid."
+      meta={["13-document checklist (.xlsx)", "12-question score", "No sign-up", "Full report on screen"]}
     >
-      <Block narrow label="The assessment" title="Answer as you would to a credit committee.">
+      <DocumentsBlock />
+
+      <Block narrow tone="panel" label="The assessment" title="Then score yourself as a credit committee would.">
         <QuestionList
           questions={QUESTIONS}
           answers={answers}
@@ -590,6 +698,11 @@ export default function CreditReadinessScore() {
       </HowZenithHelps>
 
       <FaqBlock faq={FAQ} />
+
+      <SourcesBlock
+        sources={Object.values(DOC_SOURCES)}
+        note="The document list follows the published sources above; rows marked common lender request are standard asks in practice, not from a published list. Score thresholds are illustrative working benchmarks."
+      />
 
       <ToolCTA
         toolName={NAME}
