@@ -4,7 +4,7 @@ import puppeteer from "puppeteer-core";
 import fs from "node:fs";
 const REPO = "/Users/lavinehemlani/Desktop/cockpit/data/zenith-site-lm";
 const src = fs.readFileSync(`${REPO}/src/v2/components/toolkit.tsx`, "utf8");
-const tools = [...src.matchAll(/\{ path: "([^"]+)", name: "([^"]+)", line: "([^"]+)"/g)].map((m) => ({ path: m[1], name: m[2], line: m[3] }));
+const tools = [...src.matchAll(/\{ path: "([^"]+)", file: "[^"]+", name: "([^"]+)", line: "([^"]+)"/g)].map((m) => ({ path: m[1], name: m[2], line: m[3] }));
 const interW = (w) => `${REPO}/node_modules/@fontsource/inter/files/inter-latin-${w}-normal.woff2`;
 const ff = [300, 400, 500].map((w) => `@font-face{font-family:Inter;font-weight:${w};src:url(data:font/woff2;base64,${fs.readFileSync(interW(w)).toString("base64")}) format("woff2")}`).join("");
 const pw = fs.readFileSync(`${REPO}/node_modules/@fontsource/playfair-display/files/playfair-display-latin-500-normal.woff2`).toString("base64");

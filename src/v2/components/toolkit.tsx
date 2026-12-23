@@ -44,20 +44,23 @@ export function whatsappHref(text?: string) {
 
 /* ---------------- registry: names, services, related tools ---------------- */
 
-export type ToolInfo = { path: string; name: string; line: string; service: { path: string; label: string }; related: string[] };
+export type ToolInfo = { path: string; file: string; name: string; line: string; service: { path: string; label: string }; related: string[] };
 
 /** One source of truth for cross-links. Every tool links to its Zenith service and two related tools. */
 export const TOOLS: ToolInfo[] = [
-  { path: "/credit-readiness-score", name: "Credit Readiness Score", line: "A 0-100 read of how a lender will see your business.", service: { path: "/investment-banking/debt-placement", label: "Credit Placement" }, related: ["/term-sheet-decoder", "/us-private-credit-map"] },
-  { path: "/quality-of-earnings-precheck", name: "Quality of Earnings Pre-check", line: "The findings a buyer's diligence team is likely to raise.", service: { path: "/investment-banking/transaction-advisory", label: "M&A" }, related: ["/valuation-multiples", "/13-week-cash-flow-template"] },
-  { path: "/fractional-cfo-cost-calculator", name: "Fractional CFO Cost Calculator", line: "Full-time CFO and team against a fractional engagement.", service: { path: "/office-of-the-cfo/fractional-cfo", label: "Fractional CFO" }, related: ["/13-week-cash-flow-template", "/quality-of-earnings-precheck"] },
-  { path: "/13-week-cash-flow-template", name: "13-Week Cash Flow Template", line: "Free Excel with working formulas and minimum-cash flags.", service: { path: "/office-of-the-cfo/finance-operations-and-bookkeeping", label: "Finance Operations and Bookkeeping" }, related: ["/fractional-cfo-cost-calculator", "/credit-readiness-score"] },
-  { path: "/valuation-multiples", name: "Valuation Multiples", line: "SDE, EBITDA and revenue multiple ranges with an estimator.", service: { path: "/investment-banking/transaction-advisory", label: "M&A" }, related: ["/quality-of-earnings-precheck", "/credit-readiness-score"] },
-  { path: "/us-private-credit-map", name: "US Private Credit Map", line: "Twelve US lender types: what each funds and needs to see.", service: { path: "/investment-management/private-credit", label: "Private Credit" }, related: ["/credit-readiness-score", "/term-sheet-decoder"] },
-  { path: "/nav-financing-check", name: "NAV Financing Eligibility Check", line: "Eligibility and indicative facility size for GPs and LPs.", service: { path: "/investment-management/lp-liquidity-and-nav-financing", label: "LP Liquidity and NAV Financing" }, related: ["/us-private-credit-map", "/term-sheet-decoder"] },
-  { path: "/term-sheet-decoder", name: "Private Credit Term Sheet Decoder", line: "All-in cost and red, amber, green pushback on ten terms.", service: { path: "/investment-banking/debt-placement", label: "Credit Placement" }, related: ["/credit-readiness-score", "/us-private-credit-map"] },
+  { path: "/credit-readiness-score", file: "CreditReadinessScore", name: "Credit Readiness Score", line: "A 0-100 read of how a lender will see your business.", service: { path: "/investment-banking/debt-placement", label: "Credit Placement" }, related: ["/term-sheet-decoder", "/us-private-credit-map"] },
+  { path: "/quality-of-earnings-precheck", file: "QoePrecheck", name: "Quality of Earnings Pre-check", line: "The findings a buyer's diligence team is likely to raise.", service: { path: "/investment-banking/transaction-advisory", label: "M&A" }, related: ["/valuation-multiples", "/13-week-cash-flow-template"] },
+  { path: "/fractional-cfo-cost-calculator", file: "FractionalCfoCost", name: "Fractional CFO Cost Calculator", line: "Full-time CFO and team against a fractional engagement.", service: { path: "/office-of-the-cfo/fractional-cfo", label: "Fractional CFO" }, related: ["/13-week-cash-flow-template", "/quality-of-earnings-precheck"] },
+  { path: "/13-week-cash-flow-template", file: "ThirteenWeekCashFlow", name: "13-Week Cash Flow Template", line: "Free Excel with working formulas and minimum-cash flags.", service: { path: "/office-of-the-cfo/finance-operations-and-bookkeeping", label: "Finance Operations and Bookkeeping" }, related: ["/fractional-cfo-cost-calculator", "/credit-readiness-score"] },
+  { path: "/valuation-multiples", file: "ValuationMultiples", name: "Valuation Multiples", line: "SDE, EBITDA and revenue multiple ranges with an estimator.", service: { path: "/investment-banking/transaction-advisory", label: "M&A" }, related: ["/quality-of-earnings-precheck", "/credit-readiness-score"] },
+  { path: "/us-private-credit-map", file: "UsPrivateCreditMap", name: "US Private Credit Map", line: "Twelve US lender types: what each funds and needs to see.", service: { path: "/investment-management/private-credit", label: "Private Credit" }, related: ["/credit-readiness-score", "/term-sheet-decoder"] },
+  { path: "/nav-financing-check", file: "NavFinancingCheck", name: "NAV Financing Eligibility Check", line: "Eligibility and indicative facility size for GPs and LPs.", service: { path: "/investment-management/lp-liquidity-and-nav-financing", label: "LP Liquidity and NAV Financing" }, related: ["/us-private-credit-map", "/term-sheet-decoder"] },
+  { path: "/term-sheet-decoder", file: "TermSheetDecoder", name: "Private Credit Term Sheet Decoder", line: "All-in cost and red, amber, green pushback on ten terms.", service: { path: "/investment-banking/debt-placement", label: "Credit Placement" }, related: ["/credit-readiness-score", "/us-private-credit-map"] },
 ];
 export const toolInfo = (path: string) => TOOLS.find((t) => t.path === path);
+/** Tool pages that exist in this build (a dropped tool's file is simply absent). Keys only, no import. */
+const PRESENT = new Set(Object.keys(import.meta.glob("../pages/tools/*.tsx")).map((k) => k.replace(/^.*\//, "").replace(/\.tsx$/, "")));
+export const liveTools = () => TOOLS.filter((t) => PRESENT.has(t.file));
 
 const SITE = "https://zenithglobal.io";
 const ORG = { "@type": "Organization", name: "Zenith Group", alternateName: "Zenith", url: SITE, logo: `${SITE}/favicon.png` };
@@ -157,7 +160,11 @@ export function ToolPage({
 }
 
 function RelatedTools({ info }: { info: ToolInfo }) {
-  const rel = info.related.map(toolInfo).filter((t): t is ToolInfo => Boolean(t));
+  const live = liveTools();
+  const rel = [
+    ...info.related.map(toolInfo).filter((t): t is ToolInfo => Boolean(t) && live.includes(t as ToolInfo)),
+    ...live.filter((t) => t.path !== info.path && !info.related.includes(t.path)),
+  ].slice(0, 2);
   return (
     <Block label="Related" title="Keep going.">
       <div className="t-cards">
