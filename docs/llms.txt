@@ -22,4 +22,7 @@ Key facts:
 - [Team](https://zenithglobal.io/firm/team)
 - [Case studies](https://zenithglobal.io/work)
 - [Insights](https://zenithglobal.io/insights)
+- [13-Week Cash Flow Template](https://zenithglobal.io/13-week-cash-flow-template): free Excel download with working formulas, minimum-cash flags and an actual vs forecast sheet.
+- [Who Lends to What: US Private Credit Map](https://zenithglobal.io/us-private-credit-map): guide to 12 US lender types, what each funds, typical tickets, tenors, structures and requirements; free PDF.
+- [Private Credit Term Sheet Decoder](https://zenithglobal.io/term-sheet-decoder): ten common private credit terms in plain English, what is typical vs aggressive, what to negotiate, an all-in cost estimate and a 30-term glossary.
 - [Contact](https://zenithglobal.io/contact)
