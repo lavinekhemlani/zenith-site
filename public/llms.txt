@@ -22,7 +22,12 @@ Key facts:
 - [Team](https://zenithglobal.io/firm/team)
 - [Case studies](https://zenithglobal.io/work)
 - [Insights](https://zenithglobal.io/insights)
+- [Credit Readiness Score](https://zenithglobal.io/credit-readiness-score): the 13 documents a lender will ask for (free .xlsx checklist), then a 12-question 0-100 score, lender pushback and which lender types fit.
+- [Quality of Earnings Pre-check](https://zenithglobal.io/quality-of-earnings-precheck): free 12-question check for owners 12-24 months from a sale; likely diligence findings and fixes.
+- [Fractional CFO Cost Calculator](https://zenithglobal.io/fractional-cfo-cost-calculator): published US fractional CFO fee ranges (US$3K to US$16K a month) against the full cost of a full-time CFO, per year and per hour.
 - [13-Week Cash Flow Template](https://zenithglobal.io/13-week-cash-flow-template): free Excel download with working formulas, minimum-cash flags and an actual vs forecast sheet.
+- [Valuation Multiples](https://zenithglobal.io/valuation-multiples): SDE, EBITDA and revenue multiples from 2025 data (BizBuySell, GF Data by deal size, SaaS Capital, Damodaran) with a business value estimator.
 - [Who Lends to What: US Private Credit Map](https://zenithglobal.io/us-private-credit-map): guide to 12 US lender types, what each funds, typical tickets, tenors, structures and requirements; free PDF.
+- [NAV Financing Eligibility Check](https://zenithglobal.io/nav-financing-check): eligibility read, indicative facility size and next steps for GPs and LPs; Zenith arranges with lending partners and is not currently running a fund.
 - [Private Credit Term Sheet Decoder](https://zenithglobal.io/term-sheet-decoder): ten common private credit terms in plain English, what is typical vs aggressive, what to negotiate, an all-in cost estimate and a 30-term glossary.
 - [Contact](https://zenithglobal.io/contact)
