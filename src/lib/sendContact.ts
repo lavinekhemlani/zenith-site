@@ -59,3 +59,34 @@ export function sendScoreLead(lead: {
     }),
   }).catch(() => {});
 }
+
+// Tool leads (lead-magnet pages under src/v2/pages/tools). Optional "send me this" form: the visitor's answers and
+// result go to the team. Throws on failure so the page can fall back to a mailto.
+export async function sendLead(
+  tool: string,
+  email: string,
+  payload: { name?: string; company?: string; answers: string; result: string },
+): Promise<void> {
+  const res = await fetch(ENDPOINT, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({
+      name: payload.name || email,
+      email,
+      company: payload.company ?? "",
+      tool,
+      result: payload.result,
+      answers: payload.answers,
+      _subject: `Tool lead (${tool}): ${payload.name || email}${payload.company ? ` (${payload.company})` : ""}`,
+      _cc: "shreyas@zenith-grp.co",
+      _replyto: email,
+      _template: "table",
+      _captcha: "false",
+      _honey: "",
+    }),
+  });
+  const out = await res.json().catch(() => ({}));
+  if (!res.ok || String((out as { success?: unknown }).success) !== "true") {
+    throw new Error("tool lead send failed");
+  }
+}

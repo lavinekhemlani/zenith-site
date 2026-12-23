@@ -68,6 +68,9 @@ const WEBSITE_JSONLD = JSON.stringify({
 
 // Friendly breadcrumb labels for known slugs; anything else is title-cased.
 const CRUMB_LABELS = {
+  "13-week-cash-flow-template": "13-Week Cash Flow Template",
+  "us-private-credit-map": "US Private Credit Map",
+  "term-sheet-decoder": "Term Sheet Decoder",
   "life-sciences": "Life Sciences",
   healthcare: "Healthcare",
   fintech: "Fintech",
