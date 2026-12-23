@@ -68,6 +68,14 @@ const WEBSITE_JSONLD = JSON.stringify({
 
 // Friendly breadcrumb labels for known slugs; anything else is title-cased.
 const CRUMB_LABELS = {
+  "credit-readiness-score": "Credit Readiness Score",
+  "quality-of-earnings-precheck": "Quality of Earnings Pre-check",
+  "fractional-cfo-cost-calculator": "Fractional CFO Cost Calculator",
+  "13-week-cash-flow-template": "13-Week Cash Flow Template",
+  "valuation-multiples": "Valuation Multiples by Industry",
+  "us-private-credit-map": "US Private Credit Map",
+  "nav-financing-check": "NAV Financing Eligibility Check",
+  "term-sheet-decoder": "Term Sheet Decoder",
   "life-sciences": "Life Sciences",
   healthcare: "Healthcare",
   fintech: "Fintech",

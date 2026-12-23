@@ -1,4 +1,4 @@
-import { writeFileSync } from "fs";
+import { existsSync, readFileSync, readdirSync, writeFileSync } from "fs";
 import { resolve } from "path";
 import { createClient } from "@supabase/supabase-js";
 import { programmaticPaths } from "../src/data/programmatic-pages";
@@ -69,6 +69,17 @@ const staticRoutes: SitemapEntry[] = [
   ),
 ];
 
+// Tool pages: each src/v2/pages/tools/*.tsx declares `export const TOOL_PATH = "/..."`.
+const TOOLS_DIR = resolve("src/v2/pages/tools");
+const toolRoutes: SitemapEntry[] = existsSync(TOOLS_DIR)
+  ? readdirSync(TOOLS_DIR)
+      .filter((f) => f.endsWith(".tsx"))
+      .sort()
+      .map((f) => readFileSync(resolve(TOOLS_DIR, f), "utf8").match(/export const TOOL_PATH = "([^"]+)"/)?.[1])
+      .filter((p): p is string => Boolean(p))
+      .map((path): SitemapEntry => ({ path, changefreq: "monthly", priority: "0.8" }))
+  : [];
+
 const mainRoutes: SitemapEntry[] = [
   { path: "/", changefreq: "weekly", priority: "1.0" },
   ...platform.pillars.map(
@@ -97,6 +108,7 @@ const mainRoutes: SitemapEntry[] = [
   { path: "/legal", changefreq: "yearly", priority: "0.3" },
   { path: "/privacy", changefreq: "yearly", priority: "0.3" },
   { path: "/terms", changefreq: "yearly", priority: "0.3" },
+  ...toolRoutes,
   ...cases.map(
     (c): SitemapEntry => ({
       path: `/work/${c.slug}`,

@@ -64,6 +64,7 @@ export default function ServicePage({ pillar }: { pillar: PillarSlug }) {
       <Section>
         <div style={{ display: "flex", gap: 28, flexWrap: "wrap", marginBottom: 40 }}>
           <MonoLink to="/contact">Discuss a mandate →</MonoLink>
+          {service.tools?.map((t) => <MonoLink key={t.path} to={t.path}>{t.label} →</MonoLink>)}
           <MonoLink to={`/work?service=${service.slug}`}>See the case studies →</MonoLink>
         </div>
         <AnswerBlock>{service.answer_block}</AnswerBlock>
