@@ -9,6 +9,7 @@ import josh from "@/assets/team/josh-kriesel.jpg";
 import kate from "@/assets/founders/kate-boyer.jpg";
 import evan from "@/assets/founders/evan-meagher.jpg";
 import jimmy from "@/assets/board/jimmy-ku.jpeg";
+import abbas from "@/assets/board/abbas-kazmi.jpg";
 import nikhil from "@/assets/board/nikhil-arora.jpeg";
 import matt from "@/assets/board/matt-singer.jpeg";
 import raymond from "@/assets/board/raymond-oleary.jpg";
@@ -23,7 +24,7 @@ import shalen from "@/assets/team/shalen-shivpuri.jpg";
 
 // Real photos only (Lavine, 21 Dec 2026: "EVERYONE NEEDS TO HAVE A REAL PHOTO"). A person with no
 // photo yet shows the card with no image box: never initials, a placeholder or a silhouette.
-export const photos: Record<string, string> = { lavine, shreyas, richard, josh, kate, evan, jimmy, nikhil, matt, raymond, charles, elle, sanjeet, shalen, thierry, kariem };
+export const photos: Record<string, string> = { lavine, shreyas, richard, josh, kate, evan, abbas, jimmy, nikhil, matt, raymond, charles, elle, sanjeet, shalen, thierry, kariem };
 
 export type Person = { name: string; role: string; image?: string; bio?: string; coverage?: string };
 
