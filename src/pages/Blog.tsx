@@ -25,6 +25,8 @@ export default function Blog() {
   const { data: posts, isLoading } = useQuery({
     queryKey: ["blog-posts"],
     queryFn: async () => blogPosts as unknown as BlogPost[],
+    // Static data: render it immediately so the prerendered HTML has the list, not the loading state.
+    initialData: blogPosts as unknown as BlogPost[],
   });
 
   return (

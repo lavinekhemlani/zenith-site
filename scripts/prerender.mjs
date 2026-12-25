@@ -15,14 +15,10 @@ const ROOT = resolve(dirname(new URL(import.meta.url).pathname), "..");
 const BASE_URL = "https://zenithglobal.io";
 const DEFAULT_OG_IMAGE = `${BASE_URL}/og-image.png`;
 
-const SUPABASE_URL = process.env.VITE_SUPABASE_URL || "https://bvvrmgiqvemyomylbhqo.supabase.co";
-const SUPABASE_KEY =
-  process.env.VITE_SUPABASE_PUBLISHABLE_KEY ||
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ2dnJtZ2lxdmVteW9teWxiaHFvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjY5MzM1NjgsImV4cCI6MjA4MjUwOTU2OH0.VEncMR3iG-lgzBu0AJxLD5ligOngz6UEqDRRmjxKEMI";
-
 // Routes whose canonical should point at a different URL (duplicate content).
 const CANONICAL_OVERRIDES = {
   "/industry/life-sciences": "/life-sciences",
+  "/blog": "/v1/blog", // /blog redirects there
 };
 
 // Never prerender these.
@@ -180,17 +176,8 @@ function escapeHtml(s) {
     .replace(/"/g, "&quot;");
 }
 
-async function fetchBlogMeta(slug) {
-  try {
-    const url = `${SUPABASE_URL}/rest/v1/blog_posts?slug=eq.${encodeURIComponent(slug)}&published=eq.true&select=*`;
-    const res = await fetch(url, { headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` } });
-    if (!res.ok) return null;
-    const rows = await res.json();
-    return rows[0] || null;
-  } catch {
-    return null;
-  }
-}
+// Posts ship with the site (src/data/blogPosts.json), the same file the pages read.
+const BLOG_POSTS = JSON.parse(readFileSync(resolve(ROOT, "src/data/blogPosts.json"), "utf8"));
 
 const DEFAULT_TITLE = "Zenith | Financial infrastructure that scales with you.";
 const DEFAULT_DESCRIPTION = "From seed round to 9-figure exits - without anxiety.";
@@ -323,9 +310,9 @@ async function main() {
 
   for (const path of routes) {
     try {
-      const blogSlug = path.startsWith("/blog/") ? path.slice("/blog/".length) : null;
-      const blogPost = blogSlug ? await fetchBlogMeta(blogSlug) : null;
-      const { appHtml, head, ssrData } = render(path, { blogPost });
+      const blogSlug = path.match(/^(?:\/v1)?\/blog\/(.+)$/)?.[1] ?? null;
+      const blogPost = blogSlug ? BLOG_POSTS.find((p) => p.slug === blogSlug) ?? null : null;
+      const { appHtml, head, ssrData } = render(path);
       const seoBlock = buildHead({ path, helmetHead: head, blogPost });
 
       let html = template

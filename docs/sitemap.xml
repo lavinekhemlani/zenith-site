@@ -136,6 +136,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://zenithglobal.io/v1/blog</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://zenithglobal.io/work</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

@@ -38,6 +38,8 @@ export default function BlogPost() {
   const { data: post, isLoading, error } = useQuery({
     queryKey: ["blog-post", slug],
     queryFn: async () => ((blogPosts as unknown as BlogPost[]).find((p) => p.slug === slug) ?? null),
+    // Static data: render it immediately so the prerendered HTML has the article, not the loading state.
+    initialData: () => (blogPosts as unknown as BlogPost[]).find((p) => p.slug === slug) ?? null,
   });
 
   useEffect(() => {
@@ -218,7 +220,7 @@ export default function BlogPost() {
               prose-hr:border-border
               prose-hr:my-12
             "
-            dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(marked.parse(post.content, { breaks: true }) as string) }}
+            dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(marked.parse(post.content, { breaks: true }) as string, { FORBID_ATTR: ["style"] }) }}
           />
 
           {/* Bottom divider */}

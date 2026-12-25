@@ -99,6 +99,7 @@ const mainRoutes: SitemapEntry[] = [
   { path: "/industries/ecommerce-and-dtc", changefreq: "monthly", priority: "0.7" },
   { path: "/industries/consumer-and-cpg", changefreq: "monthly", priority: "0.7" },
   { path: "/blog", changefreq: "weekly", priority: "0.8" },
+  { path: "/v1/blog", changefreq: "weekly", priority: "0.8" },
   { path: "/work", changefreq: "monthly", priority: "0.8" },
   { path: "/insights", changefreq: "monthly", priority: "0.8" },
   { path: "/glossary", changefreq: "monthly", priority: "0.8" },
