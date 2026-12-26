@@ -337,7 +337,7 @@
    ],
    [
     "How long does it take?",
-    "Term sheets typically come in 3 to 6 weeks once documents are in. Reading the fund documents takes the most time."
+    "Term sheets typically come in 3 to 6 weeks once documents are in. Reading the fund documents takes the most time. Timelines depend on the fund documents, consents and the lender."
    ],
    [
     "Will the fund manager know?",
@@ -416,6 +416,14 @@
    [
     "Portfolios",
     "Diversified holdings across several funds are the easiest to finance"
+   ],
+   [
+    "Structures we cover",
+    "Closed-end funds, evergreen and interval funds, feeders and fund of funds, co-investments and SPVs, continuation vehicles, and interests held through trusts or holding companies"
+   ],
+   [
+    "Typical terms",
+    "Facilities we arrange are typically interest-only and repaid from distributions, often with no prepayment penalty. You keep the position."
    ]
   ],
   "fitLabel": "Deal size and the market",
@@ -442,7 +450,46 @@
    ],
    "reply": "We come back with a first read within 5 working days."
   },
-  "cta": "Tell us the funds, the amount and when you need the cash. If it is not something we should run, we will say so."
+  "cta": "Tell us the funds, the amount and when you need the cash. If it is not something we should run, we will say so.",
+  "uses": [
+   [
+    "Capital call bridge",
+    "Smooth the timing between calls and expected distributions."
+   ],
+   [
+    "New commitment or co-investment",
+    "Take the next vintage or a co-investment without selling what you hold."
+   ],
+   [
+    "Tax or a family need",
+    "Cash for a tax bill, a property or a family event, while the funds keep working."
+   ],
+   [
+    "Refinancing existing credit",
+    "Replace credit whose terms no longer fit."
+   ]
+  ],
+  "example": {
+   "label": "Illustrative example",
+   "rows": [
+    [
+     "Position at NAV",
+     "US$30M"
+    ],
+    [
+     "Sell at a 20% discount",
+     "US$6M given up on day one, and the investment ends."
+    ],
+    [
+     "Borrow at 20% loan to value",
+     "About US$6M in cash. The whole US$30M position stays invested."
+    ],
+    [
+     "Cost of borrowing",
+     "Interest and fees for the time the credit is out, repaid from distributions."
+    ]
+   ]
+  }
  },
  {
   "id": "secondaries",

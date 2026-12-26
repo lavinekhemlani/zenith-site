@@ -43,6 +43,7 @@ function blocks(t: Thesis, story: any, lead: Person | undefined, faq: { question
   const b: (Block | false | undefined)[] = [
     { label: "The gap", node: <StoryProblem story={story} /> },
     t.who && { label: "Who it is for", node: <Cards items={t.who} /> },
+    t.uses && { label: "What the cash is for", node: <Cards items={t.uses} /> },
     { label: "What we arrange", node: <Cards items={t.do} /> },
     t.fit && { label: t.fitLabel ?? "Deals we fit", node: <Rows rows={t.fit} /> },
     t.sources && {
@@ -88,6 +89,12 @@ function blocks(t: Thesis, story: any, lead: Person | undefined, faq: { question
             </table>
           </div>
           {t.compare.note && <p className="lede th-note">{t.compare.note}</p>}
+          {t.example && (
+            <div className="th-example">
+              <p className="mono th-example-l">{t.example.label}</p>
+              <Rows rows={t.example.rows} />
+            </div>
+          )}
         </>
       ),
     },

@@ -1556,3 +1556,6 @@
   .zen .th-compare th, .zen .th-compare td, .zen .th-compare tbody th, .zen .th-compare td { width: auto; border: 0; padding: 4px 0; }
   .zen .th-compare td::before { content: attr(data-l); display: block; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
 }
+
+.zen .th-example { margin-top: 48px; }
+.zen .th-example-l { margin: 0 0 16px; }

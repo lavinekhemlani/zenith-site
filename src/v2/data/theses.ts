@@ -10,6 +10,8 @@ export type Thesis = {
   gapTitle?: string;
   /** v2 (26 Dec 2026, from the 4-space competitor study): optional sections. */
   who?: [string, string][];
+  uses?: [string, string][];
+  example?: { label: string; rows: [string, string][] };
   fit?: [string, string][]; fitLabel?: string;
   sources?: { items: [string, string][]; note?: string };
   lenders?: { label: string; title: string; text: string };
