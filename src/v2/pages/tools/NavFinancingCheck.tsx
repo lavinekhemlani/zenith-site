@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import {
   BarChart,
   Block,
@@ -24,6 +25,9 @@ import {
 export const TOOL_PATH = "/nav-financing-check";
 const SLUG = "nav-financing-check";
 const NAME = "NAV Financing Eligibility Check";
+/** Shreyas 26 Dec 2026: "book a call might be better, add my calendly". No Calendly link for Shreyas was found
+ *  in the brief, the site or the cockpit, so the button goes to /contact until his link is set here. */
+const SHREYAS_CALL = "/contact";
 
 type Role = "gp" | "lp";
 /** pts 0-3 per factor; block = rules NAV lending out as structured. */
@@ -137,14 +141,6 @@ const SOURCES: Source[] = [
   { label: "Macfarlanes, NAV facilities to private equity and private credit borrowers: PE NAV LTV covenants generally set below 30%; private credit NAV can reach up to 70%", url: "https://www.macfarlanes.com/insights/102lofm/nav-facilities-to-private-equity-and-private-credit-borrowers", year: "2024" },
   { label: "OakNorth, A complete guide to NAV finance: one lender's typical LTV support of about 10% to 15%", url: "https://oaknorth.co.uk/fund-finance/what-is-nav-finance/", year: "2026" },
   { label: "Ropes & Gray, NAV financing: a terrific tool for savvy fund sponsors (LTV test in place of a borrowing base)", url: "https://www.ropesgray.com/en/newsroom/alerts/2022/october/nav-financing-a-terrific-tool-for-savvy-fund-sponsors", year: "2022" },
-];
-
-/** Requested LTV bands, as a share of NAV. Illustrative, anchored on the sources above. */
-const LTV_BAND: [number, number][] = [
-  [0.05, 0.1],
-  [0.1, 0.2],
-  [0.2, 0.3],
-  [0.3, 0.35],
 ];
 
 const FAQ: ToolFaq[] = [
@@ -324,20 +320,6 @@ export default function NavFinancingCheck() {
         }
         : { label: "Unlikely today", sub: "Several factors work against NAV lending. Alternatives such as a secondary sale or preferred equity may fit better." };
 
-  // Over 30% is beyond typical NAV lending: show the 10-20% base case. Concentrated portfolios are capped at 10%.
-  const overReach = complete && answers.ltv === 3 && !highLtvOK;
-  const concentrated = complete && (answers.count <= 1 || answers.largest <= 1);
-  let band: [number, number] = complete
-    ? overReach
-      ? LTV_BAND[1]
-      : highLtvOK && answers.ltv === 3
-        ? [0.3, 0.5]
-        : LTV_BAND[answers.ltv]
-    : LTV_BAND[1];
-  if (concentrated) band = [Math.min(band[0], 0.05), Math.min(band[1], 0.1)];
-  const facLo = navM * 1e6 * band[0];
-  const facHi = navM * 1e6 * band[1];
-
   const steps: string[] = [];
   if (complete) {
     steps.push(
@@ -360,7 +342,7 @@ export default function NavFinancingCheck() {
 
   const qsForLines = QUESTIONS as Question[];
   const resultText = complete
-    ? `${NAME}: ${read.label} (${pct}/100). ${role === "gp" ? "GP" : "LP"}, NAV ${usdShort(navM * 1e6)}. Indicative facility: ${usdShort(facLo)} to ${usdShort(facHi)} (${Math.round(band[0] * 100)}% to ${Math.round(band[1] * 100)}% of NAV).`
+    ? `${NAME}: ${read.label} (${pct}/100). ${role === "gp" ? "GP" : "LP"}, NAV ${usdShort(navM * 1e6)}.`
     : "";
 
   return (
@@ -370,7 +352,7 @@ export default function NavFinancingCheck() {
       description="Free NAV financing check for GPs and LPs: an eligibility read across nine factors, an indicative facility size from NAV and LTV, and next steps."
       eyebrow="Free tool / Fund finance"
       h1="NAV Financing Eligibility Check"
-      intro="NAV financing lends against the value of a fund's portfolio, and lenders mainly look at size, fund life, diversification, strategy, documents and the LTV you want. Enter the NAV and answer eight questions to get an eligibility read, an indicative facility size and next steps, for GPs and LPs."
+      intro="NAV financing lends against the value of a fund's portfolio, and lenders mainly look at size, fund life, diversification, strategy, documents and the LTV you want. Enter the NAV and answer eight questions to get an eligibility read and next steps, for GPs and LPs."
       answer="NAV financing is a loan to a private fund, or to an investor in funds, secured on the value of the portfolio rather than on uncalled LP commitments. Most primary NAV facilities closed below 25% loan-to-value in 2025, often at 5% to 10%, mostly priced under 5% over SOFR. Specialist private credit funds provide most of it."
       meta={["For GPs and LPs", "NAV plus 8 questions", "No sign-up"]}
     >
@@ -408,7 +390,7 @@ export default function NavFinancingCheck() {
             <div className="t-result">
               <p className="t-label">Your eligibility read</p>
               <p className="t-mute" style={{ marginTop: 10 }}>
-                Answer all {QUESTIONS.length} questions to see the read, an indicative facility size and next steps.
+                Answer all {QUESTIONS.length} questions to see the read and next steps.
               </p>
             </div>
           ) : (
@@ -425,24 +407,24 @@ export default function NavFinancingCheck() {
               </p>
               <p style={{ marginTop: 16 }}>{read.sub}</p>
 
-              {!blocked && (
-                <div className="t-cards" style={{ marginTop: 32 }}>
-                  <div className="t-card">
-                    <p className="t-label">
-                      {overReach || concentrated ? "Indicative facility, base case" : "Indicative facility at your requested LTV"}
-                    </p>
-                    <p className="t-big" style={{ fontSize: "clamp(32px, 5vw, 48px)" }}>
-                      {usdShort(facLo)} to {usdShort(facHi)}
-                    </p>
-                    <p className="t-mute t-small">
-                      {Math.round(band[0] * 100)}% to {Math.round(band[1] * 100)}% of {usdShort(navM * 1e6)} NAV.
-                      {overReach && " Your requested LTV is beyond typical NAV lending, so this shows the 10% to 20% base case."}
-                      {concentrated && " Capped at 10% because the portfolio is concentrated."} Illustrative only; lenders
-                      size on their own haircuts and tests.
-                    </p>
-                  </div>
+              <div className="t-card" style={{ marginTop: 32 }}>
+                <p className="t-label">Terms</p>
+                <p style={{ marginTop: 10 }}>
+                  Real terms depend on the portfolio, the documents and the market at the time, so they need a
+                  conversation, not a calculator.
+                </p>
+                <div className="t-btns" style={{ marginTop: 20 }}>
+                  {SHREYAS_CALL.startsWith("http") ? (
+                    <a className="t-btn" href={SHREYAS_CALL} target="_blank" rel="noopener noreferrer">
+                      Book a call with Shreyas →
+                    </a>
+                  ) : (
+                    <Link className="t-btn" to={SHREYAS_CALL}>
+                      Book a call with Shreyas →
+                    </Link>
+                  )}
                 </div>
-              )}
+              </div>
 
               <BarChart
                 title="Factor scores out of 3. Darker bars are the factors that hold the read back."
@@ -453,18 +435,6 @@ export default function NavFinancingCheck() {
                   ...QUESTIONS.map((q) => ({ label: q.factor, value: opt(q).pts, highlight: opt(q).pts <= 1 })),
                 ]}
               />
-              {!blocked && (
-                <BarChart
-                  title={`Facility against NAV: the indicative range is ${Math.round(band[0] * 100)}% to ${Math.round(band[1] * 100)}% of ${usdShort(navM * 1e6)}.`}
-                  format={(n) => usdShort(n)}
-                  rows={[
-                    { label: "Fund NAV", value: navM * 1e6 },
-                    { label: "Facility, high end", value: facHi, highlight: true },
-                    { label: "Facility, low end", value: facLo, highlight: true },
-                  ]}
-                />
-              )}
-
               <div style={{ marginTop: 44 }}>
                 <p className="t-label" style={{ marginBottom: 14 }}>
                   Factor by factor
@@ -614,8 +584,7 @@ export default function NavFinancingCheck() {
           <>
             <span className="f">Score = (sum of nine factor points ÷ 27) × 100</span>
             <span className="f">Read: 75 or more = strong candidate; 55 to 74 = possible, with conditions; below 55 = unlikely today</span>
-            <span className="f">Indicative facility = NAV × LTV band (10% to 20% base case; capped at 10% for concentrated portfolios)</span>
-            <span className="f">Secondaries or private credit: 20% to 30% scores 3 and over 30% scores 2 and is sized at 30% to 50%; other strategies above 30% fall back to the 10% to 20% base case</span>
+            <span className="f">Secondaries or private credit: an LTV request of 20% to 30% scores 3 and over 30% scores 2</span>
           </>
         }
         example={
@@ -627,8 +596,7 @@ export default function NavFinancingCheck() {
             </p>
             <p>
               Points: size 3, fund life 3, diversification 2, concentration 2, strategy 3, LTV 3, documents 1, use of
-              proceeds 3, valuations 2. That is 22 of 27, a score of 81: a strong candidate. The indicative facility is
-              US$400M × 10% to 20% = US$40M to US$80M. The tool lists three next steps, in this order: assemble the
+              proceeds 3, valuations 2. That is 22 of 27, a score of 81: a strong candidate. The tool lists three next steps, in this order: assemble the
               lender pack, have counsel read the LPA's borrowing and pledge limits and plan the LPAC consent (the step
               triggered by the consent answer), then run a competitive process with several NAV lenders.
             </p>
@@ -642,10 +610,9 @@ export default function NavFinancingCheck() {
               valuations a lender is prepared to rely on.
             </p>
             <p>
-              The LTV bands are illustrative, anchored on Proskauer's survey of 2025 facilities and on public law-firm
-              and lender material, not on any lender's credit policy. Secondaries and private credit portfolios are
-              scored for higher LTVs, in line with the same sources (30% to 50% for a request above 30%), but private
-              credit facilities can run higher still, so a credit fund should treat those bands as conservative.
+              The factor scores are illustrative, anchored on Proskauer's survey of 2025 facilities and on public law-firm
+              and lender material, not on any lender's credit policy. The check gives no terms: those depend on the
+              portfolio, the documents and the market, and need a conversation.
             </p>
           </>
         }
@@ -667,7 +634,7 @@ export default function NavFinancingCheck() {
 
       <SourcesBlock
         sources={SOURCES}
-        note="The LTV bands and the 0 to 3 factor scores are Zenith's illustrative method, anchored on the sources above; they are not a survey of closed facilities."
+        note="The 0 to 3 factor scores are Zenith's illustrative method, anchored on the sources above; they are not a survey of closed facilities."
       />
 
       <ToolCTA

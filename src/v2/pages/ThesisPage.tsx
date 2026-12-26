@@ -1,9 +1,12 @@
 import type { ReactNode } from "react";
-import { Navigate, useParams } from "react-router-dom";
+import { Navigate } from "react-router-dom";
 import { CTASection, FaqAccordion, FaqSchema, V2Page } from "@/v2/components/pagekit";
 import { PeopleGrid, type Person } from "@/v2/components/PersonCard";
 import { ChipLinks, StoryHero, StoryProblem, StorySection, StorySteps } from "@/v2/components/story";
 import { THESES, thesisBySlug, thesisImage, thesisLead, type Thesis } from "@/v2/data/theses";
+import { DealFlow, ThesisChart, Timeline } from "@/v2/components/ThesisVisuals";
+
+const PILLAR_NAME = { "investment-banking": "Investment Banking", "investment-management": "Investment Management" } as const;
 
 /**
  * Thesis pages (Lavine, 26 Dec 2026): same story layout as the industry pages, so a visitor can't tell
@@ -42,9 +45,19 @@ function Cards({ items }: { items: [string, string][] }) {
 function blocks(t: Thesis, story: any, lead: Person | undefined, faq: { question: string; answer: string }[]): Block[] {
   const b: (Block | false | undefined)[] = [
     { label: "The gap", node: <StoryProblem story={story} /> },
+    t.viz && { label: "The market", node: <div className="tv-narrow"><ThesisChart d={t.viz.market} /></div> },
     t.who && { label: "Who it is for", node: <Cards items={t.who} /> },
     t.uses && { label: "What the cash is for", node: <Cards items={t.uses} /> },
-    { label: "What we arrange", node: <Cards items={t.do} /> },
+    {
+      label: "What we arrange",
+      node: (
+        <>
+          <Cards items={t.do} />
+          {t.doNote && <p className="lede th-note">{t.doNote}</p>}
+        </>
+      ),
+    },
+    t.viz && { label: "How the deal works", node: <DealFlow d={t.viz.flow} id={`flow-${t.id}`} /> },
     t.fit && { label: t.fitLabel ?? "Deals we fit", node: <Rows rows={t.fit} /> },
     t.sources && {
       label: "Where the credit comes from",
@@ -53,6 +66,22 @@ function blocks(t: Thesis, story: any, lead: Person | undefined, faq: { question
           <Cards items={t.sources.items} />
           {t.sources.note && <p className="lede th-note">{t.sources.note}</p>}
         </>
+      ),
+    },
+    t.sister && {
+      label: t.sister.label,
+      node: (
+        <div className="th-split">
+          <div>
+            <h2 className="th-h">{t.sister.title}</h2>
+            <p className="lede th-sister-text">{t.sister.text}</p>
+          </div>
+          <ul className="th-list th-sister">
+            {t.sister.items.map((i) => (
+              <li key={i}>{i}</li>
+            ))}
+          </ul>
+        </div>
       ),
     },
     t.lenders && {
@@ -98,7 +127,20 @@ function blocks(t: Thesis, story: any, lead: Person | undefined, faq: { question
         </>
       ),
     },
-    { label: "How it works", node: <StorySteps steps={t.steps.map(([label, line]) => ({ label, line }))} /> },
+    t.viz && { label: "The structure", node: <div className="tv-narrow"><ThesisChart d={t.viz.structure} /></div> },
+    {
+      label: "How it works",
+      node: (
+        <>
+          <StorySteps steps={t.steps.map(([label, line]) => ({ label, line }))} />
+          {t.viz && (
+            <div className="tv-after-steps">
+              <Timeline d={t.viz.timeline} />
+            </div>
+          )}
+        </>
+      ),
+    },
     t.caveats && {
       label: "What to know before you borrow",
       node: (
@@ -148,10 +190,9 @@ function blocks(t: Thesis, story: any, lead: Person | undefined, faq: { question
   return b.filter(Boolean) as Block[];
 }
 
-export default function ThesisPage() {
-  const { slug = "" } = useParams();
-  const t = thesisBySlug(slug);
-  if (!t) return <Navigate to="/thesis" replace />;
+export default function ThesisPage({ id }: { id: string }) {
+  const t = thesisBySlug(id);
+  if (!t) return <Navigate to="/" replace />;
   const faq = t.faq.map(([question, answer]) => ({ question, answer }));
   const lead: Person | undefined = thesisLead(t);
   const story = {
@@ -161,15 +202,15 @@ export default function ThesisPage() {
       const [first, ...rest] = t.gap[0].split(/(?<=\.)\s+/);
       return { heading: first, lines: [rest.join(" "), ...t.gap.slice(1)].filter(Boolean) };
     })(),
-    visual: { type: "flow" as const, title: t.tab, nodes: t.pic.map((title, i) => ({ title, sub: t.picNote[i] })) },
+    visual: { type: "flow" as const, title: t.tab, nodes: t.pic.map((title, i) => ({ title, sub: t.picNote[i], tags: t.picTags?.[i] })), gap: t.picGap },
   };
-  const others = THESES.filter((x) => x.id !== t.id).map((x) => ({ to: `/thesis/${x.id}`, label: x.tab }));
+  const others = THESES.filter((x) => x.id !== t.id).map((x) => ({ to: x.path, label: x.tab }));
   const list = blocks(t, story, lead, faq);
 
   return (
     <V2Page title={`${t.tab} | Zenith`} description={t.lede.slice(0, 155)}>
       <FaqSchema faq={faq} />
-      <StoryHero eyebrow={`Thesis / ${t.tab}`} title={t.h1} lede={t.lede} image={thesisImage(t.id)} />
+      <StoryHero eyebrow={`${PILLAR_NAME[t.pillar]} / ${t.tab}`} title={t.h1} lede={t.lede} image={thesisImage(t.id)} />
 
       {list.map((x, i) => (
         <StorySection key={x.label} label={x.label} tone={i % 2 ? "band" : undefined}>
@@ -183,7 +224,7 @@ export default function ThesisPage() {
         </StorySection>
       )}
 
-      <StorySection label="Other theses">
+      <StorySection label="Related">
         <ChipLinks items={others} />
       </StorySection>
 
