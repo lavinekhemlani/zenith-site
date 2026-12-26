@@ -5,6 +5,11 @@ import { programmaticPaths } from "../src/data/programmatic-pages";
 import { cases } from "../src/v2/data/cases";
 import insightsJson from "../src/content/insights.json";
 import platform from "../src/content/platform.json";
+import seo from "../src/content/seo.json";
+
+// Pages whose search title/description changed on this date (src/content/seo.json).
+const SEO_LASTMOD = "2026-12-26";
+const SEO_PATHS = new Set(Object.keys(seo).filter((k) => k.startsWith("/")));
 
 const BASE_URL = "https://zenithglobal.io";
 
@@ -193,7 +198,9 @@ async function main() {
   // Legacy pages now live under /v1 and are intentionally excluded from the sitemap.
   void staticRoutes;
   void serviceEntries;
-  const entries = [...mainRoutes, ...blogEntries];
+  const entries = [...mainRoutes, ...blogEntries].map((e) =>
+    !e.lastmod && SEO_PATHS.has(e.path) ? { ...e, lastmod: SEO_LASTMOD } : e,
+  );
 
   writeFileSync(resolve("public/sitemap.xml"), generateSitemap(entries));
   console.log(`sitemap.xml written (${entries.length} entries)`);

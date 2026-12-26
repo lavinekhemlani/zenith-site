@@ -1,0 +1,265 @@
+{
+  "_note": "Search titles, meta descriptions and Service JSON-LD by path (geo/keywords-2026-12-26). Head only: visible copy is untouched. Map and reasons: cockpit zenith-geo/keyword-map.md.",
+  "/": {
+    "title": "Zenith | Private Credit, M&A and Fractional CFO Advisory",
+    "description": "Zenith arranges private credit and acquisition credit, runs M&A and places equity, with an Office of the CFO behind every mandate. One relationship, every stage."
+  },
+  "/investment-banking": {
+    "title": "Investment Banking: M&A, Credit and Equity Placement | Zenith",
+    "description": "M&A, credit placement, equity and fund placement, and project finance through one relationship: advice and execution for the transactions that shape a business.",
+    "service": {
+      "name": "Investment Banking",
+      "serviceType": [
+        "M&A advisory",
+        "Credit placement",
+        "Equity and fund placement",
+        "Project finance"
+      ]
+    }
+  },
+  "/office-of-the-cfo": {
+    "title": "Office of the CFO: Fractional CFO and Finance Ops | Zenith",
+    "description": "Fractional CFO, finance operations, fundraise readiness and embedded operators: a finance function today, with capital raising and exit support later.",
+    "service": {
+      "name": "Office of the CFO",
+      "serviceType": [
+        "Fractional CFO",
+        "Finance operations and bookkeeping",
+        "Fundraise readiness",
+        "Embedded operators"
+      ]
+    }
+  },
+  "/investment-management": {
+    "title": "Private Credit, NAV and GP Financing | Zenith",
+    "description": "Private credit, LP liquidity, NAV financing and GP financing, arranged and structured with lending partners against cash flows, assets and fund positions.",
+    "service": {
+      "name": "Investment Management",
+      "serviceType": [
+        "Private credit arranging",
+        "NAV financing",
+        "LP liquidity",
+        "GP financing"
+      ]
+    }
+  },
+  "/investment-banking/transaction-advisory": {
+    "title": "M&A Advisory: Acquisitions, Divestments, Exits | Zenith",
+    "description": "M&A advice for sellers, buyers and acquirers: acquisitions, divestments and exits, with quality of earnings and diligence preparation done before the process.",
+    "service": {
+      "name": "M&A advisory",
+      "serviceType": [
+        "Sell-side M&A",
+        "Buy-side M&A",
+        "Quality of earnings preparation",
+        "Exit readiness"
+      ]
+    }
+  },
+  "/investment-banking/debt-placement": {
+    "title": "Warehouse and Credit Facilities for Lenders | Zenith",
+    "description": "Credit placement for lenders and originators: warehouse, onward-lending and corporate facilities from USD 10m to 150m, placed with banks, credit funds and DFIs.",
+    "service": {
+      "name": "Credit placement for lending businesses",
+      "serviceType": [
+        "Warehouse facility arranging",
+        "Asset-based credit facility",
+        "Onward-lending facility",
+        "Corporate credit facility"
+      ]
+    }
+  },
+  "/investment-banking/fund-placement": {
+    "title": "Equity Raise and Fund Placement Advisory | Zenith",
+    "description": "Equity raises for businesses and fund placement for GPs: investor materials, LP and family office mapping, diligence coordination and a targeted investor process.",
+    "service": {
+      "name": "Equity and fund placement",
+      "serviceType": [
+        "Equity raise advisory",
+        "Fund placement",
+        "LP placement"
+      ]
+    }
+  },
+  "/investment-banking/project-finance": {
+    "title": "Project Finance and Structured Credit Advisory | Zenith",
+    "description": "Limited-recourse project finance for energy, infrastructure and contracted-revenue assets: the model, bankability testing, credit sizing and the lender process.",
+    "service": {
+      "name": "Project and structured finance",
+      "serviceType": [
+        "Project finance advisory",
+        "Credit sizing",
+        "Financial modelling"
+      ]
+    }
+  },
+  "/office-of-the-cfo/fractional-cfo": {
+    "title": "Fractional CFO for Lender and Investor Reporting | Zenith",
+    "description": "A fractional CFO who owns the model, the monthly close, cash and covenant management and the lender or investor relationship, before you can afford a full-time hire.",
+    "service": {
+      "name": "Fractional CFO",
+      "serviceType": [
+        "Fractional CFO",
+        "Covenant management",
+        "Lender reporting"
+      ]
+    }
+  },
+  "/office-of-the-cfo/finance-operations-and-bookkeeping": {
+    "title": "Finance Operations, Bookkeeping and Monthly Close | Zenith",
+    "description": "Bookkeeping, reconciliations, management reporting and the monthly close: a reliable base for cash planning, lender reporting and transaction preparation.",
+    "service": {
+      "name": "Finance operations and bookkeeping",
+      "serviceType": [
+        "Bookkeeping",
+        "Monthly close",
+        "Management reporting"
+      ]
+    }
+  },
+  "/office-of-the-cfo/fundraise-readiness": {
+    "title": "Fundraise Readiness: Model, Data Room, Investor List | Zenith",
+    "description": "Fundraise readiness before outreach: the operating model, the investor materials, the data room and the target list, so the raise runs to a timetable.",
+    "service": {
+      "name": "Fundraise readiness",
+      "serviceType": [
+        "Financial model",
+        "Data room",
+        "Investor materials"
+      ]
+    }
+  },
+  "/office-of-the-cfo/embedded-operators": {
+    "title": "Embedded Operators for Deep Tech and Life Sciences | Zenith",
+    "description": "A senior finance or commercial operator placed inside the company to own one named outcome on one timetable, in deep tech, life sciences and industrials.",
+    "service": {
+      "name": "Embedded operators",
+      "serviceType": [
+        "Interim finance leadership",
+        "Embedded operator"
+      ]
+    }
+  },
+  "/investment-management/private-credit": {
+    "title": "Acquisition Credit: Senior and Unitranche Loans | Zenith",
+    "description": "Senior secured and unitranche acquisition credit for sponsor-backed and independent sponsor buyouts, USD 10m to 100m, arranged with private credit lending partners.",
+    "service": {
+      "name": "Private credit and acquisition financing",
+      "serviceType": [
+        "Acquisition financing",
+        "Unitranche loan arranging",
+        "Senior secured credit",
+        "Recapitalisation financing"
+      ]
+    }
+  },
+  "/investment-management/lp-liquidity-and-nav-financing": {
+    "title": "NAV Financing and LP Liquidity | Zenith",
+    "description": "NAV financing and LP liquidity against illiquid PE, VC, credit and alternative fund positions, arranged with lending partners. Zenith is not running a fund.",
+    "service": {
+      "name": "NAV financing and LP liquidity",
+      "serviceType": [
+        "NAV financing",
+        "NAV loan",
+        "LP liquidity",
+        "Fund interest financing"
+      ]
+    }
+  },
+  "/investment-management/gp-financing": {
+    "title": "GP Financing and GP Commitment Loans | Zenith",
+    "description": "GP commitment financing arranged with lending partners, assessed on the commitment schedule, source of repayment and fund documents. Not a fund product.",
+    "service": {
+      "name": "GP financing",
+      "serviceType": [
+        "GP commitment financing",
+        "GP financing"
+      ]
+    }
+  },
+  "/thesis/commodities": {
+    "title": "Commodity Trade Finance for Mid-Sized Traders | Zenith",
+    "description": "Trade finance for mid-sized commodity traders and producers: letters of credit, SBLCs, pre-export and prepayment finance, inventory and receivable facilities.",
+    "service": {
+      "name": "Commodity trade finance",
+      "serviceType": [
+        "Letters of credit",
+        "Pre-export finance",
+        "Inventory finance",
+        "Receivables finance"
+      ]
+    }
+  },
+  "/thesis/maritime": {
+    "title": "Ship Finance for Owners and Operators | Zenith",
+    "description": "Ship finance for owners and operators: new builds, second-hand ships, leasebacks and refinancing, with leasing houses, credit funds and export credit agencies.",
+    "service": {
+      "name": "Ship finance",
+      "serviceType": [
+        "Ship finance",
+        "Sale and leaseback",
+        "Ship refinancing"
+      ]
+    }
+  },
+  "/thesis/lp-liquidity": {
+    "title": "LP Liquidity: Borrow Against Fund Interests | Zenith",
+    "description": "Credit against fund interests and portfolios for investors, family offices and fund managers: cash for capital calls or a new vintage without selling at a discount.",
+    "service": {
+      "name": "LP liquidity and NAV lending",
+      "serviceType": [
+        "LP loan",
+        "NAV financing",
+        "Fund interest financing"
+      ]
+    }
+  },
+  "/thesis/secondaries": {
+    "title": "Private Market Secondaries and LP Stake Sales | Zenith",
+    "description": "Secondaries for investors, founders and funds: LP stake sales, continuation vehicles and founder share sales, matched with secondary funds and family office buyers.",
+    "service": {
+      "name": "Secondaries advisory",
+      "serviceType": [
+        "LP stake sale",
+        "Continuation vehicle",
+        "Secondary share sale"
+      ]
+    }
+  },
+  "/industries/lending-and-fintech": {
+    "title": "Credit Facilities for Lenders and Fintechs | Zenith",
+    "description": "Lending and fintech businesses raise against a loan book, not a balance sheet. How Zenith finances lending groups entity by entity, from the loan tape up."
+  },
+  "/industries/asset-managers-and-funds": {
+    "title": "Fund Placement and GP Support for Emerging Managers | Zenith",
+    "description": "Fund managers below institutional scale need two fixes: access to LP decision-makers and materials that survive an investment committee. Zenith does both."
+  },
+  "/industries/infrastructure-and-energy": {
+    "title": "Infrastructure and Energy Project Finance | Zenith",
+    "description": "Infrastructure and energy projects are financed against contracted cash flows, so credit sizing decides the deal. Zenith sizes and structures the credit stack."
+  },
+  "/industries/life-sciences-and-medtech": {
+    "title": "Life Sciences and Medtech Fundraising and CFO | Zenith",
+    "description": "Life sciences and medtech companies raise against regulatory and clinical milestones. Zenith sizes the round to the milestone and runs the finance function."
+  },
+  "/industries/real-assets-and-shipping": {
+    "title": "Real Assets and Shipping Credit | Zenith",
+    "description": "Real assets and shipping businesses borrow against collateral that moves or sits under a lease. Zenith structures credit around the security a lender can enforce."
+  },
+  "/industries/industrials-and-materials": {
+    "title": "Industrials and Materials Project Credit | Zenith",
+    "description": "Industrials and materials projects are financed against commodity cash flows. Zenith gets credit for equity already in the ground and stress-tests the stack."
+  },
+  "/industries/ecommerce-and-dtc": {
+    "title": "Inventory Financing for E-commerce and DTC | Zenith",
+    "description": "E-commerce and DTC businesses fund stock with equity when a facility on inventory and receivables is cheaper. Zenith makes the asset legible to lenders."
+  },
+  "/industries/consumer-and-cpg": {
+    "title": "Consumer and CPG M&A and Quality of Earnings | Zenith",
+    "description": "Consumer and CPG deals are priced on velocity by door and trade spend. Zenith starts quality of earnings work 12 to 18 months before a process."
+  },
+  "/contact": {
+    "title": "Contact Zenith: Discuss a Deal or Mandate | Zenith",
+    "description": "Tell us the deal, the size and the timetable: acquisition credit, credit placement, private credit, M&A, fund placement or a fractional CFO. Reply in one business day."
+  }
+}

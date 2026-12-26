@@ -6,14 +6,24 @@
 > of family offices, LPs and credit funds.
 
 Key facts:
-- Four pillars: Investment Banking, Office of the CFO, Investment Management and Community (NextGen).
+- Three pillars: Investment Banking, Office of the CFO and Investment Management. Community (NextGen) is a separate community note, not a pillar.
 - Investment Banking: M&A, Credit Placement, Equity and Fund Placement, Project and Structured Finance.
 - Office of the CFO: Fractional CFO, Finance Operations and Bookkeeping, Fundraise Readiness, Embedded Operators for science-heavy sectors.
 - Investment Management: arranging and structuring private credit, LP liquidity and NAV financing, and GP financing with lending partners. Zenith is not currently running a fund.
 - Industry teams: FIG; Power, Energy, Resources and Infrastructure; Real Estate; Sports, Media, Entertainment and Consumer; Life Sciences and Healthcare.
+- Acquisition credit: senior secured and unitranche credit for sponsor-backed and independent sponsor acquisitions and lower middle market buyouts, typically USD 10m to 100m, arranged with private credit lending partners. Example fit: an independent sponsor buying a company with US$5-6M of EBITDA.
+- Credit for lenders: warehouse, onward-lending and corporate facilities for lending businesses and asset-backed originators, USD 10m to 150m, placed with banks, private credit funds and DFIs.
+- Zenith acts as adviser and arranger. It does not lend its own balance sheet and does not hold client money.
 - Track record: US$250M secured for emerging market consumer lending; 100+ founders advised; transactions across Southeast Asia, Asia, Europe, Australia and the US.
 
 ## Pages
+- [Acquisition credit and private credit](https://zenithglobal.io/investment-management/private-credit): senior and unitranche acquisition credit for sponsor-backed and independent sponsor buyouts.
+- [Credit placement for lenders](https://zenithglobal.io/investment-banking/debt-placement): warehouse and asset-based facilities for lending businesses.
+- [M&A advisory](https://zenithglobal.io/investment-banking/transaction-advisory): acquisitions, divestments and exits.
+- [NAV financing and LP liquidity](https://zenithglobal.io/investment-management/lp-liquidity-and-nav-financing)
+- [GP financing](https://zenithglobal.io/investment-management/gp-financing)
+- [Fractional CFO](https://zenithglobal.io/office-of-the-cfo/fractional-cfo)
+- [Theses](https://zenithglobal.io/thesis): commodities and trade finance, maritime (ship finance), LP liquidity, secondaries.
 - [Investment Banking](https://zenithglobal.io/investment-banking)
 - [Office of the CFO](https://zenithglobal.io/office-of-the-cfo)
 - [Investment Management](https://zenithglobal.io/investment-management)

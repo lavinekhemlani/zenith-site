@@ -4,6 +4,11 @@ import { Link, useLocation } from "react-router-dom";
 import { V2Layout } from "@/v2/components/V2Layout";
 import { MonoLink, Section } from "@/v2/components/kit";
 import type { FAQ } from "@/v2/data/types";
+import seo from "@/content/seo.json";
+
+type SeoEntry = { title: string; description: string; service?: { name: string; serviceType: string[] } };
+const SEO = seo as unknown as Record<string, SeoEntry>;
+const DEFAULT_IMAGE = "https://zenithglobal.io/og-image.png";
 
 export function V2Page({
   title,
@@ -19,6 +24,23 @@ export function V2Page({
 }) {
   const { pathname } = useLocation();
   const canonical = `https://zenithglobal.io${pathname}`;
+  // Search title/description per path (src/content/seo.json); visible copy is untouched.
+  const override = SEO[pathname.replace(/\/$/, "") || "/"];
+  title = override?.title ?? title;
+  description = override?.description ?? description;
+  image = image ?? DEFAULT_IMAGE;
+  const service = override?.service
+    ? {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        name: override.service.name,
+        serviceType: override.service.serviceType,
+        description,
+        url: canonical,
+        provider: { "@type": "FinancialService", name: "Zenith Group", url: "https://zenithglobal.io" },
+        areaServed: "Worldwide",
+      }
+    : null;
   return (
     <V2Layout>
       <Helmet>
@@ -36,6 +58,7 @@ export function V2Page({
         {image && <meta property="og:image:width" content="1200" />}
         {image && <meta property="og:image:height" content="630" />}
         {image && <meta name="twitter:image" content={image} />}
+        {service && <script type="application/ld+json">{JSON.stringify(service)}</script>}
       </Helmet>
       {children}
     </V2Layout>
