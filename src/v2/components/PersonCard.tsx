@@ -26,7 +26,17 @@ import shalen from "@/assets/team/shalen-shivpuri.jpg";
 // photo yet shows the card with no image box: never initials, a placeholder or a silhouette.
 export const photos: Record<string, string> = { lavine, shreyas, richard, josh, kate, evan, abbas, jimmy, nikhil, matt, raymond, charles, elle, sanjeet, shalen, thierry, kariem };
 
-export type Person = { name: string; role: string; image?: string; bio?: string; coverage?: string };
+export type Person = { name: string; role: string; image?: string; bio?: string; coverage?: string; linkedin?: string };
+
+/** Quiet text link to the person's own LinkedIn profile (Lavine, 26 Dec 2026: "add everyone's LinkedIn"). */
+function LinkedInLink({ person, className }: { person: Person; className: string }) {
+  if (!person.linkedin) return null;
+  return (
+    <a className={className} href={person.linkedin} target="_blank" rel="noopener" aria-label={`${person.name} on LinkedIn (opens in a new tab)`}>
+      LinkedIn
+    </a>
+  );
+}
 
 /** URL slug for a person: "Josh Kriesel, Ph.D." -> "josh-kriesel", "Raymond O'Leary" -> "raymond-oleary". Used for /firm/team#slug. */
 export const personSlug = (name: string) =>
@@ -103,7 +113,12 @@ export function PersonCard({ person, showCoverage = false, onOpen }: { person: P
       <p className="pc-role">{person.role}</p>
       {showCoverage && person.coverage && <p className="pc-cov">{person.coverage}</p>}
       {paragraphs.length > 0 && <p className="pc-short">{shortBio(person.bio)}</p>}
-      {paragraphs.length > 0 && <p className="pc-more" aria-hidden="true">Read full bio</p>}
+      {(paragraphs.length > 0 || person.linkedin) && (
+        <div className="pc-foot">
+          {paragraphs.length > 0 && <span className="pc-more" aria-hidden="true">Read full bio</span>}
+          <LinkedInLink person={person} className="pc-in" />
+        </div>
+      )}
       {paragraphs.length > 0 && (
         <div className="pc-bio">
           {paragraphs.map((p) => <p key={p}>{p}</p>)}
@@ -149,6 +164,7 @@ export function BioDrawer({ person, showCoverage, onClose }: { person: Person; s
           {showCoverage && person.coverage && <p className="bio-cov">{person.coverage}</p>}
           <h2 className="bio-name" id={titleId}>{person.name}</h2>
           <p className="bio-role">{person.role}</p>
+          <LinkedInLink person={person} className="bio-li" />
           <div className="bio-text">{paragraphsOf(person.bio).map((p) => <p key={p}>{p}</p>)}</div>
         </div>
       </div>

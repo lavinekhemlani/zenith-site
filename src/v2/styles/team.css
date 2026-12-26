@@ -37,7 +37,9 @@
 .zen .pc:has(.pc-open:focus-visible) { outline: 2px solid var(--ink); outline-offset: 6px; }
 .zen .pc-role { font-size: 13px; line-height: 1.45; color: var(--muted); margin: 6px 0 0; }
 .zen .pc-cov { font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; line-height: 1.45; color: var(--ink-80); margin: 10px 0 0; }
-.zen .pc-more { margin: auto 0 0; padding-top: 12px; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); transition: color 200ms ease; }
+.zen .pc-foot { margin: auto 0 0; padding-top: 12px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; }
+.zen .pc-foot > * { white-space: nowrap; }
+.zen .pc-more { margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); transition: color 200ms ease; }
 .zen .pc-bio { display: none; }
 /* Short visible bio on every card (21 Dec 2026): body grey, 15px / 1.55. Cards in a row stretch to equal height, text top-aligned. */
 .zen .pc-short { font-size: 15px; line-height: 1.55; color: var(--muted); margin: 12px 0 0; }
@@ -63,6 +65,9 @@
 .zen .bio-photo .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center top; filter: grayscale(1) contrast(1.04); }
 .zen .bio-cov { font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-80); margin: 0 0 12px; }
 .zen .bio-name { font-size: 32px; font-weight: 300; letter-spacing: -0.02em; line-height: 1.15; margin: 0; max-width: none; }
+.zen .pc-in, .zen .bio-li { position: relative; z-index: 2; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); text-decoration: none; border-bottom: 1px solid transparent; transition: color 200ms ease, border-color 200ms ease; }
+.zen .pc-in:hover, .zen .pc-in:focus-visible, .zen .bio-li:hover, .zen .bio-li:focus-visible { color: var(--ink); border-bottom-color: var(--ink); outline: none; }
+.zen .bio-li { display: inline-block; margin: 12px 0 0; }
 .zen .bio-role { font-size: 15px; color: var(--muted); line-height: 1.45; margin: 8px 0 0; }
 .zen .bio-text { margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--line); }
 .zen .bio-text p { font-size: 17px; font-weight: 300; line-height: 1.6; color: var(--ink-80); margin: 0 0 16px; max-width: 60ch; }

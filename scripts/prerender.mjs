@@ -27,6 +27,13 @@ const EXTRA_ROUTES = ["/blog"];
 // Never prerender these.
 const EXCLUDE = new Set(["/admin"]);
 
+// LinkedIn profiles from team.json (Lavine, 26 Dec 2026: "add everyone's LinkedIn"), as Person sameAs.
+const TEAM_PEOPLE = JSON.parse(readFileSync(resolve(ROOT, "src/content/team.json"), "utf8")).sections.flatMap((s) => s.people);
+const sameAsFor = (name) => {
+  const url = TEAM_PEOPLE.find((p) => p.name === name)?.linkedin;
+  return url ? { sameAs: [url] } : {};
+};
+
 const ORG_JSONLD = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "FinancialService",
@@ -39,8 +46,8 @@ const ORG_JSONLD = JSON.stringify({
     "Zenith is an advisory and investment platform with three pillars: Investment Banking (M&A, credit placement, equity and fund placement, project finance), Office of the CFO (fractional CFO, finance operations, fundraise readiness, embedded operators) and Investment Management (private credit, NAV financing, LP liquidity and GP financing arranged with lending partners).",
   slogan: "Advisory and capital, built to compound.",
   founder: [
-    { "@type": "Person", name: "Lavine Hemlani", jobTitle: "Managing Partner and Co-Founder" },
-    { "@type": "Person", name: "Shreyas Manchanda", jobTitle: "Co-Founder and Head of Capital Markets" },
+    { "@type": "Person", name: "Lavine Hemlani", jobTitle: "Managing Partner and Co-Founder", ...sameAsFor("Lavine Hemlani") },
+    { "@type": "Person", name: "Shreyas Manchanda", jobTitle: "Co-Founder and Head of Capital Markets", ...sameAsFor("Shreyas Manchanda") },
   ],
   serviceType: [
     "Acquisition Financing",
@@ -245,6 +252,7 @@ const AUTHOR = {
   name: "Lavine Hemlani",
   jobTitle: "Managing Partner and Co-Founder",
   url: `${BASE_URL}/firm/team`,
+  ...sameAsFor("Lavine Hemlani"),
   worksFor: { "@type": "Organization", name: "Zenith Group", url: BASE_URL },
 };
 const PUBLISHER = {

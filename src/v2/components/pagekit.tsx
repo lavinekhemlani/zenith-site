@@ -6,6 +6,7 @@ import { MonoLink, Section } from "@/v2/components/kit";
 import type { FAQ } from "@/v2/data/types";
 import seo from "@/content/seo.json";
 import { imageAlt } from "@/v2/data/imageAlt";
+import team from "@/content/team.json";
 
 type SeoEntry = { title: string; description: string; service?: { name: string; serviceType: string[] } };
 const SEO = seo as unknown as Record<string, SeoEntry>;
@@ -16,6 +17,8 @@ const AUTHOR = {
   name: "Lavine Hemlani",
   jobTitle: "Managing Partner and Co-Founder",
   url: "https://zenithglobal.io/firm/team",
+  sameAs: team.sections.flatMap((s) => s.people as { name: string; linkedin?: string }[])
+    .filter((p) => p.name === "Lavine Hemlani" && p.linkedin).map((p) => p.linkedin as string),
   worksFor: { "@type": "Organization", name: "Zenith Group", url: "https://zenithglobal.io" },
 };
 
