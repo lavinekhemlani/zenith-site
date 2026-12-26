@@ -1,0 +1,292 @@
+[
+ {
+  "id": "commodities",
+  "tab": "Commodities and trade finance",
+  "kicker": "Thesis · Commodities and trade finance",
+  "h1": "The cargo is real. The credit to move it is missing.",
+  "lede": "Mid-sized traders and producers move real volume, but their bank lines are sized for a business half their size. We arrange the credit that moves the cargo.",
+  "pic": [
+   "Producer",
+   "Cargo",
+   "Buyer"
+  ],
+  "picNote": [
+   "offtake contract",
+   "LC · inventory · receivable",
+   "pays on delivery"
+  ],
+  "gap": [
+   "Banks have pulled back from the middle of the commodity market. A trader with proven flows still funds cargo from their own balance sheet, so they turn down trades they could win.",
+   "Lenders will finance the goods, the receivable and the flow, but only when it comes packaged: contracts, inspection, insurance and control of the collateral. Most traders never get it into that shape."
+  ],
+  "do": [
+   [
+    "Letters of credit and SBLCs",
+    "Issued or confirmed so the seller ships and the buyer pays on terms."
+   ],
+   [
+    "Pre-export and prepayment finance",
+    "Against offtake contracts with creditworthy buyers."
+   ],
+   [
+    "Inventory and warehouse finance",
+    "Against goods in storage, with a collateral manager in control."
+   ],
+   [
+    "Receivables finance and factoring",
+    "Cash on invoice instead of on payment."
+   ],
+   [
+    "Borrowing-base facilities",
+    "Lines that grow as the volume and the book grow."
+   ],
+   [
+    "Structured commodity finance",
+    "For producers and processors, secured on future flows."
+   ]
+  ],
+  "steps": [
+   [
+    "Map the flow",
+    "Who ships what, to whom, how often and on what payment terms."
+   ],
+   [
+    "Package the security",
+    "Contracts, inspection, insurance, hedging and collateral control, set up the way lenders need them."
+   ],
+   [
+    "Place it",
+    "With the lenders who already finance that commodity on that route."
+   ]
+  ],
+  "proof": "We have closed trade finance and factoring deals, and we work with about 75 credit funds.",
+  "faq": [
+   [
+    "What size of trade do you work on?",
+    "Recurring flows where the credit need is large enough for a dedicated facility. Single spot cargoes are usually better served by the client's own bank."
+   ],
+   [
+    "Do you take title to the goods?",
+    "No. We arrange the financing. The client keeps the trade and the relationships with buyers and sellers."
+   ]
+  ]
+ },
+ {
+  "id": "maritime",
+  "tab": "Maritime",
+  "kicker": "Thesis · Maritime",
+  "h1": "Ships earn in dollars. Financing them should not take a year.",
+  "lede": "We help shipowners and operators finance new builds and second-hand ships, and we broker the ships and the charters that make the numbers work.",
+  "pic": [
+   "Charter",
+   "Ship",
+   "Fleet"
+  ],
+  "picNote": [
+   "prove the trade",
+   "new build or second-hand",
+   "own it once it pays"
+  ],
+  "gap": [
+   "Owners with real cargo demand, especially regional and family-run fleets, struggle to get ship finance at the speed yards and sellers need. Traditional ship lenders have shrunk and lend less against each vessel.",
+   "The margin in shipping sits with whoever owns the ship. Most growing operators charter in for years because nobody has put the full package together: the charter cover, the ship, the lender and the operator."
+  ],
+  "do": [
+   [
+    "New-build finance",
+    "Pre-delivery and post-delivery financing, arranged alongside the yard contract."
+   ],
+   [
+    "Second-hand acquisition finance",
+    "For in-class vessels bought to start trading quickly."
+   ],
+   [
+    "Sale and leaseback",
+    "Releasing capital tied up in owned ships."
+   ],
+   [
+    "Fleet refinancing",
+    "Consolidating lines as the fleet grows."
+   ],
+   [
+    "Sale and purchase brokering",
+    "Finding the right tonnage and negotiating the deal."
+   ],
+   [
+    "Chartering",
+    "Time and voyage charters to test a trade before buying, and long charters that back the loan."
+   ]
+  ],
+  "steps": [
+   [
+    "Prove the trade",
+    "Charter first. Real cargo, real rates and earnings against the cost of the ship."
+   ],
+   [
+    "Finance the fleet",
+    "New build or second-hand, placed with ship lenders, leasing houses and credit funds."
+   ],
+   [
+    "Run it",
+    "With an experienced operator. Charter cover and utilisation are the covenants that matter."
+   ]
+  ],
+  "proof": "We are arranging US$150M against new builds and existing ships for a shipping group.",
+  "proofFlag": true,
+  "faq": [
+   [
+    "Which vessels do you work on?",
+    "Bulk carriers, tankers, container feeders and bunker vessels, new build and second-hand."
+   ],
+   [
+    "Can you help before a ship is ordered?",
+    "Yes. Most of the value is set before the yard contract: the charter cover and the financing plan decide what you can afford to build."
+   ]
+  ]
+ },
+ {
+  "id": "lp-liquidity",
+  "tab": "LP liquidity",
+  "kicker": "Thesis · LP liquidity",
+  "h1": "Liquidity without selling.",
+  "lede": "Investors are locked into funds that take ten years or more to return capital. We arrange credit against those positions, so they do not have to sell at a discount.",
+  "pic": [
+   "Fund interests",
+   "Credit line",
+   "Cash today"
+  ],
+  "picNote": [
+   "PE · VC · credit · real assets",
+   "against the portfolio",
+   "keep the upside"
+  ],
+  "gap": [
+   "Distributions have slowed and funds hold assets longer. Investors still need cash: for new commitments, a business, tax or family. The default answer is to sell at a discount and give up the upside.",
+   "Borrowing against fund interests is now an established market, but lenders read the fund documents closely. Transfer and borrowing restrictions, concentration and the expected distributions decide whether a deal works."
+  ],
+  "do": [
+   [
+    "LP loans",
+    "Credit to an investor against their interests in one or more funds."
+   ],
+   [
+    "NAV facilities",
+    "Credit to a fund against the value of its portfolio."
+   ],
+   [
+    "Subscription lines",
+    "Credit to a fund against uncalled investor commitments."
+   ],
+   [
+    "GP financing",
+    "Helping managers fund their own commitment to their fund."
+   ],
+   [
+    "Hybrid facilities",
+    "For funds part-way through deploying, secured on both the commitments and the portfolio."
+   ]
+  ],
+  "steps": [
+   [
+    "Read the documents",
+    "Partnership agreements, transfer and borrowing restrictions, and the consents needed."
+   ],
+   [
+    "Value the position",
+    "Underlying portfolio, expected distributions and concentration."
+   ],
+   [
+    "Place it",
+    "With fund-finance and NAV lenders, on terms agreed in writing."
+   ]
+  ],
+  "proof": "We work with about 75 credit funds, and lenders who finance fund interests are part of that network.",
+  "tool": [
+   "/nav-financing-check",
+   "NAV financing eligibility check"
+  ],
+  "faq": [
+   [
+    "How is this different from selling in the secondary market?",
+    "You keep the position and its upside. You borrow against it and repay from distributions."
+   ],
+   [
+    "Is there a minimum size?",
+    "It depends on the funds and the lender. Diversified portfolios across several funds are the easiest to finance."
+   ]
+  ]
+ },
+ {
+  "id": "secondaries",
+  "tab": "Secondaries",
+  "kicker": "Thesis · Secondaries",
+  "h1": "The exit before the exit.",
+  "lede": "When the listing or the sale is years away, secondaries give investors, founders and funds a way out, and give the right buyers a way in, at a fair price.",
+  "pic": [
+   "Seller",
+   "Price",
+   "Buyer"
+  ],
+  "picNote": [
+   "LP · founder · fund",
+   "NAV and discount",
+   "funds · family offices"
+  ],
+  "gap": [
+   "Companies stay private longer and funds run past their planned life. Investors, founders and early staff hold real value they cannot use.",
+   "On the other side, family offices and secondary funds want to buy into proven assets at a discount, but rarely see the deals. The market works for the largest funds and is thin below them."
+  ],
+  "do": [
+   [
+    "LP stake sales",
+    "Selling a single fund interest or a whole portfolio."
+   ],
+   [
+    "Continuation vehicles",
+    "For managers who want to keep their best assets longer and give investors the choice to sell."
+   ],
+   [
+    "Founder and early shareholder liquidity",
+    "Tender offers and direct sales of private company shares."
+   ],
+   [
+    "Access for family offices",
+    "Pooled vehicles that let professional investors buy into late-stage private companies."
+   ],
+   [
+    "Preferred equity",
+    "A middle path between selling and borrowing."
+   ]
+  ],
+  "steps": [
+   [
+    "Price it",
+    "Value against NAV, the likely discount and how deep the buyer pool is."
+   ],
+   [
+    "Find the buyer",
+    "Secondary funds, family offices and strategic buyers from our network."
+   ],
+   [
+    "Close it",
+    "Transfer consents, rights of first refusal and documents, managed to completion."
+   ]
+  ],
+  "proof": "We bring the family offices and credit funds we work with to both sides of the trade.",
+  "lead": [
+   "L",
+   "Lavine",
+   "Managing Partner and Co-Founder"
+  ],
+  "faq": [
+   [
+    "Who can invest?",
+    "Professional investors only, subject to the rules of each transaction."
+   ],
+   [
+    "Should I sell or borrow?",
+    "If you want to keep the upside and the position will pay out within a few years, borrowing often works better. See LP liquidity."
+   ]
+  ]
+ }
+]

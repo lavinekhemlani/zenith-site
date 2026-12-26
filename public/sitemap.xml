@@ -629,4 +629,9 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
+<url><loc>https://zenithglobal.io/thesis/</loc></url>
+<url><loc>https://zenithglobal.io/thesis/commodities/</loc></url>
+<url><loc>https://zenithglobal.io/thesis/maritime/</loc></url>
+<url><loc>https://zenithglobal.io/thesis/lp-liquidity/</loc></url>
+<url><loc>https://zenithglobal.io/thesis/secondaries/</loc></url>
 </urlset>
