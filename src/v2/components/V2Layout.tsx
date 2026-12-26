@@ -4,6 +4,7 @@ import "@/v2/styles/zenith.css";
 import { INDUSTRIES, SERVICES } from "@/v2/data/taxonomy";
 import platform from "@/content/platform.json";
 import { Wordmark } from "@/components/Wordmark";
+import { THESES } from "@/v2/data/theses";
 
 // Right-hand nav (Lavine 21 Dec 2026: "there should just be like a drop down on the header ... so it looks less cluttered"):
 // one "Firm" dropdown + Contact. One list feeds the desktop dropdown and the mobile menu.
@@ -18,6 +19,11 @@ const FIRM = [
   CASE_STUDIES,
   ...platform.secondary.filter((s) => s.path !== "/industries" && s.path !== "/contact"),
 ];
+
+const THESIS_BY_PILLAR: Record<string, string[]> = {
+  "investment-banking": ["commodities", "maritime"],
+  "investment-management": ["lp-liquidity", "secondaries"],
+};
 
 let firmFollowed = false;
 
@@ -118,6 +124,17 @@ function Header() {
                     {s.name}
                   </Link>
                 ))}
+                {/* Lavine 26 Dec 2026: theses under their pillar (commodities, maritime -> IB; LP liquidity, secondaries -> IM). */}
+                {THESIS_BY_PILLAR[p.slug] && (
+                  <>
+                    <div className="iq-drop-label mono">Theses</div>
+                    {THESES.filter((t) => THESIS_BY_PILLAR[p.slug].includes(t.id)).map((t) => (
+                      <Link key={t.id} to={`/thesis/${t.id}`}>
+                        {t.tab}
+                      </Link>
+                    ))}
+                  </>
+                )}
                 {/* Lavine 21 Dec 2026: "We should also the industries" under Investment Banking. */}
                 {p.slug === "investment-banking" && (
                   <>
@@ -147,6 +164,19 @@ function Header() {
           </div>
         </nav>
         <nav className="iq-right" aria-label="Secondary">
+          <div className="iq-item">
+            <Link to="/thesis" aria-current={current("/thesis")}>
+              Theses
+            </Link>
+            <div className="iq-drop">
+              <Link to="/thesis">Theses overview →</Link>
+              {THESES.map((t) => (
+                <Link key={t.id} to={`/thesis/${t.id}`}>
+                  {t.tab}
+                </Link>
+              ))}
+            </div>
+          </div>
           <FirmMenu current={current} />
           <Link className="iq-contact" to={CONTACT.path} aria-current={current(CONTACT.path)}>
             {CONTACT.name}
@@ -183,6 +213,14 @@ function Header() {
             {INDUSTRIES.map((i) => (
               <Link className="sub" to={i.path} key={i.slug}>
                 {i.name}
+              </Link>
+            ))}
+          </div>
+          <div>
+            <Link to="/thesis">Theses →</Link>
+            {THESES.map((t) => (
+              <Link className="sub" to={`/thesis/${t.id}`} key={t.id}>
+                {t.tab}
               </Link>
             ))}
           </div>

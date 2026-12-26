@@ -1263,6 +1263,8 @@
 .zen .st-fit h3 { font-size: 17px; margin: 0 0 6px; }
 .zen .st-fit h3 a { color: var(--ink); text-decoration: none; }
 .zen .st-fit p + p { margin-top: 6px; }
+.zen .th-arrange { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px 32px; }
+.zen .th-proof { max-width: 40ch; margin: 0; }
 
 /* proof: tombstone tiles */
 .zen .st-proof { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }

@@ -7,6 +7,8 @@ import PillarPage, { ServicePillarRedirect, OldPillarRedirect } from "./v2/pages
 import V2ServicePage from "./v2/pages/ServicePage";
 import IndustriesIndex from "./v2/pages/IndustriesIndex";
 import V2IndustryPage from "./v2/pages/IndustryPage";
+import ThesesIndex from "./v2/pages/ThesesIndex";
+import ThesisPage from "./v2/pages/ThesisPage";
 import WorkIndex from "./v2/pages/WorkIndex";
 import WorkDetail from "./v2/pages/WorkDetail";
 import InsightsIndex from "./v2/pages/InsightsIndex";
@@ -69,6 +71,9 @@ const AppRoutes = () => (
 
       <Route path="/industries" element={<IndustriesIndex />} />
       <Route path="/industries/:slug" element={<V2IndustryPage />} />
+
+      <Route path="/thesis" element={<ThesesIndex />} />
+      <Route path="/thesis/:slug" element={<ThesisPage />} />
 
       <Route path="/work" element={<WorkIndex />} />
       <Route path="/work/:slug" element={<WorkDetail />} />
