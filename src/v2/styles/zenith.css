@@ -1265,6 +1265,7 @@
 .zen .st-fit p + p { margin-top: 6px; }
 .zen .th-arrange { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px 32px; }
 .zen .th-proof { max-width: 40ch; margin: 0; }
+.zen .th-proof + .st-chips { margin-top: 28px; }
 
 /* proof: tombstone tiles */
 .zen .st-proof { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
@@ -1523,3 +1524,35 @@
 
 /* 26 Dec 2026: maritime thesis hero, keep the whole bulk carrier in the portrait crop */
 .st-hero img[src*="36112907"]{object-position:42% 50%}
+
+/* 26 Dec 2026: thesis v2 sections (fit rows, compare table, lists, deal card, risk note) */
+.zen .th-rows { margin: 0; display: grid; border-top: 1px solid var(--line); }
+.zen .th-row { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 24px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.zen .th-row dt { margin: 0; padding-top: 3px; }
+.zen .th-row dd { margin: 0; font-size: 17px; font-weight: 300; line-height: 1.45; }
+.zen .th-note { margin: 28px 0 0; max-width: 52ch; }
+.zen .th-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 32px 56px; align-items: start; }
+.zen .th-split .lede { margin: 0; }
+.zen .th-h { margin: 0; max-width: 18ch; }
+.zen .th-table-wrap { overflow-x: auto; }
+.zen .th-compare { width: 100%; border-collapse: collapse; }
+.zen .th-compare th, .zen .th-compare td { text-align: left; vertical-align: top; padding: 16px 20px 16px 0; border-bottom: 1px solid var(--line); }
+.zen .th-compare thead th { border-bottom: 1px solid var(--ink); }
+.zen .th-compare tbody th { font-weight: 500; font-size: 15px; width: 22%; }
+.zen .th-compare td { font-size: 17px; font-weight: 300; line-height: 1.45; width: 39%; }
+.zen .th-list { margin: 0; padding: 0; list-style: none; display: grid; border-top: 1px solid var(--line); max-width: 760px; }
+.zen .th-list li { padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 17px; font-weight: 300; line-height: 1.45; }
+.zen .th-ol { counter-reset: th; }
+.zen .th-ol li { counter-increment: th; display: grid; grid-template-columns: 44px minmax(0, 1fr); }
+.zen .th-ol li::before { content: counter(th, decimal-leading-zero); font-size: 12px; font-weight: 500; letter-spacing: 0.14em; color: var(--muted); padding-top: 5px; }
+.zen .th-proofgrid { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 32px 56px; align-items: center; }
+.zen .th-deal { min-height: 0; }
+.zen .th-risk { max-width: 80ch; margin: 0; color: var(--muted); }
+@media (max-width: 760px) {
+  .zen .th-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .zen .th-split, .zen .th-proofgrid { grid-template-columns: minmax(0, 1fr); }
+  .zen .th-compare thead { display: none; }
+  .zen .th-compare tr { display: grid; grid-template-columns: minmax(0, 1fr); padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .zen .th-compare th, .zen .th-compare td, .zen .th-compare tbody th, .zen .th-compare td { width: auto; border: 0; padding: 4px 0; }
+  .zen .th-compare td::before { content: attr(data-l); display: block; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+}

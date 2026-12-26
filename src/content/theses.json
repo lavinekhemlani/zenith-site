@@ -16,7 +16,7 @@
    "pays on delivery"
   ],
   "gap": [
-   "Banks have pulled back from the middle of the commodity market. A trader with proven flows still funds cargo from their own balance sheet, so they turn down trades they could win.",
+   "Banks have pulled back from the middle of the commodity market. A trader with proven flows still pays the supplier before the buyer pays them. That gap comes out of their own balance sheet, so they turn down trades they could win.",
    "Lenders will finance the goods, the receivable and the flow, but only when it comes packaged: contracts, inspection, insurance and control of the collateral. Most traders never get it into that shape."
   ],
   "do": [
@@ -52,31 +52,75 @@
    ],
    [
     "Package the security",
-    "Contracts, inspection, insurance, hedging and collateral control, set up the way lenders need them."
+    "Contracts, inspection, credit and political risk insurance, price hedging and control of the goods, set up the way lenders need them, with independent checks on title and storage."
    ],
    [
     "Place it",
-    "With the lenders who already finance that commodity on that route."
+    "With the banks and credit funds who already finance that commodity on that route. You see the terms side by side and choose."
    ]
   ],
-  "proof": "We have closed trade finance and factoring deals, and we work with about 75 credit funds.",
+  "proof": "We have closed trade finance and factoring deals, and we work with about 75 credit funds. We work for the client, not the lender.",
   "faq": [
    [
     "What size of trade do you work on?",
-    "Recurring flows where the credit need is large enough for a dedicated facility. Single spot cargoes are usually better served by the client's own bank."
+    "Recurring flows that need a facility of US$10M to US$100M. Single spot cargoes are usually better served by the client's own bank."
    ],
    [
     "Do you take title to the goods?",
     "No. We arrange the financing. The client keeps the trade and the relationships with buyers and sellers."
+   ],
+   [
+    "What if the buyer does not pay?",
+    "Lenders usually want the buyer insured. We build credit insurance into the structure, placed through licensed brokers. Quality and delivery disputes stay with the seller."
+   ],
+   [
+    "How long does it take?",
+    "Term sheets typically come in 3 to 6 weeks once the trade history and contracts are in."
+   ],
+   [
+    "How are you paid?",
+    "Scope and fees are agreed in writing before work begins, mostly paid on success."
    ]
-  ]
+  ],
+  "fit": [
+   [
+    "Size",
+    "US$10M to US$100M per facility"
+   ],
+   [
+    "Commodities",
+    "Energy, metals and minerals, agricultural goods"
+   ],
+   [
+    "Clients",
+    "Traders and producers with recurring flows and a trade record"
+   ],
+   [
+    "Structures",
+    "Letters of credit, pre-export, inventory, receivables and borrowing-base facilities"
+   ]
+  ],
+  "lenders": {
+   "label": "For lenders",
+   "title": "Flows ready for a credit committee.",
+   "text": "For banks and credit funds, we bring flows that are ready for a credit committee: a trade history, contracts in place, inspection and control of the goods, insurance naming the lender and regular borrowing-base reporting. You see the goods, the buyer and the route before you see the ask."
+  },
+  "send": {
+   "items": [
+    "Twelve months of trades: who you buy from, who you sell to, volumes and payment terms",
+    "Your current bank lines and how much of them you use",
+    "The contracts behind the next six months of flow"
+   ],
+   "reply": "We come back with a first read within 5 working days."
+  },
+  "cta": "Tell us the commodity, the route and the size. If it is not something we should run, we will say so."
  },
  {
   "id": "maritime",
   "tab": "Maritime",
   "kicker": "Thesis · Maritime",
   "h1": "Ships earn in dollars. Financing them should not take a year.",
-  "lede": "We help shipowners and operators finance new builds and second-hand ships, and we broker the ships and the charters that make the numbers work.",
+  "lede": "We arrange credit for shipowners and operators: new builds, second-hand ships, leasebacks and refinancing. We also broker the ships and the charters that make the numbers work.",
   "pic": [
    "Charter",
    "Ship",
@@ -88,7 +132,8 @@
    "own it once it pays"
   ],
   "gap": [
-   "Owners with real cargo demand, especially regional and family-run fleets, struggle to get ship finance at the speed yards and sellers need. Traditional ship lenders have shrunk and lend less against each vessel.",
+   "Owners with real cargo demand, especially regional and family-run fleets, struggle to get ship finance at the speed yards and sellers need. Banks now favour the largest owners, so smaller fleets get lower advances, shorter terms or no answer.",
+   "The credit has not gone. It has moved to leasing houses, credit funds and export credit agencies, and each one wants a different pack and a different structure.",
    "The margin in shipping sits with whoever owns the ship. Most growing operators charter in for years because nobody has put the full package together: the charter cover, the ship, the lender and the operator."
   ],
   "do": [
@@ -124,15 +169,14 @@
    ],
    [
     "Finance the fleet",
-    "New build or second-hand, placed with ship lenders, leasing houses and credit funds."
+    "New build or second-hand. We build the lender pack and valuation, then put term sheets from banks, leasing houses and credit funds side by side. Term sheets typically come in 3 to 6 weeks once documents are in."
    ],
    [
     "Run it",
     "With an experienced operator. Charter cover and utilisation are the covenants that matter."
    ]
   ],
-  "proof": "We are arranging US$150M against new builds and existing ships for a shipping group.",
-  "proofFlag": true,
+  "proof": "We work for the owner, not the lender, and with about 75 credit funds.",
   "faq": [
    [
     "Which vessels do you work on?",
@@ -141,16 +185,92 @@
    [
     "Can you help before a ship is ordered?",
     "Yes. Most of the value is set before the yard contract: the charter cover and the financing plan decide what you can afford to build."
+   ],
+   [
+    "Can you refinance an existing lease or bank loan?",
+    "Yes. We compare what it costs now, what the ship is worth today and what a new lender would offer, then tell you if moving is worth the break costs."
+   ],
+   [
+    "Do you work on older ships?",
+    "Yes, up to 15 years. Older ships mean shorter terms and lower advances. Leasing houses and credit funds are often more open than banks."
+   ],
+   [
+    "Do emissions rules affect the financing?",
+    "Yes. Many lenders now report their shipping books against climate targets. An efficient ship, or a plan to upgrade one, widens the lender pool."
+   ],
+   [
+    "How are you paid?",
+    "Scope and fees are agreed in writing before work begins, mostly paid on success."
    ]
   ],
-  "gapTitle": "Ship finance moves slower than the yards."
+  "gapTitle": "Ship finance moves slower than the yards.",
+  "fit": [
+   [
+    "Size",
+    "US$10M to US$100M per transaction, larger by arrangement"
+   ],
+   [
+    "Ships",
+    "Bulk carriers, tankers, container feeders, bunker vessels"
+   ],
+   [
+    "Age",
+    "New build to 15 years"
+   ],
+   [
+    "Owners",
+    "Family-run and regional fleets"
+   ]
+  ],
+  "sources": {
+   "items": [
+    [
+     "Banks",
+     "First mortgage loans. Lowest price, strictest on owner size, ship age and charter."
+    ],
+    [
+     "Leasing houses",
+     "Sale and leaseback, financial and operating leases, Japanese leases with a purchase option. Higher advance, and you keep running the ship."
+    ],
+    [
+     "Credit funds",
+     "Faster and more flexible, at a higher price. Also second-lien credit where a gap remains."
+    ],
+    [
+     "Export credit agencies",
+     "Longer terms on new builds at yards in their country, alongside a bank."
+    ]
+   ],
+   "note": "We run them side by side and put the terms on one page."
+  },
+  "lenders": {
+   "label": "What lenders look at",
+   "title": "The same questions, every time.",
+   "text": "Every lender asks the same things before a term sheet: the ship's value from an independent broker, how much of it they will advance, the charter and who pays it, your record running ships, insurance (hull and machinery, P&I, war risks and mortgagee's cover) and how the ship meets coming emissions rules. We build that pack with you once, before any lender sees it."
+  },
+  "deal": {
+   "fig": "US$150M",
+   "label": "In progress",
+   "head": "New builds and existing ships for a shipping group"
+  },
+  "send": {
+   "items": [
+    "The ships: type, size and year built",
+    "The amount and what it is for",
+    "Any charter in place",
+    "Your current lenders",
+    "The date you need funds"
+   ],
+   "reply": "We come back with a first read within 5 working days."
+  },
+  "cta": "Send us the ships, the amount and the date you need funds. If it is not something we should run, we will say so."
  },
  {
   "id": "lp-liquidity",
   "tab": "LP liquidity",
   "kicker": "Thesis · LP liquidity",
   "h1": "Liquidity without selling.",
-  "lede": "Investors are locked into funds that take ten years or more to return capital. We arrange credit against those positions, so they do not have to sell at a discount.",
+  "lede": "Investors, family offices and fund managers hold value they cannot reach for years. We arrange credit against fund interests and portfolios, so they get cash without selling at a discount.",
   "pic": [
    "Fund interests",
    "Credit line",
@@ -162,7 +282,7 @@
    "keep the upside"
   ],
   "gap": [
-   "Distributions have slowed and funds hold assets longer. Investors still need cash: for new commitments, a business, tax or family. The default answer is to sell at a discount and give up the upside.",
+   "Distributions have slowed and funds hold assets longer. Investors still need cash: for capital calls, a new vintage, a co-investment, a business, tax or family. The default answer is to sell at a discount and give up the upside.",
    "Borrowing against fund interests is now an established market, but lenders read the fund documents closely. Transfer and borrowing restrictions, concentration and the expected distributions decide whether a deal works."
   ],
   "do": [
@@ -201,10 +321,10 @@
     "With fund-finance and NAV lenders, on terms agreed in writing."
    ]
   ],
-  "proof": "We work with about 75 credit funds, and lenders who finance fund interests are part of that network.",
+  "proof": "Banks often lend little against fund interests, and each specialist lender has its own sweet spot. We take your position to the right lenders among the about 75 credit funds we work with, compare terms side by side and negotiate them.",
   "tool": [
    "/nav-financing-check",
-   "NAV financing eligibility check"
+   "Check if your fund or portfolio qualifies"
   ],
   "faq": [
    [
@@ -213,9 +333,116 @@
    ],
    [
     "Is there a minimum size?",
-    "It depends on the funds and the lender. Diversified portfolios across several funds are the easiest to finance."
+    "Facilities we arrange typically start at US$10M. Diversified portfolios across several funds are the easiest to finance."
+   ],
+   [
+    "How long does it take?",
+    "Term sheets typically come in 3 to 6 weeks once documents are in. Reading the fund documents takes the most time."
+   ],
+   [
+    "Will the fund manager know?",
+    "Often yes, because a pledge can need their consent. We plan that conversation with you."
+   ],
+   [
+    "My bank will not lend against my funds. Why?",
+    "Banks hold more capital against fund interests, so many lend little or nothing on them. Specialist lenders do."
+   ],
+   [
+    "Can you refinance credit I already have?",
+    "Yes, if the terms no longer fit."
+   ],
+   [
+    "How are you paid?",
+    "Scope and fees are agreed in writing before work begins, mostly paid on success."
    ]
-  ]
+  ],
+  "who": [
+   [
+    "Investors and family offices",
+    "Cash for capital calls, a new vintage, a co-investment, tax or a family need, against interests in one or more funds."
+   ],
+   [
+    "Funds",
+    "A NAV facility for follow-ons, refinancing or returning cash to investors, with the investor consents it needs."
+   ],
+   [
+    "Managers",
+    "Credit to fund the GP commitment, a succession or a new strategy."
+   ]
+  ],
+  "compare": {
+   "label": "Sell or borrow",
+   "cols": [
+    "Sell",
+    "Borrow"
+   ],
+   "rows": [
+    [
+     "What you keep",
+     "Nothing. The discount is fixed on day one.",
+     "The whole position and its upside."
+    ],
+    [
+     "Cost",
+     "The discount to NAV.",
+     "Interest and fees for the time the credit is out."
+    ],
+    [
+     "Time",
+     "Months. Each manager must approve the transfer.",
+     "Weeks. The documents decide the pace."
+    ],
+    [
+     "The manager",
+     "You leave the fund.",
+     "You stay an investor."
+    ]
+   ],
+   "note": "Compare the cost of credit for the expected term with the discount you would take today."
+  },
+  "fit": [
+   [
+    "Deals we arrange",
+    "US$10M to US$100M, larger by arrangement"
+   ],
+   [
+    "Loan-to-value",
+    "Most primary NAV facilities closed below 25% in 2025, the largest share at 5% to 10% (Proskauer, 2026)"
+   ],
+   [
+    "Term",
+    "Typically 3 to 5 years, repaid from distributions (Callan, 2025)"
+   ],
+   [
+    "Portfolios",
+    "Diversified holdings across several funds are the easiest to finance"
+   ]
+  ],
+  "fitLabel": "Deal size and the market",
+  "caveats": [
+   "Distributions usually go to the lender first.",
+   "The amount you can borrow is set on an adjusted value, not the NAV on your statement, and it moves with valuations.",
+   "Undrawn amounts can carry a fee.",
+   "A NAV facility usually needs investor committee consent unless the fund documents allow it.",
+   "We set all of this out before you sign."
+  ],
+  "links": [
+   [
+    "/investment-management/lp-liquidity-and-nav-financing",
+    "LP Liquidity and NAV Financing service"
+   ]
+  ],
+  "send": {
+   "items": [
+    "Your fund interests with latest NAV and unfunded commitments",
+    "The fund documents and side letters",
+    "Who owns the interests, including any trust or holding company",
+    "What the cash is for and when you need it",
+    "Any credit already against the portfolio"
+   ],
+   "reply": "We come back with a first read within 5 working days."
+  },
+  "cta": "Tell us the funds, the amount and when you need the cash. If it is not something we should run, we will say so."
  },
  {
   "id": "secondaries",
@@ -234,7 +461,7 @@
    "funds · family offices"
   ],
   "gap": [
-   "Companies stay private longer and funds run past their planned life. Investors, founders and early staff hold real value they cannot use.",
+   "Companies stay private longer and funds run past their planned life. Investors, founders and early staff hold real value they cannot use. They sell to rebalance, fund new commitments, meet a rule change, close out an old fund, or pay for a life event the listing will not wait for.",
    "On the other side, family offices and secondary funds want to buy into proven assets at a discount, but rarely see the deals. The market works for the largest funds and is thin below them."
   ],
   "do": [
@@ -244,15 +471,15 @@
    ],
    [
     "Continuation vehicles",
-    "For managers who want to keep their best assets longer and give investors the choice to sell."
+    "For managers who want to keep their best assets longer. Every investor gets a real choice to sell, roll or do both, with time to decide and a price tested by a competitive process or an independent valuation."
    ],
    [
     "Founder and early shareholder liquidity",
-    "Tender offers and direct sales of private company shares."
+    "Tender offers and direct sales of private company shares. We work with the company on approval, rights of first refusal and transfer limits, and with your advisers on exercise and tax."
    ],
    [
     "Access for family offices",
-    "Pooled vehicles that let professional investors buy into late-stage private companies."
+    "Pooled vehicles that let professional investors buy into late-stage private companies and fund interests. Each deal comes with the price against NAV or the last round, the documents and the reasons it is selling. Minimums and eligibility are set per deal."
    ],
    [
     "Preferred equity",
@@ -270,10 +497,10 @@
    ],
    [
     "Close it",
-    "Transfer consents, rights of first refusal and documents, managed to completion."
+    "Transfer consents, rights of first refusal and documents, managed to completion. Consent and first-refusal windows add time, and we plan for them from day one."
    ]
   ],
-  "proof": "We bring the family offices and credit funds we work with to both sides of the trade.",
+  "proof": "We bring the family offices and about 75 credit funds we work with to both sides of the trade. Confidential from the first call: buyers see names only under a signed NDA and with your consent.",
   "lead": [
    "L",
    "Lavine",
@@ -287,7 +514,47 @@
    [
     "Should I sell or borrow?",
     "If you want to keep the upside and the position will pay out within a few years, borrowing often works better. See LP liquidity."
+   ],
+   [
+    "What discount should I expect?",
+    "It depends on the fund's age, the assets and how many buyers want them. We give you a range before you decide to sell."
+   ],
+   [
+    "Do I need the manager's or the company's consent?",
+    "Usually yes. Fund and company documents set the consents, rights of first refusal and transfer limits. We read them first and plan around them."
+   ],
+   [
+    "How are you paid?",
+    "Scope and fees are agreed in writing before work begins, mostly paid on success."
    ]
-  ]
+  ],
+  "fit": [
+   [
+    "Size",
+    "US$10M to US$100M per transaction"
+   ],
+   [
+    "Sellers",
+    "Investors in funds, founders, early staff and managers"
+   ],
+   [
+    "Buyers",
+    "Secondary funds, family offices and strategic buyers"
+   ],
+   [
+    "Positions",
+    "Single fund interests or portfolios, and private company shares"
+   ]
+  ],
+  "send": {
+   "items": [
+    "The fund or company names",
+    "The size of the position",
+    "Your deadline"
+   ],
+   "reply": "We come back with a first view on price and buyers within 5 working days."
+  },
+  "risk": "For professional investors only. Private company shares and fund interests are illiquid, can be hard to sell and can lose all their value. Past transactions do not predict future results. Zenith does not give tax or legal advice. Regulated transactions are carried out by or through licensed partners. Zenith never asks for money or personal details through unsolicited calls or messages.",
+  "cta": "Tell us the position and your deadline. If it is not something we should run, we will say so."
  }
 ]

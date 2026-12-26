@@ -2,12 +2,24 @@ import theses from "@/content/theses.json";
 import team from "@/content/team.json";
 import type { Person } from "@/v2/components/PersonCard";
 import { IMG } from "@/v2/pages/homes/parts";
-import { INDUSTRY_IMAGE } from "@/v2/data/industries-content";
 
 export type Thesis = {
   id: string; tab: string; kicker: string; h1: string; lede: string;
   pic: string[]; picNote: string[]; gap: string[]; do: [string, string][]; steps: [string, string][];
   proof: string; proofFlag?: boolean; tool?: [string, string]; faq: [string, string][]; lead?: string[];
+  gapTitle?: string;
+  /** v2 (26 Dec 2026, from the 4-space competitor study): optional sections. */
+  who?: [string, string][];
+  fit?: [string, string][]; fitLabel?: string;
+  sources?: { items: [string, string][]; note?: string };
+  lenders?: { label: string; title: string; text: string };
+  compare?: { label: string; cols: [string, string]; rows: [string, string, string][]; note?: string };
+  caveats?: string[];
+  deal?: { fig: string; label: string; head: string };
+  links?: [string, string][];
+  send?: { items: string[]; reply: string };
+  risk?: string;
+  cta?: string;
 };
 
 export const THESES = theses as unknown as Thesis[];
