@@ -1520,3 +1520,6 @@
 /* step icons (optional per step) */
 .zen .st-step-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
 .zen .st-step-icon { color: var(--ink); flex: none; margin-bottom: 4px; }
+
+/* 26 Dec 2026: maritime thesis hero, keep the whole bulk carrier in the portrait crop */
+.st-hero img[src*="36112907"]{object-position:42% 50%}

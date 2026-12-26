@@ -17,6 +17,7 @@ export default function ThesisPage() {
   const story = {
     // Short heading like the industry pages: the gap's first sentence; the rest stays as the lines.
     problem: (() => {
+      if ((t as any).gapTitle) return { heading: (t as any).gapTitle as string, lines: t.gap };
       const [first, ...rest] = t.gap[0].split(/(?<=\.)\s+/);
       return { heading: first, lines: [rest.join(" "), ...t.gap.slice(1)].filter(Boolean) };
     })(),

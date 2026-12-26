@@ -14,8 +14,8 @@ export const THESES = theses as unknown as Thesis[];
 export const thesisBySlug = (slug: string) => THESES.find((t) => t.id === slug);
 
 const IMAGE: Record<string, string> = {
-  commodities: INDUSTRY_IMAGE["infrastructure-and-energy"],
-  maritime: IMG.port,
+  commodities: "https://images.pexels.com/photos/35421778/pexels-photo-35421778.jpeg?auto=compress&cs=tinysrgb&w=1600",
+  maritime: "https://images.pexels.com/photos/36112907/pexels-photo-36112907.jpeg?auto=compress&cs=tinysrgb&w=1600",
   "lp-liquidity": IMG.desk,
   secondaries: IMG.skyline,
 };

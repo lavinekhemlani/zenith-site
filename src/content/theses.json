@@ -142,7 +142,8 @@
     "Can you help before a ship is ordered?",
     "Yes. Most of the value is set before the yard contract: the charter cover and the financing plan decide what you can afford to build."
    ]
-  ]
+  ],
+  "gapTitle": "Ship finance moves slower than the yards."
  },
  {
   "id": "lp-liquidity",
