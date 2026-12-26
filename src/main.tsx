@@ -2,6 +2,9 @@ import { createRoot, hydrateRoot } from "react-dom/client";
 import { QueryClient } from "@tanstack/react-query";
 import App from "./App.tsx";
 import "./index.css";
+import { captureAttribution } from "./lib/attribution";
+
+captureAttribution();
 
 // Seed the query cache from SSR-injected blog data so the client's first render
 // matches the prerendered HTML (no hydration mismatch), keeping full article

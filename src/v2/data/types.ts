@@ -44,7 +44,7 @@ export type MandateRole =
   | "Buy-side diligence"
   | "Sole external consultant";
 
-export type MandateStatus = "secured" | "live" | "closed" | "advised" | "ongoing";
+export type MandateStatus = "secured" | "term-sheet" | "live" | "closed" | "advised" | "ongoing";
 
 export interface BodySection {
   heading: string;

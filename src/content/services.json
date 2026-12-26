@@ -3,7 +3,16 @@
     "slug": "debt-placement",
     "pillar": "investment-banking",
     "name": "Credit Placement",
-    "tools": [{ "path": "/credit-readiness-score", "label": "Check your Credit Readiness Score" }, { "path": "/term-sheet-decoder", "label": "Decode a private credit term sheet" }],
+    "tools": [
+      {
+        "path": "/credit-readiness-score",
+        "label": "Check your Credit Readiness Score"
+      },
+      {
+        "path": "/term-sheet-decoder",
+        "label": "Decode a private credit term sheet"
+      }
+    ],
     "h1": "Credit for companies that lend.",
     "h1_mark": "that lend.",
     "answer_block": "Credit placement is the process of structuring a credit facility and taking it to the lenders most likely to fund it. It applies to lending businesses and asset-backed originators that have outgrown their existing funding. Zenith structures warehouse, onward-lending and corporate facilities from USD 10m to USD 150m and runs the placement process across banks, private credit funds and development finance institutions.",
@@ -121,15 +130,20 @@
     "slug": "private-credit",
     "pillar": "investment-management",
     "name": "Private Credit",
-    "tools": [{ "path": "/us-private-credit-map", "label": "Who lends to what: the US private credit map" }],
+    "tools": [
+      {
+        "path": "/us-private-credit-map",
+        "label": "Who lends to what: the US private credit map"
+      }
+    ],
     "h1": "Bank terms are a starting point, not a ceiling.",
     "h1_mark": "not a ceiling.",
     "answer_block": "Zenith arranges and structures private credit with lending partners. Each opportunity is assessed against the borrower’s cash flows, security, repayment capacity and financing purpose. Zenith is not currently running a fund, and does not promise financing or investment returns. Terms and availability depend on diligence and the lending partner’s requirements.",
     "lede": "Private credit arranged with lending partners around cash flows, assets and repayment capacity.",
     "audience": [
       {
-        "label": "Sponsor-backed companies",
-        "detail": "Portfolio businesses funding an acquisition, a recapitalisation or growth capex without returning to the equity holders."
+        "label": "Sponsor-backed and independent sponsor acquisitions",
+        "detail": "Independent sponsors and PE-backed companies funding a buyout, a recapitalisation or growth capex with senior or unitranche credit."
       },
       {
         "label": "Founder-owned businesses at scale",
@@ -224,6 +238,10 @@
       {
         "question": "Will a fund lend against a business with no hard assets?",
         "answer": "Yes, where cash flows are contracted or demonstrably recurring. Security then attaches to the equity and the receivables rather than to plant, and the borrower pays for that in pricing and reporting."
+      },
+      {
+        "question": "Do you work with independent sponsors?",
+        "answer": "Yes. Lenders ask an independent sponsor for its deal record, the committed equity and a quality of earnings report before a term sheet. We build that pack and take the deal to lenders who back independent sponsors."
       },
       {
         "question": "How many funds do you approach?",
@@ -469,7 +487,12 @@
     "slug": "fractional-cfo",
     "pillar": "office-of-the-cfo",
     "name": "Fractional CFO",
-    "tools": [{ "path": "/fractional-cfo-cost-calculator", "label": "Fractional CFO cost calculator" }],
+    "tools": [
+      {
+        "path": "/fractional-cfo-cost-calculator",
+        "label": "Fractional CFO cost calculator"
+      }
+    ],
     "h1": "A finance function that answers to lenders.",
     "h1_mark": "answers to lenders.",
     "answer_block": "A fractional CFO is a senior finance leader engaged part-time on a fixed monthly cadence. Zenith embeds an operator who owns the model, the monthly close, cash and covenant management and the lender or investor relationship; the facility-grade finance function a company needs before it can afford a full-time hire.",
@@ -587,7 +610,16 @@
     "slug": "transaction-advisory",
     "pillar": "investment-banking",
     "name": "M&A",
-    "tools": [{ "path": "/quality-of-earnings-precheck", "label": "Run the Quality of Earnings Pre-check" }, { "path": "/valuation-multiples", "label": "Valuation multiples by industry" }],
+    "tools": [
+      {
+        "path": "/quality-of-earnings-precheck",
+        "label": "Run the Quality of Earnings Pre-check"
+      },
+      {
+        "path": "/valuation-multiples",
+        "label": "Valuation multiples by industry"
+      }
+    ],
     "h1": "M&A advice through the transaction.",
     "h1_mark": "the transaction.",
     "answer_block": "Zenith supports founders, families and institutions through acquisitions, divestments and exits. M&A work connects financial analysis, diligence preparation, transaction materials and process coordination. The Office of the CFO can establish the reporting and model before a transaction starts, so the same relationship carries from finance preparation into execution.",
@@ -939,7 +971,12 @@
     "slug": "finance-operations-and-bookkeeping",
     "pillar": "office-of-the-cfo",
     "name": "Finance Operations and Bookkeeping",
-    "tools": [{ "path": "/13-week-cash-flow-template", "label": "Free 13-week cash flow template" }],
+    "tools": [
+      {
+        "path": "/13-week-cash-flow-template",
+        "label": "Free 13-week cash flow template"
+      }
+    ],
     "h1": "Finance Operations and Bookkeeping",
     "answer_block": "Zenith supports bookkeeping, reconciliations, management reporting and the monthly close. Finance operations sit within the Office of the CFO, creating a reliable base for cash planning, lender reporting and future transaction preparation. The scope is agreed around the business’s systems, reporting needs and internal finance team.",
     "lede": "Reliable records, a consistent close and finance operations that support decisions.",
@@ -1000,115 +1037,222 @@
     "slug": "lp-liquidity-and-nav-financing",
     "pillar": "investment-management",
     "name": "LP Liquidity and NAV Financing",
-    "tools": [{ "path": "/nav-financing-check", "label": "NAV financing eligibility check" }],
-    "h1": "LP Liquidity and NAV Financing",
-    "answer_block": "Zenith arranges and structures financing opportunities against illiquid positions in PE, VC, credit and alternative investment funds. Assessment considers fund documents, transfer and borrowing restrictions, underlying portfolio value and expected distributions. Financing is delivered with lending partners, subject to diligence and transaction-specific requirements. Zenith does not currently run a fund.",
-    "lede": "Liquidity against illiquid fund interests and portfolio value, with lending partners.",
+    "tools": [
+      {
+        "path": "/nav-financing-check",
+        "label": "NAV financing eligibility check"
+      }
+    ],
+    "h1": "NAV facilities for private equity and credit funds.",
+    "answer_block": "A NAV facility is credit to a fund, secured on the value of its portfolio. Zenith arranges NAV facilities for private equity, venture, credit and secondaries funds, from US$10M, with banks and specialist NAV lenders among the about 75 credit funds we work with. We read the fund documents, size the facility against what the investor committee will accept, run the lender process and negotiate the terms. Zenith arranges; it does not lend or run a fund. Investors borrowing against their own fund stakes should see LP liquidity.",
+    "lede": "The fund is invested, companies need follow-on capital and the next fundraise is years away. We arrange credit against the portfolio, at a size your investors will accept.",
     "audience": [
       {
-        "label": "Businesses and capital partners",
-        "detail": "Liquidity against illiquid fund interests and portfolio value, with lending partners."
+        "label": "Funds past their investment period",
+        "detail": "Little dry powder left, and portfolio companies that need follow-on capital or a bolt-on before exit."
+      },
+      {
+        "label": "Credit and secondaries funds",
+        "detail": "Diversified books of loans or fund interests, which lenders finance at higher loan-to-value than single-asset portfolios."
+      },
+      {
+        "label": "Managers whose exits have slowed",
+        "detail": "Investors want cash back. A facility can bridge to exits, with the investor committee's consent."
       }
     ],
     "phases": [
       {
-        "label": "Step",
-        "title": "Assess",
+        "label": "Phase",
+        "title": "Read the documents",
         "items": [
-          "Review the financial position and relevant documents."
+          "Borrowing limits, permitted uses and the consents the fund documents require",
+          "How a NAV facility sits beside any subscription line",
+          "Use of proceeds stated plainly: follow-on, refinancing or distributions"
         ]
       },
       {
-        "label": "Step",
-        "title": "Structure",
+        "label": "Phase",
+        "title": "Size and place",
         "items": [
-          "Agree the scope, counterparties and decision requirements."
+          "Portfolio tested on concentration, valuation policy and expected exits",
+          "Facility sized at a loan-to-value the investors will accept",
+          "Banks and specialist NAV lenders approached to one timetable"
         ]
       },
       {
-        "label": "Step",
-        "title": "Coordinate",
+        "label": "Phase",
+        "title": "Negotiate and close",
         "items": [
-          "Manage diligence and the agreed work programme."
+          "Term sheets compared on all-in cost, cash sweep and loan-to-value triggers",
+          "Investor committee paper and the investor conversation planned with you",
+          "Documents, security and reporting in place before the first drawing"
         ]
       }
     ],
     "parameters_table": [
       {
-        "parameter": "Scope",
-        "range": "Agreed for each engagement"
+        "parameter": "Borrower",
+        "range": "The fund, or a holding vehicle beneath it"
       },
       {
-        "parameter": "Delivery",
-        "range": "With the client and relevant partners"
+        "parameter": "Facility size",
+        "range": "From US$10M, sized on the portfolio"
+      },
+      {
+        "parameter": "Loan-to-value",
+        "range": "Most primary NAV facilities closed below 25% in 2025 (Proskauer, 2026)"
+      },
+      {
+        "parameter": "Pricing",
+        "range": "Mostly 4% to 5% over SOFR, with 1% to 2% upfront fees, in 2025 (Proskauer, 2026)"
+      },
+      {
+        "parameter": "Term",
+        "range": "Typically 3 to 5 years, repaid from exits (Callan, 2025)"
+      },
+      {
+        "parameter": "Lenders",
+        "range": "Banks, specialist NAV lenders and credit funds"
+      },
+      {
+        "parameter": "Not for",
+        "range": "Investors borrowing against their own fund stakes: see LP liquidity"
       }
     ],
-    "commercial_model": "Scope and fees are agreed in writing before work begins.",
+    "commercial_model": "A retainer covers the document review, sizing and lender process. A success fee is paid when the facility closes. Both are agreed in writing before work begins.",
     "industries": [
       "asset-managers-and-funds"
     ],
     "faq": [
       {
-        "question": "What does LP Liquidity and NAV Financing cover?",
-        "answer": "Zenith arranges and structures financing opportunities against illiquid positions in PE, VC, credit and alternative investment funds. Assessment considers fund documents, transfer and borrowing restrictions, underlying portfolio value and expected distributions. Financing is delivered with lending partners, subject to diligence and transaction-specific requirements. Zenith does not currently run a fund."
+        "question": "How is a NAV facility different from a subscription line?",
+        "answer": "A subscription line is secured on investors' uncalled commitments and is used early in a fund's life. A NAV facility is secured on the portfolio and is used once the fund is invested. Many funds run both."
+      },
+      {
+        "question": "Do our investors need to consent?",
+        "answer": "Often yes. ILPA's 2024 guidance asks GPs to get investor committee consent unless the fund documents clearly allow the facility, and always when it funds a distribution. We plan that conversation with you before any lender sees the fund."
+      },
+      {
+        "question": "What do funds use it for?",
+        "answer": "Follow-on investment is the most common use. Funding distributions is a small share of deals (Proskauer, 2026), and many investors are wary of it. We set out the trade-off before you decide."
+      },
+      {
+        "question": "What does it cost?",
+        "answer": "Margin, upfront fee, undrawn fee and any cash sweep belong in one calculation. We compare offers on cost over the expected life, not on the headline margin."
+      },
+      {
+        "question": "How is this different from your LP liquidity work?",
+        "answer": "Here the borrower is the fund, against its portfolio. In LP liquidity the borrower is an investor, against its stakes in one or more funds."
+      },
+      {
+        "question": "How are you paid?",
+        "answer": "A retainer covers the document review, sizing and lender process. A success fee is paid when the facility closes. Both are agreed in writing before work begins."
       }
-    ]
+    ],
+    "h1_mark": "private equity and credit funds."
   },
   {
     "slug": "gp-financing",
     "pillar": "investment-management",
     "name": "GP Financing",
-    "h1": "GP Financing",
-    "answer_block": "Zenith works with lending partners to arrange and structure GP commitment financing. Assessment covers the commitment schedule, source of repayment, fund documentation and relevant restrictions. This is a transaction-specific financing process, not a fund product or a guarantee of credit availability.",
-    "lede": "Commitment financing assessed around the general partner’s obligations and cash flows.",
+    "h1": "Credit for GP commitments and management companies.",
+    "answer_block": "GP financing is credit to a fund manager, its partners or its management company. It funds the GP commitment to a new fund, a new strategy, a partner succession or working capital, and is secured on management fees, carried interest and the GP's own fund interests. Zenith arranges GP financing with specialist lenders among the about 75 credit funds we work with. We read the fund and management company documents, size the facility on fee and carry cash flows, run the lender process and negotiate the terms. Zenith arranges; it does not lend or run a fund.",
+    "lede": "Investors expect the manager to commit its own money to each fund, and the cheque grows with every vintage. We arrange credit so the partners can fund it without selling a stake in the firm.",
     "audience": [
       {
-        "label": "Businesses and capital partners",
-        "detail": "Commitment financing assessed around the general partner’s obligations and cash flows."
+        "label": "Managers raising the next fund",
+        "detail": "The GP commitment to a larger fund falls due before carry from earlier funds is paid."
+      },
+      {
+        "label": "Firms in a partner succession",
+        "detail": "Senior partners stepping back, and the next partners buying into the firm and its carry."
+      },
+      {
+        "label": "Firms launching a new strategy",
+        "detail": "Seed capital and a team for a new strategy, funded against fees from the existing funds."
       }
     ],
     "phases": [
       {
-        "label": "Step",
-        "title": "Assess",
+        "label": "Phase",
+        "title": "Read the documents",
         "items": [
-          "Review the financial position and relevant documents."
+          "Fund agreements, management company accounts and the carry waterfall",
+          "What the documents let the GP pledge, and what investors must be told",
+          "Credit already in place at the fund and the management company"
         ]
       },
       {
-        "label": "Step",
-        "title": "Structure",
+        "label": "Phase",
+        "title": "Size and place",
         "items": [
-          "Agree the scope, counterparties and decision requirements."
+          "Facility sized on management fees, expected carry and the GP's fund interests",
+          "Structure chosen: GP commitment loan, management company loan or a partner loan programme",
+          "Specialist GP lenders and credit funds approached to one timetable"
         ]
       },
       {
-        "label": "Step",
-        "title": "Coordinate",
+        "label": "Phase",
+        "title": "Negotiate and close",
         "items": [
-          "Manage diligence and the agreed work programme."
+          "Term sheets compared on cost, security and control, not headline margin",
+          "Key-person and fee terms negotiated against the fundraising plan",
+          "Documents and security in place before the commitment falls due"
         ]
       }
     ],
     "parameters_table": [
       {
-        "parameter": "Scope",
-        "range": "Agreed for each engagement"
+        "parameter": "Borrower",
+        "range": "The GP entity, the management company or the partners"
       },
       {
-        "parameter": "Delivery",
-        "range": "With the client and relevant partners"
+        "parameter": "Uses",
+        "range": "GP commitments, new strategies, partner succession, working capital"
+      },
+      {
+        "parameter": "Security",
+        "range": "Management fees, carried interest and the GP's own fund interests"
+      },
+      {
+        "parameter": "Facility size",
+        "range": "From US$10M, sized on fee and carry cash flows"
+      },
+      {
+        "parameter": "Lenders",
+        "range": "Specialist GP lenders, banks with fund finance desks and credit funds"
+      },
+      {
+        "parameter": "Not for",
+        "range": "Funds borrowing against their portfolio (see NAV facilities) or investors borrowing against fund stakes (see LP liquidity)"
       }
     ],
-    "commercial_model": "Scope and fees are agreed in writing before work begins.",
+    "commercial_model": "A retainer covers the document review, sizing and lender process. A success fee is paid when the facility closes. Both are agreed in writing before work begins.",
     "industries": [
       "asset-managers-and-funds"
     ],
     "faq": [
       {
-        "question": "What does GP Financing cover?",
-        "answer": "Zenith works with lending partners to arrange and structure GP commitment financing. Assessment covers the commitment schedule, source of repayment, fund documentation and relevant restrictions. This is a transaction-specific financing process, not a fund product or a guarantee of credit availability."
+        "question": "What can GP financing pay for?",
+        "answer": "The GP commitment to a new fund, seed capital for a new strategy, buying out a retiring partner, or working capital while a fund is raised."
+      },
+      {
+        "question": "What do lenders secure it on?",
+        "answer": "Usually the management fee stream, carried interest from existing funds and the GP's own interests in its funds. The record of the earlier funds carries much of the weight."
+      },
+      {
+        "question": "Do our fund investors need to know?",
+        "answer": "It depends on the fund documents. Some limit what the GP can pledge or require disclosure. We read them first and plan any conversation with your investors."
+      },
+      {
+        "question": "Is this the same as selling a GP stake?",
+        "answer": "No. A GP stake sale gives an investor a permanent share of the firm's economics. GP financing is credit: it is repaid, and the partners keep the firm."
+      },
+      {
+        "question": "How are you paid?",
+        "answer": "A retainer covers the document review, sizing and lender process. A success fee is paid when the facility closes. Both are agreed in writing before work begins."
       }
-    ]
+    ],
+    "h1_mark": "management companies."
   }
 ]

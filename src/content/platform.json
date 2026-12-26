@@ -344,14 +344,14 @@
       "name": "LP Liquidity and NAV Financing",
       "pillar": "investment-management",
       "path": "/investment-management/lp-liquidity-and-nav-financing",
-      "oneLine": "Liquidity against illiquid fund interests and portfolio value, with lending partners."
+      "oneLine": "NAV facilities for private equity, venture, credit and secondaries funds, sized on the portfolio."
     },
     {
       "slug": "gp-financing",
       "name": "GP Financing",
       "pillar": "investment-management",
       "path": "/investment-management/gp-financing",
-      "oneLine": "Commitment financing assessed around the general partner’s obligations and cash flows."
+      "oneLine": "Credit for GP commitments, new strategies and partner succession, secured on fees and carry."
     }
   ],
   "secondary": [

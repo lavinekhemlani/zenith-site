@@ -25,6 +25,13 @@ import { caseCount, insightsByService, tombstonesByService } from "@/v2/data/con
 import { IMG } from "@/v2/pages/homes/parts";
 import type { PillarSlug } from "@/v2/data/types";
 
+// Pages whose content really changed after the August review (R17: the date follows the content, never the build).
+const REVIEWED: Record<string, string> = {
+  "private-credit": "2026-12-26",
+  "lp-liquidity-and-nav-financing": "2026-12-26",
+  "gp-financing": "2026-12-26",
+};
+
 const SERVICE_IMAGE: Record<string, string> = {
   "debt-placement": IMG.towers,
   "private-credit": IMG.city,
@@ -202,7 +209,7 @@ export default function ServicePage({ pillar }: { pillar: PillarSlug }) {
       <Section>
         <SectionHead title={`Also in ${PILLARS[pillar].name.toLowerCase()}`} />
         <LinkRows items={siblings.map((s) => ({ to: s.path, name: s.name, detail: s.oneLine }))} />
-        <LastReviewed date="2026-08-01" />
+        <LastReviewed date={REVIEWED[service.slug] ?? "2026-08-01"} />
       </Section>
 
       <CTASection />

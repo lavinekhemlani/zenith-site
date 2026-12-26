@@ -9,6 +9,7 @@ import { cases as jsonCases, lastReviewed, type Case } from "@/content";
 
 const STATUS_LABEL: Record<Case["status"], string> = {
   secured: "Secured",
+  "term-sheet": "Term sheet",
   live: "Current mandate",
   closed: "Completed",
   advised: "Advised",

@@ -278,13 +278,13 @@
   {
     "service": "lp-liquidity-and-nav-financing",
     "industry": "asset-managers-and-funds",
-    "copy": "Liquidity against illiquid fund interests and portfolio value, with lending partners.",
+    "copy": "NAV facilities for private equity, venture, credit and secondaries funds, sized on the portfolio.",
     "weight": 1
   },
   {
     "service": "gp-financing",
     "industry": "asset-managers-and-funds",
-    "copy": "Commitment financing assessed around the general partner’s obligations and cash flows.",
+    "copy": "Credit for GP commitments, new strategies and partner succession, secured on fees and carry.",
     "weight": 1
   }
 ]

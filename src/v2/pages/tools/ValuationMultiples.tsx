@@ -309,13 +309,13 @@ export default function ValuationMultiples() {
   return (
     <ToolPage
       path={TOOL_PATH}
-      title="Valuation Multiples 2025: SDE, EBITDA and Revenue | Zenith"
-      description="What private businesses sold for in 2025: SDE, EBITDA and revenue multiples from BizBuySell, GF Data, SaaS Capital and Damodaran, with a free estimator."
+      title="SDE, EBITDA and Revenue Multiples (2025 Data) | Zenith"
+      description="What private businesses sold for in 2025, the latest full year of data: SDE, EBITDA and revenue multiples from BizBuySell, GF Data and SaaS Capital."
       eyebrow="Free tool / Valuation"
       h1="Valuation Multiples: SDE, EBITDA and Revenue (2025 data)"
       intro="Private businesses sell for a multiple of earnings, and which earnings depends on size and model: SDE for owner-run firms, EBITDA for team-run companies, revenue or ARR when profit is reinvested. See the published ranges, then place your own business within them."
       answer="Most US private businesses sell for a multiple of earnings. Small owner-run firms averaged 2.61x seller's discretionary earnings in 2025 (BizBuySell). Companies worth US$10M to US$500M averaged 7.2x adjusted EBITDA (GF Data). Revenue multiples apply when profit is reinvested; SaaS Capital's 2025 model puts private SaaS near 4.8x to 5.3x ARR."
-      meta={["2025 data", "Sources: BizBuySell, GF Data, SaaS Capital, Damodaran", "No sign-up"]}
+      meta={["Full-year 2025 data", "Sources: BizBuySell, GF Data, SaaS Capital, Damodaran", "No sign-up"]}
     >
       <Block label="The table" title="Which multiple applies, and what the data says." lead="Four earnings bases, each with the published 2025 figure it is anchored on.">
         <div className="t-table-wrap">

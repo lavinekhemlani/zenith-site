@@ -36,7 +36,7 @@ export type Industry =
   | "ecommerce-and-dtc"
   | "consumer-and-cpg";
 
-export type CaseStatus = "secured" | "live" | "closed" | "advised" | "ongoing";
+export type CaseStatus = "secured" | "term-sheet" | "live" | "closed" | "advised" | "ongoing";
 
 export interface CaseBody {
   situation: string;

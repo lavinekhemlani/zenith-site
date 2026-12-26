@@ -40,8 +40,21 @@ const ORG_JSONLD = JSON.stringify({
   name: "Zenith Group",
   alternateName: "Zenith",
   url: BASE_URL,
-  logo: `${BASE_URL}/favicon.png`,
+  // Organization completed 26 Dec 2026 (R7): logo as an ImageObject, country-level address (never a city), contactPoint.
+  logo: { "@type": "ImageObject", url: `${BASE_URL}/favicon.png`, width: 540, height: 540, caption: "Zenith" },
   image: DEFAULT_OG_IMAGE,
+  email: "lavine@zenith-grp.co",
+  address: { "@type": "PostalAddress", addressCountry: "AE" },
+  areaServed: "Worldwide",
+  contactPoint: [
+    {
+      "@type": "ContactPoint",
+      contactType: "new business",
+      email: "lavine@zenith-grp.co",
+      url: `${BASE_URL}/contact`,
+      availableLanguage: ["English"],
+    },
+  ],
   description:
     "Zenith is an advisory and investment platform with three pillars: Investment Banking (M&A, credit placement, equity and fund placement, project finance), Office of the CFO (fractional CFO, finance operations, fundraise readiness, embedded operators) and Investment Management (private credit, NAV financing, LP liquidity and GP financing arranged with lending partners).",
   slogan: "Advisory and capital, built to compound.",
@@ -192,6 +205,9 @@ function titleCase(slug) {
   return slug.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
+// Filled in main() from the sitemap: intermediate crumbs are only listed when they are real pages.
+let ROUTE_SET = null;
+
 function breadcrumbSchema(path, leafName) {
   // /v1 is a path prefix, not a page: fold it into the next crumb (/v1/blog -> "Blog").
   const raw = path.split("/").filter(Boolean);
@@ -203,8 +219,10 @@ function breadcrumbSchema(path, leafName) {
   segments.forEach((seg, i) => {
     acc += `/${seg}`;
     const isLeaf = i === segments.length - 1;
+    // /firm has no page of its own (26 Dec 2026: the /firm crumb was a 404), so skip non-pages.
+    if (!isLeaf && ROUTE_SET && !ROUTE_SET.has(acc)) return;
     const name = (isLeaf && leafName && (path.includes("/blog/") || !CRUMB_LABELS[seg]) ? leafName : CRUMB_LABELS[seg]) || titleCase(seg);
-    items.push({ "@type": "ListItem", position: i + 2, name, item: `${BASE_URL}${acc}` });
+    items.push({ "@type": "ListItem", position: items.length + 1, name, item: `${BASE_URL}${acc}` });
   });
   return `<script type="application/ld+json">${JSON.stringify({
     "@context": "https://schema.org",
@@ -255,6 +273,21 @@ const AUTHOR = {
   ...sameAsFor("Lavine Hemlani"),
   worksFor: { "@type": "Organization", name: "Zenith Group", url: BASE_URL },
 };
+// The byline on the page is the schema author. Lavine keeps his full record; other named team members get theirs.
+function authorFor(post) {
+  const name = (post.author_name || "").trim();
+  if (!name || name === "Lavine Hemlani") return AUTHOR;
+  const person = TEAM_PEOPLE.find((p) => p.name === name);
+  return {
+    "@type": "Person",
+    name,
+    ...(person?.role || post.author_role ? { jobTitle: person?.role || post.author_role } : {}),
+    ...(person ? { url: `${BASE_URL}/firm/team` } : {}),
+    ...sameAsFor(name),
+    worksFor: { "@type": "Organization", name: "Zenith Group", url: BASE_URL },
+  };
+}
+
 const PUBLISHER = {
   "@type": "Organization",
   name: "Zenith Group",
@@ -273,7 +306,7 @@ function articleSchema(blogPost, canonical, description) {
     image: blogPost.featured_image ? new URL(blogPost.featured_image, BASE_URL).href : DEFAULT_OG_IMAGE,
     datePublished: blogPost.published_at || undefined,
     dateModified: blogPost.updated_at || blogPost.published_at || undefined,
-    author: AUTHOR,
+    author: authorFor(blogPost),
     publisher: PUBLISHER,
     mainEntityOfPage: { "@type": "WebPage", "@id": canonical },
   });
@@ -388,6 +421,7 @@ async function main() {
   }
 
   const routes = routesFromSitemap();
+  ROUTE_SET = new Set(routes);
   let ok = 0;
   const failed = [];
 

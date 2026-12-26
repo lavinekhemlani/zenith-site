@@ -7,6 +7,13 @@ export type ContactPayload = {
   email: string;
   company?: string;
   message: string;
+  // Added 26 Dec 2026 (enquiry source and deal fit). All optional so older callers keep working.
+  mandate?: string;
+  dealSize?: string;
+  timeline?: string;
+  heardAbout?: string;
+  landingPage?: string;
+  referrer?: string;
 };
 
 const ENDPOINT = "https://formsubmit.co/ajax/lavine@zenith-grp.co";
@@ -21,6 +28,12 @@ export async function sendContact(p: ContactPayload): Promise<void> {
       email: p.email,
       company: p.company ?? "",
       message: p.message,
+      ...(p.mandate ? { mandate: p.mandate } : {}),
+      ...(p.dealSize ? { deal_size: p.dealSize } : {}),
+      ...(p.timeline ? { timeline: p.timeline } : {}),
+      ...(p.heardAbout ? { heard_about: p.heardAbout } : {}),
+      ...(p.landingPage ? { landing_page: p.landingPage } : {}),
+      ...(p.referrer ? { referrer: p.referrer } : {}),
       _subject: `New enquiry from ${name || p.email}${p.company ? ` (${p.company})` : ""}`,
       _cc: "shreyas@zenith-grp.co",
       _replyto: p.email,

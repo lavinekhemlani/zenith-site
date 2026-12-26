@@ -154,26 +154,27 @@
     }
   },
   "/investment-management/lp-liquidity-and-nav-financing": {
-    "title": "NAV Financing and LP Liquidity | Zenith",
-    "description": "NAV financing and LP liquidity against illiquid PE, VC, credit and alternative fund positions, arranged with lending partners. Zenith runs no fund.",
+    "title": "NAV Facilities for PE and Credit Funds | Zenith",
+    "description": "NAV facilities for private equity, venture, credit and secondaries funds from US$10M, sized on the portfolio and placed with specialist NAV lenders.",
     "service": {
-      "name": "NAV financing and LP liquidity",
+      "name": "NAV facilities for funds",
       "serviceType": [
         "NAV financing",
         "NAV loan",
-        "LP liquidity",
-        "Fund interest financing"
+        "NAV facility",
+        "Fund-level financing"
       ]
     }
   },
   "/investment-management/gp-financing": {
     "title": "GP Financing and GP Commitment Loans | Zenith",
-    "description": "GP commitment financing arranged with lending partners, assessed on the commitment schedule, source of repayment and fund documents. Not a fund product.",
+    "description": "Credit for GP commitments, new strategies and partner succession, secured on management fees, carry and GP fund interests. Arranged with lenders.",
     "service": {
       "name": "GP financing",
       "serviceType": [
         "GP commitment financing",
-        "GP financing"
+        "GP financing",
+        "Management company financing"
       ]
     }
   },
@@ -290,8 +291,8 @@
     "description": "Twelve US lender types side by side: what each funds, typical ticket, tenor, structures and what it needs to see. Filter by need. Free PDF."
   },
   "/valuation-multiples": {
-    "title": "Valuation Multiples 2025: SDE, EBITDA and Revenue | Zenith",
-    "description": "What private businesses sold for in 2025: SDE, EBITDA and revenue multiples from BizBuySell, GF Data, SaaS Capital and Damodaran, with an estimator."
+    "title": "SDE, EBITDA and Revenue Multiples (2025 Data) | Zenith",
+    "description": "What private businesses sold for in 2025, the latest full year of data: SDE, EBITDA and revenue multiples from BizBuySell, GF Data and SaaS Capital."
   },
   "/work/west-africa-integrated-steel-complex": {
     "title": "Steel Project Finance: Phased Funding Plan | Zenith",
