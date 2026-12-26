@@ -14,8 +14,7 @@ export type ServiceSlug =
   | "fundraise-readiness"
   | "finance-operations-and-bookkeeping"
   | "lp-liquidity-and-nav-financing"
-  | "gp-financing"
-  | "platform-acquisitions";
+  | "gp-financing";
 
 export type IndustrySlug =
   | "lending-and-fintech"

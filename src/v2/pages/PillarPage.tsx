@@ -37,7 +37,6 @@ export default function PillarPage({ pillar }: { pillar: PillarSlug }) {
     </StorySection>}
     {proof.length > 0 && <StorySection label="Proof"><ProofTiles items={proof.slice(0, 3)} /></StorySection>}
     {"examples" in copy && copy.examples && <StorySection label="Selected client contexts" tone="band"><div className="st-contexts">{copy.examples.map((e) => <article key={e.title}><p className="mono">{e.title}</p><p className="small" style={{ marginTop: 12 }}>{e.body}</p></article>)}</div></StorySection>}
-    {"acquisitions" in copy && copy.acquisitions && <StorySection label={copy.acquisitions.title} tone="band"><p className="lede st-line" style={{ marginTop: 0 }}>{copy.acquisitions.body.split(". ")[0]}.</p><div className="st-more-stack"><ReadMore summary="Read more"><p className="small">{copy.acquisitions.body}</p></ReadMore></div></StorySection>}
     {sectors.length > 0 && <StorySection label="Industries"><ChipLinks items={sectors.map((i) => ({ to: `/industries/${i.slug}`, label: i.name }))} /></StorySection>}
     <StorySection label="Common questions" tone="band"><FaqAccordion faq={copy.faq} /></StorySection><CTASection />
   </V2Page>;
@@ -54,7 +53,6 @@ function CommunityPillarPage({ pillar }: { pillar: PillarSlug }) {
     <Section><AnswerBlock>{copy.body[0]}</AnswerBlock><div style={{ maxWidth: "68ch", marginTop: 28 }}>{copy.body.slice(1).map((p) => <p className="lede" style={{ marginTop: 20 }} key={p}>{p}</p>)}</div></Section>
     {services.length > 0 && <Section tone="band"><SectionHead title="Services" support={meta.blurb} /><LinkRows items={services.map((s, idx) => ({ to: s.path, name: s.name, detail: s.oneLine, index: String(idx + 1).padStart(2, "0") }))} /></Section>}
     {"examples" in copy && copy.examples && <Section><SectionHead title="Selected client contexts" /><div className="platform-card-grid">{copy.examples.map((e) => <article className="rule-top" style={{ paddingTop: 20 }} key={e.title}><h3>{e.title}</h3><p style={{ marginTop: 16 }}>{e.body}</p></article>)}</div></Section>}
-    {"acquisitions" in copy && copy.acquisitions && <Section><SectionHead title={copy.acquisitions.title} /><p className="lede" style={{ maxWidth: "65ch" }}>{copy.acquisitions.body}</p></Section>}
     {"format" in copy && <Section tone="band"><div id="nextgen"><SectionHead title="NextGen" /><p className="mono">Format and cadence: {copy.format}</p></div></Section>}
     {sectors.length > 0 && <Section><SectionHead title="Industries" /><LinkRows items={sectors.map((i) => ({ to: `/industries/${i.slug}`, name: i.name, detail: i.lede }))} /></Section>}
     <Section tone="band"><SectionHead title="Questions we are asked" /><FaqList faq={copy.faq} /></Section><CTASection />

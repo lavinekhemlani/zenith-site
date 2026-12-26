@@ -286,11 +286,5 @@
     "industry": "asset-managers-and-funds",
     "copy": "Commitment financing assessed around the general partner’s obligations and cash flows.",
     "weight": 1
-  },
-  {
-    "service": "platform-acquisitions",
-    "industry": "lending-and-fintech",
-    "copy": "Assessing underperforming lending businesses for acquisition and scaling.",
-    "weight": 1
   }
 ]

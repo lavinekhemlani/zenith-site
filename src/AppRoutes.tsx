@@ -59,6 +59,8 @@ const AppRoutes = () => (
       <Route path="/office-of-the-cfo" element={<PillarPage pillar="office-of-the-cfo" />} />
       <Route path="/office-of-the-cfo/:slug" element={<V2ServicePage pillar="office-of-the-cfo" />} />
       <Route path="/investment-management" element={<PillarPage pillar="investment-management" />} />
+      {/* Platform Acquisitions was removed (Lavine, 23 Dec 2026); the old URL goes to the pillar page. */}
+      <Route path="/investment-management/platform-acquisitions" element={<Navigate to="/investment-management" replace />} />
       <Route path="/investment-management/:slug" element={<V2ServicePage pillar="investment-management" />} />
       <Route path="/community" element={<CommunityPage />} />
       <Route path="/capital-markets" element={<OldPillarRedirect pillar="investment-banking" />} />

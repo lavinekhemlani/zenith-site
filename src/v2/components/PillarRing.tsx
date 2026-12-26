@@ -48,8 +48,8 @@ const sector = (a0: number, a1: number) => {
   const o0 = pt(a0, BAND_OUT), o1 = pt(a1, BAND_OUT), i1 = pt(a1, BAND_IN), i0 = pt(a0, BAND_IN);
   return `M ${f(o0.x)} ${f(o0.y)} A ${BAND_OUT} ${BAND_OUT} 0 0 1 ${f(o1.x)} ${f(o1.y)} L ${f(i1.x)} ${f(i1.y)} A ${BAND_IN} ${BAND_IN} 0 0 0 ${f(i0.x)} ${f(i0.y)} Z`;
 };
-// Services sit every 30 degrees: 15, 45, 75, 105 degrees into each 120-degree pillar.
-const serviceAngle = (i: number, j: number) => -90 + 120 * i + 15 + 30 * j;
+// Services sit evenly inside each 120-degree pillar: 4 at 15, 45, 75, 105; 3 at 20, 60, 100.
+const serviceAngle = (i: number, j: number, n: number) => -90 + 120 * i + (120 * (j + 0.5)) / n;
 const shade = (i: number) => ({ "--pc": SHADES[i] }) as CSSProperties;
 
 export function PillarRing({ pillars }: { pillars: Pillar[] }) {
@@ -161,7 +161,7 @@ export function PillarRing({ pillars }: { pillars: Pillar[] }) {
           })}
           {nodes.map((p, i) =>
             services(p.slug).map((s, j) => {
-              const a = serviceAngle(i, j);
+              const a = serviceAngle(i, j, services(p.slug).length);
               const n = pt(a, BAND_OUT);
               const t0 = pt(a, BAND_IN - 2);
               const t1 = pt(a, GREY_OUT - 12);
@@ -193,7 +193,7 @@ export function PillarRing({ pillars }: { pillars: Pillar[] }) {
         </div>
         {nodes.map((p, i) =>
           services(p.slug).map((s, j) => {
-            const a = serviceAngle(i, j);
+            const a = serviceAngle(i, j, services(p.slug).length);
             const at = pt(a, LABEL_R);
             const cos = Math.cos(rad(a));
             const sin = Math.sin(rad(a));
