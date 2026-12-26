@@ -23,7 +23,7 @@ export type StoryVisual =
       caption?: string;
     }
   | { type: "timeline"; title: string; tracks: { label: string; marker: string; at: number }[]; gap: string; caption?: string }
-  | { type: "flow"; title: string; nodes: { title: string; sub?: string }[]; gap?: string; caption?: string }
+  | { type: "flow"; title: string; nodes: { title: string; sub?: string; tags?: string[] }[]; gap?: string; caption?: string }
   | { type: "markets"; title: string; items: string[] }
   | {
       type: "group";
@@ -244,6 +244,13 @@ export function StoryVisualView({ v }: { v: StoryVisual }) {
                 <span className="st-flow-num">{String(i + 1).padStart(2, "0")}</span>
                 <span className="st-flow-title">{n.title}</span>
                 {n.sub && <span className="small st-muted">{n.sub}</span>}
+                {n.tags && n.tags.length > 0 && (
+                  <ul className="st-flow-tags">
+                    {n.tags.map((t) => (
+                      <li key={t}>{t}</li>
+                    ))}
+                  </ul>
+                )}
               </li>
             ))}
           </ol>

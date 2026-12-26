@@ -7,8 +7,8 @@ import PillarPage, { ServicePillarRedirect, OldPillarRedirect } from "./v2/pages
 import V2ServicePage from "./v2/pages/ServicePage";
 import IndustriesIndex from "./v2/pages/IndustriesIndex";
 import V2IndustryPage from "./v2/pages/IndustryPage";
-import ThesesIndex from "./v2/pages/ThesesIndex";
 import ThesisPage from "./v2/pages/ThesisPage";
+import { THESES, OLD_THESIS_PATHS } from "./v2/data/theses";
 import WorkIndex from "./v2/pages/WorkIndex";
 import WorkDetail from "./v2/pages/WorkDetail";
 import InsightsIndex from "./v2/pages/InsightsIndex";
@@ -74,8 +74,15 @@ const AppRoutes = () => (
       <Route path="/industries" element={<IndustriesIndex />} />
       <Route path="/industries/:slug" element={<V2IndustryPage />} />
 
-      <Route path="/thesis" element={<ThesesIndex />} />
-      <Route path="/thesis/:slug" element={<ThesisPage />} />
+      {/* Shreyas 26 Dec 2026: the four credit pages sit under their pillar. Static paths outrank /:slug.
+          Old /thesis/... links redirect (static redirect pages are written by scripts/pages.mjs). */}
+      {THESES.map((t) => (
+        <Route key={t.id} path={t.path} element={<ThesisPage id={t.id} />} />
+      ))}
+      {OLD_THESIS_PATHS.map(([from, to]) => (
+        <Route key={from} path={from} element={<Navigate to={to} replace />} />
+      ))}
+      <Route path="/thesis" element={<Navigate to="/" replace />} />
 
       <Route path="/work" element={<WorkIndex />} />
       <Route path="/work/:slug" element={<WorkDetail />} />

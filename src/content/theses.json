@@ -2,7 +2,7 @@
  {
   "id": "commodities",
   "tab": "Commodities and trade finance",
-  "kicker": "Thesis · Commodities and trade finance",
+  "kicker": "Commodities and trade finance",
   "h1": "The cargo is real. The credit to move it is missing.",
   "lede": "Mid-sized traders and producers move real volume, but their bank lines are sized for a business half their size. We arrange the credit that moves the cargo.",
   "pic": [
@@ -21,6 +21,10 @@
   ],
   "do": [
    [
+    "Offtake contracts",
+    "Set up so lenders can finance against them."
+   ],
+   [
     "Letters of credit and SBLCs",
     "Issued or confirmed so the seller ships and the buyer pays on terms."
    ],
@@ -35,6 +39,10 @@
    [
     "Receivables finance and factoring",
     "Cash on invoice instead of on payment."
+   ],
+   [
+    "Reverse factoring",
+    "Suppliers paid early on invoices the buyer has approved."
    ],
    [
     "Borrowing-base facilities",
@@ -113,67 +121,286 @@
    ],
    "reply": "We come back with a first read within 5 working days."
   },
-  "cta": "Tell us the commodity, the route and the size. If it is not something we should run, we will say so."
+  "cta": "Tell us the commodity, the route and the size. If it is not something we should run, we will say so.",
+  "pillar": "investment-banking",
+  "path": "/investment-banking/commodities-and-trade-finance",
+  "picTags": [
+   [
+    "Offtake contracts",
+    "Pre-export finance",
+    "Prepayment"
+   ],
+   [
+    "Letters of credit and SBLCs",
+    "Inventory and warehouse finance"
+   ],
+   [
+    "Receivables finance",
+    "Factoring",
+    "Reverse factoring"
+   ]
+  ],
+  "picGap": "We help at every stage",
+  "doNote": "We help at every stage of the trade: the offtake contract, the letter of credit, the goods in storage, factoring and reverse factoring.",
+  "viz": {
+   "market": {
+    "type": "columns",
+    "title": "Global trade finance gap, US$ trillion",
+    "unit": "US$tn",
+    "series": [
+     {
+      "label": "Gap",
+      "tone": "ink"
+     }
+    ],
+    "points": [
+     {
+      "x": "2018",
+      "v": [
+       1.5
+      ],
+      "label": "1.5"
+     },
+     {
+      "x": "2020",
+      "v": [
+       1.7
+      ],
+      "label": "1.7"
+     },
+     {
+      "x": "2022",
+      "v": [
+       2.5
+      ],
+      "label": "2.5"
+     },
+     {
+      "x": "2025",
+      "v": [
+       2.5
+      ],
+      "label": "2.5"
+     }
+    ],
+    "caption": "The gap between what companies ask for in trade finance and what banks approve. Source: Asian Development Bank, Trade Finance Gaps, Growth, and Jobs Surveys (2021, 2023, 2025)."
+   },
+   "flow": {
+    "title": "Who is involved, and how the money and documents move",
+    "nodes": [
+     {
+      "id": "lender",
+      "col": 1,
+      "row": 0,
+      "title": "Bank or credit fund",
+      "sub": "lends against the flow",
+      "ink": true
+     },
+     {
+      "id": "producer",
+      "col": 0,
+      "row": 1,
+      "title": "Producer",
+      "sub": "sells the cargo"
+     },
+     {
+      "id": "trader",
+      "col": 1,
+      "row": 1,
+      "title": "Trader",
+      "sub": "our client"
+     },
+     {
+      "id": "buyer",
+      "col": 2,
+      "row": 1,
+      "title": "Buyer",
+      "sub": "creditworthy offtaker"
+     },
+     {
+      "id": "cm",
+      "col": 0,
+      "row": 2,
+      "title": "Collateral manager",
+      "sub": "inspects and controls"
+     },
+     {
+      "id": "ins",
+      "col": 2,
+      "row": 2,
+      "title": "Credit insurer",
+      "sub": "names the lender"
+     }
+    ],
+    "edges": [
+     {
+      "from": "lender",
+      "to": "trader",
+      "kind": "money",
+      "label": "Facility"
+     },
+     {
+      "from": "trader",
+      "to": "producer",
+      "kind": "money",
+      "label": "Pays for|the cargo"
+     },
+     {
+      "from": "producer",
+      "to": "trader",
+      "kind": "paper",
+      "label": "Cargo and|title documents"
+     },
+     {
+      "from": "trader",
+      "to": "buyer",
+      "kind": "paper",
+      "label": "Delivers|the cargo"
+     },
+     {
+      "from": "buyer",
+      "to": "lender",
+      "kind": "money",
+      "label": "Pays on delivery,|repays the lender"
+     },
+     {
+      "from": "cm",
+      "to": "producer",
+      "kind": "paper",
+      "label": "Controls the goods|for the lender"
+     },
+     {
+      "from": "ins",
+      "to": "buyer",
+      "kind": "paper",
+      "label": "Insures the|buyer's payment"
+     }
+    ],
+    "legend": {
+     "money": "Money",
+     "paper": "Documents and security"
+    },
+    "note": "We arrange the facility and package the security. We never take title to the goods."
+   },
+   "timeline": {
+    "title": "Typical weeks to close",
+    "weeks": 12,
+    "rows": [
+     [
+      "First read",
+      0,
+      1
+     ],
+     [
+      "Map the flow",
+      1,
+      2
+     ],
+     [
+      "Package the security",
+      2,
+      6
+     ],
+     [
+      "Term sheets from lenders",
+      3,
+      7
+     ],
+     [
+      "Documents and first drawing",
+      7,
+      12,
+      "light"
+     ]
+    ],
+    "caption": "Term sheets typically come in 3 to 6 weeks once the trade history and contracts are in. Documents and the first drawing depend on the lender. Every flow differs."
+   },
+   "structure": {
+    "type": "layers",
+    "title": "What the lender holds",
+    "layers": [
+     {
+      "title": "Contracts",
+      "sub": "The offtake contract with a creditworthy buyer",
+      "tag": "Pre-export and prepayment"
+     },
+     {
+      "title": "The goods",
+      "sub": "Title and storage checked independently, a collateral manager in control",
+      "tag": "Inventory and warehouse"
+     },
+     {
+      "title": "Insurance",
+      "sub": "Credit and political risk cover naming the lender",
+      "tag": "Buyer risk covered"
+     },
+     {
+      "title": "Price hedging",
+      "sub": "So the collateral holds its value",
+      "tag": "Price risk covered"
+     },
+     {
+      "title": "The receivable",
+      "sub": "The buyer pays into an account the lender controls",
+      "tag": "Receivables and factoring"
+     }
+    ],
+    "side": "Borrowing base: the line grows as the goods and receivables grow",
+    "caption": "The security package lenders need before they finance a flow. We set it up once, the way they need it."
+   }
+  }
  },
  {
   "id": "maritime",
   "tab": "Maritime",
-  "kicker": "Thesis · Maritime",
+  "kicker": "Maritime",
   "h1": "Ships earn in dollars. Financing them should not take a year.",
   "lede": "We arrange credit for shipowners and operators: new builds, second-hand ships, leasebacks and refinancing. We also broker the ships and the charters that make the numbers work.",
   "pic": [
-   "Charter",
+   "Yard or seller",
    "Ship",
-   "Fleet"
+   "Owner"
   ],
   "picNote": [
-   "prove the trade",
-   "new build or second-hand",
+   "newbuild or second-hand",
+   "S&P or newbuild financing",
    "own it once it pays"
   ],
   "gap": [
    "Owners with real cargo demand, especially regional and family-run fleets, struggle to get ship finance at the speed yards and sellers need. Banks now favour the largest owners, so smaller fleets get lower advances, shorter terms or no answer.",
    "The credit has not gone. It has moved to leasing houses, credit funds and export credit agencies, and each one wants a different pack and a different structure.",
-   "The margin in shipping sits with whoever owns the ship. Most growing operators charter in for years because nobody has put the full package together: the charter cover, the ship, the lender and the operator."
+   "The margin in shipping sits with whoever owns the ship. Many growing operators never own one because nobody has put the full package together: the ship, the yard or seller, the lender and the operator."
   ],
   "do": [
    [
-    "New-build finance",
+    "S&P financing",
+    "Financing for second-hand ships, bought to start trading quickly."
+   ],
+   [
+    "Newbuild financing",
     "Pre-delivery and post-delivery financing, arranged alongside the yard contract."
-   ],
-   [
-    "Second-hand acquisition finance",
-    "For in-class vessels bought to start trading quickly."
-   ],
-   [
-    "Sale and leaseback",
-    "Releasing capital tied up in owned ships."
-   ],
-   [
-    "Fleet refinancing",
-    "Consolidating lines as the fleet grows."
    ],
    [
     "Sale and purchase brokering",
     "Finding the right tonnage and negotiating the deal."
    ],
    [
-    "Chartering",
-    "Time and voyage charters to test a trade before buying, and long charters that back the loan."
+    "Yard negotiations",
+    "Our experience lets us run yard negotiations end to end, from the first quotations to financial close."
    ]
   ],
   "steps": [
    [
-    "Prove the trade",
-    "Charter first. Real cargo, real rates and earnings against the cost of the ship."
+    "Negotiate the ship",
+    "Second-hand: find the right tonnage and agree the deal. Newbuild: quotations, specification and payment terms with the yards."
    ],
    [
-    "Finance the fleet",
-    "New build or second-hand. We build the lender pack and valuation, then put term sheets from banks, leasing houses and credit funds side by side. Term sheets typically come in 3 to 6 weeks once documents are in."
+    "Finance it",
+    "S&P or newbuild. We build the lender pack and valuation, then put term sheets from banks, leasing houses and credit funds side by side. Term sheets typically come in 3 to 6 weeks once documents are in."
    ],
    [
-    "Run it",
-    "With an experienced operator. Charter cover and utilisation are the covenants that matter."
+    "Close",
+    "Loan documents, the yard contract or sale agreement, and the conditions lenders set, run through to financial close."
    ]
   ],
   "proof": "We work for the owner, not the lender, and with about 75 credit funds.",
@@ -184,11 +411,7 @@
    ],
    [
     "Can you help before a ship is ordered?",
-    "Yes. Most of the value is set before the yard contract: the charter cover and the financing plan decide what you can afford to build."
-   ],
-   [
-    "Can you refinance an existing lease or bank loan?",
-    "Yes. We compare what it costs now, what the ship is worth today and what a new lender would offer, then tell you if moving is worth the break costs."
+    "Yes. Most of the value is set before the yard contract. We negotiate with the yards from the first quotation, and the financing plan decides what you can afford to build."
    ],
    [
     "Do you work on older ships?",
@@ -263,12 +486,194 @@
    ],
    "reply": "We come back with a first read within 5 working days."
   },
-  "cta": "Send us the ships, the amount and the date you need funds. If it is not something we should run, we will say so."
+  "cta": "Send us the ships, the amount and the date you need funds. If it is not something we should run, we will say so.",
+  "pillar": "investment-banking",
+  "path": "/investment-banking/maritime",
+  "sister": {
+   "label": "Our sister company",
+   "title": "Ship services from our sister company.",
+   "text": "Our sister company has its own experience running ships. These services are provided by our sister company, not by Zenith.",
+   "items": [
+    "Dry dock consulting",
+    "Newbuild management",
+    "Ship management",
+    "And more"
+   ]
+  },
+  "viz": {
+   "market": {
+    "type": "stack",
+    "title": "Ship finance by source, end of 2025",
+    "total": 680,
+    "segments": [
+     {
+      "label": "Banks",
+      "value": 425,
+      "valueLabel": "~US$425bn",
+      "tone": "ink"
+     },
+     {
+      "label": "Leasing, export credit and other lenders",
+      "value": 255,
+      "valueLabel": "~US$255bn",
+      "tone": "light"
+     }
+    ],
+    "callout": {
+     "value": "~US$680bn",
+     "label": "ship finance, all sources"
+    },
+    "caption": "Banks provide just over 60%. The non-bank figure is the difference between the two estimates. Source: Petrofin Research, via Shipping Telegraph (July 2026)."
+   },
+   "flow": {
+    "title": "Who is involved, and how the money and documents move",
+    "nodes": [
+     {
+      "id": "lender",
+      "col": 1,
+      "row": 0,
+      "title": "Lender",
+      "sub": "bank, leasing house or fund",
+      "ink": true
+     },
+     {
+      "id": "yard",
+      "col": 0,
+      "row": 1,
+      "title": "Yard or seller",
+      "sub": "newbuild or second-hand"
+     },
+     {
+      "id": "spv",
+      "col": 1,
+      "row": 1,
+      "title": "Ship-owning company",
+      "sub": "one company per ship"
+     },
+     {
+      "id": "charter",
+      "col": 2,
+      "row": 1,
+      "title": "Charterer",
+      "sub": "if a charter is in place"
+     },
+     {
+      "id": "owner",
+      "col": 1,
+      "row": 2,
+      "title": "Shipowner",
+      "sub": "our client"
+     }
+    ],
+    "edges": [
+     {
+      "from": "lender",
+      "to": "spv",
+      "kind": "money",
+      "label": "Loan|or lease"
+     },
+     {
+      "from": "spv",
+      "to": "lender",
+      "kind": "paper",
+      "label": "Mortgage and|insurances"
+     },
+     {
+      "from": "spv",
+      "to": "yard",
+      "kind": "money",
+      "label": "Pays the|price"
+     },
+     {
+      "from": "yard",
+      "to": "spv",
+      "kind": "paper",
+      "label": "Delivers|the ship"
+     },
+     {
+      "from": "charter",
+      "to": "spv",
+      "kind": "money",
+      "label": "Charter|hire"
+     },
+     {
+      "from": "owner",
+      "to": "spv",
+      "kind": "money",
+      "label": "Equity"
+     }
+    ],
+    "legend": {
+     "money": "Money",
+     "paper": "Documents and security"
+    },
+    "note": "We broker the ship, negotiate with the yard and arrange the financing. Lenders check any charter and who pays it."
+   },
+   "timeline": {
+    "title": "Typical weeks to close, second-hand ship",
+    "weeks": 12,
+    "rows": [
+     [
+      "First read",
+      0,
+      1
+     ],
+     [
+      "Negotiate the ship",
+      1,
+      5
+     ],
+     [
+      "Lender pack and valuation",
+      2,
+      4
+     ],
+     [
+      "Term sheets from lenders",
+      4,
+      8
+     ],
+     [
+      "Documents and delivery",
+      8,
+      12,
+      "light"
+     ]
+    ],
+    "caption": "Term sheets typically come in 3 to 6 weeks once documents are in. Newbuild financing runs alongside the yard contract, with payments over the build. Every deal differs."
+   },
+   "structure": {
+    "type": "layers",
+    "title": "How a ship purchase is financed",
+    "sized": true,
+    "layers": [
+     {
+      "title": "Owner equity",
+      "sub": "The rest of the price",
+      "weight": 3
+     },
+     {
+      "title": "Second-lien credit",
+      "sub": "From a credit fund, where a gap remains",
+      "weight": 1.2,
+      "light": true
+     },
+     {
+      "title": "Senior loan or lease",
+      "sub": "First mortgage on the ship, sized on its independent value",
+      "weight": 5.8,
+      "ink": true
+     }
+    ],
+    "side": "One specialist ship lender, Danish Ship Finance, lends at most 70% of market value",
+    "caption": "Illustrative. The advance depends on the ship, its age, the charter and the owner. Source for the 70% cap: Danish Ship Finance."
+   }
+  }
  },
  {
   "id": "lp-liquidity",
   "tab": "LP liquidity",
-  "kicker": "Thesis · LP liquidity",
+  "kicker": "LP liquidity",
   "h1": "Liquidity without selling.",
   "lede": "Investors, family offices and fund managers hold value they cannot reach for years. We arrange credit against fund interests and portfolios, so they get cash without selling at a discount.",
   "pic": [
@@ -297,14 +702,6 @@
    [
     "Subscription lines",
     "Credit to a fund against uncalled investor commitments."
-   ],
-   [
-    "GP financing",
-    "Helping managers fund their own commitment to their fund."
-   ],
-   [
-    "Hybrid facilities",
-    "For funds part-way through deploying, secured on both the commitments and the portfolio."
    ]
   ],
   "steps": [
@@ -364,10 +761,6 @@
    [
     "Funds",
     "A NAV facility for follow-ons, refinancing or returning cash to investors, with the investor consents it needs."
-   ],
-   [
-    "Managers",
-    "Credit to fund the GP commitment, a succession or a new strategy."
    ]
   ],
   "compare": {
@@ -407,7 +800,7 @@
    ],
    [
     "Loan-to-value",
-    "Most primary NAV facilities closed below 25% in 2025, the largest share at 5% to 10% (Proskauer, 2026)"
+    "Most primary NAV facilities closed below 25% in 2025 (Proskauer, 2026)"
    ],
    [
     "Term",
@@ -489,12 +882,187 @@
      "Interest and fees for the time the credit is out, repaid from distributions."
     ]
    ]
+  },
+  "pillar": "investment-management",
+  "path": "/investment-management/lp-liquidity",
+  "viz": {
+   "market": {
+    "type": "bars",
+    "title": "Closing loan-to-value, primary NAV facilities, 2025",
+    "axis": "Share of facilities",
+    "max": 40,
+    "items": [
+     {
+      "label": "Below 5%",
+      "value": 23,
+      "valueLabel": "23%"
+     },
+     {
+      "label": "5% to 10%",
+      "value": 32,
+      "valueLabel": "32%"
+     },
+     {
+      "label": "10% to 25%",
+      "value": 36,
+      "valueLabel": "36%"
+     },
+     {
+      "label": "25% or more",
+      "value": 9,
+      "valueLabel": "9%"
+     }
+    ],
+    "caption": "Source: Proskauer, Insights on the NAV Financing Market, Full Year 2025 (February 2026), a survey of banks, non-bank lenders and borrowers. Secondaries facilities closed higher: 57% at 25% to 50%."
+   },
+   "flow": {
+    "title": "Who is involved in an LP loan, and how the money and documents move",
+    "nodes": [
+     {
+      "id": "lender",
+      "col": 1,
+      "row": 0,
+      "title": "Specialist lender",
+      "sub": "fund-finance or NAV lender",
+      "ink": true
+     },
+     {
+      "id": "inv",
+      "col": 0,
+      "row": 1,
+      "title": "Investor",
+      "sub": "our client"
+     },
+     {
+      "id": "spv",
+      "col": 1,
+      "row": 1,
+      "title": "Holding company",
+      "sub": "holds the fund interests"
+     },
+     {
+      "id": "funds",
+      "col": 2,
+      "row": 1,
+      "title": "The funds",
+      "sub": "PE, VC, credit, real assets"
+     },
+     {
+      "id": "mgr",
+      "col": 2,
+      "row": 0,
+      "title": "Fund managers",
+      "sub": "consent where needed"
+     }
+    ],
+    "edges": [
+     {
+      "from": "inv",
+      "to": "spv",
+      "kind": "paper",
+      "label": "Fund|interests"
+     },
+     {
+      "from": "spv",
+      "to": "inv",
+      "kind": "money",
+      "label": "Cash|today"
+     },
+     {
+      "from": "lender",
+      "to": "spv",
+      "kind": "money",
+      "label": "Loan"
+     },
+     {
+      "from": "spv",
+      "to": "lender",
+      "kind": "paper",
+      "label": "Pledge over|the interests"
+     },
+     {
+      "from": "funds",
+      "to": "spv",
+      "kind": "money",
+      "label": "Distributions|repay the loan"
+     },
+     {
+      "from": "mgr",
+      "to": "funds",
+      "kind": "paper",
+      "label": "Consent to|the pledge"
+     }
+    ],
+    "legend": {
+     "money": "Money",
+     "paper": "Documents and security"
+    },
+    "note": "A NAV facility works the same way one level down: the fund borrows against its portfolio."
+   },
+   "timeline": {
+    "title": "Typical weeks to close",
+    "weeks": 12,
+    "rows": [
+     [
+      "First read",
+      0,
+      1
+     ],
+     [
+      "Read the documents",
+      1,
+      4
+     ],
+     [
+      "Value the position",
+      2,
+      4
+     ],
+     [
+      "Term sheets from lenders",
+      4,
+      8
+     ],
+     [
+      "Consents and documents",
+      8,
+      12,
+      "light"
+     ]
+    ],
+    "caption": "Term sheets typically come in 3 to 6 weeks once documents are in. Reading the fund documents takes the most time. Consents and the lender set the pace."
+   },
+   "structure": {
+    "type": "layers",
+    "title": "Where each facility sits",
+    "layers": [
+     {
+      "title": "Investors' uncalled commitments",
+      "sub": "Capital the fund has not yet called",
+      "tag": "Subscription lines",
+      "tagSub": "Credit to a fund against uncalled investor commitments."
+     },
+     {
+      "title": "Investors' fund interests",
+      "sub": "What each investor holds in one or more funds",
+      "tag": "LP loans",
+      "tagSub": "Credit to an investor against their interests in one or more funds."
+     },
+     {
+      "title": "The fund's portfolio",
+      "sub": "The companies and assets the fund owns",
+      "tag": "NAV facilities",
+      "tagSub": "Credit to a fund against the value of its portfolio."
+     }
+    ],
+    "caption": "Three facilities, three kinds of security. Which one fits depends on who needs the cash and where the fund is in its life."
+   }
   }
  },
  {
   "id": "secondaries",
   "tab": "Secondaries",
-  "kicker": "Thesis · Secondaries",
+  "kicker": "Secondaries",
   "h1": "The exit before the exit.",
   "lede": "When the listing or the sale is years away, secondaries give investors, founders and funds a way out, and give the right buyers a way in, at a fair price.",
   "pic": [
@@ -602,6 +1170,207 @@
    "reply": "We come back with a first view on price and buyers within 5 working days."
   },
   "risk": "For professional investors only. Private company shares and fund interests are illiquid, can be hard to sell and can lose all their value. Past transactions do not predict future results. Zenith does not give tax or legal advice. Regulated transactions are carried out by or through licensed partners. Zenith never asks for money or personal details through unsolicited calls or messages.",
-  "cta": "Tell us the position and your deadline. If it is not something we should run, we will say so."
+  "cta": "Tell us the position and your deadline. If it is not something we should run, we will say so.",
+  "pillar": "investment-management",
+  "path": "/investment-management/secondaries",
+  "viz": {
+   "market": {
+    "type": "columns",
+    "title": "Global secondary volume, US$ billion",
+    "unit": "US$bn",
+    "series": [
+     {
+      "label": "LP-led",
+      "tone": "ink"
+     },
+     {
+      "label": "GP-led",
+      "tone": "light"
+     }
+    ],
+    "points": [
+     {
+      "x": "2019",
+      "v": [
+       62,
+       26
+      ],
+      "label": "88"
+     },
+     {
+      "x": "2020",
+      "v": [
+       25,
+       35
+      ],
+      "label": "60"
+     },
+     {
+      "x": "2021",
+      "v": [
+       64,
+       68
+      ],
+      "label": "132"
+     },
+     {
+      "x": "2022",
+      "v": [
+       56,
+       52
+      ],
+      "label": "108"
+     },
+     {
+      "x": "2023",
+      "v": [
+       60,
+       52
+      ],
+      "label": "112"
+     },
+     {
+      "x": "2024",
+      "v": [
+       87,
+       75
+      ],
+      "label": "162"
+     },
+     {
+      "x": "2025",
+      "v": [
+       125,
+       115
+      ],
+      "label": "240"
+     }
+    ],
+    "caption": "Source: Jefferies, Global Secondary Market Review, January 2025 (2019 to 2024) and February 2026 (2025)."
+   },
+   "flow": {
+    "title": "Who is involved in a stake sale, and how the money and documents move",
+    "nodes": [
+     {
+      "id": "mgr",
+      "col": 1,
+      "row": 0,
+      "title": "Manager or company",
+      "sub": "consent and first refusal"
+     },
+     {
+      "id": "seller",
+      "col": 0,
+      "row": 1,
+      "title": "Seller",
+      "sub": "LP, founder or fund"
+     },
+     {
+      "id": "buyer",
+      "col": 2,
+      "row": 1,
+      "title": "Buyer",
+      "sub": "secondary fund or family office",
+      "ink": true
+     },
+     {
+      "id": "asset",
+      "col": 1,
+      "row": 2,
+      "title": "The fund or company",
+      "sub": "keeps running"
+     }
+    ],
+    "edges": [
+     {
+      "from": "seller",
+      "to": "buyer",
+      "kind": "paper",
+      "label": "The interest or shares"
+     },
+     {
+      "from": "buyer",
+      "to": "seller",
+      "kind": "money",
+      "label": "The price, against NAV"
+     },
+     {
+      "from": "mgr",
+      "to": "buyer",
+      "kind": "paper",
+      "label": "Approves|the transfer"
+     },
+     {
+      "from": "asset",
+      "to": "buyer",
+      "kind": "money",
+      "label": "Future|distributions"
+     }
+    ],
+    "legend": {
+     "money": "Money",
+     "paper": "Documents and security"
+    },
+    "note": "We price the position, find the buyer and manage consents to completion. Buyers see names only under a signed NDA."
+   },
+   "timeline": {
+    "title": "Typical weeks to close, LP stake sale",
+    "weeks": 12,
+    "rows": [
+     [
+      "First view on price and buyers",
+      0,
+      1
+     ],
+     [
+      "Price it",
+      1,
+      3
+     ],
+     [
+      "Find the buyer",
+      2,
+      7
+     ],
+     [
+      "Consents and first refusal",
+      7,
+      10,
+      "light"
+     ],
+     [
+      "Close",
+      10,
+      12,
+      "light"
+     ]
+    ],
+    "caption": "Consent and first-refusal windows add time, and we plan for them from day one. Every deal differs."
+   },
+   "structure": {
+    "type": "stack",
+    "title": "What a seller gets for a fund interest",
+    "total": 100,
+    "segments": [
+     {
+      "label": "Average price paid, as a share of NAV",
+      "value": 89,
+      "valueLabel": "89%",
+      "tone": "ink"
+     },
+     {
+      "label": "Average discount to NAV",
+      "value": 11,
+      "valueLabel": "11%",
+      "tone": "light"
+     }
+    ],
+    "callout": {
+     "value": "89%",
+     "label": "of NAV, average LP portfolio price, 2024"
+    },
+    "caption": "Pricing depends on the fund's age, the assets and how many buyers want them. Source: Jefferies, Global Secondary Market Review, January 2025."
+   }
+  }
  }
 ]

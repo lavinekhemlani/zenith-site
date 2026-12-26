@@ -2,6 +2,7 @@ import theses from "@/content/theses.json";
 import team from "@/content/team.json";
 import type { Person } from "@/v2/components/PersonCard";
 import { IMG } from "@/v2/pages/homes/parts";
+import type { ChartData, DealFlowData, TimelineData } from "@/v2/components/ThesisVisuals";
 
 export type Thesis = {
   id: string; tab: string; kicker: string; h1: string; lede: string;
@@ -22,10 +23,20 @@ export type Thesis = {
   send?: { items: string[]; reply: string };
   risk?: string;
   cta?: string;
+  /** 26 Dec 2026 (Shreyas): each page lives under its pillar; old /thesis/<id> URLs redirect here. */
+  pillar: "investment-banking" | "investment-management";
+  path: string;
+  picTags?: string[][];
+  picGap?: string;
+  doNote?: string;
+  sister?: { label: string; title: string; text: string; items: string[] };
+  viz?: { market: ChartData; flow: DealFlowData; timeline: TimelineData; structure: ChartData };
 };
 
 export const THESES = theses as unknown as Thesis[];
 export const thesisBySlug = (slug: string) => THESES.find((t) => t.id === slug);
+/** Old URL -> new URL, for the redirects (Shreyas already has the /thesis/... links). */
+export const OLD_THESIS_PATHS = THESES.map((t) => [`/thesis/${t.id}`, t.path] as const);
 
 const IMAGE: Record<string, string> = {
   commodities: "https://images.pexels.com/photos/35421778/pexels-photo-35421778.jpeg?auto=compress&cs=tinysrgb&w=1600",

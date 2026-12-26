@@ -5,6 +5,17 @@ cpSync("dist", "docs", { recursive: true });
 writeFileSync("docs/CNAME", "zenithglobal.io\n");
 writeFileSync("docs/.nojekyll", "");
 if (!existsSync("docs/404.html")) copyFileSync("docs/index.html", "docs/404.html");
+// Moved pages (Shreyas, 26 Dec 2026): GitHub Pages cannot send a 301, so old URLs get a tiny page that
+// points search engines at the new canonical URL and moves the visitor straight on.
+const moved = [["thesis", "/"]];
+for (const t of JSON.parse(readFileSync("src/content/theses.json", "utf8"))) moved.push([`thesis/${t.id}`, t.path]);
+for (const [from, to] of moved) {
+  const url = `https://zenithglobal.io${to}`;
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved | Zenith</title><link rel="canonical" href="${url}"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=${to}"><script>location.replace(${JSON.stringify(to)} + location.search + location.hash)</script></head><body><p>This page has moved to <a href="${to}">${url}</a>.</p></body></html>\n`;
+  mkdirSync(`docs/${from}`, { recursive: true });
+  writeFileSync(`docs/${from}/index.html`, html);
+  writeFileSync(`docs/${from}.html`, html);
+}
 // Routes the prerender skipped get their own page so they return 200, not 404
 const routes = new Set();
 for (const [file, prefix] of [["src/AppRoutes.tsx", ""], ["src/V1Routes.tsx", "v1/"]]) {
