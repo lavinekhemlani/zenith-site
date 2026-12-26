@@ -7,6 +7,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { format } from "date-fns";
 import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
 import { Helmet } from "react-helmet-async";
+import { canonicalFor, DEFAULT_OG_IMAGE, seoFor, SITE_URL } from "@/lib/seo";
+import { addInternalLinks } from "@/lib/blogLinks";
 import { useEffect } from "react";
 import { marked } from "marked";
 import DOMPurify from "isomorphic-dompurify";
@@ -34,10 +36,14 @@ function estimateReadTime(content: string): number {
 export default function BlogPost() {
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
+  // Mounted under the /v1 basename: the public URL is /v1/blog/<slug>.
+  const pathname = `/v1/blog/${slug}`;
 
   const { data: post, isLoading, error } = useQuery({
     queryKey: ["blog-post", slug],
     queryFn: async () => ((blogPosts as unknown as BlogPost[]).find((p) => p.slug === slug) ?? null),
+    // Static data: render it immediately so the prerendered HTML has the article, not the loading state.
+    initialData: () => (blogPosts as unknown as BlogPost[]).find((p) => p.slug === slug) ?? null,
   });
 
   useEffect(() => {
@@ -71,15 +77,28 @@ export default function BlogPost() {
   }
 
   const readTime = estimateReadTime(post.content);
+  // Search title/description from src/content/seo.json when set; the visible headline is untouched.
+  const override = seoFor(pathname);
+  const metaTitle = override?.title ?? `${post.title} | Zenith Resources`;
+  const metaDescription = override?.description ?? post.description;
+  const canonical = canonicalFor(pathname);
+  const shareImage = post.featured_image ? new URL(post.featured_image, SITE_URL).href : DEFAULT_OG_IMAGE;
 
   return (
     <Layout>
       <Helmet>
-        <title>{post.title} | Zenith Resources</title>
-        <meta name="description" content={post.description} />
-        <meta property="og:title" content={post.title} />
-        <meta property="og:description" content={post.description} />
-        {post.featured_image && <meta property="og:image" content={post.featured_image} />}
+        <title>{metaTitle}</title>
+        <meta name="description" content={metaDescription} />
+        <link rel="canonical" href={canonical} />
+        <meta property="og:type" content="article" />
+        <meta property="og:title" content={metaTitle} />
+        <meta property="og:description" content={metaDescription} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:image" content={shareImage} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={metaTitle} />
+        <meta name="twitter:description" content={metaDescription} />
+        <meta name="twitter:image" content={shareImage} />
       </Helmet>
 
       <article className="pt-24 md:pt-32 pb-16">
@@ -218,7 +237,7 @@ export default function BlogPost() {
               prose-hr:border-border
               prose-hr:my-12
             "
-            dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(marked.parse(post.content, { breaks: true }) as string) }}
+            dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(marked.parse(addInternalLinks(post.content), { breaks: true }) as string, { FORBID_ATTR: ["style"] }) }}
           />
 
           {/* Bottom divider */}

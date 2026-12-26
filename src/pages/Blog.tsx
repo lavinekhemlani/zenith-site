@@ -7,6 +7,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { format } from "date-fns";
 import { ArrowRight } from "lucide-react";
 import { Helmet } from "react-helmet-async";
+import { canonicalFor, DEFAULT_OG_IMAGE, seoFor } from "@/lib/seo";
 
 interface BlogPost {
   id: string;
@@ -22,16 +23,35 @@ interface BlogPost {
 }
 
 export default function Blog() {
+  // Mounted under the /v1 basename: the public URL is /v1/blog.
+  const pathname = "/v1/blog";
+  const override = seoFor(pathname);
+  const metaTitle = override?.title ?? "Resources | Zenith - Financial Insights for Founders";
+  const metaDescription =
+    override?.description ??
+    "Expert financial insights, startup advice, and fundraising strategies from the Zenith team. Learn from operators who've been in the trenches.";
   const { data: posts, isLoading } = useQuery({
     queryKey: ["blog-posts"],
     queryFn: async () => blogPosts as unknown as BlogPost[],
+    // Static data: render it immediately so the prerendered HTML has the list, not the loading state.
+    initialData: blogPosts as unknown as BlogPost[],
   });
 
   return (
     <Layout>
       <Helmet>
-        <title>Resources | Zenith - Financial Insights for Founders</title>
-        <meta name="description" content="Expert financial insights, startup advice, and fundraising strategies from the Zenith team. Learn from operators who've been in the trenches." />
+        <title>{metaTitle}</title>
+        <meta name="description" content={metaDescription} />
+        <link rel="canonical" href={canonicalFor(pathname)} />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content={metaTitle} />
+        <meta property="og:description" content={metaDescription} />
+        <meta property="og:url" content={canonicalFor(pathname)} />
+        <meta property="og:image" content={DEFAULT_OG_IMAGE} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={metaTitle} />
+        <meta name="twitter:description" content={metaDescription} />
+        <meta name="twitter:image" content={DEFAULT_OG_IMAGE} />
       </Helmet>
 
       {/* Hero Section - Luma style: centered, minimal */}

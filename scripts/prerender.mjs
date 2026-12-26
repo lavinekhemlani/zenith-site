@@ -15,15 +15,14 @@ const ROOT = resolve(dirname(new URL(import.meta.url).pathname), "..");
 const BASE_URL = "https://zenithglobal.io";
 const DEFAULT_OG_IMAGE = `${BASE_URL}/og-image.png`;
 
-const SUPABASE_URL = process.env.VITE_SUPABASE_URL || "https://bvvrmgiqvemyomylbhqo.supabase.co";
-const SUPABASE_KEY =
-  process.env.VITE_SUPABASE_PUBLISHABLE_KEY ||
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ2dnJtZ2lxdmVteW9teWxiaHFvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjY5MzM1NjgsImV4cCI6MjA4MjUwOTU2OH0.VEncMR3iG-lgzBu0AJxLD5ligOngz6UEqDRRmjxKEMI";
-
 // Routes whose canonical should point at a different URL (duplicate content).
 const CANONICAL_OVERRIDES = {
   "/industry/life-sciences": "/life-sciences",
+  "/blog": "/v1/blog", // /blog redirects there
 };
+
+// Prerendered but not in the sitemap (redirects kept as static files).
+const EXTRA_ROUTES = ["/blog"];
 
 // Never prerender these.
 const EXCLUDE = new Set(["/admin"]);
@@ -126,6 +125,7 @@ const CRUMB_LABELS = {
   "gp-financing": "GP Financing",
   thesis: "Theses",
   commodities: "Commodities and Trade Finance",
+  "commodities-and-trade-finance": "Commodities and Trade Finance",
   maritime: "Maritime",
   "lp-liquidity": "LP Liquidity",
   secondaries: "Secondaries",
@@ -186,14 +186,17 @@ function titleCase(slug) {
 }
 
 function breadcrumbSchema(path, leafName) {
-  const segments = path.split("/").filter(Boolean);
+  // /v1 is a path prefix, not a page: fold it into the next crumb (/v1/blog -> "Blog").
+  const raw = path.split("/").filter(Boolean);
+  const prefix = raw[0] === "v1" ? "/v1" : "";
+  const segments = prefix ? raw.slice(1) : raw;
   if (!segments.length) return null;
   const items = [{ "@type": "ListItem", position: 1, name: "Home", item: BASE_URL }];
-  let acc = "";
+  let acc = prefix;
   segments.forEach((seg, i) => {
     acc += `/${seg}`;
     const isLeaf = i === segments.length - 1;
-    const name = isLeaf && leafName ? leafName : CRUMB_LABELS[seg] || titleCase(seg);
+    const name = (isLeaf && leafName && (path.includes("/blog/") || !CRUMB_LABELS[seg]) ? leafName : CRUMB_LABELS[seg]) || titleCase(seg);
     items.push({ "@type": "ListItem", position: i + 2, name, item: `${BASE_URL}${acc}` });
   });
   return `<script type="application/ld+json">${JSON.stringify({
@@ -227,111 +230,122 @@ function escapeHtml(s) {
     .replace(/"/g, "&quot;");
 }
 
-async function fetchBlogMeta(slug) {
-  try {
-    const url = `${SUPABASE_URL}/rest/v1/blog_posts?slug=eq.${encodeURIComponent(slug)}&published=eq.true&select=*`;
-    const res = await fetch(url, { headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` } });
-    if (!res.ok) return null;
-    const rows = await res.json();
-    return rows[0] || null;
-  } catch {
-    return null;
-  }
-}
+// Posts ship with the site (src/data/blogPosts.json), the same file the pages read.
+const BLOG_POSTS = JSON.parse(readFileSync(resolve(ROOT, "src/data/blogPosts.json"), "utf8"));
 
-const DEFAULT_TITLE = "Zenith | Financial infrastructure that scales with you.";
-const DEFAULT_DESCRIPTION = "From seed round to 9-figure exits - without anxiety.";
+const DEFAULT_TITLE = "Zenith | Private Credit, M&A and Fractional CFO Advisory";
+const DEFAULT_DESCRIPTION =
+  "Zenith arranges private credit and acquisition credit, runs M&A and places equity, with an Office of the CFO behind every mandate.";
 
-function articleSchema(blogPost, canonical) {
-  return `<script type="application/ld+json">${JSON.stringify({
+// Search titles/descriptions per path (same file V2Page and the blog pages read at runtime).
+const SEO = JSON.parse(readFileSync(resolve(ROOT, "src/content/seo.json"), "utf8"));
+
+const AUTHOR = {
+  "@type": "Person",
+  name: "Lavine Hemlani",
+  jobTitle: "Managing Partner and Co-Founder",
+  url: `${BASE_URL}/firm/team`,
+  worksFor: { "@type": "Organization", name: "Zenith Group", url: BASE_URL },
+};
+const PUBLISHER = {
+  "@type": "Organization",
+  name: "Zenith Group",
+  url: BASE_URL,
+  logo: { "@type": "ImageObject", url: `${BASE_URL}/favicon.png` },
+};
+
+const ld = (obj) => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, "\\u003c")}</script>`;
+
+function articleSchema(blogPost, canonical, description) {
+  return ld({
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: blogPost.title,
-    description: blogPost.description || undefined,
-    image: blogPost.featured_image || undefined,
+    headline: blogPost.title.trim(),
+    description: description || undefined,
+    image: blogPost.featured_image ? new URL(blogPost.featured_image, BASE_URL).href : DEFAULT_OG_IMAGE,
     datePublished: blogPost.published_at || undefined,
     dateModified: blogPost.updated_at || blogPost.published_at || undefined,
-    author: { "@type": "Organization", name: "Zenith" },
-    publisher: { "@type": "Organization", name: "Zenith", logo: { "@type": "ImageObject", url: `${BASE_URL}/favicon.png` } },
-    mainEntityOfPage: canonical,
-  })}</script>`;
+    author: AUTHOR,
+    publisher: PUBLISHER,
+    mainEntityOfPage: { "@type": "WebPage", "@id": canonical },
+  });
 }
 
-function buildHead({ path, helmetHead, blogPost }) {
+// Blog posts carry their FAQ as "**Question?**" followed by the answer paragraph.
+function blogFaqSchema(content) {
+  const m = content.match(/\n#+\s*(?:Frequently asked questions|FAQs?)\s*\n([\s\S]*?)(?=\n#{1,2}\s[^#]|\n---|$)/i);
+  if (!m) return null;
+  const items = [...m[1].matchAll(/\*\*([^*\n]+\?)\*\*\s*\n+([^\n][\s\S]*?)(?=\n\s*\n|\n\*\*|$)/g)]
+    .map((q) => ({ q: q[1].trim(), a: q[2].replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/[*_`]/g, "").trim() }))
+    .filter((x) => x.a);
+  if (!items.length) return null;
+  return ld({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })),
+  });
+}
+
+function firstH1(appHtml) {
+  const m = (appHtml || "").match(/<h1[^>]*>([\s\S]*?)<\/h1>/);
+  return m ? unescapeHtml(m[1].replace(/<[^>]+>/g, "")).replace(/\s+/g, " ").trim() : "";
+}
+
+function buildHead({ path, helmetHead, blogPost, appHtml }) {
   const canonicalPath = CANONICAL_OVERRIDES[path] ?? path;
   const canonical = canonicalPath === "/" ? BASE_URL : `${BASE_URL}${canonicalPath}`;
+  const seo = SEO[path];
 
-  // Blog posts are fetched from Supabase asynchronously and are NOT resolved
-  // during renderToString, so helmetHead is unreliable — rebuild from the
-  // separately-fetched post data.
-  if (blogPost) {
-    const title = `${blogPost.title} | Zenith Resources`;
-    const description = blogPost.description || DEFAULT_DESCRIPTION;
-    const ogImage = blogPost.featured_image || DEFAULT_OG_IMAGE;
-    const t = escapeHtml(title);
-    const d = escapeHtml(description);
-    return [
-      `<title>${t}</title>`,
-      `<meta name="description" content="${d}">`,
-      `<link rel="canonical" href="${canonical}">`,
-      `<meta property="og:type" content="article">`,
-      `<meta property="og:title" content="${t}">`,
-      `<meta property="og:description" content="${d}">`,
-      `<meta property="og:image" content="${escapeHtml(ogImage)}">`,
-      `<meta property="og:url" content="${canonical}">`,
-      `<meta name="twitter:card" content="summary_large_image">`,
-      `<meta name="twitter:title" content="${t}">`,
-      `<meta name="twitter:description" content="${d}">`,
-      `<meta name="twitter:image" content="${escapeHtml(ogImage)}">`,
-      `<script type="application/ld+json">${ORG_JSONLD}</script>`,
-      articleSchema(blogPost, canonical),
-      breadcrumbSchema(path, blogPost.title),
-    ]
-      .filter(Boolean)
-      .join("\n    ");
-  }
-
-  // Non-blog pages: PRESERVE the page's own Helmet tags (title, description,
-  // keywords, any JSON-LD it sets) and only add what's globally missing.
-  const has = (re) => re.test(helmetHead);
+  // PRESERVE the page's own Helmet tags (title, description, OG, any JSON-LD it
+  // sets) and only add what's missing. Every page reads seo.json at runtime too,
+  // so the served head and the hydrated head match.
+  const has = (re) => re.test(helmetHead || "");
   const parts = [];
   const head = (helmetHead || "").trim();
   if (head) parts.push(head);
 
-  const title = extract(/<title[^>]*>([\s\S]*?)<\/title>/, helmetHead) || DEFAULT_TITLE;
+  const title =
+    seo?.title ||
+    extract(/<title[^>]*>([\s\S]*?)<\/title>/, helmetHead) ||
+    (blogPost ? `${blogPost.title.trim()} | Zenith Resources` : DEFAULT_TITLE);
   const description =
+    seo?.description ||
     extract(/name="description"[^>]*content="([^"]*)"/, helmetHead) ||
     extract(/content="([^"]*)"[^>]*name="description"/, helmetHead) ||
+    blogPost?.description ||
     DEFAULT_DESCRIPTION;
+  const image = blogPost && blogPost.featured_image ? new URL(blogPost.featured_image, BASE_URL).href : DEFAULT_OG_IMAGE;
   const t = escapeHtml(title);
   const d = escapeHtml(description);
 
   if (!has(/<title[^>]*>/)) parts.push(`<title>${t}</title>`);
   if (!has(/name="description"/)) parts.push(`<meta name="description" content="${d}">`);
-  parts.push(`<link rel="canonical" href="${canonical}">`);
-
-  // Add OG/Twitter only if the page didn't set its own.
-  if (!has(/property="og:title"/)) {
-    parts.push(
-      `<meta property="og:type" content="website">`,
-      `<meta property="og:title" content="${t}">`,
-      `<meta property="og:description" content="${d}">`,
-      `<meta property="og:image" content="${DEFAULT_OG_IMAGE}">`,
-      `<meta property="og:url" content="${canonical}">`,
-      `<meta name="twitter:card" content="summary_large_image">`,
-      `<meta name="twitter:title" content="${t}">`,
-      `<meta name="twitter:description" content="${d}">`,
-      `<meta name="twitter:image" content="${DEFAULT_OG_IMAGE}">`
-    );
-  }
+  if (!has(/rel="canonical"/)) parts.push(`<link rel="canonical" href="${canonical}">`);
+  const ensure = [
+    [/property="og:type"/, `<meta property="og:type" content="${blogPost ? "article" : "website"}">`],
+    [/property="og:title"/, `<meta property="og:title" content="${t}">`],
+    [/property="og:description"/, `<meta property="og:description" content="${d}">`],
+    [/property="og:url"/, `<meta property="og:url" content="${canonical}">`],
+    [/property="og:image"/, `<meta property="og:image" content="${escapeHtml(image)}">`],
+    [/property="og:site_name"/, `<meta property="og:site_name" content="Zenith">`],
+    [/name="twitter:card"/, `<meta name="twitter:card" content="summary_large_image">`],
+    [/name="twitter:title"/, `<meta name="twitter:title" content="${t}">`],
+    [/name="twitter:description"/, `<meta name="twitter:description" content="${d}">`],
+    [/name="twitter:image"/, `<meta name="twitter:image" content="${escapeHtml(image)}">`],
+  ];
+  for (const [re, tag] of ensure) if (!has(re)) parts.push(tag);
 
   parts.push(`<script type="application/ld+json">${ORG_JSONLD}</script>`);
-  if (path === "/") {
-    parts.push(`<script type="application/ld+json">${WEBSITE_JSONLD}</script>`);
-  } else {
-    const crumb = breadcrumbSchema(path);
-    if (crumb) parts.push(crumb);
+  if (path === "/") parts.push(`<script type="application/ld+json">${WEBSITE_JSONLD}</script>`);
+  if (blogPost) {
+    parts.push(articleSchema(blogPost, canonical, description));
+    const faq = blogFaqSchema(blogPost.content || "");
+    if (faq && !has(/"FAQPage"/)) parts.push(faq);
   }
+  const crumb = path === "/"
+    ? ld({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: BASE_URL }] })
+    : breadcrumbSchema(path, (blogPost && blogPost.title.trim()) || firstH1(appHtml) || undefined);
+  if (crumb && !has(/"BreadcrumbList"/)) parts.push(crumb);
   return parts.join("\n    ");
 }
 
@@ -353,7 +367,8 @@ function routesFromSitemap() {
   const paths = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)]
     .map((m) => new URL(m[1]).pathname.replace(/\/$/, "") || "/")
     .filter((p) => !EXCLUDE.has(p));
-  return [...new Set(paths)];
+  // /blog redirects to /v1/blog, so it stays out of the sitemap but keeps a static file.
+  return [...new Set([...paths, ...EXTRA_ROUTES])];
 }
 
 async function main() {
@@ -370,10 +385,10 @@ async function main() {
 
   for (const path of routes) {
     try {
-      const blogSlug = path.startsWith("/blog/") ? path.slice("/blog/".length) : null;
-      const blogPost = blogSlug ? await fetchBlogMeta(blogSlug) : null;
-      const { appHtml, head, ssrData } = render(path, { blogPost });
-      const seoBlock = buildHead({ path, helmetHead: head, blogPost });
+      const blogSlug = path.match(/^(?:\/v1)?\/blog\/(.+)$/)?.[1] ?? null;
+      const blogPost = blogSlug ? BLOG_POSTS.find((p) => p.slug === blogSlug) ?? null : null;
+      const { appHtml, head, ssrData } = render(path);
+      const seoBlock = buildHead({ path, helmetHead: head, blogPost, appHtml });
 
       let html = template
         .replace(/<!--seo:start-->[\s\S]*?<!--seo:end-->/, `<!--seo:start-->\n    ${seoBlock}\n    <!--seo:end-->`)

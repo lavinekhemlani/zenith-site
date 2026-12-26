@@ -26,6 +26,7 @@
   </url>
   <url>
     <loc>https://zenithglobal.io/community</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -97,6 +98,7 @@
   </url>
   <url>
     <loc>https://zenithglobal.io/industries</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -150,56 +152,67 @@
   </url>
   <url>
     <loc>https://zenithglobal.io/investment-banking/commodities-and-trade-finance</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://zenithglobal.io/investment-banking/maritime</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://zenithglobal.io/investment-management/lp-liquidity</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://zenithglobal.io/investment-management/secondaries</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://zenithglobal.io/blog</loc>
+    <loc>https://zenithglobal.io/v1/blog</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://zenithglobal.io/work</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://zenithglobal.io/insights</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://zenithglobal.io/glossary</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://zenithglobal.io/firm/team</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://zenithglobal.io/firm/offices</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://zenithglobal.io/firm/careers</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -211,16 +224,19 @@
   </url>
   <url>
     <loc>https://zenithglobal.io/legal</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://zenithglobal.io/privacy</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://zenithglobal.io/terms</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
@@ -441,31 +457,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://zenithglobal.io/v1/blog/transaction-readiness-life-sciences</loc>
-    <lastmod>2026-07-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/v1/blog/earnout-structures-revenue-vs-ebitda-trap</loc>
-    <lastmod>2026-07-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/v1/blog/investor-due-diligence-checklist</loc>
-    <lastmod>2026-07-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/v1/blog/business-valuation-multiples-by-industry-2026</loc>
-    <lastmod>2026-07-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://zenithglobal.io/v1/blog/what-is-a-cim-confidential-information-memorandum</loc>
+    <loc>https://zenithglobal.io/v1/blog/what-biotech-founders-should-outsource</loc>
     <lastmod>2026-07-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -477,7 +469,31 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://zenithglobal.io/v1/blog/what-biotech-founders-should-outsource</loc>
+    <loc>https://zenithglobal.io/v1/blog/what-is-a-cim-confidential-information-memorandum</loc>
+    <lastmod>2026-07-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/v1/blog/business-valuation-multiples-by-industry-2026</loc>
+    <lastmod>2026-07-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/v1/blog/investor-due-diligence-checklist</loc>
+    <lastmod>2026-07-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/v1/blog/earnout-structures-revenue-vs-ebitda-trap</loc>
+    <lastmod>2026-07-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/v1/blog/transaction-readiness-life-sciences</loc>
     <lastmod>2026-07-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>

@@ -1,6 +1,23 @@
 import { DataTable, Section, SectionHead } from "@/v2/components/kit";
-import { CTASection, FaqList, PageHero, V2Page } from "@/v2/components/pagekit";
+import { CTASection, FaqList, FaqSchema, PageHero, V2Page } from "@/v2/components/pagekit";
 import { IMG } from "@/v2/pages/homes/parts";
+
+const CAREERS_FAQ = [
+  {
+    question: "Do you take graduates?",
+    answer:
+      "Rarely. The model depends on people who can hold a lender or investor conversation unsupervised from the first month.",
+  },
+  {
+    question: "Do you need to relocate?",
+    answer: "No. Mandates travel; people are anchored to one desk.",
+  },
+  {
+    question: "Is the work remote?",
+    answer:
+      "Partly. Advisory operators spend time inside client businesses, so the work is deliberately not fully remote.",
+  },
+];
 
 export default function Careers() {
   return (
@@ -8,6 +25,7 @@ export default function Careers() {
       title="Careers | Zenith"
       description="Zenith hires operators and transaction professionals who have run the process before, from Dubai."
     >
+      <FaqSchema faq={CAREERS_FAQ} />
       <PageHero
         eyebrow="Firm"
         title="We hire people who have run the process."
@@ -41,22 +59,7 @@ export default function Careers() {
       <Section>
         <SectionHead title="Questions we are asked" />
         <FaqList
-          faq={[
-            {
-              question: "Do you take graduates?",
-              answer:
-                "Rarely. The model depends on people who can hold a lender or investor conversation unsupervised from the first month.",
-            },
-            {
-              question: "Do you need to relocate?",
-              answer: "No. Mandates travel; people are anchored to one desk.",
-            },
-            {
-              question: "Is the work remote?",
-              answer:
-                "Partly. Advisory operators spend time inside client businesses, so the work is deliberately not fully remote.",
-            },
-          ]}
+          faq={CAREERS_FAQ}
         />
       </Section>
 

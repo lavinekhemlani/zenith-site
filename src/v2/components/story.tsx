@@ -2,6 +2,7 @@ import { Fragment, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import type { Tombstone } from "@/v2/data/types";
 import { headlineFigure } from "@/v2/components/kit";
+import { imageAlt } from "@/v2/data/imageAlt";
 
 /**
  * Story layout for industry and pillar pages (Lavine, 21 Dec 2026: "a story on each single page",
@@ -66,7 +67,7 @@ export function StoryHero({ eyebrow, title, mark, lede, image }: { eyebrow: stri
         </div>
         {image ? (
           <div className="st-hero-media">
-            <img src={image} alt="" loading="eager" />
+            <img src={image} alt={imageAlt(image, title)} loading="eager" />
           </div>
         ) : null}
       </div>

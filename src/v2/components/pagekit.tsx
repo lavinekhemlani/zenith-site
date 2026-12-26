@@ -5,10 +5,19 @@ import { V2Layout } from "@/v2/components/V2Layout";
 import { MonoLink, Section } from "@/v2/components/kit";
 import type { FAQ } from "@/v2/data/types";
 import seo from "@/content/seo.json";
+import { imageAlt } from "@/v2/data/imageAlt";
 
 type SeoEntry = { title: string; description: string; service?: { name: string; serviceType: string[] } };
 const SEO = seo as unknown as Record<string, SeoEntry>;
 const DEFAULT_IMAGE = "https://zenithglobal.io/og-image.png";
+/** Byline for Article schema on insights (head only). */
+const AUTHOR = {
+  "@type": "Person",
+  name: "Lavine Hemlani",
+  jobTitle: "Managing Partner and Co-Founder",
+  url: "https://zenithglobal.io/firm/team",
+  worksFor: { "@type": "Organization", name: "Zenith Group", url: "https://zenithglobal.io" },
+};
 
 export function V2Page({
   title,
@@ -114,7 +123,7 @@ export function PageHero({
         <>
           <img
             src={image}
-            alt=""
+            alt={imageAlt(image, title)}
             loading="eager"
             style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}
           />
@@ -393,8 +402,9 @@ export function ArticleSchema({
     datePublished,
     dateModified,
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
-    author: { "@type": "Organization", name: "Zenith" },
-    publisher: { "@type": "Organization", name: "Zenith" },
+    image: DEFAULT_IMAGE,
+    author: AUTHOR,
+    publisher: { "@type": "Organization", name: "Zenith Group", url: "https://zenithglobal.io", logo: { "@type": "ImageObject", url: "https://zenithglobal.io/favicon.png" } },
   };
   return (
     <Helmet>

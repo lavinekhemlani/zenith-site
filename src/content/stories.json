@@ -439,14 +439,12 @@
       },
       "visual": {
         "type": "markets",
-        "title": "Focus markets",
+        "title": "Fund positions",
         "items": [
-          "India",
-          "Dubai",
-          "Singapore",
-          "Hong Kong",
-          "London",
-          "Abu Dhabi"
+          "Private equity",
+          "Venture capital",
+          "Credit",
+          "Alternative investment funds"
         ]
       },
       "stepsTitle": "Three services"
