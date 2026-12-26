@@ -530,7 +530,7 @@
     "nodes": [
      {
       "id": "lender",
-      "col": 1,
+      "col": 2,
       "row": 0,
       "title": "Lender",
       "sub": "bank, leasing house or fund",
@@ -539,21 +539,21 @@
      {
       "id": "yard",
       "col": 0,
-      "row": 1,
+      "row": 0,
       "title": "Yard or seller",
       "sub": "newbuild or second-hand"
      },
      {
       "id": "spv",
       "col": 1,
-      "row": 1,
+      "row": 0,
       "title": "Ship-owning company",
       "sub": "one company per ship"
      },
      {
       "id": "owner",
       "col": 1,
-      "row": 2,
+      "row": 1,
       "title": "Shipowner",
       "sub": "our client"
      }
