@@ -551,13 +551,6 @@
       "sub": "one company per ship"
      },
      {
-      "id": "charter",
-      "col": 2,
-      "row": 1,
-      "title": "Charterer",
-      "sub": "if a charter is in place"
-     },
-     {
       "id": "owner",
       "col": 1,
       "row": 2,
@@ -591,12 +584,6 @@
       "label": "Delivers|the ship"
      },
      {
-      "from": "charter",
-      "to": "spv",
-      "kind": "money",
-      "label": "Charter|hire"
-     },
-     {
       "from": "owner",
       "to": "spv",
       "kind": "money",
@@ -607,7 +594,7 @@
      "money": "Money",
      "paper": "Documents and security"
     },
-    "note": "We broker the ship, negotiate with the yard and arrange the financing. Lenders check any charter and who pays it."
+    "note": "We broker the ship, negotiate with the yard and arrange the financing."
    },
    "timeline": {
     "title": "Typical weeks to close, second-hand ship",
@@ -666,7 +653,7 @@
      }
     ],
     "side": "One specialist ship lender, Danish Ship Finance, lends at most 70% of market value",
-    "caption": "Illustrative. The advance depends on the ship, its age, the charter and the owner. Source for the 70% cap: Danish Ship Finance."
+    "caption": "Illustrative. The advance depends on the ship, its age and the owner. Source for the 70% cap: Danish Ship Finance."
    }
   }
  },
