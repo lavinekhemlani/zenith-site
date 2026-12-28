@@ -660,6 +660,19 @@
       ]
     }
   },
+  "/investment-banking/acquisition-desk": {
+    "title": "Acquisition Desk for Private Equity Firms | Zenith",
+    "description": "Private equity firms share their acquisition criteria. Zenith brings researched targets and conversations with owners, and stays through the deal to close.",
+    "service": {
+      "name": "Acquisition desk for private equity firms",
+      "serviceType": [
+        "Buy-side deal sourcing",
+        "Target research",
+        "Owner outreach",
+        "M&A advisory"
+      ]
+    }
+  },
   "/insights/what-repayment-cover-do-lenders-want": {
     "title": "What Repayment Cover (DSCR) Do Lenders Want? | Zenith",
     "description": "Lenders set minimum repayment cover facility by facility, normally above 1.00x. The SBA asks for 1.15x. A worked example at 1.50x and common mistakes."

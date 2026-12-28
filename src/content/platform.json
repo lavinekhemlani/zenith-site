@@ -291,6 +291,13 @@
       "oneLine": "What the business is worth and what we can do to help improve the valuation, in a fixed two-week engagement."
     },
     {
+      "slug": "acquisition-desk",
+      "name": "Acquisition Desk",
+      "pillar": "investment-banking",
+      "path": "/investment-banking/acquisition-desk",
+      "oneLine": "Private equity firms give us their acquisition criteria. We bring researched targets and conversations with owners, and stay through the deal."
+    },
+    {
       "slug": "debt-placement",
       "name": "Credit Placement",
       "pillar": "investment-banking",

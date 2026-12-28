@@ -870,6 +870,112 @@
     }
   },
   {
+    "slug": "acquisition-desk",
+    "pillar": "investment-banking",
+    "name": "Acquisition Desk",
+    "leads": [
+      "Lavine Hemlani",
+      "Shreyas Manchanda"
+    ],
+    "h1": "An acquisition desk for private equity firms.",
+    "h1_mark": "private equity firms.",
+    "answer_block": "Zenith Acquisition Desk works for private equity firms and platforms that are buying companies. We do the market study, the target list and the outreach to owners, so your team spends very little time on it. One team takes you from criteria to conversations with owners and stays until close.",
+    "lede": "You give us your acquisition criteria. We bring researched targets and real conversations with owners.",
+    "audience": [
+      {
+        "label": "Private equity firms",
+        "detail": "Firms looking for new platforms and add-ons."
+      },
+      {
+        "label": "Large platforms",
+        "detail": "Platforms that want a steady flow of add-ons."
+      },
+      {
+        "label": "Buy-side clients",
+        "detail": "Buyers with a specific acquisition mandate."
+      },
+      {
+        "label": "Sell-side clients",
+        "detail": "Sellers who need the right buyers."
+      }
+    ],
+    "phases": [
+      {
+        "label": "Step 1",
+        "title": "Criteria and market",
+        "items": [
+          "You share criteria for each platform or portfolio company: sector, services, location and size",
+          "We study the market first, so we understand the services, the players and the company sizes"
+        ]
+      },
+      {
+        "label": "Step 2",
+        "title": "Targets and owners",
+        "items": [
+          "A full-time person on our side works on your mandate and builds the target list",
+          "We check every company on the list for fit against your criteria",
+          "We contact the owners, including owners of targets already in your pipeline"
+        ]
+      },
+      {
+        "label": "Step 3",
+        "title": "Deal",
+        "items": [
+          "We stay involved through calls, diligence and financing until close",
+          "Our M&A, valuation, credit and CFO teams work on the deal with you"
+        ]
+      }
+    ],
+    "parameters_table": [
+      {
+        "parameter": "What you give us",
+        "range": "Acquisition criteria for each platform or portfolio company"
+      },
+      {
+        "parameter": "Who works on it",
+        "range": "A full-time person on our side, working on your mandate"
+      },
+      {
+        "parameter": "What you get",
+        "range": "A target list with every company checked for fit, and real conversations with owners"
+      },
+      {
+        "parameter": "Your team's time",
+        "range": "Very little. We do the market study, the target list and the outreach"
+      },
+      {
+        "parameter": "How long we stay",
+        "range": "Through calls, diligence and financing until close"
+      },
+      {
+        "parameter": "Who else you get",
+        "range": "Our M&A, valuation, credit and CFO teams, our board and industry leaders, and our CFO associations"
+      }
+    ],
+    "commercial_model": "",
+    "industries": [
+      "life-sciences-and-medtech",
+      "consumer-and-cpg"
+    ],
+    "faq": [
+      {
+        "question": "Do you only send a list of companies?",
+        "answer": "No. Sourcing is a small part of the work. We study the market, check every company for fit, do the outreach to owners and stay involved until close."
+      },
+      {
+        "question": "We already have targets in our pipeline. Can you work on those?",
+        "answer": "Yes. We also contact the owners of targets already in your pipeline."
+      }
+    ],
+    "layout": "engagement",
+    "cta": {
+      "label": "Book a call",
+      "url": "https://calendly.com/hemlani-lavine",
+      "title": "Tell us what you want to acquire.",
+      "body": "Book a call with the partners. Share your criteria and we will tell you if we can help."
+    }
+  },
+  {
     "slug": "embedded-operators",
     "pillar": "office-of-the-cfo",
     "name": "Embedded Operators",
