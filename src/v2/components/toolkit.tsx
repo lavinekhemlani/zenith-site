@@ -126,6 +126,12 @@ export const TOOLS: ToolInfo[] = [
   { path: "/pme-calculator", file: "PmeCalculator", name: "Public Market Equivalent Calculator", line: "KS-PME and direct alpha against a public index.", service: { path: "/investment-banking/fund-placement", label: "Equity and Fund Placement" }, related: ["/fund-performance-calculator", "/gross-to-net-irr-calculator"] },
   { path: "/fund-leverage-return-calculator", file: "FundLeverageReturnCalculator", name: "Levered Return Calculator", line: "Net return on equity of a credit fund that borrows.", service: { path: "/investment-banking/debt-placement", label: "Credit Placement" }, related: ["/yield-to-maturity-calculator", "/net-interest-margin-calculator"] },
   { path: "/cpr-cdr-calculator", file: "CprCdrCalculator", name: "CPR, CDR and SMM Calculator", line: "SMM, CPR and CDR from one month of pool data.", service: { path: "/investment-banking/debt-placement", label: "Credit Placement" }, related: ["/weighted-average-life-calculator", "/roll-rate-calculator"] },
+  { path: "/trade-deal-margin-calculator", file: "TradeDealMarginCalculator", name: "Trade Margin Calculator", line: "Gross and net margin per tonne on one cargo.", service: { path: "/investment-banking/debt-placement", label: "Credit Placement" }, related: ["/letter-of-credit-cost-calculator", "/cost-of-carry-calculator"] },
+  { path: "/cost-of-carry-calculator", file: "CostOfCarryCalculator", name: "Cost of Carry Calculator", line: "Storage, insurance and financing per tonne held.", service: { path: "/investment-banking/debt-placement", label: "Credit Placement" }, related: ["/trade-deal-margin-calculator", "/borrowing-base-calculator"] },
+  { path: "/fob-to-cif-calculator", file: "FobToCifCalculator", name: "FOB to CIF Calculator", line: "CIF value from FOB, freight and the insurance rate.", service: { path: "/investment-banking/debt-placement", label: "Credit Placement" }, related: ["/letter-of-credit-cost-calculator", "/trade-deal-margin-calculator"] },
+  { path: "/tce-calculator", file: "TceCalculator", name: "Time Charter Equivalent Calculator", line: "Daily earnings of a voyage after voyage costs.", service: { path: "/investment-banking/debt-placement", label: "Credit Placement" }, related: ["/demurrage-calculator", "/ship-finance-calculator"] },
+  { path: "/demurrage-calculator", file: "DemurrageCalculator", name: "Laytime and Demurrage Calculator", line: "Time on demurrage or despatch and the amount due.", service: { path: "/investment-banking/debt-placement", label: "Credit Placement" }, related: ["/tce-calculator", "/trade-deal-margin-calculator"] },
+  { path: "/ship-scrap-value-calculator", file: "ShipScrapValueCalculator", name: "Ship Scrap Value Calculator", line: "Scrap value of a vessel, gross and net of costs.", service: { path: "/investment-banking/debt-placement", label: "Credit Placement" }, related: ["/ship-finance-calculator", "/tce-calculator"] },
 ];
 export const toolInfo = (path: string) => TOOLS.find((t) => t.path === path);
 /** Tool pages that exist in this build (a dropped tool's file is simply absent). Keys only, no import. */
@@ -959,3 +965,7 @@ export const money = (n: number) => {
 };
 export const times = (x: number) => `${x.toFixed(2)}x`;
 export const pct = (x: number, d = 1) => `${x.toFixed(d)}%`;
+/** US$9.40, US$1,234.50: for per-tonne and per-unit figures. */
+export const usd2 = (n: number) => `${n < 0 ? "-" : ""}US$${Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+/** -US$450,000: whole dollars with the sign in front, for results that can go negative. */
+export const usdS = (n: number) => `${n < 0 ? "-" : ""}US$${Math.round(Math.abs(n)).toLocaleString("en-US")}`;

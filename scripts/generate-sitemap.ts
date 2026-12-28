@@ -147,6 +147,12 @@ const TOOL_LASTMOD_BY_PATH: Record<string, string> = {
   "/pme-calculator": "2026-12-28",
   "/fund-leverage-return-calculator": "2026-12-28",
   "/cpr-cdr-calculator": "2026-12-28",
+  "/trade-deal-margin-calculator": "2026-12-28",
+  "/cost-of-carry-calculator": "2026-12-28",
+  "/fob-to-cif-calculator": "2026-12-28",
+  "/tce-calculator": "2026-12-28",
+  "/demurrage-calculator": "2026-12-28",
+  "/ship-scrap-value-calculator": "2026-12-28",
 };
 const toolRoutes: SitemapEntry[] = existsSync(TOOLS_DIR)
   ? readdirSync(TOOLS_DIR)

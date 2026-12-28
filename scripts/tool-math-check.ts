@@ -1013,5 +1013,123 @@ near("pme nav marked down", m.publicMarketEquivalent({ contributions: [4e6, 3e6,
 // 69: 1.5x: 2.5 x 9.5 - 1.5 x 7 - 1.5 = 11.75%.
 near("levered at 1.5x %", m.leveredReturn({ equity: 50e6, yieldPct: 11, leverage: 1.5, costPct: 7, lossPct: 1.5, feePct: 1.5, otherPct: 0 }).net, 11.75, 0.0001);
 
+// ---- batch 8 (28 Dec 2026): commodities and maritime ----
+// 71. Trade margin. 30,000 t bought at 400, sold at 430. Purchase 12,000,000; sales 12,900,000; gross 900,000 = 30.00/t = 7.5% of cost.
+//     Freight 15 x 30,000 = 450,000. Other 2 x 30,000 = 60,000. Loan = 90% x 12,000,000 = 10,800,000.
+//     Interest = 10,800,000 x 8% x 45 / 360 = 108,000 = 3.60/t. Costs per tonne = 15 + 2 + 3.60 = 20.60.
+//     Net = 900,000 - 450,000 - 60,000 - 108,000 = 282,000 = 9.40/t. Own cash = 1,200,000 + 450,000 + 60,000 = 1,710,000.
+//     Return = 282,000 / 1,710,000 = 16.491%. x 360 / 45 = 131.93%. Break-even sale price = 400 + 20.60 = 420.60; 9.40 / 430 = 2.186%.
+const b8tm = m.tradeMargin({ volume: 30000, buy: 400, sell: 430, freight: 15, other: 2, ratePct: 8, days: 45, financedPct: 90 });
+near("trade gross", b8tm.gross, 900000, 0.01);
+near("trade gross per t", b8tm.grossPerT, 30, 0.0001);
+near("trade gross % of cost", b8tm.grossPctOfBuy, 7.5, 0.0001);
+near("trade interest", b8tm.interest, 108000, 0.01);
+near("trade costs per t", b8tm.costsPerT, 20.6, 0.0001);
+near("trade net", b8tm.net, 282000, 0.01);
+near("trade net per t", b8tm.netPerT, 9.4, 0.0001);
+near("trade own cash", b8tm.ownCash, 1710000, 0.01);
+near("trade return %", b8tm.returnPct, 16.491, 0.001);
+near("trade annual %", b8tm.annualPct, 131.93, 0.005);
+near("trade break-even sell", b8tm.breakEvenSell, 420.6, 0.0001);
+near("trade cushion %", b8tm.cushionPct, 2.186, 0.001);
+
+// 72. Cost of carry. Spot 500, 10,000 t, 90 days. Storage 1.50 x 90 / 30 = 4.50. Insurance 500 x 0.36% x 90 / 360 = 0.45.
+//     Financing 500 x 7% x 90 / 360 = 8.75. Carry = 13.70 a tonne = 137,000. Break-even forward = 513.70.
+//     13.70 / 500 = 2.74% for 90 days = 10.96% a year. Financing share = 8.75 / 13.70 = 63.87%.
+//     Forward quoted at 512: spread 12.00; 12.00 - 13.70 = -1.70 a tonne = -17,000.
+const b8cc = m.costOfCarry({ spot: 500, qty: 10000, storagePerMonth: 1.5, insurancePct: 0.36, ratePct: 7, days: 90, forward: 512 });
+near("carry storage", b8cc.storage, 4.5, 0.0001);
+near("carry insurance", b8cc.insurance, 0.45, 0.0001);
+near("carry financing", b8cc.financing, 8.75, 0.0001);
+near("carry per t", b8cc.carry, 13.7, 0.0001);
+near("carry total", b8cc.total, 137000, 0.01);
+near("carry break-even forward", b8cc.breakEven, 513.7, 0.0001);
+near("carry % of spot", b8cc.pctOfSpot, 2.74, 0.0001);
+near("carry annual %", b8cc.annualPct, 10.96, 0.0001);
+near("carry financing share %", b8cc.financingSharePct, 63.87, 0.005);
+near("carry gain per t", b8cc.gainPerUnit, -1.7, 0.0001);
+near("carry gain total", b8cc.gainTotal, -17000, 0.01);
+
+// 73. FOB to CIF. FOB 200,000 + freight 12,000 = 212,000. Rate 0.4% on 110% of CIF: 0.004 x 1.1 = 0.0044.
+//     CIF = 212,000 / 0.9956 = 212,936.92. Insurance = 936.92. Insured value = 212,936.92 x 1.1 = 234,230.61; x 0.4% = 936.92 (agrees).
+//     Premium on FOB plus freight alone: 212,000 x 0.0044 = 932.80. Shares: 200,000 / 212,936.92 = 93.925%; 12,000 / 212,936.92 = 5.635%; 936.92 / 212,936.92 = 0.44%.
+//     CIF over FOB = 6.468%. 1,000 units: 212.94 a unit.
+const b8fc = m.fobToCif({ fob: 200000, freight: 12000, ratePct: 0.4, upliftPct: 110, units: 1000 });
+near("cif", b8fc.cif, 212936.92, 0.005);
+near("cif insurance", b8fc.insurance, 936.92, 0.005);
+near("cif insured value", b8fc.insuredValue, 234230.61, 0.01);
+near("cif simple insurance", b8fc.simpleInsurance, 932.8, 0.0001);
+near("cif fob share %", b8fc.fobSharePct, 93.925, 0.001);
+near("cif freight share %", b8fc.freightSharePct, 5.635, 0.001);
+near("cif insurance share %", b8fc.insuranceSharePct, 0.44, 0.0001);
+near("cif over fob %", b8fc.upliftOverFobPct, 6.468, 0.001);
+near("cif per unit", b8fc.perUnit, 212.94, 0.005);
+
+// 74. Time charter equivalent. 60,000 t x 25 = 1,500,000 gross freight. Commission 3.75% = 56,250. Net freight 1,443,750.
+//     Voyage costs = 420,000 + 180,000 + 0 = 600,000. Net voyage revenue = 843,750. / 45 days = 18,750 a day.
+//     Operating costs 6,500 x 45 = 292,500. Result = 551,250 = 12,250 a day. Against a 17,000 time charter: +1,750 a day = 78,750.
+//     Freight for 17,000 a day: (765,000 + 600,000) / 0.9625 = 1,418,181.82; / 60,000 = 23.636. For 6,500: (292,500 + 600,000) / 0.9625 / 60,000 = 15.455.
+//     One more day: 843,750 / 46 = 18,342.39.
+const b8tc = m.timeCharterEquivalent({ cargo: 60000, freightRate: 25, commissionPct: 3.75, bunkers: 420000, port: 180000, other: 0, days: 45, opex: 6500, tcRate: 17000 });
+near("tce gross freight", b8tc.gross, 1500000, 0.01);
+near("tce commission", b8tc.commission, 56250, 0.01);
+near("tce net revenue", b8tc.netRevenue, 843750, 0.01);
+near("tce per day", b8tc.tce, 18750, 0.01);
+near("tce result", b8tc.result, 551250, 0.01);
+near("tce result per day", b8tc.resultPerDay, 12250, 0.01);
+near("tce vs time charter total", b8tc.vsTcTotal, 78750, 0.01);
+near("tce freight for time charter", b8tc.freightForTc, 23.636, 0.001);
+near("tce freight for operating costs", b8tc.freightForOpex, 15.455, 0.001);
+near("tce one more day", b8tc.tceOneMoreDay, 18342.39, 0.01);
+
+// 75. Laytime and demurrage. 50,000 t at 10,000 t a day = 5 days = 120 hours allowed. 186 hours elapsed - 18 excepted = 168 counted = 7 days.
+//     168 - 120 = 48 hours = 2 days on demurrage x 20,000 = 40,000 = 0.80 a tonne. Each hour = 20,000 / 24 = 833.33.
+//     With no excepted time: 186 - 120 = 66 hours = 2.75 days = 55,000.
+//     Finished in 114 hours with 18 excepted: 96 counted, 24 saved = 1 day x 20,000 x 50% = 10,000 despatch.
+const b8ld = m.laytimeDemurrage({ cargo: 50000, ratePerDay: 10000, elapsedHours: 186, exceptedHours: 18, demRate: 20000, despatchPct: 50 });
+near("laytime allowed hours", b8ld.allowedHours, 120, 0.0001);
+near("laytime counted hours", b8ld.usedHours, 168, 0.0001);
+near("demurrage days", b8ld.overDays, 2, 0.0001);
+near("demurrage", b8ld.demurrage, 40000, 0.01);
+near("demurrage per tonne", b8ld.perTonne, 0.8, 0.0001);
+near("demurrage per hour", b8ld.perHour, 833.33, 0.005);
+near("demurrage no exceptions", b8ld.demurrageNoExceptions, 55000, 0.01);
+const b8ds = m.laytimeDemurrage({ cargo: 50000, ratePerDay: 10000, elapsedHours: 114, exceptedHours: 18, demRate: 20000, despatchPct: 50 });
+near("despatch days saved", b8ds.savedDays, 1, 0.0001);
+near("despatch", b8ds.despatch, 10000, 0.01);
+near("despatch net", b8ds.net, -10000, 0.01);
+
+// 76. Ship scrap value. 10,000 lightweight tonnes x 450 = 4,500,000 gross. Commission 3% = 135,000. Delivery costs 250,000.
+//     Net = 4,115,000 = 411.50 a lightweight tonne. Loan 3,000,000: surplus 1,115,000; cover 137.17%.
+//     Price at which net = loan: 3,250,000 / (10,000 x 0.97) = 335.05. Fall from 450 = 25.54%. Each US$10 = 10 x 10,000 x 0.97 = 97,000.
+const b8sv = m.scrapValue({ ldt: 10000, price: 450, commissionPct: 3, costs: 250000, loan: 3000000 });
+near("scrap gross", b8sv.gross, 4500000, 0.01);
+near("scrap commission", b8sv.commission, 135000, 0.01);
+near("scrap net", b8sv.net, 4115000, 0.01);
+near("scrap net per ldt", b8sv.netPerLdt, 411.5, 0.0001);
+near("scrap surplus", b8sv.surplus, 1115000, 0.01);
+near("scrap cover %", b8sv.coverPct, 137.17, 0.005);
+near("scrap break-even price", b8sv.breakEvenPrice, 335.05, 0.005);
+near("scrap fall room %", b8sv.fallRoomPct, 25.54, 0.005);
+near("scrap per 10", b8sv.per10, 97000, 0.01);
+
+// Figures quoted in the batch 8 posts, on the same inputs with one change each.
+// 71: 60 days financed: 10,800,000 x 8% x 60 / 360 = 144,000; net 246,000 = 8.20/t. No financing: net 390,000 on 12,510,000 = 3.12%.
+near("trade net at 60 days", m.tradeMargin({ volume: 30000, buy: 400, sell: 430, freight: 15, other: 2, ratePct: 8, days: 60, financedPct: 90 }).net, 246000, 0.01);
+const b8tm0 = m.tradeMargin({ volume: 30000, buy: 400, sell: 430, freight: 15, other: 2, ratePct: 8, days: 45, financedPct: 0 });
+near("trade net unfinanced", b8tm0.net, 390000, 0.01);
+near("trade return unfinanced %", b8tm0.returnPct, 3.12, 0.005);
+// 72: 180 days: 9.00 + 0.90 + 17.50 = 27.40; break-even forward 527.40.
+near("carry at 180 days", m.costOfCarry({ spot: 500, qty: 10000, storagePerMonth: 1.5, insurancePct: 0.36, ratePct: 7, days: 180, forward: 512 }).carry, 27.4, 0.0001);
+near("carry gain at 516 forward", m.costOfCarry({ spot: 500, qty: 10000, storagePerMonth: 1.5, insurancePct: 0.36, ratePct: 7, days: 90, forward: 516 }).gainTotal, 23000, 0.01);
+// 72: one more point on the rate: 500 x 1% x 90 / 360 = 1.25; carry 14.95.
+near("carry at 8% financing", m.costOfCarry({ spot: 500, qty: 10000, storagePerMonth: 1.5, insurancePct: 0.36, ratePct: 8, days: 90, forward: 512 }).carry, 14.95, 0.0001);
+// 73: rate 0.8%: 212,000 / (1 - 0.0088) = 212,000 / 0.9912 = 213,882.16; insurance 1,882.16.
+near("cif at 0.8% premium", m.fobToCif({ fob: 200000, freight: 12000, ratePct: 0.8, upliftPct: 110, units: 1000 }).cif, 213882.16, 0.005);
+// 74: 50 days: 843,750 / 50 = 16,875.
+near("tce at 50 days", m.timeCharterEquivalent({ cargo: 60000, freightRate: 25, commissionPct: 3.75, bunkers: 420000, port: 180000, other: 0, days: 50, opex: 6500, tcRate: 17000 }).tce, 16875, 0.01);
+// 76: price 400: 4,000,000 - 120,000 - 250,000 = 3,630,000.
+near("scrap net at 400", m.scrapValue({ ldt: 10000, price: 400, commissionPct: 3, costs: 250000, loan: 3000000 }).net, 3630000, 0.01);
+
 console.log(bad ? `\n${bad} FAILED` : "\nall checks pass");
 process.exit(bad ? 1 : 0);

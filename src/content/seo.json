@@ -1192,5 +1192,53 @@
   "/cpr-cdr-calculator": {
     "title": "CPR, CDR and SMM Calculator for Loan Pools | Zenith",
     "description": "Work out SMM, CPR and CDR from one month of prepayments and defaults on a loan pool, and convert between monthly and annual rates."
+  },
+  "/trade-deal-margin-calculator": {
+    "title": "Trade Margin Calculator for Commodity Cargoes | Zenith",
+    "description": "Work out the margin on one commodity cargo: gross and net margin per tonne after freight, insurance and financing, the return on your own cash and the break-even sale price."
+  },
+  "/cost-of-carry-calculator": {
+    "title": "Cost of Carry Calculator for Commodities | Zenith",
+    "description": "Work out the cost of carry on a physical commodity: storage, insurance and financing per tonne for the days held, and the forward price that covers it."
+  },
+  "/fob-to-cif-calculator": {
+    "title": "FOB to CIF Calculator: Freight and Insurance | Zenith",
+    "description": "Convert an FOB value to CIF: add freight and the cargo insurance premium, with the insured value, the share of each part and the CIF price per tonne."
+  },
+  "/tce-calculator": {
+    "title": "Time Charter Equivalent (TCE) Calculator | Zenith",
+    "description": "Work out the time charter equivalent of a voyage: freight less commission, bunkers and port costs, divided by voyage days, with the result after operating costs."
+  },
+  "/demurrage-calculator": {
+    "title": "Laytime and Demurrage Calculator for Voyage Charters | Zenith",
+    "description": "Work out laytime allowed, time counted, and the demurrage or despatch due on a voyage charter from the cargo, the loading rate, the time used and the daily rate."
+  },
+  "/ship-scrap-value-calculator": {
+    "title": "Ship Scrap Value Calculator: Lightweight x Price | Zenith",
+    "description": "Work out what a ship is worth as scrap: lightweight tonnage times the price per tonne, less commission and delivery costs, and how the net value compares with the loan."
+  },
+  "/insights/how-to-calculate-the-margin-on-a-commodity-cargo": {
+    "title": "How Do You Calculate the Margin on a Commodity Cargo? | Zenith",
+    "description": "Sale price less purchase price, times volume, less freight, other costs and interest. 30,000 tonnes bought at US$400 and sold at US$430: US$900,000 gross, US$282,000 net, US$9.40 a tonne."
+  },
+  "/insights/what-is-cost-of-carry-and-how-is-it-calculated": {
+    "title": "What Is Cost of Carry and How Is It Calculated? | Zenith",
+    "description": "Storage plus insurance plus financing for the time a commodity is held. A tonne at US$500 held 90 days costs US$13.70 to carry, so a forward price of US$513.70 covers it."
+  },
+  "/insights/how-to-convert-an-fob-price-to-cif": {
+    "title": "How Do You Convert an FOB Price to CIF? | Zenith",
+    "description": "Add freight and the cargo insurance premium to the FOB value. US$200,000 FOB plus US$12,000 freight, insured at 0.4% on 110% of CIF, is US$212,936.92 CIF."
+  },
+  "/insights/how-is-time-charter-equivalent-calculated": {
+    "title": "How Is Time Charter Equivalent (TCE) Calculated? | Zenith",
+    "description": "Voyage freight less commission and voyage costs, divided by voyage days. 60,000 tonnes at US$25 leaves US$843,750 after costs; over 45 days the TCE is US$18,750 a day."
+  },
+  "/insights/how-is-demurrage-calculated-on-a-voyage-charter": {
+    "title": "How Is Demurrage Calculated on a Voyage Charter? | Zenith",
+    "description": "Time counted beyond the laytime allowed, times the daily rate. 50,000 tonnes at 10,000 a day is 5 days of laytime; 7 days counted is 2 days on demurrage, US$40,000 at US$20,000 a day."
+  },
+  "/insights/how-much-is-a-ship-worth-as-scrap": {
+    "title": "How Much Is a Ship Worth as Scrap? | Zenith",
+    "description": "Lightweight tonnage times the price per lightweight tonne. 10,000 tonnes at US$450 is US$4,500,000 gross and US$4,115,000 after 3% commission and US$250,000 of delivery costs."
   }
 }

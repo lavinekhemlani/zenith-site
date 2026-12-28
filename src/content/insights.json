@@ -8051,5 +8051,626 @@
       "how-to-calculate-weighted-average-life",
       "how-to-calculate-roll-rates-on-a-loan-book"
     ]
+  },
+  {
+    "slug": "how-to-calculate-the-margin-on-a-commodity-cargo",
+    "title": "How do you calculate the margin on a commodity cargo?",
+    "answerBlock": "Take the sale price less the purchase price, times the volume, then deduct freight, other costs and the interest on the money borrowed to buy the cargo. On 30,000 tonnes bought at US$400 and sold at US$430, a gross margin of US$900,000 becomes a net margin of US$282,000, or US$9.40 a tonne.",
+    "service": [
+      "debt-placement"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: 30,000 tonnes",
+      "What a lender looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /trade-deal-margin-calculator. Every figure is the tool's worked example.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: 30,000 tonnes",
+        "paragraphs": [
+          "A trader buys 30,000 tonnes at US$400 a tonne and sells them at US$430. The purchase costs US$12.0M and the sale brings in US$12.9M, so the gross margin is US$900,000, or US$30.00 a tonne.",
+          "Freight is US$15 a tonne. Insurance, inspection and bank charges add US$2. A lender funds 90% of the purchase, US$10.8M, at 8% a year for the 45 days between paying the supplier and being paid by the buyer. Interest is US$10.8M x 8% x 45 / 360 = US$108,000."
+        ],
+        "table": {
+          "columns": [
+            "Item",
+            "A tonne",
+            "Total"
+          ],
+          "rows": [
+            [
+              "Gross margin",
+              "US$30.00",
+              "US$900,000"
+            ],
+            [
+              "Freight",
+              "(US$15.00)",
+              "(US$450,000)"
+            ],
+            [
+              "Other costs",
+              "(US$2.00)",
+              "(US$60,000)"
+            ],
+            [
+              "Interest",
+              "(US$3.60)",
+              "(US$108,000)"
+            ],
+            [
+              "Net margin",
+              "US$9.40",
+              "US$282,000"
+            ]
+          ],
+          "note": "Interest is simple, on a 360-day year, on the financed 90% of the purchase cost."
+        },
+        "after": [
+          "The costs take US$20.60 of the US$30.00, which leaves less than a third of the gross margin.",
+          "The trader's own cash in the deal is US$1,710,000: the 10% of the purchase the lender does not fund, US$1.2M, plus US$510,000 of freight and other costs. The return on that cash is US$282,000 / US$1,710,000 = 16.5% over 45 days.",
+          "The cargo breaks even at a sale price of US$420.60 a tonne. The sale price can fall 2.19% from US$430 before the trade loses money.",
+          "If the buyer pays 15 days late, the loan runs 60 days, interest rises to US$144,000 and net margin falls to US$246,000, or US$8.20 a tonne.",
+          "Paid for entirely in cash, the cargo earns US$390,000 on US$12,510,000 of the trader's money, a return of 3.1% over the 45 days."
+        ]
+      },
+      {
+        "heading": "What a lender looks at",
+        "paragraphs": [
+          "The margin after all costs. A lender financing the cargo may ask for this calculation on each trade, with the contracts behind the buy and sell price.",
+          "Whether the sale is fixed. A lender may ask whether the sale was fixed before the purchase.",
+          "The buyer. Where the loan is repaid from the buyer's payment, a lender may look at the buyer's credit and how payment is secured.",
+          "The price cushion. Here it is 2.19%, and a lender may ask how the price is hedged.",
+          "The days. A lender may compare the 45 days assumed with how long the trader's past cargoes took to be paid.",
+          "Control of the goods. A lender may want title documents or control over the cargo until it is repaid."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Quoting gross margin as the profit on the trade.",
+          "Leaving out interest because the financing sits in a different department.",
+          "Using the planned days. Delays at port and late payment add interest, and the margin shrinks with each day.",
+          "Mixing delivery terms. If the sale price includes delivery, freight has to be in the costs.",
+          "Ignoring quantity tolerances. A contract for 30,000 tonnes plus or minus 5% can load 1,500 tonnes either way.",
+          "Reading the annual rate as a forecast. 16.49% over 45 days scales to 131.9% a year only if the same trade repeats eight times with the same cash."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/trade-deal-margin-calculator",
+      "name": "Trade Margin Calculator",
+      "line": "Enter your own prices, volume, freight, costs and financing terms. It returns gross and net margin per tonne, the return on your own cash and the break-even sale price."
+    },
+    "book": "Bring your last six cargoes with the margin and financing cost on each. We will tell you which lenders fund trades like yours and on what terms.",
+    "sources": [],
+    "related": [
+      "what-does-a-letter-of-credit-cost-per-cargo",
+      "what-is-cost-of-carry-and-how-is-it-calculated"
+    ]
+  },
+  {
+    "slug": "what-is-cost-of-carry-and-how-is-it-calculated",
+    "title": "What is cost of carry and how is it calculated?",
+    "answerBlock": "Cost of carry is what it costs to hold a physical commodity for a period: storage, insurance and the interest on the money tied up in it. A tonne bought at US$500 and held for 90 days costs US$13.70 to carry on the figures below, so it has to be sold forward at US$513.70 or more to cover the cost.",
+    "service": [
+      "debt-placement"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: 10,000 tonnes for 90 days",
+      "What a lender looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /cost-of-carry-calculator. Every figure is the tool's worked example.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: 10,000 tonnes for 90 days",
+        "paragraphs": [
+          "A trader buys 10,000 tonnes at a spot price of US$500 a tonne and plans to hold them for 90 days. The stock is worth US$5.0M.",
+          "Storage is US$1.50 a tonne a month. Insurance is 0.36% of the value a year. The stock is financed at 7% a year."
+        ],
+        "table": {
+          "columns": [
+            "Cost",
+            "A tonne",
+            "Total"
+          ],
+          "rows": [
+            [
+              "Storage",
+              "US$4.50",
+              "US$45,000"
+            ],
+            [
+              "Insurance",
+              "US$0.45",
+              "US$4,500"
+            ],
+            [
+              "Financing",
+              "US$8.75",
+              "US$87,500"
+            ],
+            [
+              "Carry",
+              "US$13.70",
+              "US$137,000"
+            ]
+          ],
+          "note": "Insurance and financing are the yearly rate x US$500 x 90 / 360. Storage is three months at US$1.50."
+        },
+        "after": [
+          "Carry is 2.74% of the spot price for the 90 days, or 10.96% as a simple annual rate. Financing is 64% of it.",
+          "The forward price that covers the carry is US$500 + US$13.70 = US$513.70. This is the break-even for a trader who buys today and sells for delivery in 90 days.",
+          "Suppose the forward price for delivery in 90 days is quoted at US$512. The spread over spot is US$12.00, which is US$1.70 less than the carry. Holding the stock and selling it forward loses US$1.70 a tonne, US$17,000 on the whole quantity.",
+          "Had the forward been US$516, the same trade would earn US$2.30 a tonne, US$23,000.",
+          "Over 180 days the same stock costs US$27.40 a tonne to hold, and the forward price needed is US$527.40.",
+          "Each one point on the financing rate adds US$1.25 a tonne over 90 days."
+        ]
+      },
+      {
+        "heading": "What a lender looks at",
+        "paragraphs": [
+          "Who holds the goods. A lender financing stock may want it in an independent warehouse or tank, with a warehouse receipt or a collateral manager's report.",
+          "The hedge. A lender may ask whether the stock is sold forward or hedged, and at what price against spot plus carry.",
+          "The advance rate. A lender may fund less than the full value, which leaves the trader to fund the rest and the carry.",
+          "How long. A lender may limit how many days stock can be financed before it has to be sold or repaid.",
+          "Insurance. A lender may ask to be named on the policy.",
+          "The exit. A lender may ask who the buyers are and how quickly the stock could be sold at today's price."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Counting storage and forgetting interest. On these figures interest is almost twice the storage cost.",
+          "Leaving out the cost of your own cash. Stock paid for without borrowing still ties up money that could earn a return elsewhere.",
+          "Comparing the forward spread with storage alone.",
+          "Ignoring handling charges in and out of store, and any loss of weight or quality.",
+          "Assuming the forward price will hold. The spread is earned only if the forward sale is fixed when the stock is bought.",
+          "Forgetting margin calls. A hedge on an exchange can need cash before the physical sale pays.",
+          "Using a monthly storage rate alone. A warehouse may charge a minimum period or handling fees on top."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/cost-of-carry-calculator",
+      "name": "Cost of Carry Calculator",
+      "line": "Enter your own spot price, storage, insurance, financing rate and days. It returns the carry per tonne, the total on your quantity and the forward price that covers it."
+    },
+    "book": "Bring your stock levels by month, where the goods are stored and your current borrowing rate. We will tell you which lenders fund inventory like yours and on what terms.",
+    "sources": [],
+    "related": [
+      "how-to-calculate-the-margin-on-a-commodity-cargo",
+      "what-does-a-letter-of-credit-cost-per-cargo"
+    ]
+  },
+  {
+    "slug": "how-to-convert-an-fob-price-to-cif",
+    "title": "How do you convert an FOB price to CIF?",
+    "answerBlock": "Add the freight to the port of destination and the cargo insurance premium to the FOB value. When the premium is charged on an insured value that is itself based on CIF, the formula is CIF = (FOB + freight) / (1 - insurance rate x insured value percentage). US$200,000 FOB with US$12,000 of freight becomes US$212,936.92 CIF on the figures below.",
+    "service": [
+      "debt-placement"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: US$200,000 FOB",
+      "What a lender or buyer looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /fob-to-cif-calculator. Every figure is the tool's worked example or a cited public source.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: US$200,000 FOB",
+        "paragraphs": [
+          "An importer is quoted US$200,000 FOB for 1,000 tonnes, US$200.00 a tonne. A second supplier quotes CIF, so the importer needs both on the same basis.",
+          "Sea freight to the port of destination is US$12,000. The insurer charges 0.4% on an insured value of 110% of CIF. The 110% is the figure in this importer's policy.",
+          "The rate times the percentage is 0.004 x 1.1 = 0.0044. CIF is US$212,000 / (1 - 0.0044) = US$212,936.92."
+        ],
+        "table": {
+          "columns": [
+            "Part",
+            "Amount",
+            "Share"
+          ],
+          "rows": [
+            [
+              "FOB value",
+              "US$200,000.00",
+              "93.92%"
+            ],
+            [
+              "Freight",
+              "US$12,000.00",
+              "5.64%"
+            ],
+            [
+              "Insurance",
+              "US$936.92",
+              "0.44%"
+            ],
+            [
+              "CIF value",
+              "US$212,936.92",
+              "100.00%"
+            ]
+          ],
+          "note": "Insured value is US$212,936.92 x 1.1 = US$234,230.61, and 0.4% of that is US$936.92."
+        },
+        "after": [
+          "The CIF price is US$212.94 a tonne, 6.47% above the FOB price.",
+          "A shortcut applies the premium to FOB plus freight: US$212,000 x 0.0044 = US$932.80. That is US$4.12 short, because the insured value also includes the premium itself, and the gap is larger at higher rates.",
+          "At a premium rate of 0.8%, CIF on the same shipment is US$213,882.16 and insurance is US$1,882.16.",
+          "Under the ICC's Incoterms 2020 rules, an FOB seller delivers the goods on board the vessel nominated by the buyer at the port of shipment. A CIF seller also pays the freight to the port of destination and buys minimum cargo insurance."
+        ]
+      },
+      {
+        "heading": "What a lender or buyer looks at",
+        "paragraphs": [
+          "The documents. Under CIF the seller arranges the insurance, so a bank financing the shipment may ask for the insurance document along with the transport document.",
+          "The level of cover. The Incoterms 2020 default for CIF is Institute Cargo Clauses (C), and the parties can agree a higher level. A buyer or lender may ask for wider cover.",
+          "The insured value. A lender may check that the insured amount covers its advance.",
+          "Who arranges the carriage. A buyer on FOB terms nominates the vessel. On CIF terms the seller arranges and pays for the carriage, and the cost is inside the price.",
+          "The landed cost. CIF includes freight to the port of destination. Duties and inland transport are extra."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Adding the premium to FOB alone and leaving freight out of the insured value.",
+          "Comparing an FOB quote from one supplier with a CIF quote from another without converting.",
+          "Treating CIF as full cover. The default is the minimum level of cover unless the contract sets a higher one.",
+          "Assuming the seller carries the risk at sea because the seller paid for the insurance. Under CIF the risk passes to the buyer when the goods are placed on board at the port of shipment.",
+          "Using a freight quote in one currency and a goods price in another without fixing the exchange rate.",
+          "Forgetting minimum premiums and policy fees, which a percentage rate does not show."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/fob-to-cif-calculator",
+      "name": "FOB to CIF Calculator",
+      "line": "Enter your own FOB value, freight, insurance rate and insured value percentage. It returns the CIF value, the premium, the share of each part and the CIF price per tonne."
+    },
+    "book": "Bring your last year of shipments with supplier terms and how each was paid for. We will tell you which lenders fund imports like yours and on what terms.",
+    "sources": [
+      {
+        "label": "International Chamber of Commerce, Incoterms 2020: FOB and CIF",
+        "url": "https://iccwbo.org/business-solutions/incoterms-rules/incoterms-2020/",
+        "year": "2020"
+      },
+      {
+        "label": "ICC Academy, CFR and CIF Incoterms 2020 explained",
+        "url": "https://academy.iccwbo.org/incoterms/article/incoterms-2020-cfr-or-cif/",
+        "year": "2024"
+      }
+    ],
+    "related": [
+      "what-does-a-letter-of-credit-cost-per-cargo",
+      "how-to-calculate-the-margin-on-a-commodity-cargo"
+    ]
+  },
+  {
+    "slug": "how-is-time-charter-equivalent-calculated",
+    "title": "How is time charter equivalent (TCE) calculated?",
+    "answerBlock": "Take the freight for a voyage, deduct commission and the voyage costs of bunkers and port charges, and divide by the number of days the voyage takes. A 60,000-tonne cargo at US$25 a tonne leaves US$843,750 after those costs. Over a 45-day voyage that is a time charter equivalent of US$18,750 a day.",
+    "service": [
+      "debt-placement"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: US$18,750 a day",
+      "What a lender looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /tce-calculator. Every figure is the tool's worked example or a cited public source.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: US$18,750 a day",
+        "paragraphs": [
+          "An operator is offered a cargo of 60,000 tonnes at US$25 a tonne. Gross freight is US$1,500,000. Commission of 3.75% takes US$56,250.",
+          "Bunkers for the whole voyage, the ballast leg included, are US$420,000. Port costs at both ends are US$180,000. The voyage ties the vessel up for 45 days."
+        ],
+        "table": {
+          "columns": [
+            "Item",
+            "Amount",
+            "A day"
+          ],
+          "rows": [
+            [
+              "Gross freight",
+              "US$1,500,000",
+              "US$33,333"
+            ],
+            [
+              "Commission",
+              "(US$56,250)",
+              "(US$1,250)"
+            ],
+            [
+              "Voyage costs",
+              "(US$600,000)",
+              "(US$13,333)"
+            ],
+            [
+              "Net voyage revenue",
+              "US$843,750",
+              "US$18,750"
+            ]
+          ],
+          "note": "Voyage costs are bunkers of US$420,000 and port costs of US$180,000. The last line per day is the TCE."
+        },
+        "after": [
+          "The operator's own figure for crew, maintenance and insurance is US$6,500 a day. Over 45 days that is US$292,500, so the voyage makes US$551,250 before financing and depreciation, or US$12,250 a day.",
+          "The alternative is a time charter at US$17,000 a day. The voyage earns US$1,750 a day more, US$78,750 over the 45 days. A freight rate of US$23.64 a tonne would earn the same as the time charter.",
+          "If the voyage takes 50 days, the TCE falls to US$16,875 a day, below the time charter, before any extra fuel is counted.",
+          "A freight rate of US$15.45 a tonne would cover voyage and operating costs and nothing more."
+        ]
+      },
+      {
+        "heading": "What a lender looks at",
+        "paragraphs": [
+          "Earnings against costs. A lender may compare TCE with the vessel's daily operating costs plus its loan repayments per day.",
+          "The mix of employment. A lender may ask how much of the vessel's income is on time charter and for how long.",
+          "The charterer. On a time charter the lender may assess the credit of the company paying the hire.",
+          "History. A lender may ask for TCE by quarter over several years, to see how the vessel earned in weak markets.",
+          "How it is reported. Companies define TCE in their accounts, and a lender may ask which costs and which days are in the figure.",
+          "The fuel assumption. A lender may ask what bunker price and consumption sit behind the estimate."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Leaving out the ballast leg. The days and fuel spent reaching the load port belong to the voyage.",
+          "Comparing gross freight per day with a time charter rate.",
+          "Deducting operating costs to get TCE. The definition used here deducts voyage costs only.",
+          "Using the planned days when the voyage ran longer.",
+          "Ignoring commission on the time charter when comparing the two.",
+          "Treating one voyage's TCE as what the vessel earns. It is one trip on one route at one freight rate.",
+          "Forgetting waiting time. Days at anchor before a berth count as voyage days."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/tce-calculator",
+      "name": "Time Charter Equivalent Calculator",
+      "line": "Enter your own cargo, freight rate, commission, bunkers, port costs and voyage days. It returns the TCE per day, the result after operating costs and the freight rate that matches a time charter offer."
+    },
+    "book": "Bring the vessel's particulars, its last year of voyages and its operating costs. We will tell you how lenders are likely to read the earnings.",
+    "sources": [
+      {
+        "label": "Scorpio Tankers, glossary: time charter equivalent (TCE) rates",
+        "url": "https://www.scorpiotankers.com/glossary_/time-charter-equivalent-tce-rates/",
+        "year": "accessed December 2026"
+      }
+    ],
+    "related": [
+      "how-do-ship-loan-repayments-and-balloons-work",
+      "how-is-demurrage-calculated-on-a-voyage-charter"
+    ]
+  },
+  {
+    "slug": "how-is-demurrage-calculated-on-a-voyage-charter",
+    "title": "How is demurrage calculated on a voyage charter?",
+    "answerBlock": "Work out the laytime the charter party allows, count the time actually used less any excepted time, and charge the excess at the daily demurrage rate. A cargo of 50,000 tonnes at 10,000 tonnes a day has 5 days of laytime. If 7 days count, the vessel is on demurrage for 2 days, and at US$20,000 a day the charterer owes US$40,000.",
+    "service": [
+      "debt-placement"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: 2 days on demurrage",
+      "What a lender or buyer looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /demurrage-calculator. Every figure is the tool's worked example or a cited public source.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: 2 days on demurrage",
+        "paragraphs": [
+          "A charterer loads 50,000 tonnes. The charter party allows loading at 10,000 tonnes a day, so laytime is 5 days, or 120 hours.",
+          "Cargo work finishes 186 hours after laytime started. Rain stopped loading for 18 hours while laytime was still running, and the charter party excludes that time."
+        ],
+        "table": {
+          "columns": [
+            "Item",
+            "Hours",
+            "Days"
+          ],
+          "rows": [
+            [
+              "Time elapsed",
+              "186",
+              "7.75"
+            ],
+            [
+              "Excepted time",
+              "(18)",
+              "(0.75)"
+            ],
+            [
+              "Time counted",
+              "168",
+              "7.00"
+            ],
+            [
+              "Laytime allowed",
+              "120",
+              "5.00"
+            ],
+            [
+              "On demurrage",
+              "48",
+              "2.00"
+            ]
+          ],
+          "note": "Demurrage is 2.00 days x US$20,000 = US$40,000, or US$0.80 a tonne of cargo."
+        },
+        "after": [
+          "Each further hour of delay costs US$833.33, the daily rate divided by 24.",
+          "Without the 18 hours, 66 hours would be on demurrage and the bill would be US$55,000. The exception is worth US$15,000.",
+          "Had loading finished in 96 counted hours, 24 hours of laytime would be saved. This charter party pays despatch at half the demurrage rate, so the owner would owe the charterer US$10,000.",
+          "BIMCO's Laytime Definitions for Charter Parties 2013 describe demurrage as an agreed amount payable to the owner for delay to the vessel once laytime has expired, for which the owner is not responsible. They add that demurrage is not subject to the exceptions that apply to laytime unless the charter party specifically says so.",
+          "In the example the rain fell before laytime ran out. Had it fallen after, the 18 hours would count unless the charter party said otherwise."
+        ]
+      },
+      {
+        "heading": "What a lender or buyer looks at",
+        "paragraphs": [
+          "Who pays. A sales contract may pass demurrage from the charterer to the supplier or the receiver, with its own laytime terms. A lender may check that the two sets of terms match.",
+          "The size against the margin. US$0.80 a tonne is a cost of the trade like freight or interest.",
+          "Time. Days on demurrage are also days of interest on the cargo.",
+          "The record. A lender or buyer may ask for the statement of facts and the laytime statement behind a claim.",
+          "History. A lender may ask how often past cargoes went on demurrage and at which ports."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Starting the clock at arrival. The charter party says when laytime starts, and the notice of readiness is part of that.",
+          "Deducting exceptions after laytime has expired without checking the charter party.",
+          "Rounding to whole days when the charter party charges part of a day pro rata. Check the wording.",
+          "Using the loading rate for the discharge port. Each may have its own rate and its own laytime.",
+          "Leaving demurrage out of the trade's margin.",
+          "Missing the time limit for a claim. A charter party may set a deadline for presenting a demurrage claim with its documents."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/demurrage-calculator",
+      "name": "Laytime and Demurrage Calculator",
+      "line": "Enter your own cargo, loading rate, time used, excepted time and demurrage rate. It returns laytime allowed, time on demurrage or time saved, and the amount due."
+    },
+    "book": "Bring your last six cargoes with the days each took and any demurrage paid. We will tell you which lenders fund trades like yours and on what terms.",
+    "sources": [
+      {
+        "label": "BIMCO, Laytime Definitions for Charter Parties 2013 (text at Trans-Lex)",
+        "url": "https://www.trans-lex.org/803720/",
+        "year": "2013"
+      }
+    ],
+    "related": [
+      "how-is-time-charter-equivalent-calculated",
+      "how-to-calculate-the-margin-on-a-commodity-cargo"
+    ]
+  },
+  {
+    "slug": "how-much-is-a-ship-worth-as-scrap",
+    "title": "How much is a ship worth as scrap?",
+    "answerBlock": "A ship's scrap value is its lightweight tonnage (LDT) times the price a buyer pays per lightweight tonne. A vessel of 10,000 lightweight tonnes at US$450 a tonne is worth US$4,500,000 gross. After commission and the cost of delivering the vessel, the owner in the example below keeps US$4,115,000.",
+    "service": [
+      "debt-placement"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: 10,000 lightweight tonnes",
+      "What a lender looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /ship-scrap-value-calculator. Every figure is the tool's worked example or a cited public source.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: 10,000 lightweight tonnes",
+        "paragraphs": [
+          "An owner has an older vessel with a lightweight (LDT) of 10,000 tonnes. A buyer quotes US$450 a lightweight tonne, and the owner has checked that the quote and the lightweight are in the same unit.",
+          "Commission on the sale is 3%. Delivering the vessel to the buyer costs US$250,000 in fuel, crew and port costs."
+        ],
+        "table": {
+          "columns": [
+            "Item",
+            "Amount",
+            "A tonne"
+          ],
+          "rows": [
+            [
+              "Gross scrap value",
+              "US$4,500,000",
+              "US$450.00"
+            ],
+            [
+              "Commission",
+              "(US$135,000)",
+              "(US$13.50)"
+            ],
+            [
+              "Delivery costs",
+              "(US$250,000)",
+              "(US$25.00)"
+            ],
+            [
+              "Net scrap value",
+              "US$4,115,000",
+              "US$411.50"
+            ]
+          ],
+          "note": "The price and the costs are the owner's own quotes. A tonne is a lightweight tonne."
+        },
+        "after": [
+          "Each US$10 on the price moves the net value by US$97,000. At US$400 a tonne the net value is US$3,630,000.",
+          "The vessel has a loan of US$3.0M against it. Net scrap value covers the loan with US$1,115,000 to spare, which is 137% cover.",
+          "The net value equals the loan at a scrap price of US$335.05 a tonne: US$3,250,000 / 9,700. That is 25.5% below the quote.",
+          "An owner would set scrap value against what the vessel would earn by trading on, after the cost of its next survey and any repairs."
+        ]
+      },
+      {
+        "heading": "What a lender looks at",
+        "paragraphs": [
+          "The floor. A lender may compare the loan with scrap value as the vessel ages.",
+          "The balloon. A lender may compare the amount due at maturity with scrap value on that date.",
+          "The price used. A lender may apply a lower price than today's quote.",
+          "Net proceeds. Commission and delivery costs come out before the loan is repaid.",
+          "The sale itself. The loan agreement may require the lender's consent to the sale and may direct the proceeds to repayment first.",
+          "Timing. A lender may ask when the next survey is due and what it will cost."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Using deadweight or gross tonnage. Scrap is priced on lightweight.",
+          "Mixing units. A price per long ton applied to a lightweight in metric tonnes gives the wrong answer.",
+          "Quoting the gross figure when commission and delivery costs come off it.",
+          "Forgetting the delivery voyage. Fuel, crew and port costs run until the vessel is handed over.",
+          "Treating a quote as fixed. A quote can change before a sale is agreed.",
+          "Leaving the loan out. The owner's proceeds are what is left after the lender is repaid.",
+          "Counting the last cargo twice. If the vessel carries a paying cargo towards the delivery port, that income is separate from the scrap price."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/ship-scrap-value-calculator",
+      "name": "Ship Scrap Value Calculator",
+      "line": "Enter your own lightweight, scrap price, commission, delivery costs and loan. It returns the gross and net scrap value and the cover it gives the loan."
+    },
+    "book": "Bring the vessel's particulars, its valuation and the loan against it. We will tell you what loan-to-value and profile lenders are likely to offer.",
+    "sources": [
+      {
+        "label": "VesselsValue, glossary: automated demolition value",
+        "url": "https://vesselsvalue.com/glossary/automated-demolition-value",
+        "year": "2023"
+      }
+    ],
+    "related": [
+      "how-do-ship-loan-repayments-and-balloons-work",
+      "how-is-time-charter-equivalent-calculated"
+    ]
   }
 ]

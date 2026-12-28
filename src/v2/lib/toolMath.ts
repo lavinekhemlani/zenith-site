@@ -2098,3 +2098,195 @@ export function prepaymentRates(i: { opening: number; scheduled: number; prepaid
     leftAfterYearPct: Math.pow(1 - Math.min(1, smm), 12) * 100,
   };
 }
+
+/* ---------------- batch 8 (28 Dec 2026): commodities and maritime, user inputs only ---------------- */
+
+/**
+ * Margin on one cargo. Gross margin = (sell − buy) x volume. Interest = purchase cost x financed share x rate x days / 360.
+ * Net margin = gross − freight − other costs − interest. Own cash = purchase cost not financed + freight + other costs.
+ * Break-even sale price = buy + freight + other costs + interest, all per tonne.
+ */
+export function tradeMargin(i: { volume: number; buy: number; sell: number; freight: number; other: number; ratePct: number; days: number; financedPct: number }) {
+  const purchase = i.volume * i.buy;
+  const revenue = i.volume * i.sell;
+  const gross = revenue - purchase;
+  const freightCost = i.volume * i.freight;
+  const otherCost = i.volume * i.other;
+  const loan = (purchase * Math.min(100, i.financedPct)) / 100;
+  const interest = (loan * i.ratePct * i.days) / 36000;
+  const net = gross - freightCost - otherCost - interest;
+  const ownCash = purchase - loan + freightCost + otherCost;
+  const per = (x: number) => (i.volume > 0 ? x / i.volume : 0);
+  const returnPct = ownCash > 0 ? (net / ownCash) * 100 : 0;
+  const breakEvenSell = i.buy + i.freight + i.other + per(interest);
+  return {
+    purchase,
+    revenue,
+    gross,
+    grossPerT: per(gross),
+    grossPctOfBuy: purchase > 0 ? (gross / purchase) * 100 : 0,
+    freightCost,
+    otherCost,
+    loan,
+    interest,
+    interestPerT: per(interest),
+    costsPerT: i.freight + i.other + per(interest),
+    net,
+    netPerT: per(net),
+    ownCash,
+    returnPct,
+    annualPct: i.days > 0 ? (returnPct * 360) / i.days : 0,
+    breakEvenSell,
+    cushionPct: i.sell > 0 ? ((i.sell - breakEvenSell) / i.sell) * 100 : 0,
+  };
+}
+
+/**
+ * Cost of carrying a physical commodity, per unit, simple interest. Storage = rate per month x days / 30.
+ * Insurance = spot x rate x days / 360. Financing = spot x rate x days / 360. Carry is the sum.
+ * Break-even forward price = spot + carry. Against a quoted forward: gain = forward − spot − carry.
+ */
+export function costOfCarry(i: { spot: number; qty: number; storagePerMonth: number; insurancePct: number; ratePct: number; days: number; forward: number }) {
+  const storage = (i.storagePerMonth * i.days) / 30;
+  const insurance = (i.spot * i.insurancePct * i.days) / 36000;
+  const financing = (i.spot * i.ratePct * i.days) / 36000;
+  const carry = storage + insurance + financing;
+  const pctOfSpot = i.spot > 0 ? (carry / i.spot) * 100 : 0;
+  const gainPerUnit = i.forward - i.spot - carry;
+  return {
+    storage,
+    insurance,
+    financing,
+    carry,
+    total: carry * i.qty,
+    breakEven: i.spot + carry,
+    pctOfSpot,
+    annualPct: i.days > 0 ? (pctOfSpot * 360) / i.days : 0,
+    financingSharePct: carry > 0 ? (financing / carry) * 100 : 0,
+    spread: i.forward - i.spot,
+    gainPerUnit,
+    gainTotal: gainPerUnit * i.qty,
+  };
+}
+
+/**
+ * FOB to CIF. The premium is charged on the insured value, and the insured value is a percentage of CIF,
+ * so CIF appears on both sides: CIF = FOB + freight + rate x uplift x CIF.
+ * CIF = (FOB + freight) / (1 − rate x uplift). Insurance = CIF − FOB − freight.
+ */
+export function fobToCif(i: { fob: number; freight: number; ratePct: number; upliftPct: number; units: number }) {
+  const base = i.fob + i.freight;
+  const k = (i.ratePct / 100) * (i.upliftPct / 100);
+  const cif = k < 1 ? base / (1 - k) : 0;
+  const insurance = cif - base;
+  return {
+    base,
+    k,
+    cif,
+    insurance,
+    insuredValue: (cif * i.upliftPct) / 100,
+    // Premium worked on FOB plus freight alone, to show the gap to the full figure.
+    simpleInsurance: base * k,
+    fobSharePct: cif > 0 ? (i.fob / cif) * 100 : 0,
+    freightSharePct: cif > 0 ? (i.freight / cif) * 100 : 0,
+    insuranceSharePct: cif > 0 ? (insurance / cif) * 100 : 0,
+    upliftOverFobPct: i.fob > 0 ? (cif / i.fob - 1) * 100 : 0,
+    perUnit: i.units > 0 ? cif / i.units : 0,
+    fobPerUnit: i.units > 0 ? i.fob / i.units : 0,
+  };
+}
+
+/**
+ * Time charter equivalent of a voyage. Gross freight = cargo x freight rate. Net freight = gross freight less commission.
+ * Voyage costs = bunkers + port costs + other voyage costs. TCE = (net freight − voyage costs) / voyage days.
+ * Result after operating costs = net voyage revenue − daily operating cost x days.
+ * Freight rate at which TCE equals a daily rate R = (R x days + voyage costs) / (1 − commission) / cargo.
+ */
+export function timeCharterEquivalent(i: { cargo: number; freightRate: number; commissionPct: number; bunkers: number; port: number; other: number; days: number; opex: number; tcRate: number }) {
+  const gross = i.cargo * i.freightRate;
+  const commission = (gross * i.commissionPct) / 100;
+  const netFreight = gross - commission;
+  const voyageCosts = i.bunkers + i.port + i.other;
+  const netRevenue = netFreight - voyageCosts;
+  const tce = i.days > 0 ? netRevenue / i.days : 0;
+  const opexTotal = i.opex * i.days;
+  const result = netRevenue - opexTotal;
+  const keep = 1 - i.commissionPct / 100;
+  const rateFor = (daily: number) => (i.cargo > 0 && keep > 0 ? (daily * i.days + voyageCosts) / keep / i.cargo : 0);
+  return {
+    gross,
+    commission,
+    netFreight,
+    voyageCosts,
+    netRevenue,
+    tce,
+    opexTotal,
+    result,
+    resultPerDay: i.days > 0 ? result / i.days : 0,
+    vsTcPerDay: tce - i.tcRate,
+    vsTcTotal: (tce - i.tcRate) * i.days,
+    freightForTc: rateFor(i.tcRate),
+    freightForOpex: rateFor(i.opex),
+    // Each extra day at sea or in port, with costs unchanged.
+    tceOneMoreDay: i.days + 1 > 0 ? netRevenue / (i.days + 1) : 0,
+  };
+}
+
+/**
+ * Laytime and demurrage for one port call. Laytime allowed (hours) = cargo / rate per day x 24.
+ * Time counted = hours from the start of laytime to completion − excepted hours.
+ * Over the allowance: demurrage = hours over / 24 x daily rate. Under it: despatch = hours saved / 24 x daily rate x despatch share.
+ */
+export function laytimeDemurrage(i: { cargo: number; ratePerDay: number; elapsedHours: number; exceptedHours: number; demRate: number; despatchPct: number }) {
+  const allowedHours = i.ratePerDay > 0 ? (i.cargo / i.ratePerDay) * 24 : 0;
+  const usedHours = Math.max(0, i.elapsedHours - i.exceptedHours);
+  const diff = usedHours - allowedHours;
+  const overHours = Math.max(0, diff);
+  const savedHours = Math.max(0, -diff);
+  const demurrage = (overHours / 24) * i.demRate;
+  const despatchRate = (i.demRate * i.despatchPct) / 100;
+  const despatch = (savedHours / 24) * despatchRate;
+  return {
+    allowedHours,
+    allowedDays: allowedHours / 24,
+    usedHours,
+    usedDays: usedHours / 24,
+    overHours,
+    overDays: overHours / 24,
+    savedHours,
+    savedDays: savedHours / 24,
+    demurrage,
+    despatchRate,
+    despatch,
+    // Positive = charterer pays the owner; negative = owner pays the charterer.
+    net: demurrage - despatch,
+    perTonne: i.cargo > 0 ? (demurrage - despatch) / i.cargo : 0,
+    perHour: i.demRate / 24,
+    // The same port call with no excepted time.
+    demurrageNoExceptions: (Math.max(0, i.elapsedHours - allowedHours) / 24) * i.demRate,
+  };
+}
+
+/**
+ * Scrap value of a ship. Gross = lightweight x price per lightweight tonne. Net = gross − commission − delivery costs.
+ * Price at which net value equals the loan = (loan + delivery costs) / (lightweight x (1 − commission)).
+ */
+export function scrapValue(i: { ldt: number; price: number; commissionPct: number; costs: number; loan: number }) {
+  const gross = i.ldt * i.price;
+  const commission = (gross * i.commissionPct) / 100;
+  const net = gross - commission - i.costs;
+  const keep = 1 - i.commissionPct / 100;
+  const breakEvenPrice = i.ldt > 0 && keep > 0 ? (i.loan + i.costs) / (i.ldt * keep) : 0;
+  return {
+    gross,
+    commission,
+    net,
+    netPerLdt: i.ldt > 0 ? net / i.ldt : 0,
+    surplus: net - i.loan,
+    coverPct: i.loan > 0 ? (net / i.loan) * 100 : 0,
+    breakEvenPrice,
+    fallRoomPct: i.price > 0 ? (1 - breakEvenPrice / i.price) * 100 : 0,
+    // Change in net value for each US$10 on the price.
+    per10: 10 * i.ldt * keep,
+  };
+}
