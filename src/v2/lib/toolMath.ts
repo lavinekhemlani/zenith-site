@@ -1451,3 +1451,259 @@ export function ruleOf40(i: { prior: number; revenue: number; ebitda: number }) 
     revenueNeeded: i.prior * (1 + growthNeeded / 100),
   };
 }
+
+/* ---------------- batch 6 (28 Dec 2026) ---------------- */
+
+/**
+ * Burn multiple = net burn / net new ARR over the same period (David Sacks, 23 April 2020).
+ * The target multiple is the visitor's own.
+ */
+export function burnMultiple(i: { startArr: number; endArr: number; burn: number; target: number }) {
+  const netNew = i.endArr - i.startArr;
+  const multiple = netNew > 0 ? i.burn / netNew : Infinity;
+  return {
+    netNew,
+    multiple,
+    arrPerDollar: i.burn > 0 ? netNew / i.burn : Infinity,
+    growthPct: i.startArr > 0 ? (netNew / i.startArr) * 100 : 0,
+    // Burn that gives the target multiple on the same net new ARR, and the ARR needed on the same burn.
+    burnAtTarget: i.target * netNew,
+    burnCut: i.burn - i.target * netNew,
+    netNewAtTarget: i.target > 0 ? i.burn / i.target : Infinity,
+    netNewGap: i.target > 0 ? i.burn / i.target - netNew : Infinity,
+  };
+}
+
+/**
+ * LTV to CAC on a simple churn model. Margin per month = revenue per customer x gross margin.
+ * Lifetime = 1 / monthly churn. LTV = margin per month x lifetime. Payback = CAC / margin per month.
+ */
+export function ltvCac(i: { arpa: number; marginPct: number; churnPct: number; cac: number; target: number }) {
+  const margin = i.arpa * (i.marginPct / 100);
+  const churn = i.churnPct / 100;
+  const lifetime = churn > 0 ? 1 / churn : Infinity;
+  const ltv = margin * lifetime;
+  return {
+    margin,
+    lifetime,
+    ltv,
+    ratio: i.cac > 0 ? ltv / i.cac : Infinity,
+    payback: margin > 0 ? i.cac / margin : Infinity,
+    // Month at which expected cumulative gross profit, with customers leaving at the churn rate, equals CAC.
+    paybackChurn: margin > 0 && churn > 0 && churn < 1 && i.cac * churn < margin ? Math.log(1 - (i.cac * churn) / margin) / Math.log(1 - churn) : margin > 0 && churn >= 1 && i.cac <= margin ? 1 : Infinity,
+    netValue: ltv - i.cac,
+    // Highest CAC and highest churn that still give the target ratio, other inputs unchanged.
+    cacAtTarget: i.target > 0 ? ltv / i.target : Infinity,
+    churnAtTargetPct: i.target > 0 && i.cac > 0 ? (margin / (i.target * i.cac)) * 100 : 0,
+  };
+}
+
+/**
+ * Revenue retention for one cohort over one period.
+ * Net = (start + expansion - contraction - churn) / start. Gross = (start - contraction - churn) / start.
+ */
+export function revenueRetention(i: { start: number; expansion: number; contraction: number; churn: number }) {
+  const lost = i.contraction + i.churn;
+  const end = i.start + i.expansion - lost;
+  const p = (n: number) => (i.start > 0 ? (n / i.start) * 100 : 0);
+  return {
+    end,
+    lost,
+    nrr: p(end),
+    grr: p(i.start - lost),
+    expansionPct: p(i.expansion),
+    lostPct: p(lost),
+    churnPct: p(i.churn),
+    netChange: end - i.start,
+    cover: lost > 0 ? i.expansion / lost : Infinity,
+  };
+}
+
+/**
+ * Loan-to-value. LTV = loan / value. Combined LTV = (loan + prior charges) / value.
+ * Largest loan at a target combined LTV = target x value - prior charges.
+ */
+export function loanToValue(i: { value: number; loan: number; prior: number; targetPct: number }) {
+  const t = i.targetPct / 100;
+  const total = i.loan + i.prior;
+  const maxLoan = Math.max(0, t * i.value - i.prior);
+  const valueAtTarget = t > 0 ? total / t : Infinity;
+  return {
+    ltv: i.value > 0 ? (i.loan / i.value) * 100 : 0,
+    cltv: i.value > 0 ? (total / i.value) * 100 : 0,
+    total,
+    cushion: i.value - total,
+    cushionPct: i.value > 0 ? ((i.value - total) / i.value) * 100 : 0,
+    maxLoan,
+    room: maxLoan - i.loan,
+    valueAtTarget,
+    fallPct: i.value > 0 ? (1 - valueAtTarget / i.value) * 100 : 0,
+  };
+}
+
+/**
+ * Loan pricing before tax, per year, on one loan. The loan is funded by equity (capital %) and borrowings (the rest).
+ * Break-even rate = (1 - capital) x cost of funds + operating cost + expected loss.
+ * Target rate = break-even + capital x target return on equity.
+ * Return on equity at a given rate = (rate - break-even) / capital.
+ */
+export function loanPricing(i: { loan: number; fundsPct: number; opexPct: number; lossPct: number; capitalPct: number; targetPct: number; ratePct: number }) {
+  const k = i.capitalPct / 100;
+  const funding = (1 - k) * i.fundsPct;
+  const breakEven = funding + i.opexPct + i.lossPct;
+  const targetRate = breakEven + k * i.targetPct;
+  const amt = (p: number) => (i.loan * p) / 100;
+  return {
+    funding,
+    breakEven,
+    targetRate,
+    spread: targetRate - i.fundsPct,
+    equity: i.loan * k,
+    borrowed: i.loan * (1 - k),
+    income: amt(targetRate),
+    fundingCost: amt(funding),
+    opex: amt(i.opexPct),
+    loss: amt(i.lossPct),
+    profit: amt(targetRate - breakEven),
+    roeAtRate: k > 0 ? (i.ratePct - breakEven) / k : 0,
+    profitAtRate: amt(i.ratePct - breakEven),
+    gap: targetRate - i.ratePct,
+  };
+}
+
+/**
+ * Net interest margin. NII = interest income - interest expense. NIM = NII / average earning assets.
+ * Yield = income / earning assets. Cost of funds = expense / interest-bearing liabilities. Spread = yield - cost of funds.
+ */
+export function netInterestMargin(i: { income: number; expense: number; assets: number; liabilities: number; shockPts: number }) {
+  const nii = i.income - i.expense;
+  const nim = i.assets > 0 ? (nii / i.assets) * 100 : 0;
+  const yieldPct = i.assets > 0 ? (i.income / i.assets) * 100 : 0;
+  const cof = i.liabilities > 0 ? (i.expense / i.liabilities) * 100 : 0;
+  const spread = yieldPct - cof;
+  const extra = (i.liabilities * i.shockPts) / 100;
+  return {
+    nii,
+    nim,
+    yieldPct,
+    cof,
+    spread,
+    freeFunds: i.assets - i.liabilities,
+    freeBenefit: nim - spread,
+    fundedPct: i.assets > 0 ? (i.liabilities / i.assets) * 100 : 0,
+    extra,
+    nimShocked: i.assets > 0 ? ((nii - extra) / i.assets) * 100 : 0,
+  };
+}
+
+/** Expected credit loss by bucket: exposure x probability of default x loss given default. */
+export function expectedCreditLoss(i: { buckets: { exposure: number; pdPct: number; lgdPct: number }[]; provision: number }) {
+  const rows = i.buckets.map((b) => {
+    const loss = b.exposure * (b.pdPct / 100) * (b.lgdPct / 100);
+    return { ...b, loss, coverPct: b.exposure > 0 ? (loss / b.exposure) * 100 : 0 };
+  });
+  const exposure = rows.reduce((s, r) => s + r.exposure, 0);
+  const loss = rows.reduce((s, r) => s + r.loss, 0);
+  let top = 0;
+  rows.forEach((r, k) => { if (r.loss > rows[top].loss) top = k; });
+  return {
+    rows,
+    exposure,
+    loss,
+    lossPct: exposure > 0 ? (loss / exposure) * 100 : 0,
+    top,
+    topSharePct: loss > 0 ? (rows[top].loss / loss) * 100 : 0,
+    topExposurePct: exposure > 0 ? (rows[top].exposure / exposure) * 100 : 0,
+    shortfall: loss - i.provision,
+  };
+}
+
+/**
+ * Flat rate to reducing-balance rate. Flat interest = principal x flat rate x years, spread evenly over the payments.
+ * The reducing-balance rate is the periodic rate at which those payments repay the principal, times payments a year.
+ */
+export function flatToReducing(i: { principal: number; flatPct: number; years: number; perYear: number }) {
+  const n = Math.round(i.years * i.perYear);
+  const interest = i.principal * (i.flatPct / 100) * i.years;
+  const payment = n > 0 ? (i.principal + interest) / n : 0;
+  const pv = (r: number) => (r === 0 ? payment * n : (payment * (1 - Math.pow(1 + r, -n))) / r);
+  let lo = 0, hi = 100;
+  for (let k = 0; k < 200; k++) {
+    const mid = (lo + hi) / 2;
+    if (pv(mid) > i.principal) lo = mid; else hi = mid;
+  }
+  const r = (lo + hi) / 2;
+  const reducingPct = r * i.perYear * 100;
+  // What a reducing-balance loan at the quoted flat figure would cost.
+  const rq = i.flatPct / 100 / i.perYear;
+  const payAtQuoted = n > 0 ? (rq === 0 ? i.principal / n : (i.principal * rq) / (1 - Math.pow(1 + rq, -n))) : 0;
+  const interestAtQuoted = payAtQuoted * n - i.principal;
+  return {
+    n,
+    interest,
+    payment,
+    total: i.principal + interest,
+    reducingPct,
+    effectivePct: (Math.pow(1 + r, i.perYear) - 1) * 100,
+    ratio: i.flatPct > 0 ? reducingPct / i.flatPct : 0,
+    payAtQuoted,
+    interestAtQuoted,
+    extraInterest: interest - interestAtQuoted,
+  };
+}
+
+/**
+ * Portfolio at risk. PAR x = outstanding balance of loans more than x days past due / gross portfolio.
+ * Write-off ratio = write-offs in the period / average gross portfolio in the period.
+ */
+export function portfolioAtRisk(i: { current: number; d1to30: number; d31to60: number; d61to90: number; over90: number; writeOffs: number; average: number }) {
+  const gross = i.current + i.d1to30 + i.d31to60 + i.d61to90 + i.over90;
+  const p = (n: number) => (gross > 0 ? (n / gross) * 100 : 0);
+  const b30 = i.d31to60 + i.d61to90 + i.over90;
+  const writeOffPct = i.average > 0 ? (i.writeOffs / i.average) * 100 : 0;
+  return {
+    gross,
+    b1: i.d1to30 + b30,
+    b30,
+    b60: i.d61to90 + i.over90,
+    b90: i.over90,
+    par1: p(i.d1to30 + b30),
+    par30: p(b30),
+    par60: p(i.d61to90 + i.over90),
+    par90: p(i.over90),
+    currentPct: p(i.current),
+    writeOffPct,
+    par30PlusWriteOffs: p(b30) + writeOffPct,
+  };
+}
+
+/**
+ * Roll rates between two month ends. Each rate = this month's balance in a bucket / last month's balance one bucket earlier.
+ * Flow to over 90 days from a bucket = the product of the roll rates from that bucket onward.
+ */
+export function rollRates(i: { prev: { current: number; d1to30: number; d31to60: number; d61to90: number }; now: { current: number; d1to30: number; d31to60: number; d61to90: number; over90New: number } }) {
+  const div = (a: number, b: number) => (b > 0 ? a / b : 0);
+  const rates = [
+    div(i.now.d1to30, i.prev.current),
+    div(i.now.d31to60, i.prev.d1to30),
+    div(i.now.d61to90, i.prev.d31to60),
+    div(i.now.over90New, i.prev.d61to90),
+  ];
+  // Share of each bucket's balance that reaches over 90 days if these rates hold.
+  const flow = rates.map((_, k) => rates.slice(k).reduce((s, v) => s * v, 1));
+  const balances = [i.now.current, i.now.d1to30, i.now.d31to60, i.now.d61to90];
+  const amounts = balances.map((b, k) => b * flow[k]);
+  const total = amounts.reduce((s, v) => s + v, 0);
+  const book = balances.reduce((s, v) => s + v, 0);
+  let worst = 0;
+  rates.forEach((v, k) => { if (v > rates[worst]) worst = k; });
+  return {
+    ratesPct: rates.map((v) => v * 100),
+    flowPct: flow.map((v) => v * 100),
+    amounts,
+    total,
+    book,
+    totalPct: book > 0 ? (total / book) * 100 : 0,
+    worst,
+  };
+}

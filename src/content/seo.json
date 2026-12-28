@@ -1032,5 +1032,85 @@
   "/rule-of-40-calculator": {
     "title": "Rule of 40 Calculator for SaaS Companies | Zenith",
     "description": "Work out a SaaS company's Rule of 40 score from two years of revenue and EBITDA: growth plus margin, the gap to 40 and what would close it."
+  },
+  "/insights/how-to-calculate-burn-multiple": {
+    "title": "How Do You Calculate Burn Multiple? | Zenith",
+    "description": "Net burn divided by net new ARR for the same period. ARR from US$4.0M to US$6.0M is US$2.0M of net new ARR; US$3.0M of net burn gives a burn multiple of 1.5."
+  },
+  "/insights/how-to-calculate-ltv-to-cac": {
+    "title": "How Do You Calculate LTV to CAC? | Zenith",
+    "description": "Gross profit over a customer's lifetime divided by acquisition cost. US$500 a month at 80% margin and 2% churn is an LTV of US$20,000; against a US$6,000 CAC the ratio is 3.33."
+  },
+  "/insights/how-to-calculate-net-revenue-retention": {
+    "title": "How Do You Calculate Net Revenue Retention? | Zenith",
+    "description": "What last year's customers pay now, divided by what they paid then. US$5.0M plus US$0.6M less US$0.15M less US$0.25M is US$5.2M: net retention 104%, gross 92%."
+  },
+  "/insights/how-is-loan-to-value-calculated-on-a-secured-loan": {
+    "title": "How Is Loan-to-Value Calculated on a Secured Loan? | Zenith",
+    "description": "The loan divided by the value of the asset that secures it. US$6.0M on a US$10.0M asset is 60%; with a US$1.0M prior charge, combined loan-to-value is 70%."
+  },
+  "/insights/how-should-a-lender-price-a-loan": {
+    "title": "How Should a Lender Price a Loan? | Zenith",
+    "description": "Funding cost plus operating cost plus expected loss, then a return on capital. 5.95% + 2.00% + 1.50% is a 9.45% break-even; an 18% return on 15% capital takes the rate to 12.15%."
+  },
+  "/insights/how-to-calculate-net-interest-margin": {
+    "title": "How Do You Calculate Net Interest Margin? | Zenith",
+    "description": "Net interest income divided by average earning assets. US$12.0M of interest income less US$5.0M of expense is US$7.0M; on US$100.0M of assets the margin is 7.00%."
+  },
+  "/insights/how-to-calculate-expected-credit-loss": {
+    "title": "How Do You Calculate Expected Credit Loss? | Zenith",
+    "description": "Exposure times probability of default times loss given default, by bucket. A US$10.0M book in four buckets gives US$80,000 + US$50,000 + US$108,000 + US$280,000 = US$518,000, or 5.18%."
+  },
+  "/insights/what-is-the-difference-between-flat-and-reducing-rates": {
+    "title": "What Is the Difference Between Flat and Reducing Rates? | Zenith",
+    "description": "A flat rate charges interest on the original loan for the whole term; a reducing rate charges it on what is still owed. 10% flat over three years, paid monthly, is 17.92% reducing."
+  },
+  "/insights/how-to-calculate-portfolio-at-risk-par-30": {
+    "title": "How Do You Calculate Portfolio at Risk (PAR 30)? | Zenith",
+    "description": "The full balance of loans more than 30 days late, divided by the gross portfolio. US$0.9M late in a US$10.0M book is a PAR 30 of 9.0%; PAR 60 is 5.0% and PAR 90 is 3.0%."
+  },
+  "/insights/how-to-calculate-roll-rates-on-a-loan-book": {
+    "title": "How Do You Calculate Roll Rates on a Loan Book? | Zenith",
+    "description": "This month's balance in a bucket divided by last month's balance in the bucket before it. Rates of 5%, 30%, 40% and 60% mean 0.36% of current loans reach 90 days late."
+  },
+  "/burn-multiple-calculator": {
+    "title": "Burn Multiple Calculator for Startups | Zenith",
+    "description": "Work out your burn multiple from net burn and net new ARR over the same period, and the burn or ARR that would reach a multiple you set."
+  },
+  "/ltv-cac-calculator": {
+    "title": "LTV to CAC Calculator with CAC Payback | Zenith",
+    "description": "Work out customer lifetime value, the LTV to CAC ratio and CAC payback in months from revenue per customer, gross margin, churn and acquisition cost."
+  },
+  "/net-revenue-retention-calculator": {
+    "title": "Net Revenue Retention Calculator: NRR and GRR | Zenith",
+    "description": "Work out net and gross revenue retention from starting recurring revenue, expansion, contraction and churn for the same group of customers."
+  },
+  "/loan-to-value-calculator": {
+    "title": "Loan-to-Value Calculator: LTV and Combined LTV | Zenith",
+    "description": "Work out loan-to-value and combined loan-to-value on a secured loan, the largest loan at a target LTV and how far the asset value can fall."
+  },
+  "/loan-pricing-calculator": {
+    "title": "Loan Pricing Calculator for Lenders | Zenith",
+    "description": "Work out the break-even rate on a loan and the rate that hits a target return on capital, from cost of funds, operating cost, expected loss and capital."
+  },
+  "/net-interest-margin-calculator": {
+    "title": "Net Interest Margin Calculator for Lenders | Zenith",
+    "description": "Work out net interest margin, yield, cost of funds and interest spread from interest income, interest expense and average balances."
+  },
+  "/expected-credit-loss-calculator": {
+    "title": "Expected Credit Loss Calculator for Lenders | Zenith",
+    "description": "Work out expected credit loss by delinquency bucket and for the whole loan book from exposure, probability of default and loss given default."
+  },
+  "/flat-to-reducing-rate-calculator": {
+    "title": "Flat Rate to Reducing Rate Calculator | Zenith",
+    "description": "Convert a flat interest rate to the equivalent reducing-balance rate for a loan's term and payment frequency, with total interest and the effective annual rate."
+  },
+  "/portfolio-at-risk-calculator": {
+    "title": "Portfolio at Risk Calculator: PAR 30, 60 and 90 | Zenith",
+    "description": "Work out PAR 30, PAR 60 and PAR 90 from outstanding loan balances by days past due, with the write-off ratio for the last 12 months."
+  },
+  "/roll-rate-calculator": {
+    "title": "Roll Rate Calculator for Loan Portfolios | Zenith",
+    "description": "Work out roll rates between delinquency buckets from two month-end balances, and the share of each bucket on course to pass 90 days late."
   }
 }

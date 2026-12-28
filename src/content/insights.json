@@ -6027,5 +6027,981 @@
       "when-to-start-raising-before-cash-runs-out",
       "is-a-loan-cheaper-than-raising-equity"
     ]
+  },
+  {
+    "slug": "how-to-calculate-burn-multiple",
+    "title": "How do you calculate burn multiple?",
+    "answerBlock": "Divide net burn by net new ARR for the same period. A company that grew ARR from US$4.0M to US$6.0M added US$2.0M. If it burned US$3.0M of cash to do it, the burn multiple is 1.5.",
+    "service": [
+      "fundraise-readiness"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: a burn multiple of 1.5",
+      "What an investor looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /burn-multiple-calculator. Base figures are the tool's worked example.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: a burn multiple of 1.5",
+        "paragraphs": [
+          "A software company starts the year with US$4,000,000 of ARR and ends it with US$6,000,000. Its cash balance fell by US$3,000,000 over the same 12 months, and it raised no money in between.",
+          "David Sacks set the formula out in April 2020: burn multiple is net burn divided by net new ARR."
+        ],
+        "table": {
+          "columns": [
+            "Line",
+            "Amount",
+            "How"
+          ],
+          "rows": [
+            [
+              "Net new ARR",
+              "US$2,000,000",
+              "6.0M - 4.0M"
+            ],
+            [
+              "Net burn",
+              "US$3,000,000",
+              "Fall in cash"
+            ],
+            [
+              "Burn multiple",
+              "1.50",
+              "3.0M / 2.0M"
+            ]
+          ],
+          "note": "Each new dollar of ARR cost US$1.50 of cash."
+        },
+        "after": [
+          "Turned round, each dollar burned added US$0.67 of ARR.",
+          "Suppose the founders want a multiple of 1.0. On the same US$2,000,000 of net new ARR, burn would have to be US$2,000,000, a cut of US$1,000,000. On the same burn, net new ARR would have to be US$3,000,000.",
+          "The period matters. Say the company burned US$1,000,000 in its last quarter and added US$400,000 of ARR. The multiple for that quarter is 2.5, though the year as a whole is 1.5.",
+          "Money raised is left out of burn. If the company had raised US$5,000,000 during the year and ended with US$2,000,000 more cash than it started with, net burn would still be US$3,000,000.",
+          "ARR grew 50% in the year, from US$4,000,000 to US$6,000,000. The multiple of 1.5 is what that growth cost in cash."
+        ]
+      },
+      {
+        "heading": "What an investor looks at",
+        "paragraphs": [
+          "The trend. A multiple that falls over four quarters shows growth getting cheaper.",
+          "The definition of ARR. An investor may strip out contracts that are signed and not yet live, pilots and one-off fees, then recalculate.",
+          "Gross and net. Net new ARR is after downgrades and cancellations. A company that adds US$3,000,000 and loses US$1,000,000 reports the same US$2,000,000 as one that adds US$2,000,000 and loses nothing. An investor may ask which it is.",
+          "Where the burn went. Cash spent on sales and marketing may show up in ARR sooner than cash spent on a new product.",
+          "Runway. An investor may ask how many months of cash are left alongside the multiple.",
+          "Working capital. Annual prepayments from customers lower burn in the quarter they arrive, which flatters the multiple for that quarter."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Dividing burn by total ARR. The divisor is the ARR added in the period.",
+          "Using revenue growth. Recognised revenue lags ARR, so the two give different multiples.",
+          "Mixing periods, such as a year of burn against a quarter of ARR.",
+          "Counting a fundraise as negative burn.",
+          "Quoting one strong quarter. Single quarters can be uneven.",
+          "Reading the multiple without churn. Net new ARR can look healthy while existing customers leave."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/burn-multiple-calculator",
+      "name": "Burn Multiple Calculator",
+      "line": "Enter your own ARR at the start and end of a period, net burn and a target. It returns your burn multiple and the burn or ARR that would reach the target."
+    },
+    "book": "Bring your ARR and cash figures for the last eight quarters. We will tell you how an investor is likely to read them and what to fix before you raise.",
+    "sources": [
+      {
+        "label": "David Sacks, The Burn Multiple",
+        "url": "https://sacks.substack.com/p/the-burn-multiple-51a7e43cb200",
+        "year": "23 April 2020"
+      }
+    ],
+    "related": [
+      "what-is-the-rule-of-40-for-saas-companies",
+      "how-to-calculate-ltv-to-cac"
+    ]
+  },
+  {
+    "slug": "how-to-calculate-ltv-to-cac",
+    "title": "How do you calculate LTV to CAC?",
+    "answerBlock": "Divide the gross profit a customer brings over their lifetime by the cost of winning them. A customer paying US$500 a month at an 80% gross margin brings US$400 a month. At 2% monthly churn they stay 50 months, so LTV is US$20,000, and against a CAC of US$6,000 the ratio is 3.33.",
+    "service": [
+      "fundraise-readiness"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: LTV to CAC of 3.33",
+      "What an investor looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /ltv-cac-calculator. Base figures are the tool's worked example.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: LTV to CAC of 3.33",
+        "paragraphs": [
+          "A software company charges US$500 a month per customer and keeps 80% of that as gross profit. It loses 2% of its customers each month. Winning a customer costs US$6,000 in sales and marketing."
+        ],
+        "table": {
+          "columns": [
+            "Line",
+            "Figure",
+            "How"
+          ],
+          "rows": [
+            [
+              "Gross profit a month",
+              "US$400",
+              "500 x 80%"
+            ],
+            [
+              "Lifetime",
+              "50 months",
+              "1 / 2%"
+            ],
+            [
+              "LTV",
+              "US$20,000",
+              "400 x 50"
+            ],
+            [
+              "LTV to CAC",
+              "3.33",
+              "20,000 / 6,000"
+            ],
+            [
+              "Payback",
+              "15 months",
+              "6,000 / 400"
+            ]
+          ],
+          "note": "LTV here is gross profit, before sales and marketing."
+        },
+        "after": [
+          "Over a lifetime the customer brings US$20,000 of gross profit, or US$14,000 after the cost of winning them. The company waits 15 months to get its US$6,000 back.",
+          "Churn drives the answer. At 3% a month the lifetime drops to 33.3 months and LTV to US$13,333. The ratio falls from 3.33 to 2.22 on a one point change.",
+          "Suppose the company wants to hold a ratio of 3.0. Acquisition cost could rise to US$6,667, or churn could rise to 2.22% a month, before it drops below that.",
+          "Simple payback leaves churn out and stays at 15 months in both cases. Allowing for 2% of customers leaving each month, the expected payback is 17.7 months.",
+          "Margin changes the answer too. At a 60% gross margin the same customer brings US$300 a month, LTV is US$15,000, the ratio is 2.5 and payback takes 20 months."
+        ]
+      },
+      {
+        "heading": "What an investor looks at",
+        "paragraphs": [
+          "Cohorts. One blended churn rate hides whether customers won last year behave like those won three years ago. An investor may ask for retention by signup month.",
+          "Channels. The cost of a customer from paid advertising and from referrals can be far apart, and a blended figure hides the dearer one.",
+          "What is in CAC. An investor may add back sales salaries, commissions and tools if they were left out.",
+          "Payback against cash. A 15-month payback means each new customer uses cash for 15 months, so growing faster needs more funding.",
+          "The lifetime. Fifty months is a forecast from a formula. A company that is two years old has not yet seen a customer stay that long."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Using revenue in place of gross profit. LTV in the example would read US$25,000.",
+          "Mixing monthly and annual churn. A 2% monthly rate is about 21.5% a year.",
+          "Counting only advertising in CAC.",
+          "Dividing this month's spend by this month's new customers when the sales cycle is three months long.",
+          "Averaging small and large customers together when they churn at different rates.",
+          "Treating the ratio as cash. It compares a cost paid today with profit earned over 50 months."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/ltv-cac-calculator",
+      "name": "LTV to CAC Calculator",
+      "line": "Enter your own revenue per customer, gross margin, churn and acquisition cost. It returns LTV, the LTV to CAC ratio and payback in months."
+    },
+    "book": "Bring your customer counts, churn and sales and marketing spend by month. We will rebuild the figures by cohort and tell you what an investor is likely to question.",
+    "sources": [],
+    "related": [
+      "how-to-calculate-net-revenue-retention",
+      "how-to-calculate-burn-multiple"
+    ]
+  },
+  {
+    "slug": "how-to-calculate-net-revenue-retention",
+    "title": "How do you calculate net revenue retention?",
+    "answerBlock": "Take what last year's customers pay now and divide it by what they paid a year ago. Customers who paid US$5.0M added US$0.6M, cut US$0.15M and cancelled US$0.25M, so they now pay US$5.2M. Net revenue retention is 104% and gross retention is 92%.",
+    "service": [
+      "fundraise-readiness"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: net retention of 104%",
+      "What an investor or lender looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /net-revenue-retention-calculator. Base figures are the tool's worked example.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: net retention of 104%",
+        "paragraphs": [
+          "Twelve months ago a software company had US$5,000,000 of ARR. Since then those same customers have added US$600,000 in upgrades and extra seats. Some downgraded, which took off US$150,000. Others left, which took off US$250,000."
+        ],
+        "table": {
+          "columns": [
+            "Line",
+            "Amount",
+            "% of start"
+          ],
+          "rows": [
+            [
+              "Starting ARR",
+              "US$5,000,000",
+              "100%"
+            ],
+            [
+              "Expansion",
+              "+US$600,000",
+              "12%"
+            ],
+            [
+              "Contraction",
+              "-US$150,000",
+              "-3%"
+            ],
+            [
+              "Churn",
+              "-US$250,000",
+              "-5%"
+            ],
+            [
+              "Ending ARR",
+              "US$5,200,000",
+              "104%"
+            ]
+          ],
+          "note": "Customers won during the 12 months are left out of every line."
+        },
+        "after": [
+          "Gross retention leaves expansion out. The customers would pay US$4,600,000 without it, which is 92% of the starting figure.",
+          "The US$600,000 of expansion covers the US$400,000 of losses 1.5 times. That is why the net figure is above 100%.",
+          "Contraction and churn are tracked apart because they have different causes. A downgrade is a customer who stayed and bought less. Churn is a customer who left.",
+          "At 104% net retention, revenue from these customers grew 4% with no new sales. Without the expansion, new sales would have had to replace 8% of revenue before the company grew.",
+          "Now change the mix. If expansion were US$300,000, net retention would be 98% with the same 92% gross figure. Revenue from existing customers would be shrinking, and new sales would have to cover the gap."
+        ]
+      },
+      {
+        "heading": "What an investor or lender looks at",
+        "paragraphs": [
+          "Gross retention first. Expansion can come from a handful of accounts. Gross retention covers the whole base.",
+          "Concentration. If one customer supplied half the US$600,000 of expansion, the 104% rests on that account.",
+          "Logo retention. Revenue retention can be high while the number of customers falls, when small accounts leave and large ones grow.",
+          "Cohorts. An investor may ask for the figure by the year customers signed, to see whether newer customers hold as well as older ones.",
+          "The definition. A lender advancing against recurring revenue may count only contracted subscription revenue and leave out usage and services.",
+          "Price rises. Expansion that comes from a one-off price increase may not repeat.",
+          "The period. An investor may ask for the figure over the last 12 months and over the 12 before, measured the same way."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Including new customers. That turns retention into growth.",
+          "Measuring over one month. A 99% month compounds to about 88.6% over a year, and one month misses annual renewals.",
+          "Netting contraction against expansion inside one account and reporting the difference as expansion only.",
+          "Counting a customer who paused as retained.",
+          "Changing the definition between board packs, so the trend cannot be read.",
+          "Quoting net retention alone."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/net-revenue-retention-calculator",
+      "name": "Net Revenue Retention Calculator",
+      "line": "Enter your own starting revenue, expansion, contraction and churn. It returns net and gross revenue retention and how far expansion covers the losses."
+    },
+    "book": "Bring your recurring revenue by customer for the last 24 months. We will build retention by cohort and tell you what an investor is likely to ask.",
+    "sources": [],
+    "related": [
+      "how-to-calculate-ltv-to-cac",
+      "what-is-the-rule-of-40-for-saas-companies"
+    ]
+  },
+  {
+    "slug": "how-is-loan-to-value-calculated-on-a-secured-loan",
+    "title": "How is loan-to-value calculated on a secured loan?",
+    "answerBlock": "Divide the loan by the value of the asset that secures it. A US$6.0M loan on a US$10.0M asset is 60%. With US$1.0M of prior charges on the same asset, combined loan-to-value is 70%.",
+    "service": [
+      "debt-placement"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: 60% and 70%",
+      "What a lender looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /loan-to-value-calculator. Base figures are the tool's worked example.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: 60% and 70%",
+        "paragraphs": [
+          "A company wants to borrow US$6,000,000 against a warehouse valued at US$10,000,000. An existing lender already holds a US$1,000,000 charge on the building. The new lender's term sheet caps combined loan-to-value at 75%."
+        ],
+        "table": {
+          "columns": [
+            "Line",
+            "Amount",
+            "% of value"
+          ],
+          "rows": [
+            [
+              "New loan",
+              "US$6,000,000",
+              "60%"
+            ],
+            [
+              "Prior charge",
+              "US$1,000,000",
+              "10%"
+            ],
+            [
+              "Total secured",
+              "US$7,000,000",
+              "70%"
+            ],
+            [
+              "Cap",
+              "US$7,500,000",
+              "75%"
+            ]
+          ],
+          "note": "Asset value: US$10,000,000."
+        },
+        "after": [
+          "The loan fits. The most the company could borrow under the cap is US$7,500,000 less the US$1,000,000 prior charge, which is US$6,500,000. That leaves US$500,000 of room.",
+          "The value can fall to US$9,333,333 before US$7,000,000 of loans equals 75% of it. That is a drop of 6.67%.",
+          "Behind the loans sits US$3,000,000 of value, 30% of the asset. It absorbs a fall in price or the costs of a sale before either lender loses money.",
+          "The result moves with the valuation. If the lender's own valuer puts the warehouse at US$9,000,000, combined loan-to-value is 77.8% and the loan is US$250,000 too large for the cap.",
+          "Repaying the prior charge changes the sum. With it gone, the cap allows US$7,500,000 on the US$10,000,000 valuation."
+        ]
+      },
+      {
+        "heading": "What a lender looks at",
+        "paragraphs": [
+          "Which value. Open-market value, purchase price and forced-sale value can give three different ratios for the same loan. The term sheet should say which applies.",
+          "Who ranks first. A prior charge is paid before the new loan from the sale of the asset, so a second-ranking lender may look at combined loan-to-value only.",
+          "How the ratio moves. An amortising loan lowers it each year. An interest-only loan leaves it to the asset's value.",
+          "How easily the asset sells. A lender may advance less against specialised equipment than against a standard building, where a sale would take longer.",
+          "Repayment cover. A lender may test cash flow against the repayments as well, since the asset is sold only if the loan fails.",
+          "Testing. Where the agreement tests the ratio during the loan, a lender may ask for a fresh valuation at set dates."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Using the price you hope to get. A lender may rely on its own valuer.",
+          "Leaving out prior charges or leases secured on the same asset.",
+          "Forgetting undrawn commitments. A facility that can still be drawn may count at its full amount.",
+          "Quoting loan-to-cost as loan-to-value. Cost is what was spent. Value is what the asset would sell for.",
+          "Ignoring currency. A loan in dollars against an asset valued in another currency moves with the exchange rate.",
+          "Treating the cap as a target. Borrowing to the limit leaves no room for a lower valuation."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/loan-to-value-calculator",
+      "name": "Loan-to-Value Calculator",
+      "line": "Enter your own asset value, loan, prior charges and target. It returns LTV, combined LTV, the largest loan that fits and how far the value can fall."
+    },
+    "book": "Bring the latest valuation and details of any existing charges. We will tell you which lenders fit the asset and what they are likely to ask for.",
+    "sources": [],
+    "related": [
+      "what-is-the-difference-between-flat-and-reducing-rates",
+      "how-should-a-lender-price-a-loan"
+    ]
+  },
+  {
+    "slug": "how-should-a-lender-price-a-loan",
+    "title": "How should a lender price a loan?",
+    "answerBlock": "Add up funding cost, operating cost and expected loss to get the break-even rate, then add a return on your own capital. With 15% capital and 85% borrowed at 7%, funding costs 5.95%. Operating cost of 2% and expected loss of 1.5% bring break-even to 9.45%, and an 18% return on capital takes the rate to 12.15%.",
+    "service": [
+      "debt-placement"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: a rate of 12.15%",
+      "What a funder looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /loan-pricing-calculator. Base figures are the tool's worked example.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: a rate of 12.15%",
+        "paragraphs": [
+          "A lender makes a US$1,000,000 loan. It funds US$150,000 from its own capital and borrows US$850,000 at 7%. Running the loan costs 2% of the balance a year, and the lender expects to lose 1.5% a year to defaults. Its shareholders want 18% on their capital before tax."
+        ],
+        "table": {
+          "columns": [
+            "Part",
+            "% of loan",
+            "A year"
+          ],
+          "rows": [
+            [
+              "Funding cost",
+              "5.95%",
+              "US$59,500"
+            ],
+            [
+              "Operating cost",
+              "2.00%",
+              "US$20,000"
+            ],
+            [
+              "Expected loss",
+              "1.50%",
+              "US$15,000"
+            ],
+            [
+              "Return on capital",
+              "2.70%",
+              "US$27,000"
+            ],
+            [
+              "Rate",
+              "12.15%",
+              "US$121,500"
+            ]
+          ],
+          "note": "Funding cost is 85% of the loan at 7%. The return is 18% on the 15% of capital."
+        },
+        "after": [
+          "Break-even is the first three lines: 9.45%. At that rate the loan pays its costs and earns nothing for shareholders.",
+          "The rate sits 5.15 points above the 7% cost of funds. Operating cost and expected loss add 3.50 points and the return on capital adds 2.70. Funding 15% of the loan with capital that carries no interest takes 1.05 points off.",
+          "Suppose competitors lend at 11%. At that rate the loan earns US$15,500 after costs, a return of 10.33% on US$150,000.",
+          "Losses move the rate point for point. If expected loss is 2.5%, the rate for an 18% return rises to 13.15%.",
+          "Cost of funds moves it by 0.85 for each point, because 85% of the loan is borrowed. Funding at 6% in place of 7% lowers the rate to 11.30%."
+        ]
+      },
+      {
+        "heading": "What a funder looks at",
+        "paragraphs": [
+          "Excess spread. A funder may look at what is left of the interest rate after its own cost and expected losses, which is what absorbs losses above the expected figure.",
+          "Whether the loss figure is measured. An expected loss taken from a business plan may carry less weight than one measured on loans that have run to term.",
+          "Operating cost per loan. A small loan can cost as much to originate and service as a large one, so the percentage may be higher on small tickets.",
+          "Capital. The share you fund yourself is the share that takes the first loss. A funder may set a minimum.",
+          "How often rates are reviewed. A funder may ask when the rate card last changed and what cost of funds it assumed."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Pricing off competitors alone. Their funding cost and losses may differ from yours.",
+          "Leaving out the cost of undeployed cash. Borrowed money that sits idle still accrues interest.",
+          "Using the average loss on a seasoned book for a new product.",
+          "Ignoring prepayment. A loan repaid in six months earns half a year of margin on a full origination cost.",
+          "Forgetting tax. An 18% return before tax is lower after it.",
+          "Confusing flat and reducing rates when comparing with a competitor's quote."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/loan-pricing-calculator",
+      "name": "Loan Pricing Calculator",
+      "line": "Enter your own cost of funds, operating cost, expected loss, capital and target return. It returns the break-even rate, the rate for your target and the return at the rate you plan to charge."
+    },
+    "book": "Bring your loan tape, loss history and current funding terms. We will tell you which funders fit the book and what they are likely to ask for.",
+    "sources": [],
+    "related": [
+      "how-to-calculate-net-interest-margin",
+      "how-to-calculate-expected-credit-loss"
+    ]
+  },
+  {
+    "slug": "how-to-calculate-net-interest-margin",
+    "title": "How do you calculate net interest margin?",
+    "answerBlock": "Deduct interest expense from interest income and divide by average earning assets. A lender that earned US$12.0M and paid US$5.0M has net interest income of US$7.0M. On US$100.0M of average earning assets its net interest margin is 7.00%.",
+    "service": [
+      "debt-placement"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: a margin of 7.00%",
+      "What a funder looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /net-interest-margin-calculator. Base figures are the tool's worked example.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: a margin of 7.00%",
+        "paragraphs": [
+          "A lender earned US$12,000,000 of interest on its loans in the year and paid US$5,000,000 on its borrowings. Its earning assets averaged US$100,000,000 and its borrowings averaged US$80,000,000. Equity funded the other US$20,000,000."
+        ],
+        "table": {
+          "columns": [
+            "Measure",
+            "Result",
+            "How"
+          ],
+          "rows": [
+            [
+              "Yield",
+              "12.00%",
+              "12.0M / 100.0M"
+            ],
+            [
+              "Cost of funds",
+              "6.25%",
+              "5.0M / 80.0M"
+            ],
+            [
+              "Spread",
+              "5.75 pts",
+              "12.00 - 6.25"
+            ],
+            [
+              "Net interest margin",
+              "7.00%",
+              "7.0M / 100.0M"
+            ]
+          ],
+          "note": "Balances are averages for the year."
+        },
+        "after": [
+          "Margin is 1.25 points higher than spread. The US$20,000,000 funded by equity carries no interest. At the 6.25% cost of funds that saves US$1,250,000 a year, which is 1.25% of earning assets.",
+          "The same lender measured on spread alone would report 5.75 points. A reader comparing two lenders needs to know which figure each one quotes.",
+          "The lender keeps 58.3% of its interest income after paying for funding. Loan losses and operating costs come out of that US$7,000,000.",
+          "Now raise the funding cost. If cost of funds rose by one point to 7.25%, interest expense would rise by US$800,000 and the margin would fall to 6.20%.",
+          "More borrowing narrows the gap between margin and spread. If borrowings funded US$90,000,000 of the same book at 6.25%, expense would be US$5,625,000 and the margin 6.38%.",
+          "Growth distorts the figure when closing balances are used. On a closing book of US$120,000,000 the same net interest income would show a margin of 5.83%."
+        ]
+      },
+      {
+        "heading": "What a funder looks at",
+        "paragraphs": [
+          "Margin after losses. A 7.00% margin with 4% of the book written off each year leaves 3.00% before operating costs.",
+          "The trend in cost of funds. A funder may ask what each facility costs and when it reprices.",
+          "Fixed against floating. Fixed-rate loans funded by floating-rate borrowings lose margin when rates rise.",
+          "Fee income. A lender that charges origination fees earns more than the margin shows, and a funder may ask for the yield with fees included.",
+          "Non-earning loans. Loans that have stopped paying lower the yield if they stay in earning assets.",
+          "Concentration of funding. A funder may ask how much of the funding comes from one facility and when it matures."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Dividing by total assets. Cash in the bank, fixed assets and goodwill earn no loan interest.",
+          "Using the year-end balance for a book that grew.",
+          "Calling the spread the margin.",
+          "Counting interest accrued on loans that are not paying.",
+          "Annualising a month that had a one-off fee in it.",
+          "Comparing margin across lenders with different loss rates. A higher rate charged to riskier borrowers is partly payment for losses."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/net-interest-margin-calculator",
+      "name": "Net Interest Margin Calculator",
+      "line": "Enter your own interest income, interest expense and average balances. It returns net interest margin, yield, cost of funds, spread and the effect of a rise in funding cost."
+    },
+    "book": "Bring your funding agreements and 12 months of portfolio reports. We will tell you which funders fit the book and where the terms may improve.",
+    "sources": [],
+    "related": [
+      "how-should-a-lender-price-a-loan",
+      "how-to-calculate-portfolio-at-risk-par-30"
+    ]
+  },
+  {
+    "slug": "how-to-calculate-expected-credit-loss",
+    "title": "How do you calculate expected credit loss?",
+    "answerBlock": "Multiply exposure by probability of default and by loss given default for each group of loans, then add the groups up. A US$10.0M book in four buckets, from current loans at a 2% chance of default to loans over 90 days late at 100%, has an expected loss of US$518,000, or 5.18%.",
+    "service": [
+      "debt-placement"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: expected loss of US$518,000",
+      "What a funder or auditor looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /expected-credit-loss-calculator. Base figures are the tool's worked example.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: expected loss of US$518,000",
+        "paragraphs": [
+          "A lender has US$10,000,000 outstanding and sorts it by days past due. From its own history it sets a chance of default (PD) and a loss on default (LGD) for each bucket. Loans more than 90 days late are treated as already in default."
+        ],
+        "table": {
+          "columns": [
+            "Bucket",
+            "Exposure",
+            "PD x LGD",
+            "Loss"
+          ],
+          "rows": [
+            [
+              "Current",
+              "US$8.0M",
+              "2% x 50%",
+              "US$80,000"
+            ],
+            [
+              "1-30 days",
+              "US$1.0M",
+              "10% x 50%",
+              "US$50,000"
+            ],
+            [
+              "31-90 days",
+              "US$0.6M",
+              "30% x 60%",
+              "US$108,000"
+            ],
+            [
+              "Over 90",
+              "US$0.4M",
+              "100% x 70%",
+              "US$280,000"
+            ]
+          ],
+          "note": "Total: US$518,000, or 5.18% of US$10,000,000."
+        },
+        "after": [
+          "The oldest bucket holds 4% of the exposure and 54% of the expected loss. Current loans hold 80% of the exposure and 15% of the loss.",
+          "The lender carries a provision of US$400,000. On these inputs it is US$118,000 short.",
+          "Small changes on the largest bucket matter most. Raising the chance of default on current loans from 2% to 3% adds US$40,000.",
+          "Loss given default moves the total as well. If the loss on default for loans over 90 days late were 50%, that bucket would carry US$200,000 and the total would be US$438,000.",
+          "The period has to be the same throughout. A 2% chance of default over 12 months and a 10% chance over the life of a loan cannot sit in one table."
+        ]
+      },
+      {
+        "heading": "What a funder or auditor looks at",
+        "paragraphs": [
+          "Where the rates come from. Rates measured on the lender's own loans may carry more weight than rates taken from elsewhere.",
+          "The definition of default. The example uses 90 days past due. A funder may ask whether restructured loans count as well.",
+          "Vintage. Loans made in one quarter can default at a different rate from the rest, which an average hides.",
+          "Security. Loss given default depends on what the collateral fetches and how long a sale takes.",
+          "The gap to the provision. Booking a shortfall such as the US$118,000 here would reduce profit for the year.",
+          "Conditions ahead. An auditor may ask how the estimate allows for conditions over the coming year."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Applying one default rate to the whole book.",
+          "Using the original loan amount where the outstanding balance is the exposure.",
+          "Leaving undrawn commitments out when borrowers can still draw.",
+          "Setting loss given default at zero because a loan is secured. Sales take time and cost money.",
+          "Counting recoveries twice, once in the default rate and again in the loss rate.",
+          "Updating the balances every month and leaving the rates unchanged for years."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/expected-credit-loss-calculator",
+      "name": "Expected Credit Loss Calculator",
+      "line": "Enter your own exposure, probability of default and loss given default for four buckets. It returns expected loss by bucket and for the book, and the gap to your provision."
+    },
+    "book": "Bring your loan tape and your default and recovery history. We will tell you what the data supports and what a funder is likely to ask about it.",
+    "sources": [],
+    "related": [
+      "how-to-calculate-roll-rates-on-a-loan-book",
+      "how-to-calculate-portfolio-at-risk-par-30"
+    ]
+  },
+  {
+    "slug": "what-is-the-difference-between-flat-and-reducing-rates",
+    "title": "What is the difference between flat and reducing rates?",
+    "answerBlock": "A flat rate charges interest on the original loan for the whole term. A reducing rate charges it only on what is still owed. US$100,000 at 10% flat over three years costs US$30,000 of interest, and the same payments on a reducing balance work out at 17.92% a year.",
+    "service": [
+      "debt-placement"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: 10% flat is 17.92% reducing",
+      "What a lender or funder looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /flat-to-reducing-rate-calculator. Base figures are the tool's worked example.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: 10% flat is 17.92% reducing",
+        "paragraphs": [
+          "A borrower takes US$100,000 for three years, repaid monthly. The lender quotes 10% flat. Interest is US$10,000 a year for three years, US$30,000 in all, and the 36 instalments are US$3,611.11 each."
+        ],
+        "table": {
+          "columns": [
+            "Basis",
+            "Rate",
+            "Payment",
+            "Interest"
+          ],
+          "rows": [
+            [
+              "Flat",
+              "10.00%",
+              "US$3,611.11",
+              "US$30,000"
+            ],
+            [
+              "Same loan, reducing",
+              "17.92%",
+              "US$3,611.11",
+              "US$30,000"
+            ],
+            [
+              "Reducing at 10%",
+              "10.00%",
+              "US$3,226.72",
+              "US$16,162"
+            ]
+          ],
+          "note": "Three years, 36 monthly payments on US$100,000."
+        },
+        "after": [
+          "The first two rows are the same loan described two ways. The borrower pays US$3,611.11 a month in both. On a reducing balance that payment equals a rate of 1.4931% a month, or 17.92% a year.",
+          "The third row is what a reducing-balance loan at 10% would cost. The instalment is US$384.39 lower and total interest is US$13,838 less.",
+          "The gap comes from the balance. By the middle of the term the borrower owes a little over half the loan and is still paying interest on all of it.",
+          "With monthly compounding, 17.92% is an effective rate of 19.46% a year.",
+          "The term changes the conversion. 10% flat with monthly payments is 17.97% over one year and 17.27% over five.",
+          "Payment frequency changes it too. Paid quarterly over three years, 10% flat is 17.15% on a reducing balance."
+        ]
+      },
+      {
+        "heading": "What a lender or funder looks at",
+        "paragraphs": [
+          "One basis for the whole book. A funder comparing a lender's yield with its cost of funds needs both on a reducing balance.",
+          "Yield after fees. Origination fees taken upfront raise the yield again. A 2% fee on the example loan means the borrower receives US$98,000 and repays on US$100,000.",
+          "Early repayment. Where a flat-rate loan is settled early and the lender keeps the remaining interest, the cost to the borrower rises.",
+          "Accrual. On a reducing balance more of the interest is earned in the early months. A lender that books flat interest evenly reports that income later.",
+          "The quote itself. A borrower shown 10% may compare it with a bank's 12% on a reducing balance and pick the dearer loan."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Comparing a flat quote with a bank's reducing quote as if they were the same measure.",
+          "Doubling the flat rate as a shortcut. Double 10% is 20%, and the answer here is 17.92%.",
+          "Using one conversion for every term.",
+          "Leaving fees and insurance out of the comparison.",
+          "Quoting a monthly flat rate, such as 1.5% a month, and multiplying by 12 without converting.",
+          "Assuming the interest saved by repaying early is refunded. The loan agreement decides."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/flat-to-reducing-rate-calculator",
+      "name": "Flat to Reducing Rate Calculator",
+      "line": "Enter your own loan amount, flat rate, term and payment frequency. It returns the reducing-balance rate, the instalment, total interest and the effective annual rate."
+    },
+    "book": "Bring the offers you have or the rates you quote. We will put them on one basis and tell you where the terms may improve.",
+    "sources": [],
+    "related": [
+      "how-should-a-lender-price-a-loan",
+      "how-is-loan-to-value-calculated-on-a-secured-loan"
+    ]
+  },
+  {
+    "slug": "how-to-calculate-portfolio-at-risk-par-30",
+    "title": "How do you calculate portfolio at risk (PAR 30)?",
+    "answerBlock": "Add up the full outstanding balance of every loan more than 30 days late and divide by the gross loan portfolio. A US$10.0M book with US$0.9M in loans more than 30 days late has a PAR 30 of 9.0%. On the same book PAR 60 is 5.0% and PAR 90 is 3.0%.",
+    "service": [
+      "debt-placement"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: PAR 30 of 9.0%",
+      "What a funder looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /portfolio-at-risk-calculator. Base figures are the tool's worked example.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: PAR 30 of 9.0%",
+        "paragraphs": [
+          "A lender's gross portfolio is US$10,000,000. US$8,500,000 is current. US$600,000 is 1 to 30 days late, US$400,000 is 31 to 60 days late, US$200,000 is 61 to 90 days late and US$300,000 is over 90 days late."
+        ],
+        "table": {
+          "columns": [
+            "Measure",
+            "Balance",
+            "% of book"
+          ],
+          "rows": [
+            [
+              "PAR 30",
+              "US$900,000",
+              "9.0%"
+            ],
+            [
+              "PAR 60",
+              "US$500,000",
+              "5.0%"
+            ],
+            [
+              "PAR 90",
+              "US$300,000",
+              "3.0%"
+            ]
+          ],
+          "note": "Each balance is the full amount outstanding on the late loans."
+        },
+        "after": [
+          "PAR 30 takes the three oldest buckets: 400,000 + 200,000 + 300,000. PAR 60 drops the first of them and PAR 90 keeps only the last.",
+          "The US$600,000 that is 1 to 30 days late sits outside all three. Counting it, 15.0% of the book has a payment overdue.",
+          "The lender wrote off US$250,000 over the last 12 months, against an average portfolio of US$9,500,000. Its write-off ratio is 2.63%.",
+          "PAR and write-offs have to be read together. Had the lender written off the US$300,000 that is over 90 days late, PAR 30 would be US$600,000 on US$9,700,000, or 6.2%. The ratio would improve with no change in what borrowers had paid.",
+          "PAR 30 plus the write-off ratio is 11.6%. Writing loans off sooner moves balance from one part of that sum to the other."
+        ]
+      },
+      {
+        "heading": "What a funder looks at",
+        "paragraphs": [
+          "The definition. A funder may ask whether PAR counts the whole balance of a late loan and from which day a payment is treated as late.",
+          "Restructured loans. A funder may ask for loans that were rescheduled and now show as current on a separate line.",
+          "The trend by month. One month end may not be typical, so a funder may ask for 12.",
+          "Growth. New loans enter the denominator at once and cannot be 30 days late for a month, so a fast-growing book shows a lower ratio.",
+          "Vintage. A funder may ask for PAR by the month loans were made, which takes growth out of the figure.",
+          "Covenants. A funding agreement may set a PAR limit, and the definition in that agreement is the one that counts."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Counting only the overdue instalments. That is an arrears rate and gives a smaller figure.",
+          "Dividing by loans disbursed. The denominator is the balance outstanding today.",
+          "Netting provisions off the portfolio before dividing.",
+          "Leaving out loans that are with lawyers or collectors and still on the book.",
+          "Reporting PAR 30 without the write-off ratio.",
+          "Comparing PAR across lenders with different payment schedules. A weekly loan and a monthly loan that are both 30 days late have missed different numbers of payments."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/portfolio-at-risk-calculator",
+      "name": "Portfolio at Risk Calculator",
+      "line": "Enter your own balances by days past due and the write-offs of the last 12 months. It returns PAR 30, PAR 60, PAR 90 and the write-off ratio."
+    },
+    "book": "Bring your loan tape and 12 months of ageing reports. We will tell you how the figures are likely to be read and what to fix in the reporting.",
+    "sources": [],
+    "related": [
+      "how-to-calculate-roll-rates-on-a-loan-book",
+      "how-to-calculate-expected-credit-loss"
+    ]
+  },
+  {
+    "slug": "how-to-calculate-roll-rates-on-a-loan-book",
+    "title": "How do you calculate roll rates on a loan book?",
+    "answerBlock": "Divide this month's balance in a delinquency bucket by last month's balance in the bucket before it. If US$500,000 was 1 to 30 days late last month and US$150,000 is 31 to 60 days late now, the roll rate is 30%. Multiplying the rates along the chain shows how much of the book is heading past 90 days late.",
+    "service": [
+      "debt-placement"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: four roll rates",
+      "What a funder looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /roll-rate-calculator. Base figures are the tool's worked example.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: four roll rates",
+        "paragraphs": [
+          "Last month a lender had US$9,000,000 of current loans, US$500,000 at 1 to 30 days late, US$200,000 at 31 to 60 and US$100,000 at 61 to 90. This month US$450,000 is 1 to 30 days late, US$150,000 is 31 to 60, US$80,000 is 61 to 90 and US$60,000 has passed 90 days."
+        ],
+        "table": {
+          "columns": [
+            "Step",
+            "Balances",
+            "Roll rate"
+          ],
+          "rows": [
+            [
+              "Current to 1-30",
+              "450K / 9.0M",
+              "5%"
+            ],
+            [
+              "1-30 to 31-60",
+              "150K / 500K",
+              "30%"
+            ],
+            [
+              "31-60 to 61-90",
+              "80K / 200K",
+              "40%"
+            ],
+            [
+              "61-90 to over 90",
+              "60K / 100K",
+              "60%"
+            ]
+          ],
+          "note": "This month's balance over last month's balance one bucket earlier."
+        },
+        "after": [
+          "Multiply the four rates and 0.36% of current loans reach 90 days late. Start one bucket later and the figure is 7.2%. From 31 to 60 days it is 24%, and from 61 to 90 days it is 60%.",
+          "Apply those shares to this month's balances. Current loans of US$9,100,000 give US$32,760. The three late buckets give US$32,400, US$36,000 and US$48,000.",
+          "In total US$149,160 is on course to pass 90 days late, which is 1.53% of the US$9,780,000 not yet there. That covers the next four months. Loans that stay current can still roll later.",
+          "That is a balance in default before recoveries. If the lender loses 60% of a defaulted balance, the loss is US$89,496.",
+          "Cutting the 61 to 90 day roll rate from 60% to 50% lowers the total to US$124,300."
+        ]
+      },
+      {
+        "heading": "What a funder looks at",
+        "paragraphs": [
+          "Stability. A funder may ask for 12 months of rates, since a forecast built on one month rests on that month being typical.",
+          "The first step. A rise in the current to 1 to 30 day rate is the earliest sign in this table that more current loans are slipping.",
+          "Cures. A net roll rate hides how many loans paid up and how many new ones took their place. A funder may ask for loan-level transitions.",
+          "Seasonality. Rates around holidays may differ from the rest of the year.",
+          "Collections. The 61 to 90 day rate may reflect how late loans are worked, and a funder may ask who does that work.",
+          "The link to provisions. Roll rates give a four-month flow to default by bucket. A 12-month default rate for an expected loss calculation needs more months of data."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Dividing a bucket by its own balance last month. The base is the bucket before it.",
+          "Using the count of loans for some steps and balances for others.",
+          "Ignoring a growing book. New loans swell the current bucket and have had no time to roll.",
+          "Treating write-offs as cures. A loan removed from the 61 to 90 day bucket by write-off was never repaid.",
+          "Forecasting a year from one month's rates.",
+          "Stopping at 90 days. What is recovered after default decides the loss."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/roll-rate-calculator",
+      "name": "Roll Rate Calculator",
+      "line": "Enter your own balances by bucket for two month ends. It returns the roll rate at each step and the balance on course to pass 90 days late."
+    },
+    "book": "Bring 12 months of ageing reports. We will work out roll rates by month and tell you what a funder is likely to ask about them.",
+    "sources": [],
+    "related": [
+      "how-to-calculate-portfolio-at-risk-par-30",
+      "how-to-calculate-expected-credit-loss"
+    ]
   }
 ]

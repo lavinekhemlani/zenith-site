@@ -693,5 +693,137 @@ near("rule of 40 ebitda needed", r40.ebitdaNeeded, 1300000);
 near("rule of 40 ebitda change", r40.ebitdaChange, 1950000);
 near("rule of 40 revenue needed", r40.revenueNeeded, 14500000);
 
+// 51. Burn multiple. ARR 4,000,000 -> 6,000,000 = net new ARR 2,000,000. Net burn 3,000,000.
+//     Burn multiple = 3,000,000 / 2,000,000 = 1.50. ARR per dollar burned = 0.6667. ARR growth 50%.
+//     Target 1.0: burn would have to be 2,000,000 (1,000,000 less), or net new ARR 3,000,000 (1,000,000 more).
+const b6bm = m.burnMultiple({ startArr: 4e6, endArr: 6e6, burn: 3e6, target: 1 });
+near("burn multiple net new arr", b6bm.netNew, 2000000);
+near("burn multiple", b6bm.multiple, 1.5, 0.0001);
+near("burn multiple arr per dollar", b6bm.arrPerDollar, 0.6667, 0.0001);
+near("burn multiple growth %", b6bm.growthPct, 50, 0.0001);
+near("burn multiple burn cut", b6bm.burnCut, 1000000);
+near("burn multiple arr at target", b6bm.netNewAtTarget, 3000000);
+
+// 52. LTV to CAC. Margin a month = 500 x 0.80 = 400. Lifetime = 1 / 0.02 = 50 months. LTV = 400 x 50 = 20,000.
+//     CAC 6,000: ratio = 3.333, payback = 6,000 / 400 = 15 months, LTV less CAC = 14,000.
+//     Target 3.0: CAC up to 20,000 / 3 = 6,666.67; churn up to 400 / (3 x 6,000) = 2.2222% a month.
+const b6lc = m.ltvCac({ arpa: 500, marginPct: 80, churnPct: 2, cac: 6000, target: 3 });
+near("ltv", b6lc.ltv, 20000);
+near("ltv lifetime months", b6lc.lifetime, 50, 0.0001);
+near("ltv to cac", b6lc.ratio, 3.3333, 0.0001);
+near("cac payback months", b6lc.payback, 15, 0.0001);
+// With churn: expected gross profit by month n = 400 x (1 - 0.98^n) / 0.02. Equal to 6,000 when 0.98^n = 0.70,
+// n = ln 0.70 / ln 0.98 = -0.356675 / -0.020203 = 17.65 months.
+near("cac payback with churn", b6lc.paybackChurn, 17.65, 0.01);
+near("ltv cac at target", b6lc.cacAtTarget, 6666.67, 0.01);
+near("ltv churn at target %", b6lc.churnAtTargetPct, 2.2222, 0.0001);
+
+// 53. Revenue retention. Start 5,000,000 + expansion 600,000 - contraction 150,000 - churn 250,000 = 5,200,000.
+//     NRR = 5,200,000 / 5,000,000 = 104%. GRR = (5,000,000 - 400,000) / 5,000,000 = 92%.
+//     Expansion 12% of start, losses 8%, expansion covers losses 600,000 / 400,000 = 1.5 times.
+const b6rr = m.revenueRetention({ start: 5e6, expansion: 6e5, contraction: 1.5e5, churn: 2.5e5 });
+near("nrr %", b6rr.nrr, 104, 0.0001);
+near("grr %", b6rr.grr, 92, 0.0001);
+near("nrr ending revenue", b6rr.end, 5200000);
+near("nrr expansion %", b6rr.expansionPct, 12, 0.0001);
+near("nrr lost %", b6rr.lostPct, 8, 0.0001);
+near("nrr cover", b6rr.cover, 1.5, 0.0001);
+
+// 54. Loan-to-value. Loan 6,000,000 / value 10,000,000 = 60%. With prior charges 1,000,000: 7,000,000 / 10,000,000 = 70%.
+//     Target 75%: largest loan = 7,500,000 - 1,000,000 = 6,500,000, room 500,000.
+//     Value at which 7,000,000 is 75% = 9,333,333, a fall of 6.667%. Cushion = 3,000,000 = 30%.
+const b6lv = m.loanToValue({ value: 1e7, loan: 6e6, prior: 1e6, targetPct: 75 });
+near("ltv %", b6lv.ltv, 60, 0.0001);
+near("combined ltv %", b6lv.cltv, 70, 0.0001);
+near("ltv max loan", b6lv.maxLoan, 6500000);
+near("ltv room", b6lv.room, 500000);
+near("ltv value at target", b6lv.valueAtTarget, 9333333, 1);
+near("ltv fall %", b6lv.fallPct, 6.667, 0.001);
+near("ltv cushion", b6lv.cushion, 3000000);
+
+// 55. Loan pricing. Capital 15%, so 85% is borrowed at 7%: 0.85 x 7 = 5.95. Break-even = 5.95 + 2 + 1.5 = 9.45%.
+//     Target return 18% on 15% capital = 2.70. Target rate = 12.15%. Spread over cost of funds = 5.15 points.
+//     On 1,000,000: income 121,500 - funding 59,500 - operating 20,000 - loss 15,000 = 27,000 = 18% of 150,000.
+//     At 11%: (11 - 9.45) / 0.15 = 10.333% return; profit 15,500.
+const b6lp = m.loanPricing({ loan: 1e6, fundsPct: 7, opexPct: 2, lossPct: 1.5, capitalPct: 15, targetPct: 18, ratePct: 11 });
+near("loan pricing break-even %", b6lp.breakEven, 9.45, 0.0001);
+near("loan pricing target rate %", b6lp.targetRate, 12.15, 0.0001);
+near("loan pricing spread", b6lp.spread, 5.15, 0.0001);
+near("loan pricing income", b6lp.income, 121500);
+near("loan pricing funding cost", b6lp.fundingCost, 59500);
+near("loan pricing profit", b6lp.profit, 27000);
+near("loan pricing roe at rate %", b6lp.roeAtRate, 10.3333, 0.0001);
+near("loan pricing profit at rate", b6lp.profitAtRate, 15500);
+
+// 56. Net interest margin. NII = 12,000,000 - 5,000,000 = 7,000,000. NIM = 7,000,000 / 100,000,000 = 7.00%.
+//     Yield = 12%. Cost of funds = 5,000,000 / 80,000,000 = 6.25%. Spread = 5.75 points.
+//     20,000,000 of assets carry no interest cost: 20,000,000 x 6.25% = 1,250,000 = 1.25 points = NIM - spread.
+//     Cost of funds up 1 point: expense up 800,000, NII 6,200,000, NIM 6.20%.
+const b6ni = m.netInterestMargin({ income: 1.2e7, expense: 5e6, assets: 1e8, liabilities: 8e7, shockPts: 1 });
+near("nim net interest income", b6ni.nii, 7000000);
+near("nim %", b6ni.nim, 7, 0.0001);
+near("nim yield %", b6ni.yieldPct, 12, 0.0001);
+near("nim cost of funds %", b6ni.cof, 6.25, 0.0001);
+near("nim spread", b6ni.spread, 5.75, 0.0001);
+near("nim free funds benefit", b6ni.freeBenefit, 1.25, 0.0001);
+near("nim extra expense", b6ni.extra, 800000);
+near("nim after shock %", b6ni.nimShocked, 6.2, 0.0001);
+
+// 57. Expected credit loss. 8,000,000 x 2% x 50% = 80,000. 1,000,000 x 10% x 50% = 50,000.
+//     600,000 x 30% x 60% = 108,000. 400,000 x 100% x 70% = 280,000. Total 518,000 on 10,000,000 = 5.18%.
+//     Over-90 bucket = 280,000 / 518,000 = 54.05% of the loss on 4% of the exposure. Provision 400,000: short 118,000.
+const b6ec = m.expectedCreditLoss({ buckets: [{ exposure: 8e6, pdPct: 2, lgdPct: 50 }, { exposure: 1e6, pdPct: 10, lgdPct: 50 }, { exposure: 6e5, pdPct: 30, lgdPct: 60 }, { exposure: 4e5, pdPct: 100, lgdPct: 70 }], provision: 4e5 });
+near("ecl bucket 1", b6ec.rows[0].loss, 80000);
+near("ecl bucket 3", b6ec.rows[2].loss, 108000);
+near("ecl total", b6ec.loss, 518000);
+near("ecl % of exposure", b6ec.lossPct, 5.18, 0.0001);
+near("ecl top share %", b6ec.topSharePct, 54.054, 0.001);
+near("ecl top exposure %", b6ec.topExposurePct, 4, 0.0001);
+near("ecl shortfall", b6ec.shortfall, 118000);
+if (b6ec.top !== 3) { bad++; console.log("FAIL ecl largest bucket", b6ec.top); } else console.log("ok   ecl largest bucket is over 90 days");
+
+// 58. Flat to reducing rate. 100,000 at 10% flat for 3 years: interest = 30,000, 36 payments of 130,000 / 36 = 3,611.11.
+//     Reducing-balance rate r a month solves 3,611.11 x (1 - (1 + r)^-36) / r = 100,000.
+//     At r = 1.49%: 1.0149^-36 = 0.587172, factor = 0.412828 / 0.0149 = 27.7066, PV = 100,052. At r = 1.50%: 1.015^-36 = 0.585090,
+//     factor = 27.6607, PV = 99,886. Interpolating: r = 1.4931% a month = 17.92% a year. Effective = 1.014931^12 - 1 = 19.46%.
+//     A reducing loan at 10%: r = 0.8333%, 1.008333^-36 = 0.741740, payment = 833.33 / 0.258260 = 3,226.72, interest 16,162.
+const b6fr = m.flatToReducing({ principal: 1e5, flatPct: 10, years: 3, perYear: 12 });
+near("flat total interest", b6fr.interest, 30000);
+near("flat payment", b6fr.payment, 3611.11, 0.01);
+near("flat reducing rate %", b6fr.reducingPct, 17.92, 0.01);
+near("flat effective rate %", b6fr.effectivePct, 19.46, 0.02);
+near("flat ratio", b6fr.ratio, 1.792, 0.001);
+near("flat payment at quoted reducing", b6fr.payAtQuoted, 3226.72, 0.05);
+near("flat interest at quoted reducing", b6fr.interestAtQuoted, 16162, 2);
+near("flat extra interest", b6fr.extraInterest, 13838, 2);
+
+// 59. Portfolio at risk. Gross = 8,500,000 + 600,000 + 400,000 + 200,000 + 300,000 = 10,000,000.
+//     PAR 30 = (400,000 + 200,000 + 300,000) / 10,000,000 = 9.0%. PAR 60 = 500,000 = 5.0%. PAR 90 = 300,000 = 3.0%. PAR 1 = 15.0%.
+//     Write-off ratio = 250,000 / 9,500,000 = 2.632%. PAR 30 plus write-offs = 11.632%.
+const b6pr = m.portfolioAtRisk({ current: 8.5e6, d1to30: 6e5, d31to60: 4e5, d61to90: 2e5, over90: 3e5, writeOffs: 2.5e5, average: 9.5e6 });
+near("par gross", b6pr.gross, 10000000);
+near("par 30 %", b6pr.par30, 9, 0.0001);
+near("par 60 %", b6pr.par60, 5, 0.0001);
+near("par 90 %", b6pr.par90, 3, 0.0001);
+near("par 1 %", b6pr.par1, 15, 0.0001);
+near("par write-off %", b6pr.writeOffPct, 2.632, 0.001);
+near("par 30 plus write-offs %", b6pr.par30PlusWriteOffs, 11.632, 0.001);
+
+// 60. Roll rates. Current to 1-30: 450,000 / 9,000,000 = 5%. 1-30 to 31-60: 150,000 / 500,000 = 30%.
+//     31-60 to 61-90: 80,000 / 200,000 = 40%. 61-90 to over 90: 60,000 / 100,000 = 60%.
+//     Flow to over 90: current 5% x 30% x 40% x 60% = 0.36%; 1-30: 7.2%; 31-60: 24%; 61-90: 60%.
+//     On this month's balances: 9,100,000 x 0.36% = 32,760; 450,000 x 7.2% = 32,400; 150,000 x 24% = 36,000; 80,000 x 60% = 48,000.
+//     Total 149,160 on a book of 9,780,000 = 1.525%.
+const b6ro = m.rollRates({ prev: { current: 9e6, d1to30: 5e5, d31to60: 2e5, d61to90: 1e5 }, now: { current: 9.1e6, d1to30: 4.5e5, d31to60: 1.5e5, d61to90: 8e4, over90New: 6e4 } });
+near("roll current to 1-30 %", b6ro.ratesPct[0], 5, 0.0001);
+near("roll 1-30 to 31-60 %", b6ro.ratesPct[1], 30, 0.0001);
+near("roll 31-60 to 61-90 %", b6ro.ratesPct[2], 40, 0.0001);
+near("roll 61-90 to over 90 %", b6ro.ratesPct[3], 60, 0.0001);
+near("roll flow from current %", b6ro.flowPct[0], 0.36, 0.0001);
+near("roll flow from 1-30 %", b6ro.flowPct[1], 7.2, 0.0001);
+near("roll amount from current", b6ro.amounts[0], 32760);
+near("roll total", b6ro.total, 149160);
+near("roll total %", b6ro.totalPct, 1.525, 0.001);
+
 console.log(bad ? `\n${bad} FAILED` : "\nall checks pass");
 process.exit(bad ? 1 : 0);
