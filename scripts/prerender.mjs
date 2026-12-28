@@ -119,6 +119,7 @@ const CRUMB_LABELS = {
   "construction-projects-assets": "Construction & Projects",
   "transaction-advisory": "M&A",
   "valuation-services": "Valuation Services",
+  "acquisition-desk": "Acquisition Desk",
   "growth-stage-equity": "Growth Stage Equity",
   "ma-advisory": "M&A Advisory",
   "ma-transaction-advisory": "M&A Transaction Advisory",

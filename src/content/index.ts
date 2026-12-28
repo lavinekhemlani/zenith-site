@@ -21,6 +21,7 @@ export type Service =
   | "fractional-cfo"
   | "transaction-advisory"
   | "valuation-services"
+  | "acquisition-desk"
   | "embedded-operators"
   | "fundraise-readiness"
   | "finance-operations-and-bookkeeping"

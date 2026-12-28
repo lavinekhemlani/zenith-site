@@ -304,5 +304,17 @@
     "industry": "consumer-and-cpg",
     "weight": 65,
     "copy": "Valuation for consumer brands, with retailer terms, trade spend and channel mix taken out of headline revenue first."
+  },
+  {
+    "service": "acquisition-desk",
+    "industry": "life-sciences-and-medtech",
+    "weight": 40,
+    "copy": "Life sciences buyers also get our industry leaders in the sector."
+  },
+  {
+    "service": "acquisition-desk",
+    "industry": "consumer-and-cpg",
+    "weight": 40,
+    "copy": "Consumer buyers also get our industry leaders in the sector."
   }
 ]

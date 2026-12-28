@@ -34,6 +34,7 @@ const SERVICE_IMAGE: Record<string, string> = {
   "fractional-cfo": IMG.atrium,
   "transaction-advisory": IMG.stair,
   "valuation-services": IMG.desk,
+  "acquisition-desk": IMG.skyline,
   "embedded-operators": IMG.bridge,
   "fundraise-readiness": IMG.harbour,
 };
