@@ -97,8 +97,6 @@ const CRUMB_LABELS = {
   "us-private-credit-map": "US Private Credit Map",
   "nav-financing-check": "NAV Financing Eligibility Check",
   "term-sheet-decoder": "Term Sheet Decoder",
-  "credit-capacity-calculator": "Credit Capacity Calculator",
-  "lender-ready-check": "Lender-Ready Check",
   "dscr-calculator": "Repayment Cover Calculator",
   "interest-coverage-ratio-calculator": "Interest Cover Calculator",
   "covenant-headroom-calculator": "Covenant Headroom Calculator",

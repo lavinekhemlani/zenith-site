@@ -11,14 +11,6 @@
       {
         "path": "/term-sheet-decoder",
         "label": "Decode a private credit term sheet"
-      },
-      {
-        "path": "/credit-capacity-calculator",
-        "label": "See how much credit you could raise"
-      },
-      {
-        "path": "/lender-ready-check",
-        "label": "Check if you are lender-ready"
       }
     ],
     "h1": "Credit for companies that lend.",

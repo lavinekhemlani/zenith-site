@@ -77,8 +77,6 @@ const TOOLS_DIR = resolve("src/v2/pages/tools");
 const TOOLS_LASTMOD = "2026-12-23"; // bump when the tool pages change
 // Tools added after that date carry their own date, so the older tools' lastmod does not move.
 const TOOL_LASTMOD_BY_PATH: Record<string, string> = {
-  "/credit-capacity-calculator": "2026-12-28",
-  "/lender-ready-check": "2026-12-28",
   "/dscr-calculator": "2026-12-28",
   "/interest-coverage-ratio-calculator": "2026-12-28",
   "/covenant-headroom-calculator": "2026-12-28",
