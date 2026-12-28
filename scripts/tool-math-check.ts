@@ -564,5 +564,134 @@ near("fcf conversion %", fcf.conversion, 52, 0.0001);
 near("fcf margin %", fcf.margin, 8, 0.0001);
 near("fcf cover", fcf.cover, 1.625, 0.0001);
 
+// 41. Altman Z-score, private firms. Current assets 6,000,000 - current liabilities 4,000,000 = working capital 2,000,000.
+//     Total assets 10,000,000. X1 = 0.20, X2 = 3,000,000 / 10,000,000 = 0.30, X3 = 1,500,000 / 10,000,000 = 0.15,
+//     X4 = equity 4,000,000 / liabilities 6,000,000 = 0.6667, X5 = 15,000,000 / 10,000,000 = 1.5.
+//     Z' = 0.717 x 0.20 + 0.847 x 0.30 + 3.107 x 0.15 + 0.420 x 0.6667 + 0.998 x 1.5
+//        = 0.1434 + 0.2541 + 0.4661 + 0.2800 + 1.4970 = 2.6406. Grey area (1.23 to 2.90), 0.2594 below 2.90.
+//     Four-ratio version: 6.56 x 0.20 + 3.26 x 0.30 + 6.72 x 0.15 + 1.05 x 0.6667 = 1.312 + 0.978 + 1.008 + 0.700 = 3.998.
+//     EBIT to reach 2.90: 0.25945 / 3.107 = 0.083505 of assets = 835,050.
+const alt = m.altmanZ({ currentAssets: 6e6, currentLiabilities: 4e6, retained: 3e6, ebit: 1.5e6, equity: 4e6, liabilities: 6e6, sales: 1.5e7, assets: 1e7 });
+near("altman z private", alt.zPrivate, 2.6406, 0.0001);
+near("altman z four-ratio", alt.zFour, 3.998, 0.0001);
+near("altman sales part", alt.parts[4], 1.497, 0.0001);
+near("altman to upper cutoff", alt.toUpper, 0.2594, 0.0001);
+near("altman ebit to upper", alt.ebitToUpper, 835050, 1);
+if (alt.zone !== "grey" || alt.top !== 4) { bad++; console.log("FAIL altman zone or top ratio", alt.zone, alt.top); } else console.log("ok   altman zone grey, largest part sales / assets");
+
+// 42. Liquidity ratios. Current assets = 500,000 + 1,500,000 + 1,800,000 + 200,000 = 4,000,000. Current liabilities 2,500,000.
+//     Current ratio 4,000,000 / 2,500,000 = 1.60. Quick = (500,000 + 1,500,000) / 2,500,000 = 0.80. Cash ratio 0.20.
+//     Working capital 1,500,000. Quick assets fall 500,000 short of current liabilities. Inventory = 45% of current assets.
+//     Minimum 1.25: current assets must stay at 3,125,000, so they can fall 875,000 = 21.875%.
+const liq = m.liquidityRatios({ cash: 5e5, receivables: 1.5e6, inventory: 1.8e6, other: 2e5, liabilities: 2.5e6, min: 1.25 });
+near("liquidity current ratio", liq.current, 1.6, 0.0001);
+near("liquidity quick ratio", liq.quick, 0.8, 0.0001);
+near("liquidity cash ratio", liq.cashRatio, 0.2, 0.0001);
+near("liquidity working capital", liq.workingCapital, 1500000);
+near("liquidity quick gap", liq.quickGap, 500000);
+near("liquidity inventory %", liq.inventoryPct, 45, 0.0001);
+near("liquidity room", liq.room, 875000);
+near("liquidity room %", liq.roomPct, 21.875, 0.0001);
+
+// 43. ROIC. NOPAT = 3,000,000 x 0.75 = 2,250,000. Invested capital = 8,000,000 + 14,000,000 - 2,000,000 = 20,000,000.
+//     ROIC = 11.25%. Cost of capital 9% = 1,800,000 a year. Economic profit = 450,000. Spread 2.25 points.
+//     EBIT that just earns 9%: 1,800,000 / 0.75 = 2,400,000, so EBIT can fall 600,000 = 20%.
+const ro = m.roic({ ebit: 3e6, taxPct: 25, borrowings: 8e6, equity: 1.4e7, cash: 2e6, costPct: 9 });
+near("roic nopat", ro.nopat, 2250000);
+near("roic capital", ro.capital, 20000000);
+near("roic %", ro.roic, 11.25, 0.0001);
+near("roic spread", ro.spread, 2.25, 0.0001);
+near("roic economic profit", ro.economicProfit, 450000);
+near("roic ebit at cost", ro.ebitAtCost, 2400000);
+near("roic ebit room %", ro.ebitRoomPct, 20, 0.0001);
+
+// 44. Enterprise value to equity. 30,000,000 - borrowings 6,000,000 + cash 1,500,000 = 25,500,000.
+//     Working capital 3,600,000 against a 4,000,000 target = -400,000 -> equity price 25,100,000.
+//     Less costs 900,000 (3% of enterprise value) = 24,200,000 = 80.667% of enterprise value. A 60% holder: 14,520,000.
+const eq = m.evToEquity({ ev: 3e7, borrowings: 6e6, cash: 1.5e6, workingCapital: 3.6e6, target: 4e6, costs: 9e5, ownPct: 60 });
+near("ev net borrowings", eq.netBorrowings, 4500000);
+near("ev working capital adjustment", eq.wcAdjustment, -400000);
+near("ev equity price", eq.equityPrice, 25100000);
+near("ev proceeds", eq.proceeds, 24200000);
+near("ev share", eq.share, 14520000);
+near("ev proceeds %", eq.proceedsPct, 80.667, 0.001);
+
+// 45. Lease or buy. Price 500,000, lease 115,000 a year for 5 years, residual 75,000, loan at 8%, tax 25%.
+//     After-tax rate = 8 x 0.75 = 6%. 1.06^5 = 1.338226, so 1.06^-5 = 0.747258. Annuity = (1 - 0.747258) / 0.06 = 4.212364.
+//     Lease: 115,000 x 0.75 = 86,250 x 4.212364 = 363,316.
+//     Buy: depreciation (500,000 - 75,000) / 5 = 85,000; tax saved 21,250 x 4.212364 = 89,513; residual 75,000 x 0.747258 = 56,044.
+//     500,000 - 89,513 - 56,044 = 354,443. Buying is cheaper by 8,873. Break-even lease = 354,443 / 4.212364 / 0.75 = 112,191.
+//     Implied lease rate: at 8%, 115,000 x 3.992710 + 75,000 x 0.680583 = 510,205; at 9%, 115,000 x 3.889651 + 75,000 x 0.649931
+//     = 496,055. 8 + 10,205 / 14,150 = 8.72%.
+const lvb = m.leaseVsBuy({ price: 5e5, lease: 115000, years: 5, residual: 75000, loanRate: 8, taxPct: 25 });
+near("lease annuity factor", lvb.annuity, 4.212364, 0.000001);
+near("lease cost", lvb.leaseCost, 363316, 1);
+near("buy cost", lvb.buyCost, 354443, 1);
+near("lease or buy saving", lvb.saving, 8873, 1);
+near("lease break-even payment", lvb.breakEvenLease, 112191, 1);
+near("lease implied rate %", lvb.implied, 8.72, 0.005);
+// Loan payment: annuity at 8% for 5 years = (1 - 0.680583) / 0.08 = 3.992710; 500,000 / 3.992710 = 125,228 a year.
+near("buy loan payment", lvb.loanPayment, 125228, 1);
+if (lvb.cheaper !== "buy") { bad++; console.log("FAIL lease or buy: cheaper route", lvb.cheaper); } else console.log("ok   lease or buy: buying is cheaper");
+
+// 46. Sustainable growth. Profit 1,200,000 on opening equity 8,000,000 = 15%. Dividends 300,000, so 900,000 retained = 75%.
+//     Sustainable growth = 15% x 75% = 11.25%. Opening assets 16,000,000 = 2.0 x equity.
+//     Target 20%: assets must grow 3,200,000. Retained 900,000 + borrowings in step 900,000 = 1,800,000. Gap 1,400,000
+//     (700,000 of it equity at the same mix). If all borrowed: assets 19,200,000 / equity 8,900,000 = 2.157.
+const sg = m.sustainableGrowth({ profit: 1.2e6, dividends: 3e5, equity: 8e6, assets: 1.6e7, targetPct: 20 });
+near("sgr return on equity %", sg.roe, 15, 0.0001);
+near("sgr retention %", sg.retention, 75, 0.0001);
+near("sgr rate %", sg.rate, 11.25, 0.0001);
+near("sgr assets needed", sg.assetsNeeded, 3200000);
+near("sgr funded", sg.funded, 1800000);
+near("sgr gap", sg.gap, 1400000);
+near("sgr equity gap", sg.equityGap, 700000);
+near("sgr assets to equity if borrowed", sg.gearingIfBorrowed, 2.157, 0.001);
+
+// 47. Early payment discount, 2/10 net 30 on 100,000. 2 / 98 = 2.0408% for 20 days. 365 / 20 = 18.25 periods.
+//     Simple: 2.0408% x 18.25 = 37.24%. Compound: 1.020408^18.25 = e^(18.25 x 0.0202027) = e^0.368699 = 1.44585 -> 44.59%.
+//     Pay 98,000 on day 10 and save 2,000. Borrowing 98,000 for 20 days at 9% = 98,000 x 0.09 x 20 / 365 = 483.29. Net gain 1,516.71.
+const epd = m.earlyPaymentDiscount({ discountPct: 2, discountDays: 10, netDays: 30, invoice: 1e5, borrowPct: 9 });
+near("discount simple rate %", epd.simple, 37.24, 0.005);
+near("discount compound rate %", epd.compound, 44.59, 0.005);
+near("discount saved", epd.saved, 2000);
+near("discount borrowing cost", epd.borrowCost, 483.29, 0.005);
+near("discount net gain", epd.net, 1516.71, 0.005);
+
+// 48. Month-end close checklist. Ticks by phase: 4 + 3 + 3 + 2 = 12 of 20 = 60%. Seven steps feed a lender's pack;
+//     bank reconciliation, payables, loan balances and management accounts are done, so 4 of 7. Weakest phase: review, 2 of 5.
+const mec = m.checklistScore([
+  { name: "Before month end", items: [T, T, T, F, T], flags: [F, F, F, F, F] },
+  { name: "Days 1 to 2", items: [T, T, F, T, F], flags: [T, F, T, T, T] },
+  { name: "Days 3 to 4", items: [T, F, T, T, F], flags: [F, F, F, T, F] },
+  { name: "Day 5", items: [F, T, T, F, F], flags: [F, F, T, T, F] },
+]);
+near("close score", mec.score, 60, 0.0001);
+near("close steps done", mec.have, 12, 0.0001);
+near("close lender steps", mec.flagged, 7, 0.0001);
+near("close lender steps done", mec.flaggedHave, 4, 0.0001);
+if (mec.weakest?.name !== "Day 5") { bad++; console.log("FAIL close weakest phase", mec.weakest?.name); } else console.log("ok   close weakest phase: Day 5, 2 of 5");
+
+// 49. Audit readiness. Ticks by area: 4 + 2 + 3 + 2 = 11 of 20 = 55%. 9 missing. First weakest area: accounting policies, 2 of 5.
+const aud = m.checklistScore([
+  { name: "Reconciliations", items: [T, T, F, T, T] },
+  { name: "Accounting policies", items: [T, T, F, F, F] },
+  { name: "Schedules", items: [T, T, T, F, F] },
+  { name: "Controls and records", items: [T, F, T, F, F] },
+]);
+near("audit score", aud.score, 55, 0.0001);
+near("audit missing", aud.missing, 9, 0.0001);
+if (aud.weakest?.name !== "Accounting policies") { bad++; console.log("FAIL audit weakest area", aud.weakest?.name); } else console.log("ok   audit weakest area: accounting policies, 2 of 5");
+
+// 50. Rule of 40. Revenue 10,000,000 -> 13,000,000 = 30% growth. EBITDA -650,000 / 13,000,000 = -5%. Score 25, 15 short.
+//     At 30% growth the margin must be 10% = 1,300,000 of EBITDA, 1,950,000 more. At a -5% margin growth must be 45% = 14,500,000.
+const r40 = m.ruleOf40({ prior: 1e7, revenue: 1.3e7, ebitda: -650000 });
+near("rule of 40 growth %", r40.growth, 30, 0.0001);
+near("rule of 40 margin %", r40.margin, -5, 0.0001);
+near("rule of 40 score", r40.score, 25, 0.0001);
+near("rule of 40 ebitda needed", r40.ebitdaNeeded, 1300000);
+near("rule of 40 ebitda change", r40.ebitdaChange, 1950000);
+near("rule of 40 revenue needed", r40.revenueNeeded, 14500000);
+
 console.log(bad ? `\n${bad} FAILED` : "\nall checks pass");
 process.exit(bad ? 1 : 0);

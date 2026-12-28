@@ -952,5 +952,85 @@
   "/insights/how-to-get-from-ebitda-to-free-cash-flow": {
     "title": "How Do You Get from EBITDA to Free Cash Flow? | Zenith",
     "description": "Deduct cash taxes, capital spending and the rise in working capital, then interest. US$5.0M of EBITDA becomes US$2.6M before interest and US$2.0M after."
+  },
+  "/insights/what-is-a-good-altman-z-score-for-a-private-company": {
+    "title": "What Is a Good Altman Z-Score for a Private Company? | Zenith",
+    "description": "Above 2.90 on Altman's private-firm model, whose grey area runs from 1.23 to 2.90. A distributor with ratios of 0.20, 0.30, 0.15, 0.67 and 1.5 scores 2.64, in the grey area."
+  },
+  "/insights/what-is-the-difference-between-current-and-quick-ratio": {
+    "title": "What Is the Difference Between Current and Quick Ratio? | Zenith",
+    "description": "The current ratio counts all current assets; the quick ratio counts only cash and receivables. US$4.0M of current assets against US$2.5M of liabilities: 1.60 and 0.80."
+  },
+  "/insights/how-to-calculate-return-on-invested-capital": {
+    "title": "How Do You Calculate Return on Invested Capital? | Zenith",
+    "description": "Operating profit after tax divided by invested capital. US$3.0M of EBIT at 25% tax is US$2.25M; on US$20.0M of borrowings plus equity less cash, ROIC is 11.25%."
+  },
+  "/insights/how-to-get-from-enterprise-value-to-equity-value": {
+    "title": "How Do You Get from Enterprise Value to Equity Value? | Zenith",
+    "description": "Deduct borrowings, add cash, adjust for working capital. US$30.0M less US$6.0M plus US$1.5M less US$0.4M is US$25.1M; after US$0.9M of costs shareholders receive US$24.2M."
+  },
+  "/insights/is-it-cheaper-to-lease-or-buy-business-equipment": {
+    "title": "Is It Cheaper to Lease or Buy Business Equipment? | Zenith",
+    "description": "Compare after-tax cost in today's money. A US$500,000 machine over five years: buying on an 8% loan costs US$354,443, leasing at US$115,000 a year costs US$363,316."
+  },
+  "/insights/how-fast-can-a-company-grow-without-new-equity": {
+    "title": "How Fast Can a Company Grow Without New Equity? | Zenith",
+    "description": "Return on equity times the share of profit kept. A 15% return with 75% retained gives 11.25%. Growing 20% on US$16.0M of assets leaves a US$1.4M funding gap."
+  },
+  "/insights/should-you-take-a-2-10-net-30-discount": {
+    "title": "Should You Take a 2/10 Net 30 Discount? | Zenith",
+    "description": "Yes, if cash costs you less than 37.24% a year. On US$100,000, paying US$98,000 on day 10 saves US$2,000; borrowing at 9% for 20 days costs US$483.29."
+  },
+  "/insights/what-should-a-month-end-close-checklist-include": {
+    "title": "What Should a Month-End Close Checklist Include? | Zenith",
+    "description": "Preparation, cash and ledgers, accruals and balance sheet, review and reporting: 20 steps. A team doing 12 scores 60%; an 18-day close against 30 leaves 12."
+  },
+  "/insights/how-do-you-prepare-for-a-first-audit": {
+    "title": "How Do You Prepare for a First Audit? | Zenith",
+    "description": "Reconciliations, written policies, a schedule behind each balance and evidence of controls: a core list of 20. A company with 11 in place scores 55% and has 9 to prepare."
+  },
+  "/insights/what-is-the-rule-of-40-for-saas-companies": {
+    "title": "What Is the Rule of 40 for SaaS Companies? | Zenith",
+    "description": "Growth plus profit margin should reach 40. Revenue up from US$10.0M to US$13.0M is 30%; an EBITDA loss of US$0.65M is minus 5%; the score is 25, 15 points short."
+  },
+  "/altman-z-score-calculator": {
+    "title": "Altman Z-Score Calculator for Private Companies | Zenith",
+    "description": "Work out the Altman Z-score for a private company from eight figures in its accounts, with Altman's grey area of 1.23 to 2.90 and what each ratio adds."
+  },
+  "/liquidity-ratio-calculator": {
+    "title": "Current Ratio and Quick Ratio Calculator | Zenith",
+    "description": "Work out the current ratio, quick ratio and cash ratio from five balance sheet figures, and how far current assets can fall before a minimum ratio is breached."
+  },
+  "/roic-calculator": {
+    "title": "ROIC Calculator: Return on Invested Capital | Zenith",
+    "description": "Work out return on invested capital from EBIT, tax rate, borrowings, equity and cash, and the spread over a cost of capital you enter."
+  },
+  "/enterprise-value-calculator": {
+    "title": "Enterprise Value to Equity Value Calculator | Zenith",
+    "description": "Work out what shareholders receive from an enterprise value: less borrowings, plus cash, the working capital adjustment and transaction costs, and your own share."
+  },
+  "/lease-vs-buy-calculator": {
+    "title": "Lease vs Buy Calculator for Business Equipment | Zenith",
+    "description": "Compare leasing business equipment with buying it on a loan: the after-tax cost of each route in today's money, the cheaper one and the rate implied in the lease."
+  },
+  "/sustainable-growth-rate-calculator": {
+    "title": "Sustainable Growth Rate Calculator | Zenith",
+    "description": "Work out how fast a company can grow on retained profit and borrowing in step with equity, and the funding gap at a faster target growth rate."
+  },
+  "/early-payment-discount-calculator": {
+    "title": "Early Payment Discount Calculator: 2/10 Net 30 | Zenith",
+    "description": "Work out the annual rate of an early payment discount such as 2/10 net 30, and whether taking it beats your cost of borrowing on one invoice."
+  },
+  "/month-end-close-checklist": {
+    "title": "Month-End Close Checklist for Finance Teams | Zenith",
+    "description": "A 20-step month-end close checklist in four phases. Tick what you do every month and see a close score, the steps a lender relies on and your room against a reporting deadline."
+  },
+  "/audit-readiness-check": {
+    "title": "Audit Readiness Checklist for a First Audit | Zenith",
+    "description": "A 20-item audit readiness check for a first audit: reconciliations, accounting policies, schedules and controls. Tick what you have and see a score and the gaps by area."
+  },
+  "/rule-of-40-calculator": {
+    "title": "Rule of 40 Calculator for SaaS Companies | Zenith",
+    "description": "Work out a SaaS company's Rule of 40 score from two years of revenue and EBITDA: growth plus margin, the gap to 40 and what would close it."
   }
 }

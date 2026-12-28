@@ -5061,5 +5061,971 @@
       "what-repayment-cover-do-lenders-want",
       "which-ebitda-add-backs-will-a-lender-accept"
     ]
+  },
+  {
+    "slug": "what-is-a-good-altman-z-score-for-a-private-company",
+    "title": "What is a good Altman Z-score for a private company?",
+    "answerBlock": "Above 2.90 on Altman's model for private firms. In his sample no bankrupt company scored above 2.90, and no company in the non-bankrupt group scored below 1.23. A distributor with US$10.0M of assets, US$1.5M of EBIT and US$15.0M of sales scores 2.64, inside the grey area between the two.",
+    "service": [
+      "debt-placement"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: a score of 2.64",
+      "What a lender looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /altman-z-score-calculator. Every figure is the tool's worked example.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: a score of 2.64",
+        "paragraphs": [
+          "A distributor has US$10.0M of total assets, funded by US$6.0M of liabilities and US$4.0M of equity. Working capital is US$2.0M, retained earnings are US$3.0M, EBIT is US$1.5M and sales are US$15.0M.",
+          "Altman's model for private firms turns these figures into five ratios, multiplies each by a weight and adds the results."
+        ],
+        "table": {
+          "columns": [
+            "Ratio",
+            "Value",
+            "Weight",
+            "Adds"
+          ],
+          "rows": [
+            [
+              "Working capital / assets",
+              "0.20",
+              "0.717",
+              "0.14"
+            ],
+            [
+              "Retained earnings / assets",
+              "0.30",
+              "0.847",
+              "0.25"
+            ],
+            [
+              "EBIT / assets",
+              "0.15",
+              "3.107",
+              "0.47"
+            ],
+            [
+              "Equity / liabilities",
+              "0.67",
+              "0.420",
+              "0.28"
+            ],
+            [
+              "Sales / assets",
+              "1.50",
+              "0.998",
+              "1.50"
+            ]
+          ],
+          "note": "Z-score: 0.14 + 0.25 + 0.47 + 0.28 + 1.50 = 2.64."
+        },
+        "after": [
+          "The score is 0.26 below the upper cutoff of 2.90 and 1.41 above the lower cutoff of 1.23. Between those two figures Altman's model made errors in both directions. He calls that range the grey area.",
+          "Sales to assets supplies 1.50 of the 2.64, which is 57%. A distributor turns its assets over quickly. A company with the same balance sheet and profit on half the sales would score 1.89.",
+          "EBIT carries the largest weight. About US$835,000 more EBIT, with the balance sheet held as it is, would lift the score to 2.90.",
+          "Altman also published a version with four ratios that leaves sales out. On it the distributor scores 4.00. That version runs on a different scale, so the two cutoffs above do not apply to it."
+        ]
+      },
+      {
+        "heading": "What a lender looks at",
+        "paragraphs": [
+          "The trend. One score shows where the company stands. Three years of scores show which way it is moving.",
+          "The ratio behind the score. A lender may open up the total and ask which of the five ratios is weak.",
+          "Retained earnings. A low figure can mean a young company, a history of losses or large dividends, and a lender may ask which.",
+          "Equity against liabilities. At book value, this is the cushion in front of the lenders.",
+          "Cash flow cover. The Z-score is a screen. A lender may set terms on cash flow against interest and repayments.",
+          "The accounts themselves. A score worked out from late or unaudited accounts may carry less weight with a lender."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Using the public-company formula. Its weights are 1.2, 1.4, 3.3, 0.6 and 1.0, it needs a market value of equity, and its cutoffs are different.",
+          "Comparing across industries. Sales to assets differs widely between a distributor and a company that owns property.",
+          "Reading the grey area as a pass. It is the range in which the model misclassified companies.",
+          "Entering percentages as whole numbers. The weights above expect 0.20 for a ratio of 20%.",
+          "Treating the score as a forecast. Altman built it on 66 manufacturers, and he notes the private-firm version was not tested extensively on other samples.",
+          "Scoring a bank or an insurer. The model was built on manufacturers."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/altman-z-score-calculator",
+      "name": "Altman Z-Score Calculator",
+      "line": "Enter eight figures from your own accounts. It returns the private-firm Z-score, where it sits against Altman's cutoffs and what each ratio adds."
+    },
+    "book": "Bring your last two sets of accounts. We will tell you which ratios a lender will question and what to prepare before you apply.",
+    "sources": [
+      {
+        "label": "Edward I. Altman, NYU Stern, Predicting Financial Distress of Companies: Revisiting the Z-Score and ZETA Models (copy hosted by the University of Trieste)",
+        "url": "https://moodle2.units.it/pluginfile.php/322514/mod_resource/content/0/Zscores.pdf",
+        "year": "July 2000"
+      }
+    ],
+    "related": [
+      "what-is-a-good-interest-coverage-ratio",
+      "what-is-a-good-debt-to-ebitda-ratio"
+    ]
+  },
+  {
+    "slug": "what-is-the-difference-between-current-and-quick-ratio",
+    "title": "What is the difference between current and quick ratio?",
+    "answerBlock": "The current ratio counts every current asset against current liabilities. The quick ratio counts only cash and receivables, leaving out inventory and prepayments. A wholesaler with US$4.0M of current assets, half of it cash and receivables, against US$2.5M of current liabilities has a current ratio of 1.60 and a quick ratio of 0.80.",
+    "service": [
+      "fractional-cfo"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: 1.60 and 0.80",
+      "What a lender looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /liquidity-ratio-calculator. Every figure is the tool's worked example.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: 1.60 and 0.80",
+        "paragraphs": [
+          "A wholesaler has US$500,000 of cash, US$1,500,000 of receivables, US$1,800,000 of inventory and US$200,000 of prepayments. Current assets are US$4,000,000.",
+          "Its current liabilities are US$2,500,000: suppliers, tax, accruals, a credit line and the next 12 months of repayments on a term loan."
+        ],
+        "table": {
+          "columns": [
+            "Ratio",
+            "Assets counted",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Current",
+              "US$4.0M",
+              "1.60"
+            ],
+            [
+              "Quick",
+              "US$2.0M",
+              "0.80"
+            ],
+            [
+              "Cash",
+              "US$0.5M",
+              "0.20"
+            ]
+          ],
+          "note": "Each is divided by US$2.5M of current liabilities."
+        },
+        "after": [
+          "On the current ratio the wholesaler has US$1.60 of short-term assets for each US$1.00 it owes within a year. Working capital is US$1,500,000.",
+          "On the quick ratio it has 80 cents. Cash and receivables fall US$500,000 short of current liabilities, so paying everything due within a year depends partly on selling inventory. Inventory is 45% of current assets.",
+          "The loan agreement sets a minimum current ratio of 1.25. At that level current assets would be US$3,125,000. They can fall by US$875,000, or 21.9%, before the minimum is reached.",
+          "The ratio also moves when nothing is lost. If the wholesaler draws US$600,000 on its credit line to buy stock, current assets rise to US$4.6M and current liabilities to US$3.1M. The current ratio falls from 1.60 to 1.48."
+        ]
+      },
+      {
+        "heading": "What a lender looks at",
+        "paragraphs": [
+          "The age of the receivables. Invoices that are long overdue count in the ratio and may never be collected.",
+          "How fast inventory sells. Stock that turns every month supports a current ratio in a way that stock held for a year does not.",
+          "What sits in current liabilities. A term loan that matures within 12 months moves into current liabilities in full and can drop the ratio in one step.",
+          "The definition in the agreement. A covenant may leave out amounts owed by related parties or treat a credit line differently from the accounts.",
+          "The low point of the year. A seasonal business can pass at year end and be tight three months later.",
+          "Undrawn credit. A committed line that is not drawn does not appear in either ratio, and a lender may still take it into account."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Leaving out the current part of long-term loans. The next 12 months of repayments are a current liability.",
+          "Counting receivables that will not be collected. Take out disputed and long-overdue invoices before you work out the quick ratio.",
+          "Treating a high current ratio as strength when it is made of slow stock.",
+          "Testing only at year end. Work the ratios out every month, including the months when stock and borrowing peak.",
+          "Using two definitions of the quick ratio. Some people keep prepayments in. Decide once and report it the same way each month.",
+          "Managing the ratio and forgetting cash. A ratio is one day's balance sheet. A cash forecast shows when the money runs short."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/liquidity-ratio-calculator",
+      "name": "Current and Quick Ratio Calculator",
+      "line": "Enter your own current assets by type, current liabilities and a minimum ratio. It returns the current, quick and cash ratios and the room above the minimum."
+    },
+    "book": "Bring your latest balance sheet and any covenant definitions. We will tell you where your liquidity is thin and what a lender is likely to ask.",
+    "sources": [],
+    "related": [
+      "how-much-working-capital-does-a-growing-business-need",
+      "what-is-a-good-cash-conversion-cycle"
+    ]
+  },
+  {
+    "slug": "how-to-calculate-return-on-invested-capital",
+    "title": "How do you calculate return on invested capital?",
+    "answerBlock": "Divide operating profit after tax by invested capital. A business with US$3.0M of EBIT and a 25% tax rate earns US$2.25M after tax. With US$8.0M of borrowings, US$14.0M of equity and US$2.0M of cash, invested capital is US$20.0M and ROIC is 11.25%.",
+    "service": [
+      "valuation-services"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: ROIC of 11.25%",
+      "What a buyer looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /roic-calculator. Every figure is the tool's worked example.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: ROIC of 11.25%",
+        "paragraphs": [
+          "A manufacturer has EBIT of US$3,000,000 and pays tax at 25%. Its balance sheet shows US$8,000,000 of borrowings, US$14,000,000 of equity and US$2,000,000 of cash it does not need to operate.",
+          "Its owners put the cost of capital at 9%."
+        ],
+        "table": {
+          "columns": [
+            "Line",
+            "Amount",
+            "How"
+          ],
+          "rows": [
+            [
+              "EBIT",
+              "US$3,000,000",
+              "From the accounts"
+            ],
+            [
+              "Tax at 25%",
+              "-US$750,000",
+              "EBIT x 25%"
+            ],
+            [
+              "Profit after tax",
+              "US$2,250,000",
+              "Operating, before interest"
+            ],
+            [
+              "Invested capital",
+              "US$20,000,000",
+              "8.0M + 14.0M - 2.0M"
+            ],
+            [
+              "ROIC",
+              "11.25%",
+              "2.25M / 20.0M"
+            ]
+          ],
+          "note": "Tax is charged on EBIT as if the business had no borrowings."
+        },
+        "after": [
+          "ROIC is 2.25 points above the 9% cost of capital. Capital of US$20,000,000 at 9% costs US$1,800,000 a year, so US$450,000 of profit is left after that charge.",
+          "EBIT could fall to US$2,400,000, a drop of 20%, before the business earned only its cost of capital.",
+          "Cash matters to the answer. If the US$2,000,000 were left in, invested capital would be US$22,000,000 and ROIC would be 10.23%.",
+          "Borrowing more does not change ROIC. Replace US$4,000,000 of equity with borrowings and invested capital is still US$20,000,000. Return on equity would rise, because the same profit is spread over less equity.",
+          "Growth adds value only when the return is above the cost of capital. Reinvest US$5,000,000 at the same 11.25% and profit after tax rises by US$562,500 against a capital charge of US$450,000, which adds US$112,500 a year. Reinvest it at 7% and the business earns US$350,000 on capital that costs US$450,000."
+        ]
+      },
+      {
+        "heading": "What a buyer looks at",
+        "paragraphs": [
+          "The spread. A buyer may compare ROIC with its own cost of capital, which may be higher or lower than yours.",
+          "The return on new investment. Past capital earned 11.25%. A buyer may ask what the next dollar will earn.",
+          "The trend. A return that has fallen for three years reads differently from the same figure after three years of rising.",
+          "Goodwill. Capital that includes the price paid for past acquisitions shows what the owners earned on their money. Capital without it shows what the operations earn.",
+          "Old assets. Fully depreciated equipment makes capital look small and the return look high. A buyer may ask what replacing it costs.",
+          "Working capital. Receivables and inventory are part of invested capital, and a business that collects faster needs less of it."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Using net profit. Net profit is after interest, so dividing it by total capital understates the return.",
+          "Dividing by equity alone. That is return on equity, which rises with borrowing.",
+          "Leaving leases out of borrowings when the accounts show them as liabilities.",
+          "Skipping tax. A return before tax cannot be compared with a cost of capital that is after tax.",
+          "Using year-end capital after a large investment late in the year. The profit has not caught up, so use the average of opening and closing capital.",
+          "Comparing ROIC with the interest rate on a loan. The comparison is with the cost of all capital, equity included."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/roic-calculator",
+      "name": "ROIC Calculator",
+      "line": "Enter your own EBIT, tax rate, borrowings, equity, cash and cost of capital. It returns ROIC, the spread and the profit left after a capital charge."
+    },
+    "book": "Bring your last three years of accounts. We will tell you how a buyer is likely to read your return on capital and where it can be improved.",
+    "sources": [],
+    "related": [
+      "how-to-calculate-wacc-for-a-private-company",
+      "npv-or-irr-which-should-decide-an-investment"
+    ]
+  },
+  {
+    "slug": "how-to-get-from-enterprise-value-to-equity-value",
+    "title": "How do you get from enterprise value to equity value?",
+    "answerBlock": "Deduct borrowings, add cash and adjust for working capital against the agreed target. On an enterprise value of US$30.0M with US$6.0M of borrowings, US$1.5M of cash and working capital US$0.4M under target, the equity price is US$25.1M. After US$0.9M of costs, shareholders receive US$24.2M.",
+    "service": [
+      "transaction-advisory"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: a US$30.0M offer",
+      "What a buyer looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /enterprise-value-calculator. Every figure is the tool's worked example.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: a US$30.0M offer",
+        "paragraphs": [
+          "A buyer offers an enterprise value of US$30,000,000 for a business on a cash-free, debt-free basis. The business has US$6,000,000 of borrowings and US$1,500,000 of cash.",
+          "The offer sets target working capital at US$4,000,000. The owner expects US$3,600,000 at closing. Advisers, lawyers and sale bonuses will cost US$900,000."
+        ],
+        "table": {
+          "columns": [
+            "Step",
+            "Amount",
+            "Running total"
+          ],
+          "rows": [
+            [
+              "Enterprise value",
+              "US$30.0M",
+              "US$30.0M"
+            ],
+            [
+              "Borrowings",
+              "-US$6.0M",
+              "US$24.0M"
+            ],
+            [
+              "Cash",
+              "+US$1.5M",
+              "US$25.5M"
+            ],
+            [
+              "Working capital",
+              "-US$0.4M",
+              "US$25.1M"
+            ],
+            [
+              "Costs",
+              "-US$0.9M",
+              "US$24.2M"
+            ]
+          ],
+          "note": "The equity price is US$25.1M. Shareholders receive US$24.2M."
+        },
+        "after": [
+          "Shareholders receive 80.7% of the headline. The founder owns 60% and receives US$14,520,000 before tax.",
+          "Each line moves the result dollar for dollar. If borrowings at closing are US$100,000 higher, the founder receives US$60,000 less.",
+          "Repaying the loan early does not change the answer. Use US$1,000,000 of cash to repay borrowings and borrowings fall to US$5.0M, cash falls to US$0.5M, and the equity price is still US$25.1M.",
+          "The working capital line is easy to overlook. The business is sold with enough working capital to trade normally, and the target says how much that is. Arrive US$400,000 short and the price falls by US$400,000.",
+          "Where the price is adjusted at closing, the figures come from accounts drawn up as at the closing date, so the amounts above are estimates until then."
+        ]
+      },
+      {
+        "heading": "What a buyer looks at",
+        "paragraphs": [
+          "Items that behave like borrowings. A buyer may ask to deduct unpaid tax, deferred payments for past acquisitions, and bonuses triggered by the sale.",
+          "The working capital target. A buyer may propose an average over the last 12 months, adjusted for seasonality.",
+          "Cash that cannot be used. Customer deposits and cash held in countries where it is hard to move may not be counted.",
+          "Leases. Whether lease liabilities are deducted depends on how the price was set.",
+          "How the price is fixed. Either accounts are drawn up at closing and the price is adjusted, or the price is fixed from an earlier balance sheet and the seller promises that no value has left since.",
+          "Capital spending. A business that has postponed spending to build cash may see the buyer ask for a deduction."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Reading the enterprise value as the cheque. Here US$30.0M becomes US$24.2M.",
+          "Agreeing the headline first and the definitions later. The definitions of borrowings, cash and working capital can move the price by more than a round of negotiation on the headline.",
+          "Leaving the working capital target until the final weeks, when the seller has least room to argue.",
+          "Forgetting transaction costs and tax.",
+          "Collecting receivables hard before closing to build cash. Cash goes up and working capital goes down by the same amount, so the price does not change.",
+          "Ignoring who is paid first. Where investors hold preference shares, the proceeds are not shared in proportion to ownership."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/enterprise-value-calculator",
+      "name": "Enterprise to Equity Value Calculator",
+      "line": "Enter your own enterprise value, borrowings, cash, working capital, costs and ownership. It returns the equity price, what shareholders receive and your share."
+    },
+    "book": "Bring the offer letter and your latest balance sheet. We will tell you which deductions to expect and which definitions to negotiate.",
+    "sources": [],
+    "related": [
+      "what-founders-keep-after-a-liquidation-preference",
+      "what-is-an-earn-out-worth-to-a-seller"
+    ]
+  },
+  {
+    "slug": "is-it-cheaper-to-lease-or-buy-business-equipment",
+    "title": "Is it cheaper to lease or buy business equipment?",
+    "answerBlock": "Compare the after-tax cost of each route in today's money. On a US$500,000 machine kept for five years and worth US$75,000 at the end, buying with a loan at 8% costs US$354,443 after tax at 25%. Leasing at US$115,000 a year costs US$363,316, so buying is cheaper by US$8,873.",
+    "service": [
+      "debt-placement"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: a US$500,000 machine",
+      "What a lender looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /lease-vs-buy-calculator. Every figure is the tool's worked example.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: a US$500,000 machine",
+        "paragraphs": [
+          "A packaging company needs a US$500,000 machine for five years and expects it to be worth US$75,000 at the end. Its bank will lend the price at 8%. A lessor quotes US$115,000 a year, paid at the end of each year.",
+          "The company pays tax at 25%, so its borrowing costs 6% after tax. Every cash flow is discounted at that rate."
+        ],
+        "table": {
+          "columns": [
+            "Route",
+            "Paid a year",
+            "Cost today"
+          ],
+          "rows": [
+            [
+              "Buy with a loan",
+              "US$125,228",
+              "US$354,443"
+            ],
+            [
+              "Lease",
+              "US$115,000",
+              "US$363,316"
+            ]
+          ],
+          "note": "Cost today is after tax at 25%, discounted at 6%."
+        },
+        "after": [
+          "The lease has the lower yearly payment and the higher cost. The loan payment of US$125,228 buys a machine the company still owns in year five. The lease payment does not.",
+          "Leasing: each payment costs 115,000 x 0.75 = US$86,250 after tax. Five of them are worth US$363,316 today.",
+          "Buying: depreciation of US$85,000 a year saves US$21,250 of tax, worth US$89,513 today. The US$75,000 end value is worth US$56,044 today. 500,000 less both is US$354,443.",
+          "The lease carries an implied rate of 8.72%, against 8% on the loan. The two routes would cost the same at a lease payment of US$112,191 a year.",
+          "Tax works on both sides. The lease payment is deducted in full each year. An owner deducts depreciation, and the interest on the loan is allowed for in the 6% discount rate.",
+          "The end value decides it. If the machine is worth nothing after five years, buying costs US$394,691 and leasing is cheaper by US$31,375."
+        ]
+      },
+      {
+        "heading": "What a lender looks at",
+        "paragraphs": [
+          "The asset. Equipment with an active resale market may support a longer term and a larger loan than a machine built for one customer.",
+          "The term against the working life. A lender may want the loan repaid before the equipment wears out.",
+          "Cover. Loan repayments and lease payments are both fixed charges, and a lender may test cash flow against the total.",
+          "Existing covenants. Check whether your facility counts lease liabilities as borrowings before you sign either.",
+          "The deposit. A lender may fund less than the full price, which changes the comparison.",
+          "Who carries maintenance. A lease that includes service is not comparable with a loan until that cost is taken out."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Comparing yearly payments. US$115,000 against US$125,228 points the wrong way in this example.",
+          "Ignoring the end value. It is worth US$56,044 today in the example, more than six times the gap between the routes.",
+          "Leaving tax out, or applying it to one side only.",
+          "Using the lessor's residual value as your own estimate. The lessor has its own view of what the machine will fetch.",
+          "Forgetting fees, deposits and the cost of returning the equipment in the agreed condition.",
+          "Overlooking a purchase option. A lease that lets you buy the machine for a fixed price at the end is closer to a loan."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/lease-vs-buy-calculator",
+      "name": "Lease or Buy Calculator",
+      "line": "Enter your own price, lease payment, term, end value, loan rate and tax rate. It returns the cost of each route in today's money and the rate implied in the lease."
+    },
+    "book": "Bring the lease quote and the equipment details. We will tell you what loan terms are realistic and which route costs less.",
+    "sources": [],
+    "related": [
+      "is-a-sale-and-leaseback-cheaper-than-a-loan",
+      "what-does-a-1m-business-loan-cost-each-month"
+    ]
+  },
+  {
+    "slug": "how-fast-can-a-company-grow-without-new-equity",
+    "title": "How fast can a company grow without new equity?",
+    "answerBlock": "At its sustainable growth rate: return on equity times the share of profit it keeps. A company that earns US$1.2M on US$8.0M of opening equity and pays US$0.3M of dividends keeps 75% of a 15% return, so it can grow 11.25% a year with borrowing rising in step.",
+    "service": [
+      "fractional-cfo"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: 11.25% against a 20% target",
+      "What a lender looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /sustainable-growth-rate-calculator. Every figure is the tool's worked example.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: 11.25% against a 20% target",
+        "paragraphs": [
+          "A distributor starts the year with US$16,000,000 of assets and US$8,000,000 of equity. It earns US$1,200,000 after tax, a 15% return on equity, and pays US$300,000 to its owners. It keeps US$900,000, which is 75%.",
+          "Its sustainable growth rate is 15% x 75% = 11.25%. The owners want to grow sales 20%."
+        ],
+        "table": {
+          "columns": [
+            "At 20% growth",
+            "Amount"
+          ],
+          "rows": [
+            [
+              "New assets needed",
+              "US$3,200,000"
+            ],
+            [
+              "Retained profit",
+              "US$900,000"
+            ],
+            [
+              "Liabilities in step",
+              "US$900,000"
+            ],
+            [
+              "Funding gap",
+              "US$1,400,000"
+            ]
+          ],
+          "note": "Assets are twice equity, so each dollar retained supports one dollar of new liabilities."
+        },
+        "after": [
+          "Growing 20% needs 20% more assets: stock, receivables and equipment worth US$3,200,000. Retained profit and matching liabilities, borrowings and supplier credit together, fund US$1,800,000 of that.",
+          "There are three ways to deal with the gap of US$1,400,000. New equity of US$700,000 with US$700,000 borrowed against it keeps the balance sheet in the same proportions.",
+          "Borrowing the whole US$1,400,000 leaves US$19,200,000 of assets on US$8,900,000 of equity. Assets move from 2.00 times equity to 2.16 times.",
+          "Or the owners can keep the dividend in the business. With all US$1,200,000 retained, the sustainable rate is 15%, funding rises to US$2,400,000 and the gap falls to US$800,000.",
+          "The rate rests on four things: profit margin, sales for each dollar of assets, the share of profit retained and the ratio of assets to equity. Management runs the first two, the owners set the third and lenders limit the fourth."
+        ]
+      },
+      {
+        "heading": "What a lender looks at",
+        "paragraphs": [
+          "Leverage after the growth. A lender may test the balance sheet at the end of the plan, with the new borrowing in it.",
+          "What the money buys. Receivables from creditworthy customers and saleable stock can support a facility that grows with them.",
+          "Margin under growth. New customers won on price or on longer payment terms may earn less than the existing book.",
+          "Dividends. A lender asked to fund growth may look at what the owners take out while it does so.",
+          "Covenant headroom. Faster growth can bring a leverage or cover test closer even when profit is rising.",
+          "The forecast. A lender may ask for the balance sheet and cash flow forecast alongside the sales plan."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Planning sales and leaving the balance sheet out. Growth uses cash before it produces it.",
+          "Assuming borrowing rises on its own. Supplier credit grows with purchases. Bank credit grows when a lender agrees.",
+          "Using closing equity. It understates the return the opening equity earned and so the growth rate.",
+          "Holding margin constant at any growth rate. The discounts and new hires that come with fast growth can reduce it.",
+          "Treating the sustainable rate as a ceiling. Collecting faster or holding less stock lets a company grow faster on the same equity.",
+          "Raising the facility after the cash has run short. A lender's process takes time, so start it when the plan is set."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/sustainable-growth-rate-calculator",
+      "name": "Sustainable Growth Rate Calculator",
+      "line": "Enter your own profit, dividends, opening equity, assets and target growth. It returns your sustainable growth rate and the funding gap at the target."
+    },
+    "book": "Bring your accounts and your growth target. We will tell you how much of the gap a lender is likely to fund and how much needs equity.",
+    "sources": [],
+    "related": [
+      "how-much-working-capital-does-a-growing-business-need",
+      "is-a-loan-cheaper-than-raising-equity"
+    ]
+  },
+  {
+    "slug": "should-you-take-a-2-10-net-30-discount",
+    "title": "Should you take a 2/10 net 30 discount?",
+    "answerBlock": "Yes, if cash costs you less than 37.24% a year. That is the simple annual rate of earning 2% for paying 20 days early. On a US$100,000 invoice, paying US$98,000 on day 10 saves US$2,000 and borrowing it for 20 days at 9% costs US$483.29, leaving you US$1,516.71 ahead.",
+    "service": [
+      "fractional-cfo"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: a US$100,000 invoice",
+      "What a lender looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /early-payment-discount-calculator. Every figure is the tool's worked example.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: a US$100,000 invoice",
+        "paragraphs": [
+          "A supplier invoices US$100,000 on terms of 2/10 net 30. The buyer can pay US$98,000 within 10 days, or the full amount on day 30.",
+          "The buyer has a credit line at 9% and would need to draw on it to pay early."
+        ],
+        "table": {
+          "columns": [
+            "Choice",
+            "Pay",
+            "On day"
+          ],
+          "rows": [
+            [
+              "Take the discount",
+              "US$98,000",
+              "10"
+            ],
+            [
+              "Pay in full",
+              "US$100,000",
+              "30"
+            ]
+          ],
+          "note": "Paying 20 days early saves US$2,000, which is 2.04% of the US$98,000 paid."
+        },
+        "after": [
+          "A return of 2.04% for 20 days is large once it is scaled to a year. There are 365 / 20 = 18.25 such periods in a year, and 2.04% x 18.25 = 37.24%. Compounded, the rate is 44.59%.",
+          "Against that, the credit line costs 9%. Interest on US$98,000 for 20 days is 98,000 x 9% x 20 / 365 = US$483.29. The buyer saves US$2,000 and pays US$483.29, a net gain of US$1,516.71.",
+          "Smaller discounts and longer waits change the answer. Terms of 1/10 net 30 work out at 18.43%. And a buyer who would really have paid on day 60 gives up 50 days of credit for the 2%, which is 14.90% a year.",
+          "If the buyer's only source of cash costs more than 37.24%, or the credit line is needed to cover payroll, paying on day 30 is the better choice."
+        ]
+      },
+      {
+        "heading": "What a lender looks at",
+        "paragraphs": [
+          "What the credit line is used for. A lender may ask what the line is drawn for. Drawing to take a 37.24% discount is simple to show.",
+          "Payables days. Taking discounts shortens them, so the business carries more of its own working capital.",
+          "Headroom. A line drawn close to its limit to pay suppliers early has nothing left for a slow month.",
+          "Stretched suppliers. Paying some suppliers early and others late may suggest to a lender that cash is being managed week to week.",
+          "The saving in the margin. Discounts taken show up as a lower cost of goods, and a lender may ask whether that will continue.",
+          "Seasonality. A line that funds early payments in the quiet months may be needed for stock in the busy ones."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Comparing 2% with 9%. The 2% is earned in 20 days and the 9% is charged over a year.",
+          "Taking the discount after day 10. A supplier can refuse it and ask for the balance.",
+          "Paying early when no discount is offered.",
+          "Counting the full 30 days. The cash is given up for 20 days, from day 10 to day 30.",
+          "Using a 360-day year in one place and 365 in another. On 360 days the simple rate is 36.73%.",
+          "Offering 2/10 net 30 to your own customers without pricing it. A supplier that does so pays 37.24% a year to be paid sooner."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/early-payment-discount-calculator",
+      "name": "Early Payment Discount Calculator",
+      "line": "Enter your own discount, days, invoice amount and cost of borrowing. It returns the annual rate of the discount and what you gain or lose by taking it."
+    },
+    "book": "Bring your payables ledger and your facility terms. We will tell you which discounts pay for themselves and how to fund them.",
+    "sources": [],
+    "related": [
+      "what-does-a-revolving-credit-line-cost",
+      "what-is-a-good-cash-conversion-cycle"
+    ]
+  },
+  {
+    "slug": "what-should-a-month-end-close-checklist-include",
+    "title": "What should a month-end close checklist include?",
+    "answerBlock": "Four phases: preparation before month end, cash and ledgers, accruals and the balance sheet, then review and reporting. A core list has five steps in each, 20 in all. A team that does 12 of them every month scores 60%, and if it closes in 18 days against a 30-day deadline it has 12 days of room.",
+    "service": [
+      "fractional-cfo"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: 12 of 20 steps",
+      "What a lender looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /month-end-close-checklist. Every figure is the tool's worked example.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: 12 of 20 steps",
+        "paragraphs": [
+          "A finance manager goes through the checklist and ticks only the steps the team completes every month, on time.",
+          "Seven of the 20 steps sit behind figures a lender receives: cash, receivables, payables, inventory, loan balances, the management accounts and the covenant calculations."
+        ],
+        "table": {
+          "columns": [
+            "Phase",
+            "Done",
+            "Not done every month"
+          ],
+          "rows": [
+            [
+              "Before month end",
+              "4 of 5",
+              "Customer, supplier and price changes"
+            ],
+            [
+              "Cash and ledgers",
+              "3 of 5",
+              "Receivables review; inventory"
+            ],
+            [
+              "Accruals, balance sheet",
+              "3 of 5",
+              "Prepayments; intercompany and tax"
+            ],
+            [
+              "Review and reporting",
+              "2 of 5",
+              "Sign-off; covenants; period lock"
+            ]
+          ],
+          "note": "12 / 20 = 60%. Review and reporting is the weakest phase at 2 of 5."
+        },
+        "after": [
+          "Four of the seven lender steps are in place: bank reconciliations, payables, loan balances and the management accounts. The receivables review, the inventory reconciliation and the covenant calculations are not done every month.",
+          "The close takes 18 days. The loan agreement asks for monthly accounts within 30 days, so the team has 12 days of room.",
+          "That room is thinner than it looks. The accounts go out before every balance sheet account is signed off, and the period is not locked, so figures can still change after the lender has them.",
+          "One fix sits before month end. Entering new customers, suppliers and prices before month end removes corrections from the first days of the close.",
+          "Locking the period is a setting in the accounting system."
+        ]
+      },
+      {
+        "heading": "What a lender looks at",
+        "paragraphs": [
+          "Timeliness. Accounts that arrive on the last permitted day every month may suggest a close with no slack in it.",
+          "Agreement with the audit. A lender may compare the 12 monthly accounts with the audited year. Large year-end adjustments can point to steps skipped during the year.",
+          "Receivables and inventory. Where a facility is drawn against them, the ageing and the stock figure decide how much can be borrowed.",
+          "The covenant certificate. It should be worked out from closed figures and agree to the management accounts.",
+          "Restatements. A prior month that changes after it was reported can raise questions about the other months.",
+          "Who signs. A lender may ask who reviewed the pack before it was sent."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Starting after month end. Cut-off dates, recurring journals and payroll can all be done before the month closes.",
+          "Reconciling the bank once a month. Daily or weekly matching leaves little to do on day one.",
+          "Closing the profit and loss and leaving the balance sheet. Errors can sit in unreconciled balance sheet accounts until the audit finds them.",
+          "Rebuilding the same accrual by hand each month.",
+          "Sending accounts before review to hit a date.",
+          "Leaving the period open. Entries posted to a month already reported make the next month's opening figures wrong."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/month-end-close-checklist",
+      "name": "Month-End Close Checklist",
+      "line": "Tick the steps your own team completes and enter your days to close. It returns a close score, the lender steps in place and your room against a deadline."
+    },
+    "book": "Bring your close calendar and your last management accounts. We will tell you which gaps a lender or investor may notice and how to close faster.",
+    "sources": [],
+    "related": [
+      "how-do-you-prepare-for-a-first-audit",
+      "how-far-can-ebitda-fall-before-a-covenant-breaks"
+    ]
+  },
+  {
+    "slug": "how-do-you-prepare-for-a-first-audit",
+    "title": "How do you prepare for a first audit?",
+    "answerBlock": "Put four things in order before the auditor arrives: year-end reconciliations, written accounting policies, a schedule behind each balance, and evidence of your controls. A core list is 20 records, five in each area. A company holding 11 of them scores 55% and has 9 to prepare.",
+    "service": [
+      "fractional-cfo"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: 11 of 20 in place",
+      "What a lender looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /audit-readiness-check. Every figure is the tool's worked example.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: 11 of 20 in place",
+        "paragraphs": [
+          "A company's lender asks for audited accounts for the first time. The finance manager goes through the list and ticks only what exists today as a document.",
+          "Each area has five items. Reconciliations cover bank, ledgers, inventory, loans and intercompany. Policies cover revenue, fixed assets, leases, provisions and estimates."
+        ],
+        "table": {
+          "columns": [
+            "Area",
+            "In place",
+            "Missing"
+          ],
+          "rows": [
+            [
+              "Reconciliations",
+              "4 of 5",
+              "Inventory count to ledger"
+            ],
+            [
+              "Accounting policies",
+              "2 of 5",
+              "Lease register; provisions; estimates"
+            ],
+            [
+              "Schedules",
+              "3 of 5",
+              "Tax computation; equity schedule"
+            ],
+            [
+              "Controls and records",
+              "2 of 5",
+              "Journal approvals; minutes; access list"
+            ]
+          ],
+          "note": "11 / 20 = 55%. Accounting policies is the first of two areas at 2 of 5."
+        },
+        "after": [
+          "The gaps are of two kinds. Five of the nine are documents the finance team can write: the lease register, the provisions basis, the list of estimates, the tax computation and the equity schedule.",
+          "The other four depend on what happened during the year. An inventory count that was never reconciled, journals posted without approval, board meetings that were not minuted and system access that was never restricted cannot be fully repaired afterwards.",
+          "That is why preparation starts before year end. Controls put in place at the end of month nine cover three months of the year.",
+          "Start with the inventory count if the company holds stock, because its date cannot be moved.",
+          "A first audit also looks at the opening balances. Last year's closing figures have to be supported too, even though nobody audited them."
+        ]
+      },
+      {
+        "heading": "What a lender looks at",
+        "paragraphs": [
+          "The opinion. A lender may read whether the auditor's opinion is clean or qualified before it reads the numbers.",
+          "Adjustments. The difference between the management accounts the lender was sent and the audited figures shows how reliable the monthly reporting is.",
+          "Timing. A loan agreement may set a date for audited accounts, and missing it can itself be a breach.",
+          "The notes. Related-party dealings, contingent liabilities and the going concern statement are where a lender may look for what the monthly pack left out.",
+          "The auditor's letter on controls. A lender may ask to see the weaknesses the auditor reported to the board.",
+          "The auditor. A lender may ask which firm did the audit and whether it has audited companies of this size before."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Appointing the auditor after year end. The auditor may need to attend the inventory count.",
+          "Handing over a trial balance that does not agree to the draft statements.",
+          "Having policies in people's heads. The auditor may ask for the revenue policy in writing and test contracts against it.",
+          "Treating the audit as the finance team's job alone. Contracts, minutes and share records sit with other people.",
+          "Leaving old reconciling items in the bank and ledger reconciliations.",
+          "Underestimating the time. The team answers audit questions while it is also running the monthly close."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/audit-readiness-check",
+      "name": "Audit Readiness Check",
+      "line": "Tick the records you already have. It returns a readiness score, the weakest area and a list of what is missing."
+    },
+    "book": "Bring the list of what you have and what is missing. We will tell you which gaps to close first and how long it is likely to take.",
+    "sources": [],
+    "related": [
+      "what-should-a-month-end-close-checklist-include",
+      "what-goes-in-a-due-diligence-data-room"
+    ]
+  },
+  {
+    "slug": "what-is-the-rule-of-40-for-saas-companies",
+    "title": "What is the Rule of 40 for SaaS companies?",
+    "answerBlock": "Revenue growth and profit margin, both in percent, should add up to at least 40. A SaaS company that grew from US$10.0M to US$13.0M grew 30%. With an EBITDA loss of US$0.65M its margin is minus 5%, so it scores 25 and is 15 points short.",
+    "service": [
+      "fundraise-readiness"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: a score of 25",
+      "What an investor looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /rule-of-40-calculator. Every figure is the tool's worked example.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: a score of 25",
+        "paragraphs": [
+          "A SaaS company had US$10,000,000 of revenue last year and US$13,000,000 this year. It made an EBITDA loss of US$650,000.",
+          "Brad Feld set the rule out in 2015: growth rate plus profit should add up to 40%. He uses year-over-year growth in monthly recurring revenue and EBITDA as the baseline."
+        ],
+        "table": {
+          "columns": [
+            "Part",
+            "Figures",
+            "Points"
+          ],
+          "rows": [
+            [
+              "Revenue growth",
+              "US$10.0M to US$13.0M",
+              "30"
+            ],
+            [
+              "EBITDA margin",
+              "-US$0.65M on US$13.0M",
+              "-5"
+            ],
+            [
+              "Score",
+              "",
+              "25"
+            ]
+          ],
+          "note": "The rule asks for 40. The company is 15 points short."
+        },
+        "after": [
+          "There are two ways to close the gap. At 30% growth the company would need a 10% margin. That is EBITDA of US$1,300,000, which is US$1,950,000 better than today.",
+          "At a minus 5% margin it would need to grow 45%, to revenue of US$14,500,000.",
+          "Feld gives three examples of the trade. A company growing 20% should earn a 20% profit. One growing 40% can earn nothing. One growing 50% can lose 10%.",
+          "He applies the rule to SaaS companies at scale, which he puts at US$50 million or more of revenue, and adds that his own product/market fit test lines up with it from about US$1 million of monthly recurring revenue. The company in the example, at US$13.0M a year, is just past that second mark and well short of the first.",
+          "The score can move quickly. If revenue grows another 30% next year, to US$16,900,000, and the company breaks even, it scores 30."
+        ]
+      },
+      {
+        "heading": "What an investor looks at",
+        "paragraphs": [
+          "Which margin. EBITDA, operating profit and free cash flow can give different scores for the same year. An investor may recalculate on the measure it uses.",
+          "Which growth. Recurring revenue and total revenue grow at different rates when services or one-off fees are in the mix.",
+          "The mix. A score of 40 made of 60% growth and a 20% loss is a different company from one made of 10% growth and a 30% margin.",
+          "The trend. Four quarters of the score moving up may carry more weight than one figure above 40.",
+          "What sits under the margin. Capitalised development costs and annual prepayments from customers make EBITDA and cash diverge.",
+          "Retention. An investor may ask how much of the growth replaces lost customers and how much comes from customers who stay and buy more."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Mixing periods. Growth over 12 months has to be set against margin over the same 12 months.",
+          "Annualising one strong quarter.",
+          "Using gross margin. The rule uses a profit margin after operating costs.",
+          "Applying the rule to a company with US$2M of revenue. Feld writes the rule for companies with at least US$50 million of revenue.",
+          "Cutting growth spending to pass. Feld's caution is that a small company that slows down to turn a profit stays small for longer.",
+          "Treating 40 as a valuation. It is a late-stage investor's rule of thumb, as Feld reports it, for comparing growth with profit."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/rule-of-40-calculator",
+      "name": "Rule of 40 Calculator",
+      "line": "Enter your own revenue for two years and EBITDA. It returns your score, the growth and margin behind it and what would close the gap to 40."
+    },
+    "book": "Bring your revenue, margin and cash figures for the last two years. We will tell you how an investor is likely to read them and what to fix before you raise.",
+    "sources": [
+      {
+        "label": "Brad Feld, The Rule of 40% For a Healthy SaaS Company",
+        "url": "https://feld.com/archives/2015/02/rule-40-healthy-saas-company/",
+        "year": "3 February 2015"
+      }
+    ],
+    "related": [
+      "when-to-start-raising-before-cash-runs-out",
+      "is-a-loan-cheaper-than-raising-equity"
+    ]
   }
 ]
