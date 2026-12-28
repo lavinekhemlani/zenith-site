@@ -253,6 +253,18 @@
     <priority>0.3</priority>
   </url>
   <url>
+    <loc>https://zenithglobal.io/lbo-calculator</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/blended-interest-rate-calculator</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://zenithglobal.io/borrowing-base-calculator</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -272,6 +284,12 @@
   </url>
   <url>
     <loc>https://zenithglobal.io/cash-runway-calculator</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/convertible-note-calculator</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -301,7 +319,25 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://zenithglobal.io/due-diligence-checklist</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://zenithglobal.io/ebitda-calculator</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/equity-dilution-calculator</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/exit-waterfall-calculator</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -361,6 +397,18 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://zenithglobal.io/pik-interest-calculator</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/purchase-order-financing-calculator</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://zenithglobal.io/quality-of-earnings-precheck</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -379,7 +427,19 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://zenithglobal.io/sale-leaseback-calculator</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://zenithglobal.io/sba-loan-calculator</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/seller-financing-calculator</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -698,6 +758,66 @@
   </url>
   <url>
     <loc>https://zenithglobal.io/insights/what-happens-to-interest-cover-if-rates-rise</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/insights/how-to-calculate-a-blended-interest-rate</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/insights/how-much-does-pik-interest-add-to-a-loan</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/insights/is-a-sale-and-leaseback-cheaper-than-a-loan</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/insights/what-does-purchase-order-financing-cost</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/insights/is-a-loan-cheaper-than-raising-equity</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/insights/how-many-shares-does-a-convertible-note-convert-into</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/insights/how-much-can-you-borrow-to-buy-a-business</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/insights/how-do-payments-on-a-seller-note-work</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/insights/what-goes-in-a-due-diligence-data-room</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://zenithglobal.io/insights/what-founders-keep-after-a-liquidation-preference</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
