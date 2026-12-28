@@ -1707,3 +1707,394 @@ export function rollRates(i: { prev: { current: number; d1to30: number; d31to60:
     worst,
   };
 }
+
+/* ---------------- batch 7 (28 Dec 2026) ---------------- */
+
+/** IRR of cash flows one period apart, the first at time 0. Bisection between −99% and 1,000% a period. NaN when the sign never changes. */
+export function irrOf(flows: number[]) {
+  const npv = (ratePct: number) => flows.reduce((s, x, k) => s + x / Math.pow(1 + ratePct / 100, k), 0);
+  let lo = -99, hi = 1000;
+  const a = npv(lo), b = npv(hi);
+  if (!Number.isFinite(a) || !Number.isFinite(b) || a === 0 || b === 0 || a > 0 === b > 0) return NaN;
+  const up = a < 0; // NPV rises with the rate when the early flows are inflows
+  for (let k = 0; k < 200; k++) {
+    const mid = (lo + hi) / 2;
+    if (npv(mid) < 0 === up) lo = mid;
+    else hi = mid;
+  }
+  return (lo + hi) / 2;
+}
+
+/**
+ * Capital adequacy ratio. Risk-weighted assets = sum of each balance x its risk weight.
+ * Ratio = (Tier 1 + Tier 2) / risk-weighted assets. Basel minimums (RBC20.1): Tier 1 6%, total capital 8%.
+ * The minimum used for headroom is the visitor's own figure.
+ */
+export function capitalAdequacy(i: { tier1: number; tier2: number; buckets: { weightPct: number; amount: number }[]; minPct: number; growWeightPct: number }) {
+  const rwa = i.buckets.reduce((s, b) => s + (b.amount * b.weightPct) / 100, 0);
+  const assets = i.buckets.reduce((s, b) => s + b.amount, 0);
+  const capital = i.tier1 + i.tier2;
+  const min = i.minPct / 100;
+  const required = rwa * min;
+  const maxRwa = min > 0 ? capital / min : Infinity;
+  return {
+    rwa,
+    assets,
+    capital,
+    carPct: rwa > 0 ? (capital / rwa) * 100 : 0,
+    tier1Pct: rwa > 0 ? (i.tier1 / rwa) * 100 : 0,
+    densityPct: assets > 0 ? (rwa / assets) * 100 : 0,
+    required,
+    surplus: capital - required,
+    maxRwa,
+    roomRwa: maxRwa - rwa,
+    // New lending the surplus supports at one risk weight, with no new capital.
+    roomLending: i.growWeightPct > 0 ? (maxRwa - rwa) / (i.growWeightPct / 100) : Infinity,
+    // Capital each new 1,000,000 of lending at that weight uses.
+    capitalPerMillion: 1e6 * (i.growWeightPct / 100) * min,
+  };
+}
+
+/**
+ * Weighted average life = sum(period x principal repaid in it) / total principal, in years.
+ * Each repayment is taken at the end of its period. Interest at a fixed rate on the opening balance of each
+ * period adds up to rate x average life x principal.
+ */
+export function weightedAverageLife(i: { principal: number[]; perYear: number; ratePct: number }) {
+  const total = i.principal.reduce((s, x) => s + x, 0);
+  const weighted = i.principal.reduce((s, x, k) => s + x * (k + 1), 0);
+  const per = i.perYear > 0 ? i.perYear : 1;
+  const wal = total > 0 ? weighted / total / per : 0;
+  let last = 0;
+  i.principal.forEach((x, k) => { if (x > 0) last = k + 1; });
+  let cum = 0, half = 0;
+  const rows = i.principal.map((x, k) => {
+    const opening = total - cum;
+    cum += x;
+    if (!half && total > 0 && cum >= total / 2) half = k + 1;
+    return { period: k + 1, principal: x, opening, closing: total - cum, weight: x * (k + 1) };
+  });
+  return {
+    total,
+    wal,
+    finalYears: last / per,
+    halfYears: half / per,
+    bulletWal: last / per,
+    // Equal repayments over the same number of periods: (n + 1) / 2 periods.
+    levelWal: last > 0 ? (last + 1) / 2 / per : 0,
+    interest: (i.ratePct / 100) * wal * total,
+    rows: rows.slice(0, Math.max(last, 1)),
+  };
+}
+
+/**
+ * Fund performance from yearly cash flows. DPI = distributions / paid-in. RVPI = NAV / paid-in. TVPI = DPI + RVPI.
+ * IRR: net cash flow at each date (distribution − contribution), one year apart, with NAV added to the last date.
+ */
+export function fundPerformance(i: { contributions: number[]; distributions: number[]; nav: number; markdownPct: number }) {
+  const paidIn = i.contributions.reduce((s, x) => s + x, 0);
+  const distributed = i.distributions.reduce((s, x) => s + x, 0);
+  const n = Math.max(i.contributions.length, i.distributions.length);
+  let last = 0;
+  for (let k = 0; k < n; k++) if ((i.contributions[k] || 0) !== 0 || (i.distributions[k] || 0) !== 0) last = k;
+  const net = Array.from({ length: last + 1 }, (_, k) => (i.distributions[k] || 0) - (i.contributions[k] || 0));
+  const withNav = (nav: number) => net.map((x, k) => (k === last ? x + nav : x));
+  const marked = i.nav * (1 - i.markdownPct / 100);
+  return {
+    paidIn,
+    distributed,
+    dpi: paidIn > 0 ? distributed / paidIn : 0,
+    rvpi: paidIn > 0 ? i.nav / paidIn : 0,
+    tvpi: paidIn > 0 ? (distributed + i.nav) / paidIn : 0,
+    gain: distributed + i.nav - paidIn,
+    irr: irrOf(withNav(i.nav)),
+    // Cash only: what the IRR would be if the remaining holdings were worth nothing.
+    irrCash: irrOf(withNav(0)),
+    markedNav: marked,
+    tvpiMarked: paidIn > 0 ? (distributed + marked) / paidIn : 0,
+    irrMarked: irrOf(withNav(marked)),
+    navShare: distributed + i.nav > 0 ? (i.nav / (distributed + i.nav)) * 100 : 0,
+    flows: withNav(i.nav),
+    years: last,
+  };
+}
+
+/**
+ * Whole-fund distribution waterfall, one drawdown at the start and one distribution after `years`.
+ * Tier 1: return of contributions to LPs. Tier 2: preferred return, compounded yearly, to LPs.
+ * Tier 3: catch-up. The GP takes catchUp% of each dollar until it holds carry% of all profit paid so far:
+ *   tier size = carry x preferred return / (catchUp − carry). Tier 4: the rest, split carry% to the GP.
+ */
+export function distributionWaterfall(i: { contributed: number; proceeds: number; prefPct: number; years: number; catchUpPct: number; carryPct: number }) {
+  const carry = i.carryPct / 100;
+  const cu = i.catchUpPct / 100;
+  let left = Math.max(0, i.proceeds);
+  const t1 = Math.min(left, i.contributed);
+  left -= t1;
+  const prefDue = i.contributed * (Math.pow(1 + i.prefPct / 100, i.years) - 1);
+  const t2 = Math.min(left, prefDue);
+  left -= t2;
+  const catchUpFull = cu > carry ? (carry * prefDue) / (cu - carry) : 0;
+  const t3 = Math.min(left, catchUpFull);
+  left -= t3;
+  const t3gp = t3 * cu;
+  const t4 = left;
+  const t4gp = t4 * carry;
+  const gp = t3gp + t4gp;
+  const lp = i.proceeds - gp;
+  const profit = i.proceeds - i.contributed;
+  const mult = (x: number) => (i.contributed > 0 ? x / i.contributed : 0);
+  const rate = (x: number) => (i.contributed > 0 && i.years > 0 && x > 0 ? (Math.pow(x / i.contributed, 1 / i.years) - 1) * 100 : NaN);
+  return {
+    profit,
+    prefDue,
+    catchUpFull,
+    tiers: [
+      { name: "Return of capital", lp: t1, gp: 0 },
+      { name: "Preferred return", lp: t2, gp: 0 },
+      { name: "Catch-up", lp: t3 - t3gp, gp: t3gp },
+      { name: "Carried interest split", lp: t4 - t4gp, gp: t4gp },
+    ],
+    lp,
+    gp,
+    gpSharePct: profit > 0 ? (gp / profit) * 100 : 0,
+    lpMultiple: mult(lp),
+    grossMultiple: mult(i.proceeds),
+    lpIrr: rate(lp),
+    grossIrr: rate(i.proceeds),
+    // Proceeds at which the GP has fully caught up to its carry share of profit.
+    fullCarryAt: i.contributed + prefDue + catchUpFull,
+    hurdleAt: i.contributed + prefDue,
+  };
+}
+
+/**
+ * Gross to net return on one commitment, drawn in full at the start and returned after `years`.
+ * Gross value = commitment x (1 + gross)^years. Fees = fee% x commitment x years, taken from proceeds at the end.
+ * Profit = gross value − commitment − fees. Carry with a full catch-up: nothing up to the preferred return,
+ * all profit above it until the manager holds carry% of profit, carry% of profit after that.
+ */
+export function grossToNet(i: { commitment: number; grossPct: number; feePct: number; carryPct: number; prefPct: number; years: number }) {
+  const carry = i.carryPct / 100;
+  const grossValue = i.commitment * Math.pow(1 + i.grossPct / 100, i.years);
+  const fees = (i.feePct / 100) * i.commitment * i.years;
+  const profit = grossValue - i.commitment - fees;
+  const pref = i.commitment * (Math.pow(1 + i.prefPct / 100, i.years) - 1);
+  const fullAt = carry < 1 ? pref / (1 - carry) : Infinity;
+  const carried = profit <= pref ? 0 : profit < fullAt ? profit - pref : carry * profit;
+  const net = i.commitment + profit - carried;
+  const rate = (x: number) => (i.commitment > 0 && i.years > 0 && x > 0 ? (Math.pow(x / i.commitment, 1 / i.years) - 1) * 100 : NaN);
+  const netIrr = rate(net);
+  const afterFees = rate(grossValue - fees);
+  const grossProfit = grossValue - i.commitment;
+  return {
+    grossValue,
+    fees,
+    profit,
+    pref,
+    carried,
+    net,
+    grossMultiple: i.commitment > 0 ? grossValue / i.commitment : 0,
+    netMultiple: i.commitment > 0 ? net / i.commitment : 0,
+    netIrr,
+    dragPts: i.grossPct - netIrr,
+    feeDragPts: i.grossPct - afterFees,
+    carryDragPts: afterFees - netIrr,
+    costs: fees + carried,
+    costSharePct: grossProfit > 0 ? ((fees + carried) / grossProfit) * 100 : 0,
+    hurdleMet: profit > pref,
+  };
+}
+
+/** Price of a bond at a nominal yearly yield, compounded perYear times: coupons plus face value, discounted. */
+export function bondPrice(face: number, couponPct: number, years: number, perYear: number, yieldPct: number) {
+  const n = Math.round(years * perYear);
+  const c = (face * couponPct) / 100 / perYear;
+  const y = yieldPct / 100 / perYear;
+  let pv = 0;
+  for (let k = 1; k <= n; k++) pv += c / Math.pow(1 + y, k);
+  return pv + face / Math.pow(1 + y, n);
+}
+
+/**
+ * Yield to maturity: the nominal yearly yield at which the discounted coupons and face value equal the price.
+ * Found by bisection. Current yield = yearly coupon / price. Effective yield = (1 + ytm / m)^m − 1.
+ */
+export function yieldToMaturity(i: { price: number; face: number; couponPct: number; years: number; perYear: number }) {
+  const n = Math.round(i.years * i.perYear);
+  let lo = -99, hi = 1000;
+  let ytm = NaN;
+  if (i.price > 0 && i.face > 0 && n > 0) {
+    for (let k = 0; k < 200; k++) {
+      const mid = (lo + hi) / 2;
+      if (bondPrice(i.face, i.couponPct, i.years, i.perYear, mid) > i.price) lo = mid;
+      else hi = mid;
+    }
+    ytm = (lo + hi) / 2;
+  }
+  const coupon = (i.face * i.couponPct) / 100;
+  const m = i.perYear;
+  const bump = Number.isFinite(ytm) ? bondPrice(i.face, i.couponPct, i.years, m, ytm + 1) : NaN;
+  return {
+    ytm,
+    currentYield: i.price > 0 ? (coupon / i.price) * 100 : 0,
+    effective: Number.isFinite(ytm) ? (Math.pow(1 + ytm / 100 / m, m) - 1) * 100 : NaN,
+    coupon,
+    periods: n,
+    couponsTotal: (coupon / m) * n,
+    pull: i.face - i.price,
+    totalCash: (coupon / m) * n + i.face,
+    gain: (coupon / m) * n + i.face - i.price,
+    // Price if the yield were one point higher, and the change from today's price.
+    priceUp1: bump,
+    priceUp1Pct: i.price > 0 && Number.isFinite(bump) ? (bump / i.price - 1) * 100 : NaN,
+  };
+}
+
+/**
+ * Commitment pacing on constant yearly rates. Each year: commit X at the start; capital called = call rate x unfunded;
+ * NAV = opening NAV x (1 + growth − distribution rate) + calls; unfunded falls by the calls.
+ * NAV at the horizon is linear in X, so X = (target NAV − NAV with no new commitments) / NAV per 1 committed a year.
+ */
+export function commitmentPacing(i: { portfolio: number; targetPct: number; nav: number; unfunded: number; portfolioGrowthPct: number; callPct: number; distPct: number; growthPct: number; years: number }) {
+  const n = Math.max(1, Math.min(15, Math.round(i.years)));
+  const call = i.callPct / 100, dist = i.distPct / 100, g = i.growthPct / 100;
+  const run = (commit: number) => {
+    let nav = i.nav, unf = i.unfunded;
+    const rows: { year: number; commit: number; calls: number; distributions: number; nav: number; unfunded: number; portfolio: number; allocationPct: number }[] = [];
+    for (let k = 1; k <= n; k++) {
+      unf += commit;
+      const calls = call * unf;
+      const d = dist * nav;
+      nav = nav * (1 + g) - d + calls;
+      unf -= calls;
+      const portfolio = i.portfolio * Math.pow(1 + i.portfolioGrowthPct / 100, k);
+      rows.push({ year: k, commit, calls, distributions: d, nav, unfunded: unf, portfolio, allocationPct: portfolio > 0 ? (nav / portfolio) * 100 : 0 });
+    }
+    return rows;
+  };
+  const base = run(0);
+  const unit = run(1);
+  const portfolioEnd = i.portfolio * Math.pow(1 + i.portfolioGrowthPct / 100, n);
+  const targetNav = (i.targetPct / 100) * portfolioEnd;
+  const navNoCommit = base[n - 1].nav;
+  const perUnit = unit[n - 1].nav - navNoCommit;
+  const commit = perUnit > 0 ? Math.max(0, (targetNav - navNoCommit) / perUnit) : 0;
+  const rows = run(commit);
+  const end = rows[n - 1];
+  return {
+    commit,
+    targetNav,
+    navNoCommit,
+    perUnit,
+    portfolioEnd,
+    rows,
+    navEnd: end.nav,
+    unfundedEnd: end.unfunded,
+    exposurePct: portfolioEnd > 0 ? ((end.nav + end.unfunded) / portfolioEnd) * 100 : 0,
+    allocationNoCommitPct: portfolioEnd > 0 ? (navNoCommit / portfolioEnd) * 100 : 0,
+    commitSharePct: i.portfolio > 0 ? (commit / i.portfolio) * 100 : 0,
+    totalCommitted: commit * n,
+    overTarget: navNoCommit > targetNav,
+  };
+}
+
+/**
+ * Public market equivalent (Kaplan and Schoar). Each cash flow is grown by the index from its date to the last date:
+ * future value = amount x index at the end / index on the date. KS-PME = (future value of distributions + NAV) /
+ * future value of contributions. Direct alpha here = the IRR of those index-adjusted net flows, NAV as the last flow,
+ * one year apart.
+ */
+export function publicMarketEquivalent(i: { contributions: number[]; distributions: number[]; index: number[]; nav: number }) {
+  let last = 0;
+  i.index.forEach((x, k) => { if (x > 0) last = k; });
+  const end = i.index[last] || 0;
+  const f = (k: number) => (i.index[k] > 0 ? end / i.index[k] : 0);
+  const rows = Array.from({ length: last + 1 }, (_, k) => ({
+    k,
+    contribution: i.contributions[k] || 0,
+    distribution: i.distributions[k] || 0,
+    index: i.index[k] || 0,
+    factor: f(k),
+    fvContribution: (i.contributions[k] || 0) * f(k),
+    fvDistribution: (i.distributions[k] || 0) * f(k),
+  }));
+  const fvC = rows.reduce((s, r) => s + r.fvContribution, 0);
+  const fvD = rows.reduce((s, r) => s + r.fvDistribution, 0);
+  const paidIn = rows.reduce((s, r) => s + r.contribution, 0);
+  const distributed = rows.reduce((s, r) => s + r.distribution, 0);
+  const net = rows.map((r, k) => r.distribution - r.contribution + (k === last ? i.nav : 0));
+  const adj = rows.map((r, k) => r.fvDistribution - r.fvContribution + (k === last ? i.nav : 0));
+  return {
+    rows,
+    fvContributions: fvC,
+    fvDistributions: fvD,
+    pme: fvC > 0 ? (fvD + i.nav) / fvC : 0,
+    // What the same contributions would be worth in the index at the end, after matching the fund's distributions.
+    excess: fvD + i.nav - fvC,
+    directAlpha: irrOf(adj),
+    fundIrr: irrOf(net),
+    indexReturn: last > 0 && i.index[0] > 0 ? (Math.pow(end / i.index[0], 1 / last) - 1) * 100 : NaN,
+    tvpi: paidIn > 0 ? (distributed + i.nav) / paidIn : 0,
+    years: last,
+    missingIndex: rows.some((r) => (r.contribution !== 0 || r.distribution !== 0) && !(r.index > 0)),
+  };
+}
+
+/**
+ * Levered return on a credit fund, per year, before any incentive fee.
+ * Assets = equity x (1 + leverage). Return on equity = (1 + L) x (yield − losses) − L x cost of borrowing − fee − costs,
+ * with the fee and costs stated on equity.
+ */
+export function leveredReturn(i: { equity: number; yieldPct: number; leverage: number; costPct: number; lossPct: number; feePct: number; otherPct: number }) {
+  const L = i.leverage;
+  const roe = (loss: number, lev = L) => (1 + lev) * (i.yieldPct - loss) - lev * i.costPct - i.feePct - i.otherPct;
+  const net = roe(i.lossPct);
+  const unlevered = roe(i.lossPct, 0);
+  return {
+    assets: i.equity * (1 + L),
+    borrowings: i.equity * L,
+    income: (i.equity * (1 + L) * i.yieldPct) / 100,
+    losses: (i.equity * (1 + L) * i.lossPct) / 100,
+    interest: (i.equity * L * i.costPct) / 100,
+    fees: (i.equity * (i.feePct + i.otherPct)) / 100,
+    net,
+    netAmount: (i.equity * net) / 100,
+    unlevered,
+    liftPts: net - unlevered,
+    // Loss rate on assets at which the return on equity is zero.
+    breakEvenLossPct: i.yieldPct - (L * i.costPct + i.feePct + i.otherPct) / (1 + L),
+    // Loss rate above which borrowing lowers the return: asset yield after losses equals the cost of borrowing.
+    leverageStopsPct: i.yieldPct - i.costPct,
+    perPointLoss: 1 + L,
+    spreadPts: i.yieldPct - i.lossPct - i.costPct,
+    netAtDoubleLoss: roe(i.lossPct * 2),
+  };
+}
+
+/**
+ * Prepayment and default rates on a loan pool for one month (The Bond Market Association, Standard Formulas, 1999).
+ * SMM = prepayments / (opening balance − scheduled principal). CPR = 1 − (1 − SMM)^12.
+ * MDR = new defaults / opening balance. CDR = 1 − (1 − MDR)^12. The reverse: monthly = 1 − (1 − annual)^(1/12).
+ */
+export function prepaymentRates(i: { opening: number; scheduled: number; prepaid: number; defaults: number; cprPct: number; cdrPct: number }) {
+  const base = i.opening - i.scheduled;
+  const smm = base > 0 ? i.prepaid / base : 0;
+  const mdr = i.opening > 0 ? i.defaults / i.opening : 0;
+  const annual = (m: number) => (1 - Math.pow(1 - Math.min(1, m), 12)) * 100;
+  const monthly = (aPct: number) => (1 - Math.pow(1 - Math.min(100, aPct) / 100, 1 / 12)) * 100;
+  return {
+    base,
+    smmPct: smm * 100,
+    cprPct: annual(smm),
+    mdrPct: mdr * 100,
+    cdrPct: annual(mdr),
+    closing: i.opening - i.scheduled - i.prepaid - i.defaults,
+    smmFromCprPct: monthly(i.cprPct),
+    mdrFromCdrPct: monthly(i.cdrPct),
+    // Simple x12, to show the gap to the compounded figure.
+    smmTimes12Pct: smm * 1200,
+    // Share of a balance left after 12 months of prepayment at this SMM alone.
+    leftAfterYearPct: Math.pow(1 - Math.min(1, smm), 12) * 100,
+  };
+}

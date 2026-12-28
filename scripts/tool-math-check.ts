@@ -825,5 +825,193 @@ near("roll amount from current", b6ro.amounts[0], 32760);
 near("roll total", b6ro.total, 149160);
 near("roll total %", b6ro.totalPct, 1.525, 0.001);
 
+/* ---------------- batch 7 (28 Dec 2026) ---------------- */
+
+// 61. Capital adequacy. Tier 1 12,000,000 + Tier 2 3,000,000 = 15,000,000 of capital.
+//     Risk-weighted assets: 10,000,000 x 0% = 0; 20,000,000 x 20% = 4,000,000; 30,000,000 x 50% = 15,000,000;
+//     60,000,000 x 100% = 60,000,000; 4,000,000 x 150% = 6,000,000. Total 85,000,000 on assets of 124,000,000 (68.548%).
+//     Ratio = 15 / 85 = 17.647%. Tier 1 ratio = 12 / 85 = 14.118%.
+//     At a 10.5% minimum: required = 8,925,000; surplus = 6,075,000; largest RWA = 15,000,000 / 0.105 = 142,857,143;
+//     room = 57,857,143 of new lending at a 100% weight. Each 1,000,000 of it uses 105,000 of capital.
+const b7ca = m.capitalAdequacy({ tier1: 12e6, tier2: 3e6, buckets: [{ weightPct: 0, amount: 10e6 }, { weightPct: 20, amount: 20e6 }, { weightPct: 50, amount: 30e6 }, { weightPct: 100, amount: 60e6 }, { weightPct: 150, amount: 4e6 }], minPct: 10.5, growWeightPct: 100 });
+near("car rwa", b7ca.rwa, 85000000);
+near("car ratio %", b7ca.carPct, 17.647, 0.001);
+near("car tier 1 %", b7ca.tier1Pct, 14.118, 0.001);
+near("car rwa density %", b7ca.densityPct, 68.548, 0.001);
+near("car required", b7ca.required, 8925000);
+near("car surplus", b7ca.surplus, 6075000);
+near("car room lending", b7ca.roomLending, 57857143, 1);
+near("car capital per million", b7ca.capitalPerMillion, 105000);
+
+// 62. Weighted average life. Principal 1.0M, 1.5M, 2.0M, 2.5M, 3.0M at the end of years 1 to 5 = 10,000,000.
+//     Year x principal: 1.0 + 3.0 + 6.0 + 10.0 + 15.0 = 35.0M. 35.0 / 10.0 = 3.5 years. Final maturity 5 years.
+//     Half the principal is back in year 4 (cumulative 1.0, 2.5, 4.5, 7.0). Level repayment over 5 years: (5 + 1) / 2 = 3.0 years.
+//     Interest at 9% on opening balances 10.0, 9.0, 7.5, 5.5, 3.0 = 35.0M x 9% = 3,150,000 = 9% x 3.5 x 10,000,000.
+const b7wal = m.weightedAverageLife({ principal: [1e6, 1.5e6, 2e6, 2.5e6, 3e6, 0, 0, 0], perYear: 1, ratePct: 9 });
+near("wal years", b7wal.wal, 3.5, 0.0001);
+near("wal final", b7wal.finalYears, 5, 0.0001);
+near("wal half back", b7wal.halfYears, 4, 0.0001);
+near("wal level", b7wal.levelWal, 3, 0.0001);
+near("wal interest", b7wal.interest, 3150000);
+// Quarterly: the same five repayments a quarter apart give 3.5 quarters = 0.875 years.
+near("wal quarterly", m.weightedAverageLife({ principal: [1e6, 1.5e6, 2e6, 2.5e6, 3e6], perYear: 4, ratePct: 9 }).wal, 0.875, 0.0001);
+
+// 63. Fund performance. Paid in 4.0M + 3.0M + 3.0M = 10.0M. Distributed 1.0 + 2.0 + 3.0 + 2.0 = 8.0M. NAV 6.0M.
+//     DPI = 0.80, RVPI = 0.60, TVPI = 1.40. Net flows a year apart: -4.0, -3.0, -2.0, +2.0, +3.0, +8.0 (the last includes NAV).
+//     At 10.49% the present values are -4.0000, -2.7152, -1.6383, +1.4827, +2.0129, +4.8582 = +0.0003, so IRR = 10.49%.
+//     NAV marked down 20% to 4.8M: TVPI 1.28; last flow 6.8; at 7.75%: -4.0000 -2.7842 -1.7226 +1.5987 +2.2256 +4.6819 = -0.0006.
+//     NAV at zero: last flow 2.0; at -7.51%: -4.0000 -3.2436 -2.3380 +2.5278 +4.0996 +2.9550 = +0.0008.
+const b7fp = m.fundPerformance({ contributions: [4e6, 3e6, 3e6, 0, 0, 0], distributions: [0, 0, 1e6, 2e6, 3e6, 2e6], nav: 6e6, markdownPct: 20 });
+near("fund dpi", b7fp.dpi, 0.8, 0.0001);
+near("fund rvpi", b7fp.rvpi, 0.6, 0.0001);
+near("fund tvpi", b7fp.tvpi, 1.4, 0.0001);
+near("fund irr %", b7fp.irr, 10.49, 0.005);
+near("fund tvpi marked", b7fp.tvpiMarked, 1.28, 0.0001);
+near("fund irr marked %", b7fp.irrMarked, 7.75, 0.005);
+near("fund irr cash only %", b7fp.irrCash, -7.51, 0.005);
+near("fund nav share %", b7fp.navShare, 42.857, 0.001);
+
+// 64. Distribution waterfall. Contributed 100.0M, proceeds 200.0M after 5 years, 8% preferred return, 100% catch-up, 20% carry.
+//     Tier 1: 100,000,000 to LPs. Tier 2: 100M x (1.08^5 - 1) = 100M x 0.4693280768 = 46,932,808 to LPs.
+//     Tier 3: 0.20 x 46,932,808 / (1.00 - 0.20) = 11,733,202 to the GP. Left: 200M - 158,666,010 = 41,333,990:
+//     80% = 33,067,192 to LPs, 20% = 8,266,798 to the GP. GP 20,000,000 = 20% of the 100M profit. LPs 180,000,000 = 1.80x.
+//     LP rate = 1.8^(1/5) - 1 = 12.475%. Gross = 2^(1/5) - 1 = 14.870%.
+const b7wf = m.distributionWaterfall({ contributed: 100e6, proceeds: 200e6, prefPct: 8, years: 5, catchUpPct: 100, carryPct: 20 });
+near("waterfall pref", b7wf.tiers[1].lp, 46932808, 1);
+near("waterfall catch-up", b7wf.tiers[2].gp, 11733202, 1);
+near("waterfall split lp", b7wf.tiers[3].lp, 33067192, 1);
+near("waterfall split gp", b7wf.tiers[3].gp, 8266798, 1);
+near("waterfall gp", b7wf.gp, 20000000, 1);
+near("waterfall lp", b7wf.lp, 180000000, 1);
+near("waterfall lp irr %", b7wf.lpIrr, 12.475, 0.001);
+near("waterfall gross irr %", b7wf.grossIrr, 14.87, 0.001);
+// Proceeds of 150.0M: 100M back, 46,932,808 of preferred return, the last 3,067,192 all to the GP in the catch-up.
+const b7wf2 = m.distributionWaterfall({ contributed: 100e6, proceeds: 150e6, prefPct: 8, years: 5, catchUpPct: 100, carryPct: 20 });
+near("waterfall 150 gp", b7wf2.gp, 3067192, 1);
+near("waterfall 150 gp share %", b7wf2.gpSharePct, 6.134, 0.001);
+
+// 65. Gross to net. 10,000,000 at 20% gross for 5 years = 10M x 2.48832 = 24,883,200. Fees 2% x 10M x 5 = 1,000,000.
+//     Profit = 24,883,200 - 10,000,000 - 1,000,000 = 13,883,200. Preferred return = 4,693,281, cleared.
+//     Full catch-up reached at 4,693,281 / 0.8 = 5,866,601, so carry = 20% x 13,883,200 = 2,776,640.
+//     Net = 10,000,000 + 13,883,200 - 2,776,640 = 21,106,560 = 2.110656x. Net rate = 2.110656^(1/5) - 1 = 16.114%.
+//     After fees only: 23,883,200 = 2.38832x -> 19.020%. Fees cost 0.980 points, carry 2.906, total 3.886.
+//     Fees and carry 3,776,640 / gross profit 14,883,200 = 25.375%.
+const b7gn = m.grossToNet({ commitment: 10e6, grossPct: 20, feePct: 2, carryPct: 20, prefPct: 8, years: 5 });
+near("gross to net gross value", b7gn.grossValue, 24883200);
+near("gross to net carry", b7gn.carried, 2776640);
+near("gross to net net", b7gn.net, 21106560);
+near("gross to net multiple", b7gn.netMultiple, 2.110656, 0.000001);
+near("gross to net irr %", b7gn.netIrr, 16.114, 0.001);
+near("gross to net drag", b7gn.dragPts, 3.886, 0.001);
+near("gross to net fee drag", b7gn.feeDragPts, 0.98, 0.001);
+near("gross to net cost share %", b7gn.costSharePct, 25.375, 0.001);
+
+// 66. Yield to maturity. Face 1,000, price 950, 8% coupon paid twice a year (40 each), 5 years = 10 payments.
+//     Try 9.27% a year = 4.635% a half year. 1.04635^10 = 1.573149. Annuity factor = (1 - 1/1.573149) / 0.04635 = 7.860457.
+//     Coupons 40 x 7.860457 = 314.42. Face 1,000 / 1.573149 = 635.67. Total 950.09, against a price of 950: yield = 9.27%.
+//     Current yield = 80 / 950 = 8.421%. Effective = 1.04636^2 - 1 = 9.487%. Cash back 400 + 1,000 = 1,400; gain 450.
+const b7y = m.yieldToMaturity({ price: 950, face: 1000, couponPct: 8, years: 5, perYear: 2 });
+near("ytm %", b7y.ytm, 9.27, 0.005);
+near("ytm price at 9.27%", m.bondPrice(1000, 8, 5, 2, 9.27), 950.09, 0.01);
+near("ytm current yield %", b7y.currentYield, 8.421, 0.001);
+near("ytm effective %", b7y.effective, 9.487, 0.001);
+near("ytm gain", b7y.gain, 450, 0.001);
+// One point higher, 10.2723% = 5.13613% a half year: factor 7.670941, discount 0.606010. 40 x 7.670941 + 606.01 = 912.85.
+near("ytm price one point up", b7y.priceUp1, 912.85, 0.01);
+near("ytm price change %", b7y.priceUp1Pct, -3.911, 0.001);
+// A bond at par yields its coupon.
+near("ytm at par", m.yieldToMaturity({ price: 1000, face: 1000, couponPct: 8, years: 5, perYear: 2 }).ytm, 8, 0.0001);
+
+// 67. Commitment pacing. Portfolio 100.0M growing 5% a year: 100M x 1.05^5 = 127,628,156. Target 20% = 25,525,631.
+//     Private NAV today 5.0M, no unfunded. NAV grows 10% and distributes 15% a year: 5M x 0.95^5 = 5M x 0.7737809 = 3,868,905.
+//     Per 1 committed at the start of each year, calls of 30% of unfunded:
+//       unfunded before calls 1.0, 1.7, 2.19, 2.533, 2.7731; calls 0.3, 0.51, 0.657, 0.7599, 0.83193; unfunded at year 5 = 1.94117.
+//       NAV: 0.3; 0.3 x 0.95 + 0.51 = 0.795; 0.795 x 0.95 + 0.657 = 1.41225; x 0.95 + 0.7599 = 2.1015375; x 0.95 + 0.83193 = 2.828390625.
+//     Commitment = (25,525,631 - 3,868,905) / 2.828390625 = 7,656,908 a year. Unfunded at year 5 = 1.94117 x 7,656,908 = 14,863,360.
+//     NAV plus unfunded = 40,388,991 = 31.646% of the portfolio. With no new commitments: 3,868,905 / 127,628,156 = 3.031%.
+const b7cp = m.commitmentPacing({ portfolio: 100e6, targetPct: 20, nav: 5e6, unfunded: 0, portfolioGrowthPct: 5, callPct: 30, distPct: 15, growthPct: 10, years: 5 });
+near("pacing target nav", b7cp.targetNav, 25525631, 1);
+near("pacing nav no commitments", b7cp.navNoCommit, 3868905, 1);
+near("pacing nav per unit", b7cp.perUnit, 2.828390625, 0.0000001);
+near("pacing commitment", b7cp.commit, 7656908, 2);
+near("pacing unfunded", b7cp.unfundedEnd, 14863360, 5);
+near("pacing exposure %", b7cp.exposurePct, 31.646, 0.001);
+near("pacing year 1 calls", b7cp.rows[0].calls, 2297072, 2);
+near("pacing year 1 nav", b7cp.rows[0].nav, 7047072, 2);
+near("pacing year 5 allocation %", b7cp.rows[4].allocationPct, 20, 0.0001);
+
+// 68. Public market equivalent. Same fund as 63. Index 100, 108, 115, 125, 130, 145.
+//     Contributions grown to the end: 4.0M x 145/100 = 5,800,000; 3.0M x 145/108 = 4,027,778; 3.0M x 145/115 = 3,782,609. Total 13,610,386.
+//     Distributions: 1.0M x 145/115 = 1,260,870; 2.0M x 145/125 = 2,320,000; 3.0M x 145/130 = 3,346,154; 2.0M x 1 = 2,000,000. Total 8,927,023.
+//     KS-PME = (8,927,023 + 6,000,000) / 13,610,386 = 1.0967. Excess = 1,316,637.
+//     Index-adjusted net flows (M): -5.8, -4.027778, -2.521739, +2.32, +3.346154, +8.0.
+//     At 2.79%: -5.8000 -3.9185 -2.3867 +2.1362 +2.9974 +6.9717 = +0.0001, so direct alpha = 2.79% a year.
+//     Index: (145 / 100)^(1/5) - 1 = 7.714% a year. Fund IRR 10.49% (from 63).
+const b7pme = m.publicMarketEquivalent({ contributions: [4e6, 3e6, 3e6, 0, 0, 0], distributions: [0, 0, 1e6, 2e6, 3e6, 2e6], index: [100, 108, 115, 125, 130, 145], nav: 6e6 });
+near("pme fv contributions", b7pme.fvContributions, 13610386, 1);
+near("pme fv distributions", b7pme.fvDistributions, 8927023, 1);
+near("pme ratio", b7pme.pme, 1.0967, 0.0001);
+near("pme excess", b7pme.excess, 1316637, 1);
+near("pme direct alpha %", b7pme.directAlpha, 2.79, 0.005);
+near("pme index return %", b7pme.indexReturn, 7.714, 0.001);
+near("pme fund irr %", b7pme.fundIrr, 10.49, 0.005);
+// A fund that only matches the index: 100 in at 100, 150 out at 150. PME 1.00, direct alpha 0.
+const b7pme0 = m.publicMarketEquivalent({ contributions: [100, 0], distributions: [0, 0], index: [100, 150], nav: 150 });
+near("pme matches index", b7pme0.pme, 1, 0.0000001);
+near("pme matches index alpha", b7pme0.directAlpha, 0, 0.0000001);
+
+// 69. Levered credit fund. Equity 50.0M, borrowings 1.0x = 50.0M, assets 100.0M.
+//     Income 11% x 100M = 11,000,000. Losses 1.5% x 100M = 1,500,000. Interest 7% x 50M = 3,500,000. Fee 1.5% x 50M = 750,000.
+//     Net 5,250,000 = 10.5% of equity. Unlevered: 11 - 1.5 - 1.5 = 8.0%. Borrowing adds 2.5 points.
+//     Zero return when losses = 11 - (1 x 7 + 1.5) / 2 = 6.75% of assets. Borrowing stops helping at 11 - 7 = 4.0%.
+//     Losses doubled to 3.0%: 2 x 8 - 7 - 1.5 = 7.5%.
+const b7lv = m.leveredReturn({ equity: 50e6, yieldPct: 11, leverage: 1, costPct: 7, lossPct: 1.5, feePct: 1.5, otherPct: 0 });
+near("levered net %", b7lv.net, 10.5, 0.0001);
+near("levered net amount", b7lv.netAmount, 5250000);
+near("levered unlevered %", b7lv.unlevered, 8, 0.0001);
+near("levered lift", b7lv.liftPts, 2.5, 0.0001);
+near("levered break-even loss %", b7lv.breakEvenLossPct, 6.75, 0.0001);
+near("levered leverage stops %", b7lv.leverageStopsPct, 4, 0.0001);
+near("levered at double loss %", b7lv.netAtDoubleLoss, 7.5, 0.0001);
+
+// 70. CPR, CDR and SMM. Opening balance 100,000,000, scheduled principal 1,000,000, prepayments 990,000, new defaults 200,000.
+//     SMM = 990,000 / (100,000,000 - 1,000,000) = 1.00%. CPR = 1 - 0.99^12 = 1 - 0.886385 = 11.3615%.
+//     MDR = 200,000 / 100,000,000 = 0.20%. CDR = 1 - 0.998^12 = 1 - 0.976262 = 2.3738%.
+//     Reverse: 10% CPR -> 1 - 0.9^(1/12) = 1 - 0.991258 = 0.8742% SMM. 3% CDR -> 1 - 0.97^(1/12) = 1 - 0.997465 = 0.2535% MDR.
+//     Closing balance = 100,000,000 - 1,000,000 - 990,000 - 200,000 = 97,810,000.
+const b7pr = m.prepaymentRates({ opening: 100e6, scheduled: 1e6, prepaid: 990000, defaults: 200000, cprPct: 10, cdrPct: 3 });
+near("smm %", b7pr.smmPct, 1, 0.0001);
+near("cpr %", b7pr.cprPct, 11.3615, 0.0001);
+near("mdr %", b7pr.mdrPct, 0.2, 0.0001);
+near("cdr %", b7pr.cdrPct, 2.3738, 0.0001);
+near("smm from 10% cpr", b7pr.smmFromCprPct, 0.8742, 0.0001);
+near("mdr from 3% cdr", b7pr.mdrFromCdrPct, 0.2535, 0.0001);
+near("pool closing balance", b7pr.closing, 97810000);
+
+// Figures quoted in the paired posts, on the same inputs with one change each.
+// 61: profit of 2,000,000 retained: 17,000,000 / 85,000,000 = 20.0%. A 1,000,000 loss: 14 / 85 = 16.47%.
+near("car after retained profit %", m.capitalAdequacy({ tier1: 14e6, tier2: 3e6, buckets: [{ weightPct: 100, amount: 85e6 }], minPct: 10.5, growWeightPct: 100 }).carPct, 20, 0.0001);
+near("car after loss %", m.capitalAdequacy({ tier1: 11e6, tier2: 3e6, buckets: [{ weightPct: 100, amount: 85e6 }], minPct: 10.5, growWeightPct: 100 }).carPct, 16.47, 0.005);
+// 62: the same repayments one year later (years 2 to 6): 3.5 + 1 = 4.5 years.
+near("wal with a grace year", m.weightedAverageLife({ principal: [0, 1e6, 1.5e6, 2e6, 2.5e6, 3e6], perYear: 1, ratePct: 9 }).wal, 4.5, 0.0001);
+// 64: no catch-up: 20% x (200,000,000 - 146,932,808) = 20% x 53,067,192 = 10,613,438.
+near("waterfall no catch-up gp", m.distributionWaterfall({ contributed: 100e6, proceeds: 200e6, prefPct: 8, years: 5, catchUpPct: 0, carryPct: 20 }).gp, 10613438, 1);
+// 65: 8% gross: 14,693,281 - 10,000,000 - 1,000,000 = 3,693,281 < preferred return 4,693,281: no carry.
+//     Net 13,693,281 = 1.3693281x; ln = 0.314321; / 5 = 0.062864; e^0.062864 = 1.06488 -> 6.49%.
+const b7gn8 = m.grossToNet({ commitment: 10e6, grossPct: 8, feePct: 2, carryPct: 20, prefPct: 8, years: 5 });
+near("gross to net at 8% carry", b7gn8.carried, 0, 0.0001);
+near("gross to net at 8% irr %", b7gn8.netIrr, 6.49, 0.005);
+// 66: price 1,050: current yield 80 / 1,050 = 7.619%. At 6.80% (3.4% a half year) the price is 1,050.15, so yield = 6.80%.
+const b7y2 = m.yieldToMaturity({ price: 1050, face: 1000, couponPct: 8, years: 5, perYear: 2 });
+near("ytm at 1,050 %", b7y2.ytm, 6.8, 0.005);
+near("ytm at 1,050 current yield %", b7y2.currentYield, 7.619, 0.001);
+// 67: distributions 10%: NAV with no commitments stays 5,000,000 (x 1.00^5). Per unit: 0.3; 0.3 + 0.51 = 0.81; 1.467; 2.2269; 3.05883.
+//     (25,525,631 - 5,000,000) / 3.05883 = 6,710,288.
+near("pacing at 10% distributions", m.commitmentPacing({ portfolio: 100e6, targetPct: 20, nav: 5e6, unfunded: 0, portfolioGrowthPct: 5, callPct: 30, distPct: 10, growthPct: 10, years: 5 }).commit, 6710288, 2);
+// 68: NAV 4,800,000: (8,927,023 + 4,800,000) / 13,610,386 = 1.0086.
+near("pme nav marked down", m.publicMarketEquivalent({ contributions: [4e6, 3e6, 3e6, 0, 0, 0], distributions: [0, 0, 1e6, 2e6, 3e6, 2e6], index: [100, 108, 115, 125, 130, 145], nav: 4.8e6 }).pme, 1.0086, 0.0001);
+// 69: 1.5x: 2.5 x 9.5 - 1.5 x 7 - 1.5 = 11.75%.
+near("levered at 1.5x %", m.leveredReturn({ equity: 50e6, yieldPct: 11, leverage: 1.5, costPct: 7, lossPct: 1.5, feePct: 1.5, otherPct: 0 }).net, 11.75, 0.0001);
+
 console.log(bad ? `\n${bad} FAILED` : "\nall checks pass");
 process.exit(bad ? 1 : 0);

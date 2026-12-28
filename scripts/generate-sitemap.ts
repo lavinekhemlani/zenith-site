@@ -137,6 +137,16 @@ const TOOL_LASTMOD_BY_PATH: Record<string, string> = {
   "/flat-to-reducing-rate-calculator": "2026-12-28",
   "/portfolio-at-risk-calculator": "2026-12-28",
   "/roll-rate-calculator": "2026-12-28",
+  "/capital-adequacy-ratio-calculator": "2026-12-28",
+  "/weighted-average-life-calculator": "2026-12-28",
+  "/fund-performance-calculator": "2026-12-28",
+  "/distribution-waterfall-calculator": "2026-12-28",
+  "/gross-to-net-irr-calculator": "2026-12-28",
+  "/yield-to-maturity-calculator": "2026-12-28",
+  "/commitment-pacing-calculator": "2026-12-28",
+  "/pme-calculator": "2026-12-28",
+  "/fund-leverage-return-calculator": "2026-12-28",
+  "/cpr-cdr-calculator": "2026-12-28",
 };
 const toolRoutes: SitemapEntry[] = existsSync(TOOLS_DIR)
   ? readdirSync(TOOLS_DIR)
