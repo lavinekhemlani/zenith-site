@@ -79,6 +79,16 @@ const TOOLS_LASTMOD = "2026-12-23"; // bump when the tool pages change
 const TOOL_LASTMOD_BY_PATH: Record<string, string> = {
   "/credit-capacity-calculator": "2026-12-28",
   "/lender-ready-check": "2026-12-28",
+  "/dscr-calculator": "2026-12-28",
+  "/interest-coverage-ratio-calculator": "2026-12-28",
+  "/covenant-headroom-calculator": "2026-12-28",
+  "/borrowing-base-calculator": "2026-12-28",
+  "/business-loan-repayment-calculator": "2026-12-28",
+  "/working-capital-calculator": "2026-12-28",
+  "/invoice-factoring-cost-calculator": "2026-12-28",
+  "/cash-runway-calculator": "2026-12-28",
+  "/cash-conversion-cycle-calculator": "2026-12-28",
+  "/break-even-calculator": "2026-12-28",
 };
 const toolRoutes: SitemapEntry[] = existsSync(TOOLS_DIR)
   ? readdirSync(TOOLS_DIR)

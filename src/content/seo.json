@@ -301,6 +301,46 @@
     "title": "Are You Lender-Ready? 10-Question Check | Zenith",
     "description": "Ten questions on what a lender asks for: audited accounts, management accounts, forecasts, security and covenant headroom. A score out of 10 and your gaps."
   },
+  "/dscr-calculator": {
+    "title": "DSCR Calculator: Repayment Cover for Business Loans | Zenith",
+    "description": "Work out repayment cover (DSCR) from EBITDA, taxes, capital spending and loan repayments. See your room above a lender's minimum. Indicative only."
+  },
+  "/interest-coverage-ratio-calculator": {
+    "title": "Interest Coverage Ratio Calculator for Borrowers | Zenith",
+    "description": "Work out interest cover on EBITDA and EBIT, see the synthetic rating that cover maps to, and how far earnings or rates can move before you reach a covenant minimum."
+  },
+  "/covenant-headroom-calculator": {
+    "title": "Covenant Headroom Calculator for CFOs | Zenith",
+    "description": "Enter EBITDA, net borrowings, interest and your covenant levels. See how far EBITDA can fall before each covenant breaks, and which breaks first."
+  },
+  "/borrowing-base-calculator": {
+    "title": "Borrowing Base Calculator: Receivables and Inventory | Zenith",
+    "description": "Work out a borrowing base from receivables, inventory, advance rates and reserves, and see what you can still draw. Advance-rate ranges from the OCC handbook."
+  },
+  "/business-loan-repayment-calculator": {
+    "title": "Business Loan Repayment Calculator with Schedule | Zenith",
+    "description": "Monthly payment, total interest and a year-by-year schedule for a business loan: equal payments, interest-only or with a balloon. Runs in your browser."
+  },
+  "/working-capital-calculator": {
+    "title": "Working Capital Calculator: How Much You Need | Zenith",
+    "description": "Work out the working capital your business needs from revenue, cost of sales and receivable, inventory and payable days, and what growth adds."
+  },
+  "/invoice-factoring-cost-calculator": {
+    "title": "Invoice Factoring Cost Calculator: Annual Rate | Zenith",
+    "description": "Turn factoring and invoice finance fees into an annual rate. Enter the invoice, advance rate, fee and days to payment. Runs in your browser."
+  },
+  "/cash-runway-calculator": {
+    "title": "Cash Runway Calculator: Months of Cash Left | Zenith",
+    "description": "Work out cash runway from cash in the bank, monthly cash in and out, and growth in receipts. See when cash runs out and when to start raising."
+  },
+  "/cash-conversion-cycle-calculator": {
+    "title": "Cash Conversion Cycle Calculator (DSO, DIO, DPO) | Zenith",
+    "description": "Work out the cash conversion cycle from revenue, cost of sales, receivables, inventory and payables. See DSO, DIO, DPO and what one day is worth."
+  },
+  "/break-even-calculator": {
+    "title": "Break-Even Calculator with Loan Repayments | Zenith",
+    "description": "Work out break-even in units and sales from fixed costs, price and variable cost, then add a loan repayment to see the new break-even and your margin of safety."
+  },
   "/work/west-africa-integrated-steel-complex": {
     "title": "Steel Project Finance: Phased Funding Plan | Zenith",
     "description": "Case study: phased project finance for an integrated steel build, with senior, subordinated, mezzanine and vendor credit across a brownfield revival."
