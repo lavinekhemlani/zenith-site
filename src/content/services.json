@@ -750,7 +750,7 @@
     "h1": "Valuation and quality of earnings for business owners.",
     "h1_mark": "business owners.",
     "answer_block": "Zenith values owner-led businesses and reviews the quality of their earnings in a fixed two-week engagement. You get a valuation range, the earnings figure we think a buyer or lender would accept, and a short list of changes that would raise the number. Do it before a sale, a raise or a credit facility.",
-    "lede": "What your business is worth today and what would raise it. Two weeks, fixed fee.",
+    "lede": "What your business is worth today and what would raise it, in two weeks.",
     "audience": [
       {
         "label": "Owners asking what the business is worth",
@@ -820,7 +820,7 @@
         "range": "An audit, a full quality of earnings report, or a valuation opinion for tax, litigation or lender reliance"
       }
     ],
-    "commercial_model": "A fixed fee, agreed before work begins. No success fee: the analysis has to be capable of telling you not to sell.",
+    "commercial_model": "",
     "industries": [
       "industrials-and-materials",
       "ecommerce-and-dtc",
@@ -860,7 +860,13 @@
         "answer": "No. The engagement stands alone."
       }
     ],
-    "layout": "engagement"
+    "layout": "engagement",
+    "cta": {
+      "label": "Book a call",
+      "url": "https://calendly.com/hemlani-lavine",
+      "title": "Find out what your business is worth.",
+      "body": "Book a call with the partners. We will tell you what we need and whether this is the right work for you."
+    }
   },
   {
     "slug": "embedded-operators",

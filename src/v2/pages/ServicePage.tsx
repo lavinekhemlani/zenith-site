@@ -47,6 +47,7 @@ export default function ServicePage({ pillar }: { pillar: PillarSlug }) {
   const links = crossLinksForService(service.slug);
   const insights = insightsByService(service.slug, 3);
   const isCapital = pillar === "investment-banking" && (service as { layout?: string }).layout !== "engagement";
+  const cta = (service as { cta?: { label: string; url: string; title?: string; body?: string } }).cta;
   const leads = peopleByName((service as { leads?: string[] }).leads ?? []);
 
   return (
@@ -66,7 +67,7 @@ export default function ServicePage({ pillar }: { pillar: PillarSlug }) {
 
       <Section>
         <div style={{ display: "flex", gap: 28, flexWrap: "wrap", marginBottom: 40 }}>
-          <MonoLink to="/contact">Discuss a mandate →</MonoLink>
+          <MonoLink to={cta?.url ?? "/contact"}>{cta?.label ?? "Discuss a mandate"} →</MonoLink>
           {service.tools?.map((t) => <MonoLink key={t.path} to={t.path}>{t.label} →</MonoLink>)}
           <MonoLink to={`/work?service=${service.slug}`}>See the case studies →</MonoLink>
         </div>
@@ -102,12 +103,14 @@ export default function ServicePage({ pillar }: { pillar: PillarSlug }) {
           headers={[isCapital ? "Parameter" : "Term", isCapital ? "Range" : "Detail"]}
           rows={service.parameters_table.map((r) => [r.parameter, r.range])}
         />
+        {service.commercial_model && (
         <div style={{ marginTop: 34, borderTop: "2px solid var(--sig)", paddingTop: 16 }}>
           <p className="mono" style={{ margin: 0 }}>
             Commercial model
           </p>
           <p style={{ maxWidth: "62ch", marginTop: 10 }}>{service.commercial_model}</p>
         </div>
+        )}
       </Section>
 
       <Section tone={isCapital ? "band" : undefined}>
@@ -150,12 +153,14 @@ export default function ServicePage({ pillar }: { pillar: PillarSlug }) {
           headers={[isCapital ? "Parameter" : "Term", isCapital ? "Range" : "Detail"]}
           rows={service.parameters_table.map((r) => [r.parameter, r.range])}
         />
+        {service.commercial_model && (
         <div style={{ marginTop: 34, borderTop: "2px solid var(--sig)", paddingTop: 16 }}>
           <p className="mono" style={{ margin: 0 }}>
             Commercial model
           </p>
           <p style={{ maxWidth: "62ch", marginTop: 10 }}>{service.commercial_model}</p>
         </div>
+        )}
       </Section>
 
         </>
@@ -215,7 +220,7 @@ export default function ServicePage({ pillar }: { pillar: PillarSlug }) {
         <LastReviewed date="2026-08-01" />
       </Section>
 
-      <CTASection />
+      {cta ? <CTASection title={cta.title} body={cta.body} linkTo={cta.url} linkLabel={cta.label} /> : <CTASection />}
     </V2Page>
   );
 }
