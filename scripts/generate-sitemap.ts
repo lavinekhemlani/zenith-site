@@ -87,6 +87,16 @@ const TOOL_LASTMOD_BY_PATH: Record<string, string> = {
   "/cash-runway-calculator": "2026-12-28",
   "/cash-conversion-cycle-calculator": "2026-12-28",
   "/break-even-calculator": "2026-12-28",
+  "/sba-loan-calculator": "2026-12-28",
+  "/leverage-ratio-calculator": "2026-12-28",
+  "/fixed-charge-coverage-ratio-calculator": "2026-12-28",
+  "/ebitda-calculator": "2026-12-28",
+  "/line-of-credit-cost-calculator": "2026-12-28",
+  "/refinance-calculator": "2026-12-28",
+  "/merchant-cash-advance-calculator": "2026-12-28",
+  "/revenue-based-financing-calculator": "2026-12-28",
+  "/venture-debt-calculator": "2026-12-28",
+  "/floating-rate-stress-test": "2026-12-28",
 };
 const toolRoutes: SitemapEntry[] = existsSync(TOOLS_DIR)
   ? readdirSync(TOOLS_DIR)
