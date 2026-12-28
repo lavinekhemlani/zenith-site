@@ -117,6 +117,16 @@ const TOOL_LASTMOD_BY_PATH: Record<string, string> = {
   "/npv-irr-calculator": "2026-12-28",
   "/wacc-calculator": "2026-12-28",
   "/free-cash-flow-calculator": "2026-12-28",
+  "/altman-z-score-calculator": "2026-12-28",
+  "/liquidity-ratio-calculator": "2026-12-28",
+  "/roic-calculator": "2026-12-28",
+  "/enterprise-value-calculator": "2026-12-28",
+  "/lease-vs-buy-calculator": "2026-12-28",
+  "/sustainable-growth-rate-calculator": "2026-12-28",
+  "/early-payment-discount-calculator": "2026-12-28",
+  "/month-end-close-checklist": "2026-12-28",
+  "/audit-readiness-check": "2026-12-28",
+  "/rule-of-40-calculator": "2026-12-28",
 };
 const toolRoutes: SitemapEntry[] = existsSync(TOOLS_DIR)
   ? readdirSync(TOOLS_DIR)

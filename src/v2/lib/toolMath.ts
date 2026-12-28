@@ -1202,3 +1202,252 @@ export function freeCashFlow(i: { revenue: number; ebitda: number; tax: number; 
     cover: service > 0 ? beforeInterest / service : Infinity,
   };
 }
+
+/* ---------------- batch 5 (28 Dec 2026) ---------------- */
+
+/** Altman's cutoffs for the private-firm Z'-Score: grey area 1.23 to 2.90 (Altman, July 2000). */
+export const ALTMAN_PRIVATE_ZONES = { lower: 1.23, upper: 2.9 };
+
+/**
+ * Altman Z-score for private firms (Z') and the four-ratio version without sales (Z'').
+ * X1 = working capital / total assets, X2 = retained earnings / total assets, X3 = EBIT / total assets,
+ * X4 = book value of equity / total liabilities, X5 = sales / total assets.
+ * Z' = 0.717 X1 + 0.847 X2 + 3.107 X3 + 0.420 X4 + 0.998 X5. Z'' = 6.56 X1 + 3.26 X2 + 6.72 X3 + 1.05 X4.
+ */
+export function altmanZ(i: { currentAssets: number; currentLiabilities: number; retained: number; ebit: number; equity: number; liabilities: number; sales: number; assets: number }) {
+  const ta = i.assets;
+  const x = [
+    ta > 0 ? (i.currentAssets - i.currentLiabilities) / ta : 0,
+    ta > 0 ? i.retained / ta : 0,
+    ta > 0 ? i.ebit / ta : 0,
+    i.liabilities > 0 ? i.equity / i.liabilities : 0,
+    ta > 0 ? i.sales / ta : 0,
+  ];
+  const w1 = [0.717, 0.847, 3.107, 0.42, 0.998];
+  const w2 = [6.56, 3.26, 6.72, 1.05, 0];
+  const parts = x.map((v, k) => v * w1[k]);
+  const zPrivate = parts.reduce((s, v) => s + v, 0);
+  const zFour = x.reduce((s, v, k) => s + v * w2[k], 0);
+  const zone: "below" | "grey" | "above" = zPrivate < ALTMAN_PRIVATE_ZONES.lower ? "below" : zPrivate > ALTMAN_PRIVATE_ZONES.upper ? "above" : "grey";
+  let top = 0;
+  parts.forEach((v, k) => { if (v > parts[top]) top = k; });
+  return {
+    workingCapital: i.currentAssets - i.currentLiabilities,
+    x,
+    weights: w1,
+    parts,
+    zPrivate,
+    zFour,
+    zone,
+    toUpper: ALTMAN_PRIVATE_ZONES.upper - zPrivate,
+    toLower: zPrivate - ALTMAN_PRIVATE_ZONES.lower,
+    top,
+    topSharePct: zPrivate > 0 ? (parts[top] / zPrivate) * 100 : 0,
+    // Extra EBIT that would lift Z' to the upper cutoff, every other figure unchanged.
+    ebitToUpper: Math.max(0, ((ALTMAN_PRIVATE_ZONES.upper - zPrivate) / 3.107) * ta),
+  };
+}
+
+/**
+ * Liquidity ratios. Current = current assets / current liabilities. Quick = (cash + receivables) / current liabilities.
+ * Cash ratio = cash / current liabilities. Room = how far current assets can fall before the current ratio meets a minimum.
+ */
+export function liquidityRatios(i: { cash: number; receivables: number; inventory: number; other: number; liabilities: number; min: number }) {
+  const currentAssets = i.cash + i.receivables + i.inventory + i.other;
+  const quickAssets = i.cash + i.receivables;
+  const cl = i.liabilities;
+  const assetsAtMin = i.min * cl;
+  return {
+    currentAssets,
+    quickAssets,
+    workingCapital: currentAssets - cl,
+    current: cl > 0 ? currentAssets / cl : 0,
+    quick: cl > 0 ? quickAssets / cl : 0,
+    cashRatio: cl > 0 ? i.cash / cl : 0,
+    quickGap: cl - quickAssets,
+    inventoryPct: currentAssets > 0 ? (i.inventory / currentAssets) * 100 : 0,
+    assetsAtMin,
+    room: currentAssets - assetsAtMin,
+    roomPct: currentAssets > 0 ? ((currentAssets - assetsAtMin) / currentAssets) * 100 : 0,
+  };
+}
+
+/**
+ * Return on invested capital. NOPAT = EBIT x (1 − tax rate). Invested capital = borrowings + equity − cash.
+ * ROIC = NOPAT / invested capital. Economic profit = (ROIC − cost of capital) x invested capital.
+ */
+export function roic(i: { ebit: number; taxPct: number; borrowings: number; equity: number; cash: number; costPct: number }) {
+  const nopat = i.ebit * (1 - i.taxPct / 100);
+  const capital = i.borrowings + i.equity - i.cash;
+  const value = capital > 0 ? (nopat / capital) * 100 : 0;
+  const charge = (capital * i.costPct) / 100;
+  const ebitAtCost = i.taxPct < 100 ? charge / (1 - i.taxPct / 100) : 0;
+  return {
+    nopat,
+    capital,
+    roic: value,
+    spread: value - i.costPct,
+    charge,
+    economicProfit: nopat - charge,
+    ebitAtCost,
+    ebitRoom: i.ebit - ebitAtCost,
+    ebitRoomPct: i.ebit > 0 ? ((i.ebit - ebitAtCost) / i.ebit) * 100 : 0,
+  };
+}
+
+/**
+ * Enterprise value to equity. Equity price = enterprise value − borrowings + cash + (working capital at closing − target).
+ * Proceeds = equity price − transaction costs. Your share = proceeds x ownership.
+ */
+export function evToEquity(i: { ev: number; borrowings: number; cash: number; workingCapital: number; target: number; costs: number; ownPct: number }) {
+  const netBorrowings = i.borrowings - i.cash;
+  const wcAdjustment = i.workingCapital - i.target;
+  const equityPrice = i.ev - netBorrowings + wcAdjustment;
+  const proceeds = equityPrice - i.costs;
+  return {
+    netBorrowings,
+    wcAdjustment,
+    equityPrice,
+    proceeds,
+    share: (proceeds * i.ownPct) / 100,
+    proceedsPct: i.ev > 0 ? (proceeds / i.ev) * 100 : 0,
+    costsPct: i.ev > 0 ? (i.costs / i.ev) * 100 : 0,
+  };
+}
+
+/**
+ * Lease or buy, after tax. Discount rate = loan rate x (1 − tax rate). Payments fall at the end of each year.
+ * Lease cost = present value of lease payments x (1 − tax rate).
+ * Buy cost = price − present value of the tax saved on straight-line depreciation − present value of the residual value.
+ * Depreciation = (price − residual) / years, so the asset is sold at book value and no tax arises on the sale.
+ * Implied lease rate = the rate at which the lease payments plus the residual the lessor keeps repay the price.
+ */
+export function leaseVsBuy(i: { price: number; lease: number; years: number; residual: number; loanRate: number; taxPct: number }) {
+  const n = Math.max(0, Math.round(i.years));
+  const t = i.taxPct / 100;
+  const r = (i.loanRate / 100) * (1 - t);
+  const annuity = (rate: number) => (n <= 0 ? 0 : rate === 0 ? n : (1 - Math.pow(1 + rate, -n)) / rate);
+  const af = annuity(r);
+  const df = Math.pow(1 + r, -n);
+  const depreciation = n > 0 ? (i.price - i.residual) / n : 0;
+  const shield = depreciation * t;
+  const leaseCost = i.lease * (1 - t) * af;
+  const buyCost = i.price - shield * af - i.residual * df;
+  const pvAt = (rate: number) => i.lease * annuity(rate) + i.residual * Math.pow(1 + rate, -n);
+  let implied = NaN;
+  if (n > 0 && i.lease > 0 && pvAt(0) > i.price) {
+    let lo = 0, hi = 10;
+    for (let k = 0; k < 200; k++) {
+      const mid = (lo + hi) / 2;
+      if (pvAt(mid) > i.price) lo = mid;
+      else hi = mid;
+    }
+    implied = ((lo + hi) / 2) * 100;
+  }
+  return {
+    afterTaxRate: r * 100,
+    annuity: af,
+    depreciation,
+    shield,
+    leaseCost,
+    buyCost,
+    saving: Math.abs(leaseCost - buyCost),
+    cheaper: (buyCost <= leaseCost ? "buy" : "lease") as "buy" | "lease",
+    breakEvenLease: af > 0 && t < 1 ? buyCost / af / (1 - t) : 0,
+    implied,
+    totalLease: i.lease * n,
+    // Level yearly payment on a loan of the full price at the loan rate, before tax.
+    loanPayment: annuity(i.loanRate / 100) > 0 ? i.price / annuity(i.loanRate / 100) : 0,
+  };
+}
+
+/**
+ * Sustainable growth. Return on opening equity = net profit / opening equity. Retention = 1 − dividends / net profit.
+ * Sustainable growth = return on opening equity x retention: the growth in equity from retained profit, which is the
+ * growth in assets and sales when borrowings grow in step with equity and sales per dollar of assets hold.
+ * At a target growth, assets must grow by target x opening assets; retained profit and borrowings in step fund
+ * sustainable growth x opening assets; the difference is the funding gap.
+ */
+export function sustainableGrowth(i: { profit: number; dividends: number; equity: number; assets: number; targetPct: number }) {
+  const retained = i.profit - i.dividends;
+  const roe = i.equity > 0 ? (i.profit / i.equity) * 100 : 0;
+  const retention = i.profit > 0 ? (retained / i.profit) * 100 : 0;
+  const rate = i.equity > 0 ? (retained / i.equity) * 100 : 0;
+  const gearing = i.equity > 0 ? i.assets / i.equity : 0;
+  const assetsNeeded = (i.assets * i.targetPct) / 100;
+  const funded = retained * gearing;
+  const gap = Math.max(0, assetsNeeded - funded);
+  const endEquity = i.equity + retained;
+  const endAssets = i.assets + assetsNeeded;
+  return {
+    retained,
+    roe,
+    retention,
+    rate,
+    gearing,
+    assetsNeeded,
+    funded,
+    borrowInStep: funded - retained,
+    gap,
+    equityGap: gearing > 0 ? gap / gearing : 0,
+    endEquity,
+    endAssets,
+    gearingIfBorrowed: endEquity > 0 ? endAssets / endEquity : 0,
+  };
+}
+
+/**
+ * Early payment discount. Simple annual rate = discount / (100 − discount) x 365 / (net days − discount days).
+ * Compound rate = (1 + discount / (100 − discount))^(365 / days) − 1.
+ * Cost of borrowing to pay early = amount paid x borrowing rate x days / 365.
+ */
+export function earlyPaymentDiscount(i: { discountPct: number; discountDays: number; netDays: number; invoice: number; borrowPct: number }) {
+  const days = i.netDays - i.discountDays;
+  const period = i.discountPct < 100 ? i.discountPct / (100 - i.discountPct) : 0;
+  const simple = days > 0 ? period * (365 / days) * 100 : 0;
+  const compound = days > 0 ? (Math.pow(1 + period, 365 / days) - 1) * 100 : 0;
+  const saved = (i.invoice * i.discountPct) / 100;
+  const paid = i.invoice - saved;
+  const borrowCost = days > 0 ? (paid * i.borrowPct * days) / 36500 : 0;
+  return { days, periodPct: period * 100, simple, compound, saved, paid, borrowCost, net: saved - borrowCost, take: simple > i.borrowPct };
+}
+
+/**
+ * Checklist score with flagged items. Score = items ticked / all items. Flagged items are counted on their own.
+ * Used by the month-end close checklist (flag = a step a lender's reporting pack rests on) and the audit readiness check.
+ */
+export function checklistScore(areas: { name: string; items: boolean[]; flags?: boolean[] }[]) {
+  const base = dataRoomScore(areas);
+  let flagged = 0, flaggedHave = 0;
+  areas.forEach((a) => a.items.forEach((t, k) => {
+    if (a.flags?.[k]) {
+      flagged++;
+      if (t) flaggedHave++;
+    }
+  }));
+  return { ...base, flagged, flaggedHave, flaggedMissing: flagged - flaggedHave };
+}
+
+/**
+ * Rule of 40. Growth = (revenue this year − revenue last year) / revenue last year. Margin = EBITDA / revenue this year.
+ * Score = growth + margin, in percentage points. The rule: the two should add up to 40 (Feld, 2015).
+ */
+export function ruleOf40(i: { prior: number; revenue: number; ebitda: number }) {
+  const growth = i.prior > 0 ? ((i.revenue - i.prior) / i.prior) * 100 : 0;
+  const margin = i.revenue > 0 ? (i.ebitda / i.revenue) * 100 : 0;
+  const score = growth + margin;
+  const marginNeeded = 40 - growth;
+  const growthNeeded = 40 - margin;
+  return {
+    growth,
+    margin,
+    score,
+    gap: 40 - score,
+    passes: score >= 40,
+    marginNeeded,
+    ebitdaNeeded: (i.revenue * marginNeeded) / 100,
+    ebitdaChange: (i.revenue * marginNeeded) / 100 - i.ebitda,
+    growthNeeded,
+    revenueNeeded: i.prior * (1 + growthNeeded / 100),
+  };
+}
