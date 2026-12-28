@@ -116,7 +116,7 @@ export default function ConvertibleNoteCalculator() {
                 {usd(r.owed)} converting at {price(r.price)} a share, against {price(r.roundPrice)} for the new investors.
               </p>
               <p style={{ marginTop: 14 }}>
-                <strong>Indicative only, not an offer of credit.</strong>
+                <strong>Indicative only, not advice.</strong>
               </p>
               <ResultRows
                 rows={[
@@ -143,7 +143,7 @@ export default function ConvertibleNoteCalculator() {
             </>
           )}
           <BookStep slug={SLUG} line="Get this conversion reviewed by a Zenith partner before you open the round." />
-          <IndicativeFine>The round price is set on the shares before the note converts. Your note may define it differently.</IndicativeFine>
+          <IndicativeFine kind="advice">The round price is set on the shares before the note converts. Your note may define it differently.</IndicativeFine>
         </div>
       </Block>
 

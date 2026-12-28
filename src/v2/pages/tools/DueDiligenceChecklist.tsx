@@ -182,7 +182,7 @@ export default function DueDiligenceChecklist() {
             {r.have} of {r.total} documents in place.
           </p>
           <p style={{ marginTop: 14 }}>
-            <strong>Indicative only, not an offer of credit.</strong>
+            <strong>Indicative only, not advice.</strong>
           </p>
           <ResultRows
             rows={[
@@ -222,7 +222,7 @@ export default function DueDiligenceChecklist() {
             </div>
           )}
           <BookStep slug={SLUG} line="Get this data room reviewed by a Zenith partner before you go to buyers." />
-          <IndicativeFine>The score counts documents. It does not judge what they contain.</IndicativeFine>
+          <IndicativeFine kind="advice">The score counts documents. It does not judge what they contain.</IndicativeFine>
         </div>
       </Block>
 

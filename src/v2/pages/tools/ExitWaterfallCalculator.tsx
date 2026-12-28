@@ -139,7 +139,7 @@ export default function ExitWaterfallCalculator() {
                 {pct(r.founderShareOfPrice)} of the {money(v.price)} price, for {pct(v.founderPct, 0)} of the shares. Before tax.
               </p>
               <p style={{ marginTop: 14 }}>
-                <strong>Indicative only, not an offer of credit.</strong>
+                <strong>Indicative only, not advice.</strong>
               </p>
               <ResultRows
                 rows={[
@@ -192,7 +192,7 @@ export default function ExitWaterfallCalculator() {
             </>
           )}
           <BookStep slug={SLUG} line="Get these exit proceeds reviewed by a Zenith partner before you agree a price." />
-          <IndicativeFine>One class of preferred is modelled, and tax, escrows and earn-outs are left out.</IndicativeFine>
+          <IndicativeFine kind="advice">One class of preferred is modelled, and tax, escrows and earn-outs are left out.</IndicativeFine>
         </div>
       </Block>
 
