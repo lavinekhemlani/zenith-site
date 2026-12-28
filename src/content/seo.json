@@ -333,6 +333,46 @@
     "title": "Break-Even Calculator with Loan Repayments | Zenith",
     "description": "Work out break-even in units and sales from fixed costs, price and variable cost, then add a loan repayment to see the new break-even and your margin of safety."
   },
+  "/sba-loan-calculator": {
+    "title": "SBA 7(a) Loan Calculator with Guaranty Fee | Zenith",
+    "description": "Monthly payment, the SBA's maximum rate for your loan size, the fiscal year 2027 guaranty fee and the total cost of an SBA 7(a) loan. Indicative only."
+  },
+  "/leverage-ratio-calculator": {
+    "title": "Leverage Ratio Calculator: Net Borrowings to EBITDA | Zenith",
+    "description": "Work out gross and net borrowings to EBITDA and gearing, compare with published sector levels from Damodaran, and see your room under a lender's maximum."
+  },
+  "/fixed-charge-coverage-ratio-calculator": {
+    "title": "Fixed Charge Coverage Ratio Calculator (FCCR) | Zenith",
+    "description": "Work out fixed charge cover from EBITDA, rent, capital spending, tax, dividends, interest and principal, and see your room above a covenant minimum."
+  },
+  "/ebitda-calculator": {
+    "title": "Adjusted EBITDA Calculator with Add-Backs | Zenith",
+    "description": "Work out EBITDA from net profit, add one-off and owner costs to get adjusted EBITDA, and see how much of your borrowing capacity rests on the add-backs."
+  },
+  "/line-of-credit-cost-calculator": {
+    "title": "Line of Credit Cost Calculator with Unused Fees | Zenith",
+    "description": "Work out the yearly cost of a revolving credit line: interest on the drawn balance, the unused line fee and the upfront fee, as a rate on what you draw."
+  },
+  "/refinance-calculator": {
+    "title": "Business Loan Refinance Calculator with Prepayment Fee | Zenith",
+    "description": "See whether refinancing a business loan pays after the prepayment fee and new loan fees: monthly saving, break-even month and net saving over the term."
+  },
+  "/merchant-cash-advance-calculator": {
+    "title": "Merchant Cash Advance Calculator: Factor Rate to APR | Zenith",
+    "description": "Turn a merchant cash advance factor rate into an annual rate. Enter the advance, factor, holdback, daily sales and fees to see payback, days to repay and APR."
+  },
+  "/revenue-based-financing-calculator": {
+    "title": "Revenue-Based Financing Calculator: Cost and Payback | Zenith",
+    "description": "Work out what revenue-based financing costs: months to repay from your revenue share and growth, the total cost under the cap, and the annual rate."
+  },
+  "/venture-debt-calculator": {
+    "title": "Venture Credit Calculator: Loan Size, Payments, Warrants | Zenith",
+    "description": "Work out a venture loan from your last round: size, interest-only and amortising payments, the runway it adds and what the warrants are worth."
+  },
+  "/floating-rate-stress-test": {
+    "title": "Floating-Rate Loan Stress Test for Interest Cover | Zenith",
+    "description": "See what a rise in SOFR does to your interest bill and interest cover, with and without a hedge, and the rate at which a covenant breaks."
+  },
   "/work/west-africa-integrated-steel-complex": {
     "title": "Steel Project Finance: Phased Funding Plan | Zenith",
     "description": "Case study: phased project finance for an integrated steel build, with senior, subordinated, mezzanine and vendor credit across a brownfield revival."
@@ -712,5 +752,45 @@
   "/insights/how-does-a-loan-change-your-break-even-point": {
     "title": "How Does a Loan Change Your Break-Even Point? | Zenith",
     "description": "A repayment is a fixed cost in cash terms. US$80,000 of fixed costs at US$20 a unit breaks even at 4,000 units. A US$10,000 repayment lifts it to 4,500."
+  },
+  "/insights/what-does-an-sba-7a-loan-cost": {
+    "title": "What Does an SBA 7(a) Loan Cost? | Zenith",
+    "description": "Interest at a rate the SBA caps, plus a guaranty fee. US$1.0M over 10 years at 10.00% is US$13,215 a month, with a US$26,250 fee in fiscal year 2027."
+  },
+  "/insights/what-is-a-good-debt-to-ebitda-ratio": {
+    "title": "What Is a Good Net Borrowings to EBITDA Ratio? | Zenith",
+    "description": "No single figure fits. Listed US companies outside financials sit at 3.01x gross (Damodaran, January 2026). Worked example at 2.50x net, 3.50x maximum."
+  },
+  "/insights/how-do-lenders-calculate-fixed-charge-coverage-ratio": {
+    "title": "How Do Lenders Calculate Fixed Charge Cover? | Zenith",
+    "description": "EBITDA plus rent, less cash capital spending, tax and dividends, over interest, principal and rent. Worked example: US$2.4M over US$1.8M is 1.33x."
+  },
+  "/insights/which-ebitda-add-backs-will-a-lender-accept": {
+    "title": "Which EBITDA Add-Backs Will a Lender Accept? | Zenith",
+    "description": "Add-backs a lender can verify and that will not recur. Worked example: US$2.5M of EBITDA becomes US$3.0M adjusted, with 20% resting on add-backs."
+  },
+  "/insights/what-does-a-revolving-credit-line-cost": {
+    "title": "What Does a Revolving Credit Line Cost Each Year? | Zenith",
+    "description": "Interest on what you draw, a fee on what you do not, and an upfront fee. A US$5.0M line with US$3.0M drawn at 7.00% costs 7.89% on the money used."
+  },
+  "/insights/when-is-refinancing-a-business-loan-worth-it": {
+    "title": "When Is Refinancing a Business Loan Worth It? | Zenith",
+    "description": "When the payments saved exceed the prepayment fee and new fees. Moving US$2.0M from 11% to 9% recovers US$60,000 of fees in month 31 of 60."
+  },
+  "/insights/what-is-the-apr-on-a-merchant-cash-advance": {
+    "title": "What Is the APR on a Merchant Cash Advance? | Zenith",
+    "description": "It depends on how fast you repay. A 1.35 factor on US$100,000, repaid over 180 days from daily sales with a 2% fee, is an annual rate of about 137%."
+  },
+  "/insights/what-does-revenue-based-financing-cost": {
+    "title": "What Does Revenue-Based Financing Cost? | Zenith",
+    "description": "The amount times the cap, less the amount. US$500,000 at 1.40x costs US$200,000. Repaid over 19 months from growing revenue, that is about 42% a year."
+  },
+  "/insights/what-does-venture-debt-cost-with-warrants": {
+    "title": "What Does Venture Credit Cost with Warrants? | Zenith",
+    "description": "Interest in cash and warrants at exit. A US$3.0M loan at 12% over 48 months costs US$947,145 of interest. 10% warrant cover adds US$600,000 at a 3x exit."
+  },
+  "/insights/what-happens-to-interest-cover-if-rates-rise": {
+    "title": "What Happens to Interest Cover If Rates Rise? | Zenith",
+    "description": "Each point adds 1% of unhedged borrowings to the interest bill. On US$20M, half hedged, cover falls from 2.87x to a 2.50x minimum after 2.56 points."
   }
 }

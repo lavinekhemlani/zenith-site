@@ -271,3 +271,371 @@ export const SYNTHETIC_RATINGS_SMALL: [number, string, number][] = [
 ];
 export const syntheticRating = (ebitCover: number, table: [number, string, number][] = SYNTHETIC_RATINGS_SMALL) =>
   table.find((r) => ebitCover >= r[0])!;
+
+/* ---------------- batch 2 (28 Dec 2026) ---------------- */
+
+/**
+ * SBA 7(a) loan: maximum variable rate, guaranteed share and upfront guaranty fee.
+ * Sources, read 28 Dec 2026:
+ *  - Maximum variable rate over the base rate by loan size, and the guaranteed share (85% up to US$150,000, 75% above):
+ *    US Small Business Administration, "Terms, conditions, and eligibility",
+ *    https://www.sba.gov/partners/lenders/7a-loan-program/terms-conditions-eligibility
+ *  - Upfront fee for loans approved 1 Oct 2026 to 30 Sep 2027: SBA Information Notice 5000-881797,
+ *    "7(a) Fees Effective October 1, 2026 for Fiscal Year 2027", published 3 Sep 2026,
+ *    https://www.sba.gov/document/information-notice-5000-881797-fy-2027-7a-program-fees/
+ *    Over 12 months: 2% of the guaranteed portion up to US$150,000; 3% from US$150,001 to US$700,000; above that 3.5%
+ *    of the guaranteed portion up to US$1,000,000 plus 3.75% of the guaranteed portion over US$1,000,000.
+ *    12 months or less: 0.25%. Loans of US$700,000 or less to manufacturers, the listed food supply chain codes and
+ *    rural businesses: 0%.
+ */
+export const SBA_7A_MAX = 5000000;
+export function sbaLoan(i: { amount: number; years: number; prime: number; spread: number; relief: boolean }) {
+  const maxSpread = i.amount <= 50000 ? 6.5 : i.amount <= 250000 ? 6 : i.amount <= 350000 ? 4.5 : 3;
+  const guaranteedPct = i.amount <= 150000 ? 85 : 75;
+  const guaranteed = (i.amount * guaranteedPct) / 100;
+  const months = Math.max(0, Math.round(i.years * 12));
+  const fee =
+    months <= 12
+      ? guaranteed * 0.0025
+      : i.relief && i.amount <= 700000
+        ? 0
+        : i.amount <= 150000
+          ? guaranteed * 0.02
+          : i.amount <= 700000
+            ? guaranteed * 0.03
+            : Math.min(guaranteed, 1000000) * 0.035 + Math.max(0, guaranteed - 1000000) * 0.0375;
+  const rate = i.prime + i.spread;
+  const payment = monthlyPayment(i.amount, rate, months);
+  const totalInterest = payment * months - i.amount;
+  return {
+    months,
+    rate,
+    maxSpread,
+    maxRate: i.prime + maxSpread,
+    overMax: i.spread > maxSpread + 1e-9,
+    guaranteedPct,
+    guaranteed,
+    fee,
+    payment,
+    totalInterest,
+    totalCost: totalInterest + fee,
+    paymentAtMax: monthlyPayment(i.amount, i.prime + maxSpread, months),
+  };
+}
+
+/** Leverage: gross and net borrowings to EBITDA, gearing, and room against a maximum the visitor enters. */
+export function leverageRatio(i: { borrowings: number; cash: number; ebitda: number; equity: number; max: number }) {
+  const net = i.borrowings - i.cash;
+  const gross = i.ebitda > 0 ? i.borrowings / i.ebitda : Infinity;
+  const netLev = i.ebitda > 0 ? net / i.ebitda : Infinity;
+  const breachEbitda = i.max > 0 ? net / i.max : 0;
+  return {
+    net,
+    gross,
+    netLev,
+    gearingPct: i.equity > 0 ? (i.borrowings / i.equity) * 100 : Infinity,
+    shareOfCapitalPct: i.borrowings + i.equity > 0 ? (i.borrowings / (i.borrowings + i.equity)) * 100 : 0,
+    room: i.max > 0 ? i.max * i.ebitda - net : 0,
+    breachEbitda,
+    fallPct: i.ebitda > 0 && i.max > 0 ? (1 - breachEbitda / i.ebitda) * 100 : 0,
+  };
+}
+
+/**
+ * Total borrowings to EBITDA for listed US companies, by industry.
+ * Source: Aswath Damodaran, NYU Stern, capital structure data by industry, US (column "Debt to EBITDA"),
+ * https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/dbtfund.htm, data last updated 9 January 2026,
+ * read 28 Dec 2026. Each row: [our label, his industry name, number of firms, borrowings to EBITDA].
+ */
+export const SECTOR_LEVERAGE: [string, string, number, number][] = [
+  ["All sectors, no financials", "Total Market (without financials)", 4822, 3.01],
+  ["Business services", "Business & Consumer Services", 155, 2.77],
+  ["Software", "Software (System & Application)", 309, 1.71],
+  ["Machinery", "Machinery", 105, 2.3],
+  ["Food processing", "Food Processing", 78, 3.01],
+  ["General retail", "Retail (General)", 23, 1.58],
+  ["Distribution", "Retail (Distributors)", 62, 3.76],
+  ["Restaurants", "Restaurant/Dining", 64, 4.67],
+  ["Healthcare services", "Healthcare Support Services", 104, 3.35],
+  ["Trucking", "Trucking", 26, 2.3],
+  ["Construction", "Engineering/Construction", 48, 2.78],
+  ["Building materials", "Building Materials", 41, 2.52],
+];
+
+/**
+ * Fixed charge cover. Rent is added to both sides, so EBITDA goes in after rent, as reported.
+ * cash for fixed charges = EBITDA + rent - capital spending paid in cash - cash taxes - dividends
+ * fixed charges = interest + scheduled principal + rent
+ */
+export function fixedChargeCover(i: { ebitda: number; rent: number; capex: number; tax: number; dividends: number; interest: number; principal: number; min: number }) {
+  const cash = i.ebitda + i.rent - i.capex - i.tax - i.dividends;
+  const charges = i.interest + i.principal + i.rent;
+  const cover = charges > 0 ? cash / charges : 0;
+  const cashAtMin = charges * i.min;
+  const maxCharges = i.min > 0 ? cash / i.min : 0;
+  return {
+    cash,
+    charges,
+    cover,
+    cashAtMin,
+    ebitdaFall: cash - cashAtMin,
+    fallPct: i.ebitda > 0 ? ((cash - cashAtMin) / i.ebitda) * 100 : 0,
+    maxCharges,
+    room: maxCharges - charges,
+    coverBeforeDividends: charges > 0 ? (cash + i.dividends) / charges : 0,
+  };
+}
+
+/** EBITDA from net profit, then adjusted EBITDA, and how much of it rests on add-backs. */
+export function adjustedEbitda(i: {
+  netProfit: number;
+  interest: number;
+  tax: number;
+  depreciation: number;
+  amortisation: number;
+  oneOffCosts: number;
+  ownerCosts: number;
+  oneOffGains: number;
+  multiple: number;
+}) {
+  const ebitda = i.netProfit + i.interest + i.tax + i.depreciation + i.amortisation;
+  const addBacks = i.oneOffCosts + i.ownerCosts;
+  const adjusted = ebitda + addBacks - i.oneOffGains;
+  const withoutAddBacks = ebitda - i.oneOffGains;
+  return {
+    ebitda,
+    addBacks,
+    adjusted,
+    withoutAddBacks,
+    addBackSharePct: adjusted > 0 ? (addBacks / adjusted) * 100 : 0,
+    capacity: adjusted * i.multiple,
+    capacityWithout: withoutAddBacks * i.multiple,
+    capacityOnAddBacks: addBacks * i.multiple,
+  };
+}
+
+/** Yearly cost of a revolving credit line: interest on the drawn part, a fee on the unused part, the upfront fee spread over the term. */
+export function creditLineCost(i: { limit: number; drawn: number; reference: number; margin: number; unusedFee: number; upfrontPct: number; years: number }) {
+  const drawn = Math.min(i.drawn, i.limit);
+  const unused = Math.max(0, i.limit - drawn);
+  const rate = i.reference + i.margin;
+  const interest = (drawn * rate) / 100;
+  const unusedCost = (unused * i.unusedFee) / 100;
+  const upfront = (i.limit * i.upfrontPct) / 100;
+  const upfrontPerYear = i.years > 0 ? upfront / i.years : upfront;
+  const total = interest + unusedCost + upfrontPerYear;
+  return {
+    drawn,
+    unused,
+    rate,
+    interest,
+    unusedCost,
+    upfront,
+    upfrontPerYear,
+    total,
+    effectivePct: drawn > 0 ? (total / drawn) * 100 : 0,
+    utilisationPct: i.limit > 0 ? (drawn / i.limit) * 100 : 0,
+  };
+}
+
+/** Refinancing a loan repaid in equal monthly payments: the new loan runs for the months left on the old one. Fees are paid in cash on day one. */
+export function refinance(i: { balance: number; currentRate: number; newRate: number; years: number; prepayPct: number; newFeePct: number }) {
+  const months = Math.max(0, Math.round(i.years * 12));
+  const oldPayment = monthlyPayment(i.balance, i.currentRate, months);
+  const newPayment = monthlyPayment(i.balance, i.newRate, months);
+  const saving = oldPayment - newPayment;
+  const prepayFee = (i.balance * i.prepayPct) / 100;
+  const newFee = (i.balance * i.newFeePct) / 100;
+  const cost = prepayFee + newFee;
+  const breakEven = saving > 0 ? cost / saving : Infinity;
+  // Balance still owed after m payments, so an early exit counts the lower payoff on the new loan.
+  const owed = (rate: number, pay: number, m: number) => {
+    const r = rate / 100 / 12;
+    if (r === 0) return i.balance - pay * m;
+    const g = Math.pow(1 + r, m);
+    return i.balance * g - (pay * (g - 1)) / r;
+  };
+  const gainAt = (m: number) => saving * m + (owed(i.currentRate, oldPayment, m) - owed(i.newRate, newPayment, m)) - cost;
+  let exitMonth = Infinity;
+  for (let m = 1; m <= months; m++) {
+    if (gainAt(m) >= 0) {
+      exitMonth = m;
+      break;
+    }
+  }
+  return {
+    exitMonth,
+    gainAt,
+    months,
+    oldPayment,
+    newPayment,
+    saving,
+    prepayFee,
+    newFee,
+    cost,
+    breakEven,
+    breakEvenMonth: Number.isFinite(breakEven) ? Math.ceil(breakEven - 1e-9) : Infinity,
+    interestSaved: saving * months,
+    net: saving * months - cost,
+  };
+}
+
+/** Rate per period at which a list of payments (one per period, first after one period) is worth `received` today. Bisection. */
+export function periodRate(received: number, payments: number[]) {
+  const total = payments.reduce((a, b) => a + b, 0);
+  if (received <= 0 || total <= received) return 0;
+  const pv = (r: number) => payments.reduce((a, p, k) => a + p / Math.pow(1 + r, k + 1), 0);
+  let lo = 0;
+  let hi = 1;
+  while (pv(hi) > received && hi < 1e6) hi *= 2;
+  for (let k = 0; k < 200; k++) {
+    const mid = (lo + hi) / 2;
+    if (pv(mid) > received) lo = mid;
+    else hi = mid;
+  }
+  return (lo + hi) / 2;
+}
+
+/**
+ * Merchant cash advance: payback = advance x factor rate; the funder takes a share of each day's sales until it is paid.
+ * Annual rate = the daily rate that prices the daily payments back to the cash received, times 365 (no compounding).
+ */
+export function merchantCashAdvance(i: { advance: number; factor: number; holdbackPct: number; dailySales: number; feePct: number }) {
+  const payback = i.advance * i.factor;
+  const fee = (i.advance * i.feePct) / 100;
+  const received = i.advance - fee;
+  const daily = (i.dailySales * i.holdbackPct) / 100;
+  const days = daily > 0 ? payback / daily : Infinity;
+  const cost = payback - received;
+  let apr = 0;
+  if (Number.isFinite(days) && days > 0 && days <= 3650) {
+    const full = Math.floor(days + 1e-9);
+    const payments = Array.from({ length: full }, () => daily);
+    const rest = payback - full * daily;
+    if (rest > 0.005) payments.push(rest);
+    apr = periodRate(received, payments) * 365 * 100;
+  }
+  return {
+    payback,
+    fee,
+    received,
+    daily,
+    days,
+    cost,
+    centsPerDollar: received > 0 ? (cost / received) * 100 : 0,
+    simplePct: received > 0 && Number.isFinite(days) && days > 0 ? (cost / received) * (365 / days) * 100 : 0,
+    apr,
+  };
+}
+
+/**
+ * Revenue-based financing: a share of each month's revenue goes to the funder until amount x cap is repaid.
+ * Revenue grows by a fixed % each month from month 2. Annual rate = monthly rate of the payments x 12. Capped at 240 months.
+ */
+export function revenueBasedFinancing(i: { amount: number; cap: number; sharePct: number; revenue: number; growthPct: number }) {
+  const total = i.amount * i.cap;
+  const payments: number[] = [];
+  let paid = 0;
+  let rev = i.revenue;
+  while (paid < total - 0.005 && payments.length < 240) {
+    const p = Math.min((rev * i.sharePct) / 100, total - paid);
+    if (p <= 0) break;
+    payments.push(p);
+    paid += p;
+    rev *= 1 + i.growthPct / 100;
+  }
+  const repaid = paid >= total - 0.005;
+  return {
+    total,
+    cost: total - i.amount,
+    months: repaid ? payments.length : Infinity,
+    firstPayment: payments[0] ?? 0,
+    lastPayment: payments[payments.length - 1] ?? 0,
+    payments,
+    apr: repaid ? periodRate(i.amount, payments) * 12 * 100 : 0,
+  };
+}
+
+/**
+ * Venture credit: a term loan sized as a share of the last equity round, interest-only first, then equal payments.
+ * Runway counts months until cash is gone, with burn flat. Warrant cover = the lender's right to buy shares worth
+ * cover x loan at the last round price.
+ */
+export function ventureCredit(i: {
+  lastRound: number;
+  sharePct: number;
+  valuation: number;
+  cash: number;
+  burn: number;
+  rate: number;
+  months: number;
+  ioMonths: number;
+  warrantPct: number;
+  exitMultiple: number;
+}) {
+  const loan = (i.lastRound * i.sharePct) / 100;
+  const n = Math.max(0, Math.round(i.months));
+  const io = Math.min(Math.max(0, Math.round(i.ioMonths)), n);
+  const ioPayment = (loan * i.rate) / 100 / 12;
+  const amortMonths = n - io;
+  const amortPayment = amortMonths > 0 ? monthlyPayment(loan, i.rate, amortMonths) : 0;
+  const bullet = amortMonths > 0 ? 0 : loan;
+  const totalInterest = ioPayment * io + amortPayment * amortMonths - (amortMonths > 0 ? loan : 0);
+  const runwayBefore = i.burn > 0 ? i.cash / i.burn : Infinity;
+  let bal = i.cash + loan;
+  let runwayAfter = Infinity;
+  if (i.burn > 0) {
+    for (let m = 1; m <= 240; m++) {
+      const out = i.burn + (m <= io ? ioPayment : m <= n ? amortPayment : 0) + (m === n ? bullet : 0);
+      if (bal - out <= 0) {
+        runwayAfter = m - 1 + bal / out;
+        break;
+      }
+      bal -= out;
+    }
+  }
+  const warrantShares = (loan * i.warrantPct) / 100;
+  const warrantGain = warrantShares * Math.max(0, i.exitMultiple - 1);
+  return {
+    loan,
+    ioPayment,
+    amortPayment,
+    amortMonths,
+    io,
+    totalInterest,
+    runwayBefore,
+    runwayAfter,
+    runwayAdded: runwayAfter - runwayBefore,
+    warrantShares,
+    warrantOwnershipPct: i.valuation > 0 ? (warrantShares / i.valuation) * 100 : 0,
+    warrantGain,
+    totalCost: totalInterest + warrantGain,
+  };
+}
+
+/**
+ * Floating-rate stress test. The hedged share pays today's reference rate whatever happens; the rest moves with it.
+ * Interest cover = EBITDA / interest. breakRise = the rise in the reference rate, in points, at which cover meets the minimum.
+ */
+export function floatingRateStress(i: { borrowings: number; margin: number; reference: number; hedgedPct: number; ebitda: number; min: number }) {
+  const floating = (i.borrowings * (100 - Math.min(100, Math.max(0, i.hedgedPct)))) / 100;
+  const base = (i.borrowings * (i.reference + i.margin)) / 100;
+  const perPoint = floating / 100;
+  const at = (rise: number) => {
+    const interest = base + perPoint * rise;
+    return { rise, reference: i.reference + rise, interest, cover: interest > 0 ? i.ebitda / interest : Infinity };
+  };
+  const interestAtMin = i.min > 0 ? i.ebitda / i.min : 0;
+  const extra = interestAtMin - base;
+  return {
+    floating,
+    base,
+    perPoint,
+    coverNow: base > 0 ? i.ebitda / base : Infinity,
+    steps: [0, 1, 2, 3, 4].map(at),
+    interestAtMin,
+    extra,
+    breakRise: perPoint > 0 ? extra / perPoint : Infinity,
+    breakRiseUnhedged: i.borrowings > 0 ? extra / (i.borrowings / 100) : Infinity,
+  };
+}

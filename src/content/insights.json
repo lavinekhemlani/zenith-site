@@ -2068,5 +2068,1004 @@
       "what-does-a-1m-business-loan-cost-each-month",
       "what-repayment-cover-do-lenders-want"
     ]
+  },
+  {
+    "slug": "what-does-an-sba-7a-loan-cost",
+    "title": "What does an SBA 7(a) loan cost?",
+    "answerBlock": "An SBA 7(a) loan costs interest at a rate the SBA caps, plus an upfront guaranty fee on the guaranteed portion. On US$1.0M over 10 years at prime plus 2.75%, which is 10.00% with prime at 7.25%, the payment is US$13,215 a month and interest comes to US$585,809. The guaranty fee for fiscal year 2027 adds US$26,250.",
+    "service": [
+      "debt-placement"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: US$1.0M over 10 years",
+      "What a lender looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /sba-loan-calculator. Every figure is the tool's worked example or a cited public source.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: US$1.0M over 10 years",
+        "paragraphs": [
+          "The rate on a variable 7(a) loan is a base rate plus the lender's spread. The SBA limits the spread by loan size: 3.0 points for loans over US$350,000, rising to 6.5 points for loans of US$50,000 or less. The bank prime loan rate was 7.25% on 22 December 2026, so the ceiling on a large loan is 10.25%.",
+          "The payment comes from the standard formula for a loan repaid in equal instalments: the amount times the monthly rate, divided by one minus (1 + monthly rate) to the power of minus the number of months. At 10.00% over 120 months that gives US$13,215.",
+          "The fee is charged on the part the SBA guarantees, which is 75% of any loan over US$150,000 and 85% below that. The table uses the schedule for loans approved from 1 October 2026 to 30 September 2027 with a term over 12 months."
+        ],
+        "table": {
+          "columns": [
+            "Loan",
+            "Guaranteed portion",
+            "Guaranty fee"
+          ],
+          "rows": [
+            [
+              "US$100,000",
+              "US$85,000",
+              "US$1,700"
+            ],
+            [
+              "US$500,000",
+              "US$375,000",
+              "US$11,250"
+            ],
+            [
+              "US$1,000,000",
+              "US$750,000",
+              "US$26,250"
+            ],
+            [
+              "US$2,000,000",
+              "US$1,500,000",
+              "US$53,750"
+            ]
+          ],
+          "note": "SBA Information Notice 5000-881797. 2% of the guaranteed portion on loans up to US$150,000; 3% from US$150,001 to US$700,000; above that, 3.5% of the guaranteed portion up to US$1,000,000 plus 3.75% of the rest."
+        },
+        "after": [
+          "On the US$1.0M loan, interest and the fee come to US$612,059 over the 10 years. At the 10.25% ceiling the payment would be US$13,354 a month."
+        ]
+      },
+      {
+        "heading": "What a lender looks at",
+        "paragraphs": [
+          "A lender starts with repayment ability. The SBA's lending rules ask for cash flow to cover repayments at least 1.15 times on a standard 7(a) loan.",
+          "Use of funds and term. The SBA limits most 7(a) maturities to 10 years, and to 25 years where the loan funds real estate. A lender matches the term to what the money buys.",
+          "Size. The largest 7(a) loan is US$5 million. A business that needs more has to add a conventional facility or go outside the programme.",
+          "Who carries the fee. The lender pays the guaranty fee to the SBA, and federal rules let it charge the fee to you after the first disbursement. Ask for it as a line in the closing costs.",
+          "What the guarantee does. It protects the lender against part of a loss. The borrower still owes the whole loan."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Comparing spreads and forgetting the fee. US$26,250 on US$1.0M is about 2.6% of the loan, due at the start.",
+          "Reading the fee rate against the whole loan. It applies to the guaranteed portion. 3.5% of US$750,000 is US$26,250. On the whole US$1.0M it would be US$35,000.",
+          "Treating a variable payment as fixed. If prime rose one point, the rate would be 11.00% and the payment on the same loan US$13,775.",
+          "Splitting one need into two loans. The SBA treats 7(a) loans approved within 90 days of each other as one loan when it sets the fee.",
+          "Missing the fee relief. Manufacturers, the food supply chain industries the SBA lists and rural businesses borrowing US$700,000 or less pay no upfront fee this fiscal year."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/sba-loan-calculator",
+      "name": "SBA 7(a) Loan Calculator",
+      "line": "Enter your own amount, term and the spread your lender has quoted. It returns the payment, the SBA's rate ceiling for your loan size, the guaranty fee and the total cost."
+    },
+    "book": "Bring the amount, the use of funds and your last two years of accounts. If the need is larger than a 7(a) loan allows, we will tell you which kinds of lender fit.",
+    "sources": [
+      {
+        "label": "US Small Business Administration, Terms, conditions, and eligibility",
+        "url": "https://www.sba.gov/partners/lenders/7a-loan-program/terms-conditions-eligibility",
+        "year": "page read December 2026"
+      },
+      {
+        "label": "US Small Business Administration, Information Notice 5000-881797, 7(a) Fees Effective October 1, 2026 for Fiscal Year 2027",
+        "url": "https://www.sba.gov/document/information-notice-5000-881797-fy-2027-7a-program-fees/",
+        "year": "published 3 September 2026"
+      },
+      {
+        "label": "Code of Federal Regulations, 13 CFR 120.220, Fees that Lender pays SBA",
+        "url": "https://www.law.cornell.edu/cfr/text/13/120.220",
+        "year": "page read December 2026"
+      },
+      {
+        "label": "Federal Reserve, H.15 Selected Interest Rates (bank prime loan rate)",
+        "url": "https://www.federalreserve.gov/releases/h15/",
+        "year": "release of 23 December 2026"
+      },
+      {
+        "label": "US Small Business Administration, SOP 50 10 8.1, Lender and Development Company Loan Programs (repayment ability)",
+        "url": "https://www.sba.gov/document/sop-50-10-lender-development-company-loan-programs",
+        "year": "effective 1 October 2026"
+      }
+    ],
+    "related": [
+      "what-does-a-1m-business-loan-cost-each-month",
+      "what-repayment-cover-do-lenders-want"
+    ]
+  },
+  {
+    "slug": "what-is-a-good-debt-to-ebitda-ratio",
+    "title": "What is a good net borrowings to EBITDA ratio?",
+    "answerBlock": "There is no single good figure. The right level depends on the sector, how steady the cash flow is and the maximum in your own facility agreement. As a public reference, Damodaran's January 2026 data puts total borrowings at 3.01x EBITDA for listed US companies outside financial services, and the sectors in the table below run from 1.58x to 4.67x.",
+    "service": [
+      "debt-placement"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example at 2.50x",
+      "What a lender looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /leverage-ratio-calculator. Every figure is the tool's worked example or a cited public source.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example at 2.50x",
+        "paragraphs": [
+          "Net leverage is borrowings less cash, divided by EBITDA for the last 12 months. Bankers call it net debt to EBITDA. Gross leverage is the same sum before cash comes off.",
+          "A company owes US$12.0M, holds US$2.0M of cash and earns US$4.0M of EBITDA. Net borrowings are US$10.0M, so net leverage is 2.50x and gross leverage is 3.00x. The table sets the gross figure beside published sector levels."
+        ],
+        "table": {
+          "columns": [
+            "Listed US companies",
+            "Borrowings to EBITDA"
+          ],
+          "rows": [
+            [
+              "General retail",
+              "1.58x"
+            ],
+            [
+              "Software",
+              "1.71x"
+            ],
+            [
+              "Machinery",
+              "2.30x"
+            ],
+            [
+              "Business services",
+              "2.77x"
+            ],
+            [
+              "All sectors outside financial services",
+              "3.01x"
+            ],
+            [
+              "Healthcare services",
+              "3.35x"
+            ],
+            [
+              "Restaurants",
+              "4.67x"
+            ]
+          ],
+          "note": "Total borrowings to EBITDA, before cash. Aswath Damodaran, NYU Stern, data as of January 2026. The company in this example is at 3.00x on the same measure."
+        },
+        "after": [
+          "This company's lender allows 3.50x net. At that level it could carry US$14.0M of net borrowings, US$4.0M more than today. Seen the other way, EBITDA could fall 28.6%, to US$2.86M, before the maximum is reached.",
+          "Gearing is the balance sheet view. With US$8.0M of shareholders' equity, borrowings are 150% of equity and fund 60% of the two together. ",
+          "Read the published figures with care. They cover listed companies, they are before cash, and they describe what those companies carry today. They do not show what a lender will offer a private business with US$4.0M of EBITDA."
+        ]
+      },
+      {
+        "heading": "What a lender looks at",
+        "paragraphs": [
+          "The definition. Agreements differ: some test net leverage on adjusted EBITDA and cap the cash you may deduct. Ask which add-backs count before you set your figure against a covenant.",
+          "The direction. A company at 3.00x and falling is a different credit from one at 3.00x and rising. Show the trend over recent quarters and the forecast.",
+          "The cash behind the EBITDA. Two companies at 2.50x differ if one turns most of its EBITDA into cash and the other spends it on equipment. That is why leverage is read with repayment cover.",
+          "The sector. Sectors sit far apart, as the table shows. Ask a lender what it lends at in yours.",
+          "The maturity. Leverage says nothing about when the borrowings fall due. A lender asks what has to be refinanced in the next two years and what happens if it cannot be."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Using gross when the covenant is net, or the reverse. In this example the gap is half a turn of EBITDA.",
+          "Testing at year end only. A seasonal business should test the month in which borrowings peak.",
+          "Counting only bank loans. Finance leases, shareholder loans and earn-outs are borrowings in many agreements.",
+          "Treating a listed-company figure as a target. Listed companies can issue bonds and shares, which most private borrowers cannot. Your lender's maximum is the number that binds.",
+          "Borrowing up to the maximum. At exactly 3.50x there is no room for one weak quarter.",
+          "Forgetting what sits off the balance sheet. Guarantees given for another company and deferred payments for an acquisition are often counted."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/leverage-ratio-calculator",
+      "name": "Leverage Ratio Calculator",
+      "line": "Enter your own borrowings, cash, EBITDA and equity. It returns net and gross leverage, gearing, the published level for your sector and your room under a lender's maximum."
+    },
+    "book": "Bring your borrowings, EBITDA and the use of funds. We will tell you which kinds of lender work at your leverage.",
+    "sources": [
+      {
+        "label": "Aswath Damodaran, NYU Stern, capital structure by industry, US companies (total borrowings to EBITDA)",
+        "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/dbtfund.htm",
+        "year": "data as of January 2026"
+      }
+    ],
+    "related": [
+      "how-far-can-ebitda-fall-before-a-covenant-breaks",
+      "which-ebitda-add-backs-will-a-lender-accept"
+    ]
+  },
+  {
+    "slug": "how-do-lenders-calculate-fixed-charge-coverage-ratio",
+    "title": "How do lenders calculate fixed charge cover?",
+    "answerBlock": "Lenders take EBITDA, add back rent, subtract cash capital spending, taxes and dividends, and divide by interest, scheduled principal and rent. There is no single definition, so the wording of the agreement decides what goes on each line. In the example below, US$2.4M of cash against US$1.8M of fixed charges gives cover of 1.33x.",
+    "service": [
+      "debt-placement"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example at 1.33x",
+      "What a lender looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /fixed-charge-coverage-ratio-calculator. Every figure is the tool's worked example or a cited public source.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example at 1.33x",
+        "paragraphs": [
+          "A distributor reports US$3.0M of EBITDA after paying US$400K of rent. It spends US$500K on equipment from its own cash, pays US$300K of tax and distributes US$200K to its owners. Over the next 12 months it owes US$600K of interest and US$800K of principal.",
+          "The sum adds rent back to EBITDA, takes off the cash that has already left for capital spending, tax and the owners, and divides by everything the business is committed to pay: interest, scheduled principal and rent."
+        ],
+        "table": {
+          "columns": [
+            "Line",
+            "Amount"
+          ],
+          "rows": [
+            [
+              "EBITDA, after rent",
+              "US$3,000,000"
+            ],
+            [
+              "Add back rent",
+              "US$400,000"
+            ],
+            [
+              "Less cash capital spending",
+              "(US$500,000)"
+            ],
+            [
+              "Less cash taxes",
+              "(US$300,000)"
+            ],
+            [
+              "Less dividends",
+              "(US$200,000)"
+            ],
+            [
+              "Cash for fixed charges",
+              "US$2,400,000"
+            ],
+            [
+              "Interest, principal and rent",
+              "US$1,800,000"
+            ],
+            [
+              "Fixed charge cover",
+              "1.33x"
+            ]
+          ],
+          "note": "Fixed charges: US$600,000 of interest, US$800,000 of scheduled principal and US$400,000 of rent."
+        },
+        "after": [
+          "The lender's minimum in this example is 1.20x, which needs US$2.16M of cash. EBITDA can fall US$240K, or 8.0%, before the covenant is breached. At 1.20x the business could carry US$2.0M of fixed charges, US$200K more than it has now.",
+          "The room is small in dollars. US$240K is about one month of this company's EBITDA."
+        ]
+      },
+      {
+        "heading": "What a lender looks at",
+        "paragraphs": [
+          "Which capital spending is deducted. Some agreements take off all of it. Others take off only the part not funded by a loan or lease. For a business that is investing, that choice moves the ratio a long way.",
+          "Rent. This example adds rent to both sides. An agreement that leaves it out of both would show US$2.0M over US$1.4M, or 1.43x, for the same company.",
+          "Dividends. Before the US$200K distribution, cover is 1.44x. Owners control this line, so expect the agreement to restrict it.",
+          "When it is tested. Some asset-based facilities test fixed charge cover only when unused availability falls below a trigger. The covenant can sit unused for years and then apply in the month the business is weakest.",
+          "Taxes. The test uses cash taxes paid in the period. A large catch-up payment or a refund can move cover in a single quarter, so have the tax schedule ready.",
+          "The period. Where the test covers the last 12 months at each quarter end, one weak quarter stays in the figure for a year."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Using the repayment cover figure. That test leaves out rent and usually dividends, so it reads higher for a business with large leases. Lenders know it as the debt service coverage ratio.",
+          "Leaving out principal on a loan that is about to start repaying. Use the next 12 months of scheduled payments.",
+          "Counting financed equipment as cash capital spending, or the reverse. Match each purchase to how it was paid for.",
+          "Testing on management's EBITDA. The agreement says which add-backs count and may cap them.",
+          "Signing a lease and skipping the test. A new lease uses the same US$200K of room as a new loan.",
+          "Leaving rent out of the top line. Rent sits in the fixed charges, so it has to be added back to EBITDA first. Skip that step and rent counts against you twice."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/fixed-charge-coverage-ratio-calculator",
+      "name": "Fixed Charge Cover Calculator",
+      "line": "Enter your own EBITDA, rent, capital spending, tax, dividends and repayments. It returns your cover, the fall in EBITDA you can absorb and the extra fixed charges you could carry."
+    },
+    "book": "Bring your numbers and the term sheet. We will tell you where the covenant definition helps you and where it does not.",
+    "sources": [],
+    "related": [
+      "what-repayment-cover-do-lenders-want",
+      "how-far-can-ebitda-fall-before-a-covenant-breaks"
+    ]
+  },
+  {
+    "slug": "which-ebitda-add-backs-will-a-lender-accept",
+    "title": "Which EBITDA add-backs will a lender accept?",
+    "answerBlock": "A lender accepts add-backs it can verify and that will not recur: a settled lawsuit, a one-time relocation, owner pay above a market salary. It removes or caps costs that return every year and savings that have not happened yet. In the example below, US$600K of add-backs make up 20% of a US$3.0M adjusted EBITDA.",
+    "service": [
+      "fractional-cfo",
+      "debt-placement"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: US$2.5M to US$3.0M",
+      "What a lender looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /ebitda-calculator. Every figure is the tool's worked example or a cited public source.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: US$2.5M to US$3.0M",
+        "paragraphs": [
+          "A company made US$1.2M of net profit after US$400K of interest, US$300K of tax, US$500K of depreciation and US$100K of amortisation. Adding those four back gives EBITDA of US$2.5M.",
+          "EBITDA is built from the accounts, so the first thing a lender does is tie each number back to the audited statements.",
+          "Management then makes three adjustments. Two raise the figure and one lowers it."
+        ],
+        "table": {
+          "columns": [
+            "Item",
+            "Amount",
+            "Evidence"
+          ],
+          "rows": [
+            [
+              "EBITDA as reported",
+              "US$2,500,000",
+              "Accounts"
+            ],
+            [
+              "Add: dispute settlement",
+              "US$350,000",
+              "Settlement, legal invoices"
+            ],
+            [
+              "Add: owner pay above market",
+              "US$250,000",
+              "Payroll, salary reference"
+            ],
+            [
+              "Less: gain on fleet sale",
+              "(US$100,000)",
+              "Sale contract"
+            ],
+            [
+              "Adjusted EBITDA",
+              "US$3,000,000",
+              ""
+            ]
+          ],
+          "note": "Add-backs of US$600,000 are 20.0% of adjusted EBITDA."
+        },
+        "after": [
+          "At a leverage multiple of 3.00x, adjusted EBITDA supports US$9.0M of borrowings. If the lender accepts neither add-back, the figure is US$7.2M. US$1.8M of the loan rests on two items.",
+          "That makes an add-back worth more than its face value. Each US$1 a lender accepts carries US$3 of borrowing at this multiple."
+        ]
+      },
+      {
+        "heading": "What a lender looks at",
+        "paragraphs": [
+          "Proof. Each add-back needs a document behind it: an invoice, a contract, a payroll record. An item supported only by a line in a management presentation can be struck out.",
+          "Whether it recurs. A lawsuit every second year is a cost of doing business. Lenders look back over several years for costs that keep returning under new names.",
+          "Both directions. One-off gains have to come out as readily as one-off costs go in. A lender will question a bridge that only goes up.",
+          "The share. When add-backs are a large part of the figure, a lender may cap them as a percentage of EBITDA in the agreement, or lend at a lower multiple.",
+          "Timing. An add-back has to fall inside the 12 months being tested. A cost booked 14 months ago is already out of the figure and cannot be added back.",
+          "Run-rate items. The full-year effect of a price rise, a new contract or an acquisition is a different kind of adjustment from a one-off cost. Ask how the lender treats each before you include it."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Adding back savings that are planned and not yet made. Some agreements allow them within limits. Others give no credit until the cost is gone.",
+          "Adding back the owner's whole salary. Someone has to run the business, so only the part above a market rate counts.",
+          "Calling marketing, hiring or systems spend one-off because it was large this year.",
+          "Forgetting the covenant. If the loan is sized on US$3.0M and the agreement later tests on US$2.4M, leverage is 3.75x on the first test date.",
+          "Showing the bridge for the first time in the lender meeting. Send it with the accounts, with the evidence attached.",
+          "Netting items off. Show each adjustment on its own line with its own evidence. A single net figure invites the lender to reject all of it.",
+          "Leaving out the gains. A lender that finds an unreported one-off gain will doubt the rest of the bridge."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/ebitda-calculator",
+      "name": "Adjusted EBITDA Calculator",
+      "line": "Enter your own net profit, interest, tax, depreciation, amortisation and add-backs. It returns EBITDA, adjusted EBITDA, the share that is add-backs and the borrowing capacity that rests on them."
+    },
+    "book": "Bring your accounts and the list of adjustments. We will tell you which ones a lender is likely to accept and which to drop.",
+    "sources": [],
+    "related": [
+      "what-is-a-good-debt-to-ebitda-ratio",
+      "how-far-can-ebitda-fall-before-a-covenant-breaks"
+    ]
+  },
+  {
+    "slug": "what-does-a-revolving-credit-line-cost",
+    "title": "What does a revolving credit line cost each year?",
+    "answerBlock": "A revolving credit line costs interest on what you draw, a fee on what you do not, and an upfront fee on the whole limit. The headline rate covers only the first of the three. On a US$5.0M line with US$3.0M drawn at 7.00%, the full cost is US$236,667 a year, or 7.89% of the money used.",
+    "service": [
+      "debt-placement"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: 7.00% becomes 7.89%",
+      "What a lender looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /line-of-credit-cost-calculator. Every figure is the tool's worked example or a cited public source.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: 7.00% becomes 7.89%",
+        "paragraphs": [
+          "Three charges make up the cost. Interest applies to the balance drawn. The unused fee applies to the rest of the limit. The upfront fee is charged once on the whole limit and is spread here over the life of the line.",
+          "A wholesaler has a US$5.0M line and draws US$3.0M on average over the year. The rate is a 4.25% reference rate plus a 2.75% margin. The unused part carries a 0.50% fee. The lender charged a 1% upfront fee on the limit, and the line runs for 3 years."
+        ],
+        "table": {
+          "columns": [
+            "Cost",
+            "Basis",
+            "Per year"
+          ],
+          "rows": [
+            [
+              "Interest",
+              "US$3.0M at 7.00%",
+              "US$210,000"
+            ],
+            [
+              "Unused fee",
+              "US$2.0M at 0.50%",
+              "US$10,000"
+            ],
+            [
+              "Upfront fee",
+              "US$50,000 over 3 years",
+              "US$16,667"
+            ],
+            [
+              "Total",
+              "",
+              "US$236,667"
+            ]
+          ],
+          "note": "Effective rate: US$236,667 / US$3.0M drawn = 7.89%."
+        },
+        "after": [
+          "Drawn in full, the same line would cost US$366,667 a year, or 7.33% of US$5.0M. The less of the limit you use, the more each drawn dollar costs.",
+          "The effective rate is the figure to compare between proposals. It puts each one on the same basis: the yearly cost of a dollar you use."
+        ]
+      },
+      {
+        "heading": "What a lender looks at",
+        "paragraphs": [
+          "How you use the line. A balance that rises and falls with receivables and inventory is what a line is for. A balance that never comes down looks like a term loan, and a lender may ask for it to be repaid on a schedule.",
+          "What secures it. On an asset-based line the limit is only the ceiling. What you can draw is set by the borrowing base: eligible receivables and inventory, each times an advance rate.",
+          "The size you ask for. Ask for a limit that covers your peak need with some room. A limit far above anything you draw costs fees.",
+          "Reporting. Expect a monthly borrowing base certificate and a receivables ageing on a secured line. A lender can answer late or wrong reports with a reserve that cuts what you can draw.",
+          "Renewal. Some lines must be repaid in full for a set number of days each year. Every line reaches a renewal or maturity date, and the lender reviews how it was used."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Comparing two proposals on margin alone. A lower margin with a higher unused fee and upfront fee can cost more at your level of use.",
+          "Asking for the largest limit on offer. In the example each unused US$1.0M costs US$5,000 a year in unused fee and US$3,333 in upfront fee.",
+          "Ignoring the fees charged in dollars: field examinations, collateral monitoring, legal costs. Ask for each in writing.",
+          "Forgetting that the reference rate moves. One point on US$3.0M drawn is US$30,000 a year.",
+          "Funding equipment or losses from the line. A line funds working capital. Equipment and losses need a term loan or equity.",
+          "Treating the limit as cash. On a secured line a fall in receivables cuts what you can draw at the moment you need it."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/line-of-credit-cost-calculator",
+      "name": "Credit Line Cost Calculator",
+      "line": "Enter your own limit, average balance, rate and fees. It returns the yearly cost, the effective rate on what you draw and the cost of the unused part."
+    },
+    "book": "Bring the proposals and your monthly balances for the last year. We will tell you which one costs less at the way you draw.",
+    "sources": [],
+    "related": [
+      "how-is-a-borrowing-base-calculated",
+      "how-much-working-capital-does-a-growing-business-need"
+    ]
+  },
+  {
+    "slug": "when-is-refinancing-a-business-loan-worth-it",
+    "title": "When is refinancing a business loan worth it?",
+    "answerBlock": "Refinancing is worth it when the payments you save, over the time you will keep the new loan, exceed the cost of switching. That cost is the prepayment fee on the old loan plus the fees on the new one. In the example below, a two point cut on US$2.0M recovers US$60,000 of fees in month 31 of 60.",
+    "service": [
+      "debt-placement"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: break-even in month 31",
+      "What a lender looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /refinance-calculator. Every figure is the tool's worked example or a cited public source.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: break-even in month 31",
+        "paragraphs": [
+          "A company owes US$2.0M with 5 years left at 11%, repaid in equal monthly payments. A new lender offers 9% over the same 5 years. The old loan has a 2% prepayment fee, US$40,000, and the new one costs 1% in fees, US$20,000.",
+          "The saving is the gap between the two monthly payments. Dividing the cost of switching by that saving gives the number of months needed to recover it."
+        ],
+        "table": {
+          "columns": [
+            "",
+            "Current loan",
+            "New loan"
+          ],
+          "rows": [
+            [
+              "Rate",
+              "11.00%",
+              "9.00%"
+            ],
+            [
+              "Monthly payment",
+              "US$43,485",
+              "US$41,517"
+            ],
+            [
+              "Interest over 60 months",
+              "US$609,091",
+              "US$491,003"
+            ],
+            [
+              "Cost of switching",
+              "",
+              "US$60,000"
+            ]
+          ],
+          "note": "Monthly saving US$1,968. US$60,000 / US$1,968 = 30.5, so the payments saved cover the fees during month 31."
+        },
+        "after": [
+          "Over the full 60 months the company pays US$118,088 less interest and keeps US$58,088 after fees. On an early exit it also owes less on the 9% loan: US$21,138 less after 21 payments. Counting that, the switch is ahead from month 21. If it sells the business or repays the loan before then, it loses money.",
+          "Hold the break-even month against your plans. A company that expects to be sold, to repay from a capital raise, or to refinance again within 20 months should stay where it is."
+        ]
+      },
+      {
+        "heading": "What a lender looks at",
+        "paragraphs": [
+          "Why you are moving. Expect to be asked why you are leaving. Have your covenant compliance record ready.",
+          "Cover at the new payment. The lender tests cash flow against the new repayments. A lower rate helps, and a shorter term can undo it.",
+          "Security and guarantees. The new lender needs the old lender's security released on the day it funds. The payoff letter sets the exact amount, with accrued interest and the prepayment fee.",
+          "How the prepayment fee is written. Some step down each year. Others make the lender whole for the interest it loses, which costs more the further rates have fallen.",
+          "Timing against maturity. A loan close to maturity has to be refinanced anyway, so start early. Left late, the borrower negotiates against a deadline."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Looking at the monthly saving alone. US$1,968 a month has to be set against US$60,000 paid on day one.",
+          "Extending the term and calling the lower payment a saving. A longer term lowers the payment and raises total interest.",
+          "Rolling the fees into the new loan and leaving them out of the sum. They still cost US$60,000, plus interest on it.",
+          "Waiting for a fee step-down without costing the wait. In the example each month at the old rate costs US$1,968.",
+          "Comparing on rate and ignoring covenants. A cheaper loan with a tighter covenant or a new personal guarantee can be the worse loan.",
+          "Forgetting the costs outside the two fees. Legal work, a new valuation and breaking a hedge on the old loan all belong in the sum.",
+          "Fixing on the rate when the aim is something else. If the goal is a longer term or a released guarantee, price that on its own terms."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/refinance-calculator",
+      "name": "Business Loan Refinance Calculator",
+      "line": "Enter your own balance, rates, years left and fees. It returns the monthly saving, the break-even month and the net saving over the term."
+    },
+    "book": "Bring your current loan agreement and last year's accounts. We will tell you whether a refinancing is likely to pay and which lenders to ask.",
+    "sources": [],
+    "related": [
+      "what-does-a-1m-business-loan-cost-each-month",
+      "what-repayment-cover-do-lenders-want"
+    ]
+  },
+  {
+    "slug": "what-is-the-apr-on-a-merchant-cash-advance",
+    "title": "What is the APR on a merchant cash advance?",
+    "answerBlock": "It depends on how fast the advance is repaid, and it is far higher than the factor rate suggests. A factor rate of 1.35 means you repay US$1.35 for every dollar advanced, however long it takes. Repaid over 180 days from daily sales, with a 2% fee, that is an annual rate of about 137%.",
+    "service": [
+      "debt-placement"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: a 1.35 factor over 180 days",
+      "What a lender looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /merchant-cash-advance-calculator. Every figure is the tool's worked example or a cited public source.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: a 1.35 factor over 180 days",
+        "paragraphs": [
+          "A factor rate is a price, set once. The funder is repaid from a fixed share of each day's sales, called the holdback, so the time it takes depends on the business.",
+          "A restaurant is offered US$100,000 at a factor rate of 1.35, so it owes US$135,000. A 2% fee is taken out first and US$98,000 reaches its account. Sales average US$5,000 a day and the funder holds back 15%, which is US$750 a day. The payback clears in 180 days."
+        ],
+        "table": {
+          "columns": [
+            "Measure",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Cash received",
+              "US$98,000"
+            ],
+            [
+              "Total repaid",
+              "US$135,000"
+            ],
+            [
+              "Cost",
+              "US$37,000"
+            ],
+            [
+              "Days to repay",
+              "180"
+            ],
+            [
+              "Simple annual rate",
+              "76.6%"
+            ],
+            [
+              "Annual rate on the falling balance",
+              "137.1%"
+            ]
+          ],
+          "note": "Simple rate: US$37,000 / US$98,000 × 365 / 180. Annual rate: the daily rate at which 180 payments of US$750 are worth US$98,000, which is 0.3755%, times 365."
+        },
+        "after": [
+          "The two rates differ because the restaurant repays every day. On average it holds about half of the money over the 180 days and pays the full US$37,000 for it. If sales were 20% higher, the advance would clear in 150 days and the annual rate would be about 164%."
+        ]
+      },
+      {
+        "heading": "What a lender looks at",
+        "paragraphs": [
+          "Daily sales and how steady they are. A funder looks at your card or bank receipts over recent months to size the advance and the holdback.",
+          "Existing advances. A second advance on top of the first, called stacking, means two holdbacks from the same sales. A bank reading your statements will see both.",
+          "What it does to cover. A bank or private lender that reads your accounts later will count the holdback as a fixed charge. US$750 a day is US$22,500 a month out of cash flow.",
+          "The agreement. Check for a personal guarantee, a lien on business assets, and a right to have the daily payment lowered if sales fall. An advance tied to sales adjusts. A fixed daily amount does not.",
+          "Seasonality. A holdback taken as a share of sales falls in a slow month. The payback amount stays the same, so a slow season pushes the end date out."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Reading 1.35 as 35% interest. It is 35% in about six months, on money you hand back daily.",
+          "Comparing on the simple rate. It ignores the daily repayment and gives 76.6% here, a little over half the 137.1%.",
+          "Expecting to save by repaying early. The payback is fixed unless the contract gives an early payoff discount.",
+          "Renewing before the first advance clears. The new advance repays the old balance, and you pay the factor on money you never receive.",
+          "Using an advance for a long-term need. Six months of money cannot fund a fit-out that pays back over five years.",
+          "Forgetting the fee. It comes off the advance, so the cost is measured against the US$98,000 that arrived.",
+          "Taking the annual rate as a compounded one. The 137% here is the daily rate times 365. Compounded daily, the same payments give a higher figure."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/merchant-cash-advance-calculator",
+      "name": "Merchant Cash Advance Cost Calculator",
+      "line": "Enter your own advance, factor rate, holdback, daily sales and fee. It returns the payback, the days to repay and the annual rate."
+    },
+    "book": "Bring the advance offer and your last 12 months of sales. We will tell you whether a line or a term loan is within reach.",
+    "sources": [],
+    "related": [
+      "what-does-invoice-factoring-cost-as-an-annual-rate",
+      "what-does-revenue-based-financing-cost"
+    ]
+  },
+  {
+    "slug": "what-does-revenue-based-financing-cost",
+    "title": "What does revenue-based financing cost?",
+    "answerBlock": "In dollars, it costs the amount times the repayment cap, less the amount. US$500,000 at a 1.40x cap costs US$200,000 whenever it is repaid. As an annual rate it depends on speed: repaid over 19 months from growing revenue, that is about 42% a year.",
+    "service": [
+      "debt-placement"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: 1.40x over 19 months",
+      "What a lender looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /revenue-based-financing-calculator. Every figure is the tool's worked example or a cited public source.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: 1.40x over 19 months",
+        "paragraphs": [
+          "Three terms set the deal. The cap fixes the total to repay. The revenue share fixes how much of each month's sales goes to the funder. Revenue decides how long it lasts.",
+          "A software company takes US$500,000 at a 1.40x cap and agrees to pay 8% of monthly revenue until US$700,000 has been repaid. Revenue is US$400,000 a month and growing 2% a month, so the first payment is US$32,000.",
+          "After 18 payments the company has repaid US$685,194, and month 19 clears the last US$14,806. The table shows the same deal at three rates of growth."
+        ],
+        "table": {
+          "columns": [
+            "Revenue growth",
+            "Months to repay",
+            "Annual rate"
+          ],
+          "rows": [
+            [
+              "0% a month",
+              "22",
+              "37.9%"
+            ],
+            [
+              "2% a month (this example)",
+              "19",
+              "42.2%"
+            ],
+            [
+              "4% a month",
+              "17",
+              "46.0%"
+            ]
+          ],
+          "note": "US$700,000 repaid on US$500,000 in every row. Annual rate: the monthly rate at which the payments are worth US$500,000, times 12."
+        },
+        "after": [
+          "The cost in dollars never moves. Growth changes only how long the funder waits, so the faster the company grows, the higher the annual rate it pays.",
+          "For the company, the test is the payment against its margin. The share stays at 8% of revenue in every month, so the burden is steady as a share of sales and rises in dollars as the company grows."
+        ]
+      },
+      {
+        "heading": "What a lender looks at",
+        "paragraphs": [
+          "Revenue quality. Recurring revenue with low churn suits a revenue share, because the share is taken from sales before any cost is paid.",
+          "The share against your margin. 8% of revenue is a small slice for a business with an 80% gross margin and a large one at 30%. Work out what is left after the share and your fixed costs.",
+          "Other claims on revenue. A bank line secured on receivables and a revenue share can conflict. Each provider will ask what the other has been promised.",
+          "Runway after the payments. In the example US$32,000 goes out in the first month and more each month after. A funder checks that the company can pay it and still reach its next milestone.",
+          "Concentration. If a few customers make up most of revenue, the funder's repayment depends on them. Expect questions on contract length and notice periods."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Comparing the cap with an interest rate. 1.40x is 40% in total, and the annual figure depends on the months.",
+          "Assuming growth makes it cheaper. Growth shortens the term and raises the annual rate.",
+          "Ignoring a final date. Some agreements require the cap to be paid in full by a set date, which turns a flexible payment into a fixed one if growth stalls.",
+          "Leaving out fees and warrants. Either one raises the true cost above the cap.",
+          "Skipping the comparison. A company with profits and assets should price a term loan or a line before it signs a revenue share.",
+          "Planning for a grace period. Check when the first payment is due. In this example it is month one.",
+          "Treating it as equity. The funder holds no shares and is paid from sales."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/revenue-based-financing-calculator",
+      "name": "Revenue-Based Financing Calculator",
+      "line": "Enter your own amount, cap, revenue share, revenue and growth. It returns the months to repay, the total cost and the annual rate."
+    },
+    "book": "Bring the offer and your last 12 months of revenue. We will tell you whether a term loan or a line is within reach and what it would cost.",
+    "sources": [],
+    "related": [
+      "what-is-the-apr-on-a-merchant-cash-advance",
+      "when-to-start-raising-before-cash-runs-out"
+    ]
+  },
+  {
+    "slug": "what-does-venture-debt-cost-with-warrants",
+    "title": "What does venture credit cost with warrants?",
+    "answerBlock": "Venture credit costs interest in cash and warrants at exit. On a US$3.0M loan at 12% over 48 months, with 12 months interest-only, interest comes to US$947,145. Warrant cover of 10% costs nothing today, but if the share price triples by exit it is worth a further US$600,000 to the lender.",
+    "service": [
+      "debt-placement"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: US$3.0M with 10% warrant cover",
+      "What a lender looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /venture-debt-calculator. Every figure is the tool's worked example or a cited public source.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: US$3.0M with 10% warrant cover",
+        "paragraphs": [
+          "Venture credit, which most of the market calls venture debt, is a term loan to a company funded by equity investors. A company that raised US$10M at a US$50M valuation is offered 30% of the round, US$3.0M. It pays interest only for 12 months, US$30,000 a month, then 36 payments of US$99,643.",
+          "Interest over the 48 months comes to US$947,145: US$360,000 in the interest-only year and US$587,145 inside the 36 payments.",
+          "Warrant cover is 10% of the loan. It gives the lender the right to buy US$300,000 of shares at the last round price, which is 0.60% of the company."
+        ],
+        "table": {
+          "columns": [
+            "Share price at exit",
+            "Warrant gain",
+            "Total cost"
+          ],
+          "rows": [
+            [
+              "At or below last round",
+              "US$0",
+              "US$947,145"
+            ],
+            [
+              "2x last round",
+              "US$300,000",
+              "US$1,247,145"
+            ],
+            [
+              "3x (this example)",
+              "US$600,000",
+              "US$1,547,145"
+            ],
+            [
+              "5x",
+              "US$1,200,000",
+              "US$2,147,145"
+            ]
+          ],
+          "note": "Total cost = US$947,145 of interest plus the lender's gain on the warrants. Gain = US$300,000 × (exit price / last round price − 1)."
+        },
+        "after": [
+          "The loan also buys time. With US$4.0M of cash and US$400K of monthly burn, runway is 10.0 months. With the loan it is 15.7 months, after the loan's own payments.",
+          "The cost of that time can be worked out. Over the full term it is about US$167,000 of interest for each month of runway added, before the warrants."
+        ]
+      },
+      {
+        "heading": "What a lender looks at",
+        "paragraphs": [
+          "The investors. A venture lender relies on the equity backers continuing to support the company. Expect to be asked who led the last round and whether they can fund the next.",
+          "Cash and burn. The lender wants the loan to carry the company to a milestone, such as the next round or break-even. A loan drawn with three months of cash left is a different risk from one drawn the day after a round.",
+          "When you draw. Some term sheets let you draw within a set window. Interest starts when you draw, so cost and runway both depend on timing.",
+          "Covenants. Some loans carry none. Others set a minimum cash balance or require a new equity round by a date. A minimum cash covenant shortens usable runway by that amount.",
+          "Size against the round. Each lender has its own rule for how much it will lend against the last round and the cash on hand. The 30% here is one lender's indication in an example and is no market figure."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Counting the loan as 7.5 months of runway. US$3.0M over US$400K of burn ignores the payments. After them it adds 5.7 months.",
+          "Missing the step in payments. They go from US$30,000 to US$99,643 in month 13.",
+          "Treating warrants as free. They cost little if the company does poorly and a lot if it does well.",
+          "Leaving out end-of-term and facility fees. Where a term sheet has them, they are paid in cash.",
+          "Borrowing to put off a hard equity round with no plan to repay. The loan ranks ahead of every shareholder.",
+          "Drawing the full amount before it is needed. Interest runs from the day of the draw."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/venture-debt-calculator",
+      "name": "Venture Credit Calculator",
+      "line": "Enter your own last round, cash, burn, loan terms and warrant cover. It returns the loan size from your inputs, the payments, the runway added and the cost with warrants."
+    },
+    "book": "Bring your last round documents, cash and burn. We will tell you what size and terms to expect and which lenders to approach.",
+    "sources": [],
+    "related": [
+      "when-to-start-raising-before-cash-runs-out",
+      "what-does-revenue-based-financing-cost"
+    ]
+  },
+  {
+    "slug": "what-happens-to-interest-cover-if-rates-rise",
+    "title": "What happens to interest cover if rates rise?",
+    "answerBlock": "Every one point rise in the reference rate adds 1% of your unhedged borrowings to the yearly interest bill, and interest cover falls with it. On US$20M with half hedged, each point costs US$100,000. With US$5.0M of EBITDA and a 2.50x minimum, cover falls from 2.87x today to the minimum after a rise of 2.56 points.",
+    "service": [
+      "debt-placement"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: 2.87x today",
+      "What a lender looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /floating-rate-stress-test. Every figure is the tool's worked example or a cited public source.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: 2.87x today",
+        "paragraphs": [
+          "A company has US$20M of term loans at SOFR plus 4.50%. SOFR was 4.22% for 24 December 2026, so the rate is 8.72% and interest is US$1.744M a year. EBITDA is US$5.0M. Half of the loan is swapped to a fixed rate, so US$10M floats.",
+          "Interest cover is EBITDA divided by interest, so today it is US$5.0M over US$1.744M, or 2.87x. The facility agreement sets a minimum of 2.50x."
+        ],
+        "table": {
+          "columns": [
+            "Rise in SOFR",
+            "Interest",
+            "Interest cover"
+          ],
+          "rows": [
+            [
+              "Today (4.22%)",
+              "US$1.744M",
+              "2.87x"
+            ],
+            [
+              "+1 point",
+              "US$1.844M",
+              "2.71x"
+            ],
+            [
+              "+2 points",
+              "US$1.944M",
+              "2.57x"
+            ],
+            [
+              "+3 points",
+              "US$2.044M",
+              "2.45x"
+            ]
+          ],
+          "note": "Interest cover = EBITDA / interest. The minimum in this example is 2.50x. SOFR from the Federal Reserve Bank of New York."
+        },
+        "after": [
+          "The covenant breaks when interest reaches US$2.0M. That is a rise of 2.56 points, to SOFR of 6.78%. Without the swap every point would cost US$200,000 and the break would come after 1.28 points.",
+          "The hedge buys time, and it has an end date. The same test run on the day the swap expires gives the unhedged figure."
+        ]
+      },
+      {
+        "heading": "What a lender looks at",
+        "paragraphs": [
+          "Both variables at once. A downside case should raise rates and cut EBITDA together. If EBITDA fell 10% to US$4.5M, cover today would be 2.58x and the room would shrink to 0.56 points.",
+          "The hedge. How much is hedged, at what rate, and until when. A swap that ends two years before the loan leaves those two years open.",
+          "How the covenant is defined. Some agreements test on actual interest for the last 12 months. Others test at the current rate looking forward. A rate rise shows up sooner under the second.",
+          "Cash as well as the ratio. Interest cover can pass while repayment cover fails, because principal is not in it.",
+          "The refinancing date. A fixed-rate loan or a hedge protects you only until it ends. Stress the rate at which you would refinance as well as today's."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Stressing rates on the whole borrowing when part is hedged, or forgetting the part that is not.",
+          "Assuming the hedge matches the loan. Check the amount, the end date and whether a cap has a strike above today's rate.",
+          "Testing one point and stopping. Find the rate at which the covenant breaks, then judge how likely that rate is.",
+          "Leaving the margin out. Some facilities have a margin that steps up as leverage rises, so interest can climb with no change in the reference rate.",
+          "Waiting for the test date. If cover is heading for the minimum, go to the lender a quarter ahead with a plan.",
+          "Using last year's EBITDA when the current run rate is lower. The covenant tests the last 12 months, and each weak month replaces a stronger one.",
+          "Reading the table as a forecast. It shows what each point costs. It says nothing about where rates will go."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/floating-rate-stress-test",
+      "name": "Floating-Rate Stress Test",
+      "line": "Enter your own borrowings, margin, reference rate, hedged share and EBITDA. It returns interest and cover at each step up in rates and the rise at which your covenant breaks."
+    },
+    "book": "Bring your facility agreement and your forecast. We will tell you where the covenants are tight and what to ask a lender for.",
+    "sources": [
+      {
+        "label": "Federal Reserve Bank of New York, Secured Overnight Financing Rate (SOFR)",
+        "url": "https://www.newyorkfed.org/markets/reference-rates/sofr",
+        "year": "4.22% for 24 December 2026"
+      }
+    ],
+    "related": [
+      "what-is-a-good-interest-coverage-ratio",
+      "how-far-can-ebitda-fall-before-a-covenant-breaks"
+    ]
   }
 ]
