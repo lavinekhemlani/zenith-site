@@ -12,6 +12,7 @@ import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { V2Page } from "@/v2/components/pagekit";
 import { sendLead } from "@/lib/sendContact";
+import { insights } from "@/content";
 import "@/v2/styles/tools.css";
 
 export type ToolFaq = { question: string; answer: string };
@@ -177,6 +178,8 @@ function RelatedTools({ info }: { info: ToolInfo }) {
     ...info.related.map(toolInfo).filter((t): t is ToolInfo => Boolean(t) && live.includes(t as ToolInfo)),
     ...live.filter((t) => t.path !== info.path && !info.related.includes(t.path)),
   ].slice(0, 2);
+  // The insight written for this tool (src/content/insights.json, field "tool").
+  const note = insights.find((i) => i.tool?.path === info.path);
   return (
     <Block label="Related" title="Keep going.">
       <div className="t-cards">
@@ -192,6 +195,13 @@ function RelatedTools({ info }: { info: ToolInfo }) {
             <p className="t-mute t-small">{t.line}</p>
           </Link>
         ))}
+        {note && (
+          <Link className="t-card t-rel" to={`/insights/${note.slug}`}>
+            <p className="t-label">Insight</p>
+            <h3>{note.title}</h3>
+            <p className="t-mute t-small">A worked example on the same figures, and what a lender looks at.</p>
+          </Link>
+        )}
       </div>
     </Block>
   );

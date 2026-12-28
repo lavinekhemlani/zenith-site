@@ -667,5 +667,45 @@
         "Value improvement plan"
       ]
     }
+  },
+  "/insights/what-repayment-cover-do-lenders-want": {
+    "title": "What Repayment Cover (DSCR) Do Lenders Want? | Zenith",
+    "description": "Lenders set minimum repayment cover facility by facility, normally above 1.00x. The SBA asks for 1.15x. A worked example at 1.50x and common mistakes."
+  },
+  "/insights/what-is-a-good-interest-coverage-ratio": {
+    "title": "What Is a Good Interest Coverage Ratio? | Zenith",
+    "description": "In Damodaran's January 2026 table for smaller firms, EBIT of 4.0x interest maps to investment grade and under 1.5x to CCC. A worked example at 3.20x."
+  },
+  "/insights/how-far-can-ebitda-fall-before-a-covenant-breaks": {
+    "title": "How Far Can EBITDA Fall Before a Covenant Breaks? | Zenith",
+    "description": "Find the EBITDA at which each covenant fails and compare it with today. A worked example with leverage, interest cover and repayment cover on US$10M of EBITDA."
+  },
+  "/insights/how-is-a-borrowing-base-calculated": {
+    "title": "How Is a Borrowing Base Calculated? | Zenith",
+    "description": "Eligible receivables and inventory, each times an advance rate, less reserves. A worked example from US$7.0M of collateral to US$3.99M, with OCC advance rates."
+  },
+  "/insights/what-does-a-1m-business-loan-cost-each-month": {
+    "title": "What Does a US$1M Business Loan Cost Each Month? | Zenith",
+    "description": "US$1.0M over 5 years at 9% is US$20,758 a month and US$245,501 of interest. With a 30% balloon it is US$16,781. Interest only, US$7,500. The full comparison."
+  },
+  "/insights/how-much-working-capital-does-a-growing-business-need": {
+    "title": "How Much Working Capital Does a Growing Business Need? | Zenith",
+    "description": "Receivables plus inventory less payables. A US$12M distributor on 60, 45 and 30 days needs about US$2.3M, and 25% growth adds about US$575K. Worked example."
+  },
+  "/insights/what-does-invoice-factoring-cost-as-an-annual-rate": {
+    "title": "What Does Invoice Factoring Cost as an Annual Rate? | Zenith",
+    "description": "Divide the fees by the cash advanced and scale to a year. A 2% per 30 days fee on an 85% advance, paid in 45 days, is about 33% a year. Worked example."
+  },
+  "/insights/when-to-start-raising-before-cash-runs-out": {
+    "title": "When to Start Raising Before Cash Runs Out | Zenith",
+    "description": "Count back from the month cash runs out by the time a raise takes. US$1.5M of cash and US$150K of net burn is 10 months. A 6-month raise must start within 4."
+  },
+  "/insights/what-is-a-good-cash-conversion-cycle": {
+    "title": "What Is a Good Cash Conversion Cycle? | Zenith",
+    "description": "No single figure fits every sector. Test your cycle against your own past quarters and what a day costs. Worked example: 74.5 days ties up US$2.3M."
+  },
+  "/insights/how-does-a-loan-change-your-break-even-point": {
+    "title": "How Does a Loan Change Your Break-Even Point? | Zenith",
+    "description": "A repayment is a fixed cost in cash terms. US$80,000 of fixed costs at US$20 a unit breaks even at 4,000 units. A US$10,000 repayment lifts it to 4,500."
   }
 }
