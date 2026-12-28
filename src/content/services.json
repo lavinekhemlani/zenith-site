@@ -749,8 +749,8 @@
     ],
     "h1": "Valuation and quality of earnings for business owners.",
     "h1_mark": "business owners.",
-    "answer_block": "Zenith values owner-led businesses and reviews the quality of their earnings in a fixed two-week engagement. You get a valuation range, the earnings figure we think a buyer or lender would accept, and a short list of changes that would raise the number. Do it before a sale, a raise or a credit facility.",
-    "lede": "What your business is worth today and what would raise it, in two weeks.",
+    "answer_block": "Zenith values owner-led businesses and reviews the quality of their earnings in a fixed two-week engagement. You get a valuation range, the earnings figure we think a buyer or lender would accept, and what we can do to help improve your valuation. Do it before a sale, a raise or a credit facility.",
+    "lede": "In two weeks: what your business is worth, and what we can do to help improve your valuation.",
     "audience": [
       {
         "label": "Owners asking what the business is worth",
@@ -784,7 +784,7 @@
         "title": "Valuation",
         "items": [
           "Multiple ranges from comparable deals and listed peers",
-          "Market multiples and a discounted cash flow, reconciled to a low, base and high range",
+          "A low, base and high valuation range, with the reasoning shown",
           "Our view of what a buyer might pay and how much credit the earnings could support"
         ]
       },
@@ -793,6 +793,7 @@
         "title": "Value plan",
         "items": [
           "The changes that move the number most, in order",
+          "What we can do to help improve your valuation",
           "The revenue and margin your target price needs",
           "A written report, the Excel model and a readout call with the partners"
         ]
