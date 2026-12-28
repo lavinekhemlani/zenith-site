@@ -7003,5 +7003,1053 @@
       "how-to-calculate-portfolio-at-risk-par-30",
       "how-to-calculate-expected-credit-loss"
     ]
+  },
+  {
+    "slug": "how-to-calculate-capital-adequacy-ratio",
+    "title": "How do you calculate a capital adequacy ratio?",
+    "answerBlock": "Divide Tier 1 plus Tier 2 capital by risk-weighted assets. A lender with US$15.0M of capital and US$85.0M of risk-weighted assets has a capital adequacy ratio of 17.65%. The Basel Framework sets the minimum for total capital at 8% of risk-weighted assets, with a 2.5% buffer on top.",
+    "service": [
+      "debt-placement"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: a ratio of 17.65%",
+      "What a funder looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /capital-adequacy-ratio-calculator. Base figures are the tool's worked example.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: a ratio of 17.65%",
+        "paragraphs": [
+          "A lender holds US$12,000,000 of Tier 1 capital and US$3,000,000 of Tier 2. Its balance sheet is US$124,000,000, spread across five risk weights."
+        ],
+        "table": {
+          "columns": [
+            "Risk weight",
+            "Balance",
+            "Risk-weighted"
+          ],
+          "rows": [
+            [
+              "0%",
+              "US$10.0M",
+              "US$0"
+            ],
+            [
+              "20%",
+              "US$20.0M",
+              "US$4.0M"
+            ],
+            [
+              "50%",
+              "US$30.0M",
+              "US$15.0M"
+            ],
+            [
+              "100%",
+              "US$60.0M",
+              "US$60.0M"
+            ],
+            [
+              "150%",
+              "US$4.0M",
+              "US$6.0M"
+            ],
+            [
+              "Total",
+              "US$124.0M",
+              "US$85.0M"
+            ]
+          ],
+          "note": "Capital of US$15.0M divided by US$85.0M is 17.65%."
+        },
+        "after": [
+          "Tier 1 alone is US$12.0M, which gives a Tier 1 ratio of 14.12%. The Basel minimum for Tier 1 is 6%.",
+          "Suppose the lender must hold 10.5%, which is the 8% minimum plus the 2.5% conservation buffer. On US$85.0M of risk-weighted assets that is US$8,925,000. It holds US$6,075,000 more.",
+          "The same capital supports US$142,857,143 of risk-weighted assets at 10.5%. That leaves room for US$57,857,143 of new lending at a 100% weight, with no new capital. Each extra US$1,000,000 of that lending uses US$105,000 of capital.",
+          "Risk-weighted assets are 68.5% of total assets here. The US$10.0M held at a 0% weight uses no capital, while the US$4.0M at 150% uses as much as US$6.0M of loans at 100%.",
+          "Losses come straight off capital. A US$1,000,000 loss leaves US$14,000,000 and a ratio of 16.47% on the same risk-weighted assets.",
+          "Retained profit raises the ratio with no new shares issued. A profit of US$2,000,000 kept in the business takes capital to US$17,000,000 and the ratio to 20.0% on the same assets."
+        ]
+      },
+      {
+        "heading": "What a funder looks at",
+        "paragraphs": [
+          "Headroom over the minimum. A funder may ask how many months of planned growth the surplus covers before new capital is needed.",
+          "The quality of capital. Tier 1 includes common shares and retained earnings. A funder may look at the Tier 1 ratio on its own and at how much of total capital is Tier 2.",
+          "The risk weights. A funder may ask which rule each weight comes from.",
+          "Provisions. Loans with too small a provision overstate capital, so a funder may read the ratio alongside arrears and loss figures.",
+          "Covenants. A facility agreement may set its own minimum ratio above the regulator's.",
+          "The plan. A funder may ask for the ratio projected a year or two forward, with new lending added to risk-weighted assets and planned profit added to capital."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Dividing capital by total assets. That is a different measure and gives 12.1% here in place of 17.65%.",
+          "Counting only loans. Cash, securities and other assets carry weights too, even where the weight is 0%.",
+          "Leaving out deductions from capital that the rules require.",
+          "Using the Basel minimum when the national regulator sets a higher one.",
+          "Planning growth on today's ratio and forgetting that every new loan adds risk-weighted assets.",
+          "Assuming a non-bank lender is bound by bank rules. It may face a different rule, or none."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/capital-adequacy-ratio-calculator",
+      "name": "Capital Adequacy Ratio Calculator",
+      "line": "Enter your own capital, assets by risk weight and minimum ratio. It returns the ratio, the capital above your minimum and the new lending it supports."
+    },
+    "book": "Bring your capital position, your growth plan and your current funding terms. We will tell you which facilities fit and what a funder is likely to ask for.",
+    "sources": [
+      {
+        "label": "Basel Committee on Banking Supervision, Basel Framework, RBC20: Calculation of minimum risk-based capital requirements",
+        "url": "https://www.bis.org/basel_framework/chapter/RBC/20.htm",
+        "year": "version effective 1 January 2023"
+      },
+      {
+        "label": "Basel Committee on Banking Supervision, Basel Framework, RBC30: Buffers above the regulatory minimum",
+        "url": "https://www.bis.org/basel_framework/chapter/RBC/30.htm",
+        "year": "version effective 15 December 2019"
+      },
+      {
+        "label": "Basel Committee on Banking Supervision, Basel Framework, CAP10: Definition of eligible capital",
+        "url": "https://www.bis.org/basel_framework/chapter/CAP/10.htm",
+        "year": "version effective 15 December 2019"
+      }
+    ],
+    "related": [
+      "how-should-a-lender-price-a-loan",
+      "how-to-calculate-net-interest-margin"
+    ]
+  },
+  {
+    "slug": "how-to-calculate-weighted-average-life",
+    "title": "How do you calculate weighted average life?",
+    "answerBlock": "Multiply each principal repayment by the time until it is paid, add the results and divide by total principal. A US$10.0M loan repaid US$1.0M, US$1.5M, US$2.0M, US$2.5M and US$3.0M over five years has a weighted average life of 3.5 years. Interest payments are left out.",
+    "service": [
+      "debt-placement"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: an average life of 3.5 years",
+      "What a lender looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /weighted-average-life-calculator. Base figures are the tool's worked example.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: an average life of 3.5 years",
+        "paragraphs": [
+          "A company borrows US$10,000,000 for five years. Principal is repaid at the end of each year, in rising amounts."
+        ],
+        "table": {
+          "columns": [
+            "Year",
+            "Principal",
+            "Year x principal"
+          ],
+          "rows": [
+            [
+              "1",
+              "US$1.0M",
+              "1.0M"
+            ],
+            [
+              "2",
+              "US$1.5M",
+              "3.0M"
+            ],
+            [
+              "3",
+              "US$2.0M",
+              "6.0M"
+            ],
+            [
+              "4",
+              "US$2.5M",
+              "10.0M"
+            ],
+            [
+              "5",
+              "US$3.0M",
+              "15.0M"
+            ],
+            [
+              "Total",
+              "US$10.0M",
+              "35.0M"
+            ]
+          ],
+          "note": "35.0M divided by US$10.0M of principal is 3.5 years."
+        },
+        "after": [
+          "Final maturity is five years, but the average dollar is outstanding for 3.5 years, or 70% of that time.",
+          "Repaid in one amount at the end of year five, the same loan has an average life of 5.0 years. Repaid US$2.0M a year, it has an average life of 3.0 years.",
+          "Half the principal is back by the end of year four: US$7.0M has been repaid by then, against US$4.5M a year earlier.",
+          "A grace period lengthens it. If the same five repayments started a year later, at the end of years two to six, the average life would be 4.5 years.",
+          "Average life also gives total interest at a fixed rate. At 9% a year on the balance at the start of each year, interest is charged on US$10.0M, US$9.0M, US$7.5M, US$5.5M and US$3.0M. That comes to US$3,150,000, which is 9% x 3.5 x US$10.0M.",
+          "Periods can be quarters or months. The same five repayments made a quarter apart give 3.5 quarters, or 0.875 years."
+        ]
+      },
+      {
+        "heading": "What a lender looks at",
+        "paragraphs": [
+          "Average life against tenor. Two five-year loans can carry different risk if one has an average life of 3.0 years and the other 5.0, because more principal is outstanding for longer.",
+          "The match with cash flow. A lender may compare the repayment profile with forecast cash after operating costs and capital spending, year by year.",
+          "The balloon. A large last repayment lengthens average life, and a lender may ask how it will be refinanced.",
+          "Funding. A lender that borrows to lend may compare the average life of its loans with the term of its own funding.",
+          "Prepayments on a pool. Faster prepayments shorten average life, so a lender may ask for it at more than one prepayment rate."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Quoting final maturity as the life of the loan.",
+          "Including interest in the sum. Only principal counts.",
+          "Mixing periods, such as monthly repayments numbered as if they were years.",
+          "Ignoring a grace period. Two years with no principal push every repayment later and lengthen the average life.",
+          "Counting each repayment at the start of its period. This article counts them at the end, and the difference is one full period.",
+          "Using a scheduled average life on a pool that prepays. The expected figure is shorter."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/weighted-average-life-calculator",
+      "name": "Weighted Average Life Calculator",
+      "line": "Enter your own principal repayments for up to eight years, quarters or months. It returns the weighted average life in years, final maturity and total interest at a fixed rate."
+    },
+    "book": "Bring your cash flow forecast and the amount you want to raise. We will tell you which repayment profiles fit the cash flow and which kinds of lender offer them.",
+    "sources": [],
+    "related": [
+      "what-does-a-1m-business-loan-cost-each-month",
+      "how-to-convert-between-smm-cpr-and-cdr"
+    ]
+  },
+  {
+    "slug": "what-is-the-difference-between-tvpi-dpi-and-irr",
+    "title": "What is the difference between TVPI, DPI and IRR?",
+    "answerBlock": "DPI is cash returned divided by cash paid in. TVPI adds the value still held, and IRR is the yearly rate that ties the cash flows and that value together. A fund with US$10.0M paid in, US$8.0M distributed and US$6.0M of NAV after five years has a DPI of 0.80x, a TVPI of 1.40x and an IRR of 10.49%.",
+    "service": [
+      "fund-placement"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: 1.40x and 10.49%",
+      "What an investor looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /fund-performance-calculator. Base figures are the tool's worked example.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: 1.40x and 10.49%",
+        "paragraphs": [
+          "A fund calls US$4.0M at the start, US$3.0M after year one and US$3.0M after year two. It pays out US$1.0M, US$2.0M, US$3.0M and US$2.0M after years two to five. At that point its remaining holdings are valued at US$6.0M."
+        ],
+        "table": {
+          "columns": [
+            "Measure",
+            "Sum",
+            "Result"
+          ],
+          "rows": [
+            [
+              "DPI",
+              "8.0M / 10.0M",
+              "0.80x"
+            ],
+            [
+              "RVPI",
+              "6.0M / 10.0M",
+              "0.60x"
+            ],
+            [
+              "TVPI",
+              "0.80 + 0.60",
+              "1.40x"
+            ],
+            [
+              "IRR",
+              "Net flows and NAV",
+              "10.49%"
+            ]
+          ],
+          "note": "RVPI is residual value to paid-in: NAV over capital paid in."
+        },
+        "after": [
+          "For IRR, net the cash flows on each date: -4.0M, -3.0M, -2.0M, +2.0M, +3.0M, and +8.0M on the last date including NAV. The rate that discounts them to zero is 10.49% a year.",
+          "Investors have had US$8.0M back on US$10.0M paid in, so in cash they are still US$2.0M short of their capital. The US$4.0M gain is all in NAV.",
+          "NAV is 43% of total value. If the holdings were worth nothing, the IRR on cash alone would be -7.51%.",
+          "Mark NAV down 20% to US$4.8M and TVPI falls to 1.28x. IRR falls to 7.75%.",
+          "The measures answer different questions. DPI says how much cash has come back. TVPI says how much value was created, on the manager's valuation. IRR says how fast.",
+          "The same multiple gives a different IRR depending on how long it took. A fund that reaches 1.40x in three years has a much higher IRR than one that takes ten."
+        ]
+      },
+      {
+        "heading": "What an investor looks at",
+        "paragraphs": [
+          "DPI first on an older fund. After several years an investor may give more weight to cash returned than to NAV.",
+          "Who set the NAV. An investor may ask how holdings are valued, how often, and whether an outside party reviews the valuations.",
+          "Net or gross. An investor's own cash flows give net figures, after fees and carried interest. A manager's deal cash flows give gross figures. An investor may ask for both.",
+          "Timing. A sale in the first two years can produce a high IRR on a small amount of money. An investor may read IRR next to TVPI for that reason.",
+          "Borrowing at fund level. A credit line that delays capital calls shortens the time money is outstanding and can raise IRR, while TVPI moves little.",
+          "Sold and unsold. An investor may ask for the multiple on deals that have been sold separately from those still held."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Quoting IRR without the multiple, or the multiple without the years it took.",
+          "Treating TVPI as money made. Only DPI has been paid.",
+          "Comparing a gross IRR from one fund with a net IRR from another.",
+          "Dividing by committed capital. The divisor is capital paid in.",
+          "Averaging the IRRs of several funds. Pool the cash flows and work out one IRR.",
+          "Reading a young fund's IRR as final. Early figures rest mostly on NAV."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/fund-performance-calculator",
+      "name": "Fund IRR, TVPI and DPI Calculator",
+      "line": "Enter your own contributions and distributions for up to six yearly dates and the current NAV. It returns IRR, TVPI, DPI and RVPI, and the IRR with NAV marked down."
+    },
+    "book": "Bring your dated cash flows and latest valuations. We will tell you how an investor is likely to read the record and what to prepare before you raise.",
+    "sources": [],
+    "related": [
+      "how-to-calculate-public-market-equivalent-pme",
+      "how-to-get-from-gross-irr-to-net-irr"
+    ]
+  },
+  {
+    "slug": "how-does-a-distribution-waterfall-work",
+    "title": "How does a distribution waterfall split carried interest?",
+    "answerBlock": "Proceeds are paid in tiers: investors' capital first, then a preferred return, then a catch-up to the manager, then a split of the rest. On US$100.0M contributed and US$200.0M returned after five years, with an 8% preferred return, a full catch-up and 20% carry, investors receive US$180.0M and the manager US$20.0M.",
+    "service": [
+      "fund-placement"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: US$20.0M of carry",
+      "What an investor looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /distribution-waterfall-calculator. Base figures are the tool's worked example.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: US$20.0M of carry",
+        "paragraphs": [
+          "A fund draws US$100,000,000 from its investors and returns US$200,000,000 five years later. The terms are an 8% preferred return compounded yearly, a 100% catch-up and 20% carried interest, worked out on the whole fund."
+        ],
+        "table": {
+          "columns": [
+            "Tier",
+            "LPs",
+            "GP"
+          ],
+          "rows": [
+            [
+              "Return of capital",
+              "US$100.00M",
+              "US$0"
+            ],
+            [
+              "Preferred return",
+              "US$46.93M",
+              "US$0"
+            ],
+            [
+              "Catch-up",
+              "US$0",
+              "US$11.73M"
+            ],
+            [
+              "Split of the rest",
+              "US$33.07M",
+              "US$8.27M"
+            ],
+            [
+              "Total",
+              "US$180.00M",
+              "US$20.00M"
+            ]
+          ],
+          "note": "The GP's US$20.0M is 20% of the US$100.0M profit."
+        },
+        "after": [
+          "The preferred return is 100M x (1.08^5 - 1) = US$46,932,808. The manager receives nothing until proceeds pass US$146,932,808.",
+          "In the catch-up the manager takes every dollar until it holds 20% of the profit paid out so far. That takes 20% x 46,932,808 / 80% = US$11,733,202.",
+          "After the catch-up US$41,333,990 is left. Investors take 80%, US$33,067,192, and the manager 20%, US$8,266,798.",
+          "Investors end with 1.80x their capital, a net return of 12.47% a year. Before carry the fund returned 2.00x, or 14.87% a year.",
+          "At proceeds of US$150,000,000 the manager would receive US$3,067,192, about 6.1% of the profit, because the catch-up is not complete. It is complete once proceeds reach US$158,666,010.",
+          "With no catch-up the manager would take 20% of the US$53,067,192 above the preferred return, which is US$10,613,438 in place of US$20,000,000."
+        ]
+      },
+      {
+        "heading": "What an investor looks at",
+        "paragraphs": [
+          "Whole fund or deal by deal. On a whole-fund waterfall the manager is paid carry only after investors have all contributions and the preferred return back. Deal by deal, carry can be paid earlier, and an investor may ask for a clawback.",
+          "The catch-up share. At 100% the manager reaches its full carry quickly. At 50% it takes longer and investors receive half of that tier.",
+          "How the preferred return accrues. Compounded or simple, and from which date, changes the amount.",
+          "What counts as a contribution. An investor may check whether management fees and fund expenses are returned before carry.",
+          "The clawback. An investor may ask how overpaid carry is returned and who stands behind that promise."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Working out carry as 20% of everything above the preferred return. With a full catch-up it is 20% of all profit.",
+          "Forgetting to compound the preferred return when the fund terms say it compounds.",
+          "Running the waterfall on one deal when the terms apply to the whole fund.",
+          "Leaving fees out of contributions when the terms count them.",
+          "Reading the preferred return as a guarantee. It only sets the order of payment, and is paid if proceeds allow.",
+          "Using a single drawdown date when capital was called over several years. The preferred return is smaller on later calls."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/distribution-waterfall-calculator",
+      "name": "Distribution Waterfall Calculator",
+      "line": "Enter your own contributions, proceeds, preferred return, catch-up and carry. It returns what LPs and the GP receive at each tier and the net return to LPs."
+    },
+    "book": "Bring your draft terms and target fund size. We will tell you how the waterfall reads to an investor and what to prepare before you raise.",
+    "sources": [],
+    "related": [
+      "how-to-get-from-gross-irr-to-net-irr",
+      "how-much-management-fee-does-a-fund-pay"
+    ]
+  },
+  {
+    "slug": "how-to-get-from-gross-irr-to-net-irr",
+    "title": "How do you get from gross IRR to net IRR?",
+    "answerBlock": "Deduct management fees and carried interest from the gross proceeds, then work out the yearly rate on what the investor keeps. US$10.0M growing at 20% gross for five years becomes US$24.88M. After US$1.0M of fees and US$2.78M of carry the investor keeps US$21.11M, a net IRR of 16.11%.",
+    "service": [
+      "fund-placement"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: 20% gross, 16.11% net",
+      "What an investor looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /gross-to-net-irr-calculator. Base figures are the tool's worked example.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: 20% gross, 16.11% net",
+        "paragraphs": [
+          "An investor commits US$10,000,000 to a fund that earns 20% a year on its investments for five years. The fund charges a 2% management fee on the commitment and 20% carried interest over an 8% preferred return with a full catch-up."
+        ],
+        "table": {
+          "columns": [
+            "Step",
+            "Amount",
+            "Multiple"
+          ],
+          "rows": [
+            [
+              "Gross value",
+              "US$24,883,200",
+              "2.49x"
+            ],
+            [
+              "Less fees",
+              "US$23,883,200",
+              "2.39x"
+            ],
+            [
+              "Less carry",
+              "US$21,106,560",
+              "2.11x"
+            ],
+            [
+              "Net IRR",
+              "16.11%",
+              ""
+            ]
+          ],
+          "note": "Fees are US$1,000,000 and carry is US$2,776,640."
+        },
+        "after": [
+          "Gross value is 10M x 1.2^5 = US$24,883,200. Five years of fees at 2% of the commitment come to US$1,000,000.",
+          "Profit after fees is 24,883,200 - 10,000,000 - 1,000,000 = US$13,883,200. The preferred return is US$4,693,281 and the catch-up is complete at US$5,866,601 of profit, so carry is 20% x 13,883,200 = US$2,776,640.",
+          "The investor keeps US$21,106,560. The net rate is 2.110656^(1/5) - 1 = 16.11% a year.",
+          "The gap is 3.89 points: 0.98 from the fee and 2.91 from carry. In money, fees and carry are US$3,776,640, which is 25.4% of the US$14,883,200 gross profit.",
+          "At a low gross return the preferred return decides the answer. At 8% gross the fund is worth US$14,693,281 and profit after fees is US$3,693,281. That is under the preferred return, so no carry is due and the net IRR is 6.49%.",
+          "This example takes fees from proceeds at the end. In a real fund they are paid as the fund runs, which lowers the net IRR further."
+        ]
+      },
+      {
+        "heading": "What an investor looks at",
+        "paragraphs": [
+          "Both figures on the same cash flows. An investor may ask how the net figure was derived from the gross one, and for which investors.",
+          "The fee base. A fee on commitments costs more in the early years than a fee on invested capital. An investor may ask when it steps down.",
+          "Carry terms. The preferred return, the catch-up and whether carry is worked out on the whole fund all change the net figure.",
+          "Fund expenses. Costs charged to the fund on top of the management fee widen the gap.",
+          "Model or actual. An investor may ask whether net returns are actual investor cash flows or a model applied to gross returns."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Subtracting the fee rate from the gross IRR. In this example, with fees taken at the end, the 2% fee costs 0.98 points and carry 2.91. Paid each year, the fee costs more.",
+          "Showing gross returns next to another fund's net returns.",
+          "Forgetting carry on unrealised gains when NAV is included.",
+          "Assuming the spread is fixed. It widens as gross returns rise, because carry is a share of profit.",
+          "Ignoring the preferred return at low returns. Below it no carry is due.",
+          "Applying today's terms to an old track record without saying so."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/gross-to-net-irr-calculator",
+      "name": "Gross to Net IRR Calculator",
+      "line": "Enter your own gross return, fee, carry, preferred return and hold period. It returns the net IRR, the net multiple and the points lost to fees and to carry."
+    },
+    "book": "Bring your track record and draft terms. We will tell you how an investor is likely to read the net figures and what to prepare before you raise.",
+    "sources": [],
+    "related": [
+      "how-does-a-distribution-waterfall-work",
+      "what-is-the-difference-between-tvpi-dpi-and-irr"
+    ]
+  },
+  {
+    "slug": "how-to-calculate-yield-to-maturity",
+    "title": "How do you calculate yield to maturity?",
+    "answerBlock": "Find the yearly rate at which the bond's coupons and face value, discounted to today, equal its price. A five-year bond with an 8% coupon paid twice a year, bought at US$950 per US$1,000 of face value, has a yield to maturity of 9.27%. Its current yield is 8.42%.",
+    "service": [
+      "private-credit"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: a yield of 9.27%",
+      "What a buyer looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /yield-to-maturity-calculator. Base figures are the tool's worked example.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: a yield of 9.27%",
+        "paragraphs": [
+          "A bond has a face value of US$1,000, an 8% coupon paid twice a year and five years to run. It is offered at US$950. The buyer receives ten coupons of US$40 and US$1,000 at the end."
+        ],
+        "table": {
+          "columns": [
+            "Measure",
+            "Yield",
+            "Counts"
+          ],
+          "rows": [
+            [
+              "Coupon",
+              "8.00%",
+              "Interest on face value"
+            ],
+            [
+              "Current yield",
+              "8.42%",
+              "Interest on price"
+            ],
+            [
+              "Yield to maturity",
+              "9.27%",
+              "Interest and repayment"
+            ]
+          ],
+          "note": "Current yield is 80 / 950. Yield to maturity also counts the US$50 gain at repayment."
+        },
+        "after": [
+          "There is no direct formula, so the rate is found by trial. At 9.27% a year, or 4.635% a half year, the ten coupons are worth US$314.42 today and the US$1,000 of face value is worth US$635.67. The total is US$950.09, within 9 cents of the price. The unrounded yield is 9.2723%.",
+          "The buyer pays US$950 and receives US$1,400 over five years: US$400 of coupons and US$1,000 of principal.",
+          "The 9.27% is compounded twice a year. As an effective annual rate it is 9.49%.",
+          "If the yield on this bond rose one point to 10.2723%, its price would fall to US$912.85, a drop of 3.91%.",
+          "At a price of US$1,000 the yield to maturity equals the 8% coupon. Above US$1,000 it is lower than the coupon.",
+          "Bought at US$1,050, the same bond has a current yield of 7.62% and a yield to maturity of 6.80%. The buyer loses US$50 at repayment."
+        ]
+      },
+      {
+        "heading": "What a buyer looks at",
+        "paragraphs": [
+          "Credit risk. Yield to maturity assumes every payment is made. A buyer may deduct expected losses to get an expected return.",
+          "Early repayment. If the borrower can repay early, a buyer may work out the yield to the first date that can happen as well.",
+          "The spread. A buyer may compare the yield with a government bond of the same maturity and ask what the extra yield pays for.",
+          "Liquidity. A loan or private placement may be hard to sell, and a buyer may want more yield for that.",
+          "Security and ranking. Two positions with the same yield can recover very different amounts in a default."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Quoting current yield as the return. It ignores the gain or loss at repayment.",
+          "Comparing a yield compounded twice a year with one compounded yearly.",
+          "Treating yield to maturity as a forecast. It is earned only if the bond is held to the end and every payment is made.",
+          "Using the price with accrued interest included.",
+          "Applying it to a floating-rate loan. Future coupons are not known.",
+          "Applying it to an amortising loan as if all principal came at the end."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/yield-to-maturity-calculator",
+      "name": "Yield to Maturity Calculator",
+      "line": "Enter your own price, face value, coupon, maturity and payment frequency. It returns yield to maturity, current yield, the effective annual yield and the price at a yield one point higher."
+    },
+    "book": "Bring the terms, the price and what you know about the borrower. We will tell you how we would assess the cash flows and the security behind the yield.",
+    "sources": [],
+    "related": [
+      "npv-or-irr-which-should-decide-an-investment",
+      "how-does-leverage-change-a-credit-funds-return"
+    ]
+  },
+  {
+    "slug": "how-much-should-an-lp-commit-each-year",
+    "title": "How much should an LP commit each year?",
+    "answerBlock": "It depends on the target allocation and on how fast capital is called and returned. A US$100.0M portfolio with US$5.0M in private funds and a 20% target reaches it in five years by committing US$7.66M a year, if 30% of unfunded capital is called each year, NAV grows 10% and 15% is distributed.",
+    "service": [
+      "private-credit"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: US$7.66M a year",
+      "What an investor looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /commitment-pacing-calculator. Base figures are the tool's worked example.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: US$7.66M a year",
+        "paragraphs": [
+          "A family office has a US$100,000,000 portfolio growing 5% a year, with US$5,000,000 in private funds and no unfunded commitments. It wants 20% in private funds in five years. It assumes 30% of unfunded capital is called each year, NAV grows 10% a year and 15% of opening NAV is distributed."
+        ],
+        "table": {
+          "columns": [
+            "Year",
+            "Calls",
+            "NAV",
+            "Unfunded"
+          ],
+          "rows": [
+            [
+              "1",
+              "US$2.30M",
+              "US$7.05M",
+              "US$5.36M"
+            ],
+            [
+              "2",
+              "US$3.91M",
+              "US$10.60M",
+              "US$9.11M"
+            ],
+            [
+              "3",
+              "US$5.03M",
+              "US$15.10M",
+              "US$11.74M"
+            ],
+            [
+              "4",
+              "US$5.82M",
+              "US$20.16M",
+              "US$13.58M"
+            ],
+            [
+              "5",
+              "US$6.37M",
+              "US$25.53M",
+              "US$14.86M"
+            ]
+          ],
+          "note": "A commitment of US$7,656,908 is made at the start of each year."
+        },
+        "after": [
+          "The target is 20% of a portfolio that will have grown to US$127,628,156, or US$25,525,631 of NAV.",
+          "With no new commitments, today's US$5.0M would grow 10% and pay out 15% a year, falling to US$3,868,905. That would be 3.0% of the portfolio.",
+          "Each US$1 committed at the start of every year builds US$2.83 of NAV by year five on these assumptions. The yearly commitment is (25,525,631 - 3,868,905) / 2.8284 = US$7,656,908.",
+          "Over five years US$38,284,540 is committed to hold US$25,525,631 of NAV. Commitments exceed NAV because capital is called in stages and earlier holdings pay out.",
+          "Unfunded commitments reach US$14,863,360 by year five. NAV plus unfunded is 31.6% of the portfolio, against a 20% target for NAV alone.",
+          "In year five calls are US$6,370,011 and distributions US$3,024,572. The other US$3,345,440 has to come from the rest of the portfolio.",
+          "Slower distributions lower the commitment needed. At 10% of NAV a year in place of 15%, holdings stay in NAV for longer and the yearly figure falls to US$6,710,288."
+        ]
+      },
+      {
+        "heading": "What an investor looks at",
+        "paragraphs": [
+          "Liquidity for calls. An investor may hold cash or liquid assets against part of the unfunded balance, since calls may come at short notice.",
+          "The spread across years. Committing a similar amount each year spreads the portfolio across funds started in different years.",
+          "The assumptions. Call and distribution rates differ by strategy and by year. An investor may rerun the plan with slower distributions.",
+          "The rest of the portfolio. If listed markets fall, the private share rises with no new commitments made.",
+          "Overshoot. Held at the same level after year five, the commitment may carry the allocation past the target."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Committing the target amount once. Only part is called at any time, so NAV never reaches it.",
+          "Setting the target on commitments when the policy measures NAV.",
+          "Forgetting unfunded commitments already made.",
+          "Assuming distributions will fund calls from the first year.",
+          "Using one year's call rate as a constant without testing others.",
+          "Leaving out growth in the total portfolio. The target grows with it."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/commitment-pacing-calculator",
+      "name": "Commitment Pacing Calculator",
+      "line": "Enter your own portfolio, target, current holdings and your assumptions for calls, distributions and growth. It returns the yearly commitment, with NAV and unfunded commitments by year."
+    },
+    "book": "Bring your fund commitments, unfunded balances and recent calls and distributions. We will tell you where liquidity could run short and what financing may be available against the positions.",
+    "sources": [],
+    "related": [
+      "what-is-the-difference-between-tvpi-dpi-and-irr",
+      "how-to-calculate-public-market-equivalent-pme"
+    ]
+  },
+  {
+    "slug": "how-to-calculate-public-market-equivalent-pme",
+    "title": "How do you calculate public market equivalent (PME)?",
+    "answerBlock": "Grow every contribution and distribution to the end date at the return of a public index, add NAV to the distributions and divide by the contributions. A fund with US$10.0M paid in, US$8.0M distributed and US$6.0M of NAV, against an index that rose from 100 to 145, has a Kaplan-Schoar PME (KS-PME) of 1.10. Above 1.0 means the fund beat the index.",
+    "service": [
+      "fund-placement"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: a KS-PME of 1.10",
+      "What an investor looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /pme-calculator. Base figures are the tool's worked example.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: a KS-PME of 1.10",
+        "paragraphs": [
+          "A fund calls US$4.0M at the start, US$3.0M after year one and US$3.0M after year two. It pays out US$1.0M, US$2.0M, US$3.0M and US$2.0M after years two to five and holds US$6.0M of NAV. On those six dates a public index reads 100, 108, 115, 125, 130 and 145.",
+          "Each cash flow is multiplied by 145 and divided by the index on its own date."
+        ],
+        "table": {
+          "columns": [
+            "Date",
+            "Paid in, grown",
+            "Paid out, grown"
+          ],
+          "rows": [
+            [
+              "Start",
+              "US$5.80M",
+              "US$0"
+            ],
+            [
+              "Year 1",
+              "US$4.03M",
+              "US$0"
+            ],
+            [
+              "Year 2",
+              "US$3.78M",
+              "US$1.26M"
+            ],
+            [
+              "Year 3",
+              "US$0",
+              "US$2.32M"
+            ],
+            [
+              "Year 4",
+              "US$0",
+              "US$3.35M"
+            ],
+            [
+              "Year 5",
+              "US$0",
+              "US$2.00M"
+            ],
+            [
+              "Total",
+              "US$13.61M",
+              "US$8.93M"
+            ]
+          ],
+          "note": "KS-PME = (8.93M + 6.00M of NAV) / 13.61M = 1.10."
+        },
+        "after": [
+          "The same contributions put into the index would have grown to US$13,610,386. The fund's distributions grown at the index return, plus NAV, come to US$14,927,023. The fund is US$1,316,637 ahead.",
+          "Direct alpha turns the ratio into a yearly rate. It is the IRR of the grown net cash flows: -5.80M, -4.03M, -2.52M, +2.32M, +3.35M and +8.00M including NAV. That IRR is 2.79% a year.",
+          "The fund's own IRR is 10.49% and the index returned 7.71% a year. The gap of 2.78 points is close to direct alpha here. With other cash flow timing the two can be far apart, which is why the cash flows are compared date by date.",
+          "The result leans on NAV. Marked down 20% to US$4.8M, KS-PME falls to 1.01.",
+          "Direct alpha is zero whenever KS-PME is exactly 1.0."
+        ]
+      },
+      {
+        "heading": "What an investor looks at",
+        "paragraphs": [
+          "The index. A small-company or sector index can give a different answer from a broad one. An investor may ask why this index was chosen and whether dividends are reinvested.",
+          "How much rests on NAV. Here US$6.0M of the US$14.93M is unsold. An investor may rerun the figure with NAV marked down.",
+          "Net cash flows. An investor's own contributions and distributions give a net figure, after fees and carried interest. A manager's deal cash flows give a gross one.",
+          "Borrowing. A fund that borrows to make its investments may take more risk than the index, and a ratio above 1.0 makes no allowance for that.",
+          "Peers. An investor may also compare the fund with other funds that started in the same year."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Subtracting the index return from the fund's IRR and calling it alpha.",
+          "Using a price index that leaves dividends out. It makes the fund look better.",
+          "Using index levels from different dates than the cash flows.",
+          "Comparing a gross fund figure with an index an investor could buy at low cost.",
+          "Reading 1.10 as 10% a year. It is about 10% more wealth over the whole period.",
+          "Quoting the ratio without naming the index."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/pme-calculator",
+      "name": "Public Market Equivalent Calculator",
+      "line": "Enter your own contributions, distributions, NAV and index levels for up to six yearly dates. It returns KS-PME, direct alpha, the fund's IRR and the index return."
+    },
+    "book": "Bring your dated cash flows, latest valuations and the index you measure against. We will tell you how an investor is likely to read the comparison.",
+    "sources": [
+      {
+        "label": "Prasad Ramani, Evaluating Private Equity Performance: PME vs. Direct Alpha, CFA Institute Enterprising Investor",
+        "url": "https://rpc.cfainstitute.org/blogs/enterprising-investor/2014/evaluating-private-equity-performance-pme-vs-direct-alpha",
+        "year": "23 July 2014"
+      },
+      {
+        "label": "RisCura, Improving the way we benchmark private equity performance",
+        "url": "https://riscura.com/insights/articles/improving-the-way-we-benchmark-private-equity-performance/",
+        "year": "8 February 2017"
+      }
+    ],
+    "related": [
+      "what-is-the-difference-between-tvpi-dpi-and-irr",
+      "how-to-get-from-gross-irr-to-net-irr"
+    ]
+  },
+  {
+    "slug": "how-does-leverage-change-a-credit-funds-return",
+    "title": "How does leverage change a credit fund's return?",
+    "answerBlock": "A fund that borrows earns its asset yield on the borrowed money and pays interest on it, so the gap between the two is added to the return on equity. With assets yielding 11%, losses of 1.5%, one dollar borrowed per dollar of equity at 7% and a 1.5% fee, the net return is 10.5%, against 8.0% with no borrowing. Each point of losses on assets takes two points off the return on equity.",
+    "service": [
+      "debt-placement"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: 10.5% against 8.0%",
+      "What a funder looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /fund-leverage-return-calculator. Base figures are the tool's worked example.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: 10.5% against 8.0%",
+        "paragraphs": [
+          "A credit fund has US$50,000,000 of investor equity and borrows another US$50,000,000 at 7%. It holds US$100,000,000 of loans yielding 11%. Credit losses run at 1.5% of assets a year and the manager charges 1.5% of equity."
+        ],
+        "table": {
+          "columns": [
+            "A year",
+            "Amount",
+            "% of equity"
+          ],
+          "rows": [
+            [
+              "Income on assets",
+              "US$11.00M",
+              "22.0%"
+            ],
+            [
+              "Credit losses",
+              "-US$1.50M",
+              "-3.0%"
+            ],
+            [
+              "Interest",
+              "-US$3.50M",
+              "-7.0%"
+            ],
+            [
+              "Fee",
+              "-US$0.75M",
+              "-1.5%"
+            ],
+            [
+              "Net",
+              "US$5.25M",
+              "10.5%"
+            ]
+          ],
+          "note": "With no borrowing: 11% - 1.5% - 1.5% = 8.0%."
+        },
+        "after": [
+          "Borrowing adds 2.5 points. Assets earn 9.5% after losses and the borrowed half costs 7%, so each borrowed dollar leaves 2.5 cents for investors.",
+          "With assets at twice equity, each extra point of losses on assets takes two points off the return on equity. If losses double to 3.0%, the return falls from 10.5% to 7.5%.",
+          "The return reaches zero when losses are 11% - (7% + 1.5%) / 2 = 6.75% of assets a year.",
+          "Borrowing stops helping well before that. Once losses pass 4.0%, assets earn less than the 7% the borrowing costs, and the fund would return more with none.",
+          "More borrowing raises the return and the cost of losses. At 1.5x the net return is 2.5 x 9.5% - 1.5 x 7% - 1.5% = 11.75%, and each point of losses costs 2.5 points.",
+          "The figures are before any incentive fee. They are for a fund that is fully invested with its borrowing fully drawn."
+        ]
+      },
+      {
+        "heading": "What a funder looks at",
+        "paragraphs": [
+          "The advance rate. A funder may lend a share of the value of eligible loans. Leverage of 1.0x on equity means borrowing 50% of assets.",
+          "Eligibility. A facility agreement may exclude loans that are late, too large or too concentrated in one borrower, which lowers what can be drawn.",
+          "Triggers. An agreement may stop distributions to investors or require repayment if arrears or losses pass set levels.",
+          "The loss history. A funder may ask for losses by year of origination and compare them with the cushion the equity provides.",
+          "Matching. A funder may compare the term and rate basis of the facility with those of the loans it funds."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Adding leverage to a yield without deducting the cost of the borrowing.",
+          "Quoting losses on equity in one place and on assets in another.",
+          "Assuming the facility is always fully drawn. Cash waiting to be invested may earn less than the borrowing costs.",
+          "Leaving out unused-line fees and the cost of setting the facility up.",
+          "Treating an average loss rate as the worst case. Losses arrive unevenly.",
+          "Forgetting that a floating-rate facility against fixed-rate loans narrows the gap when rates rise."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/fund-leverage-return-calculator",
+      "name": "Levered Return Calculator",
+      "line": "Enter your own asset yield, leverage, cost of borrowing, losses and fees. It returns the net return on equity, the return with no borrowing and the loss rate that takes it to zero."
+    },
+    "book": "Bring your loan tape, loss history and target return. We will tell you which funders fit the portfolio and what they are likely to ask for.",
+    "sources": [],
+    "related": [
+      "how-to-calculate-yield-to-maturity",
+      "how-to-calculate-net-interest-margin"
+    ]
+  },
+  {
+    "slug": "how-to-convert-between-smm-cpr-and-cdr",
+    "title": "How do you convert between SMM, CPR and CDR?",
+    "answerBlock": "SMM (single monthly mortality) is one month's prepayments as a share of the pool, and CPR is that rate compounded over a year: CPR = 1 - (1 - SMM)^12. An SMM of 1.00% is a CPR of 11.36%, and a monthly default rate of 0.20% is a CDR of 2.37%.",
+    "service": [
+      "debt-placement"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: 1.00% a month is 11.36% a year",
+      "What a funder looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /cpr-cdr-calculator. Base figures are the tool's worked example.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: 1.00% a month is 11.36% a year",
+        "paragraphs": [
+          "A loan pool starts the month at US$100,000,000. Borrowers pay US$1,000,000 of scheduled principal and prepay a further US$990,000. Loans with a balance of US$200,000 default."
+        ],
+        "table": {
+          "columns": [
+            "Rate",
+            "Monthly",
+            "Annual"
+          ],
+          "rows": [
+            [
+              "Prepayment (SMM, CPR)",
+              "1.00%",
+              "11.36%"
+            ],
+            [
+              "Default (MDR, CDR)",
+              "0.20%",
+              "2.37%"
+            ],
+            [
+              "10% CPR, converted",
+              "0.8742%",
+              "10.00%"
+            ],
+            [
+              "3% CDR, converted",
+              "0.2535%",
+              "3.00%"
+            ]
+          ],
+          "note": "MDR is the monthly default rate."
+        },
+        "after": [
+          "SMM is prepayments divided by the balance left after scheduled principal: 990,000 / 99,000,000 = 1.00%.",
+          "To annualise, compound it. 0.99 to the power of 12 is 0.8864, so CPR is 1 - 0.8864 = 11.36%. Multiplying 1.00% by 12 gives 12.00%, which is too high, because each month's rate applies to a balance that has already shrunk.",
+          "Read the CPR this way: at this month's pace, 11.36% of a balance would prepay over a year and 88.64% would remain, before scheduled principal and defaults.",
+          "The monthly default rate is new defaults over the opening balance: 200,000 / 100,000,000 = 0.20%. Compounded, CDR is 1 - 0.998^12 = 2.37%.",
+          "The conversion runs backwards with a twelfth root. A CPR of 10% is an SMM of 1 - 0.9^(1/12) = 0.8742%. A CDR of 3% is a monthly default rate of 0.2535%.",
+          "The pool ends the month at US$97,810,000 after scheduled principal, prepayments and defaults.",
+          "These definitions follow the Standard Formulas published by The Bond Market Association in 1999, which SIFMA hosts."
+        ]
+      },
+      {
+        "heading": "What a funder looks at",
+        "paragraphs": [
+          "The trend. One month can be unrepresentative, so a funder may ask for one-month, three-month and lifetime rates together.",
+          "Prepayments and yield. Fast prepayments return money that then has to be lent again, and shorten the life of the pool.",
+          "Defaults and losses. CDR measures how much defaults. A funder may also ask how much of a defaulted balance is recovered and how long that takes.",
+          "Definitions. A funder may check when a loan counts as defaulted, and whether the reported rates use the same rule as the facility agreement.",
+          "Vintages. A funder may ask for the rates by month of origination, since newer loans can behave differently from older ones."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Multiplying a monthly rate by 12, or dividing an annual rate by 12.",
+          "Dividing prepayments by the opening balance without deducting scheduled principal.",
+          "Counting scheduled principal as prepayment.",
+          "Mixing defaults with arrears. A loan that is late and then catches up has not defaulted.",
+          "Calling a monthly rate CPR. The Standard Formulas advise against it.",
+          "Measuring defaults on the original pool balance in one report and the current balance in another."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/cpr-cdr-calculator",
+      "name": "CPR, CDR and SMM Calculator",
+      "line": "Enter your own opening balance, scheduled principal, prepayments and defaults for a month. It returns SMM, CPR and CDR, and converts an annual rate back to a monthly one."
+    },
+    "book": "Bring your loan tape and monthly collections. We will tell you which funders fit the book and what they are likely to ask for.",
+    "sources": [
+      {
+        "label": "The Bond Market Association, Standard Formulas for the Analysis of Mortgage-Backed Securities and Other Related Securities (hosted by SIFMA)",
+        "url": "https://www.sifma.org/wp-content/uploads/2017/08/chsf.pdf",
+        "year": "1 February 1999"
+      }
+    ],
+    "related": [
+      "how-to-calculate-weighted-average-life",
+      "how-to-calculate-roll-rates-on-a-loan-book"
+    ]
   }
 ]

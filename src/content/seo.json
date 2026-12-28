@@ -1112,5 +1112,85 @@
   "/roll-rate-calculator": {
     "title": "Roll Rate Calculator for Loan Portfolios | Zenith",
     "description": "Work out roll rates between delinquency buckets from two month-end balances, and the share of each bucket on course to pass 90 days late."
+  },
+  "/insights/how-to-calculate-capital-adequacy-ratio": {
+    "title": "How Do You Calculate a Capital Adequacy Ratio? | Zenith",
+    "description": "Tier 1 plus Tier 2 capital divided by risk-weighted assets. US$15.0M of capital on US$85.0M of risk-weighted assets is 17.65%; at a 10.5% minimum there is room for US$57.86M of new lending."
+  },
+  "/insights/how-to-calculate-weighted-average-life": {
+    "title": "How Do You Calculate Weighted Average Life? | Zenith",
+    "description": "Each principal repayment times the year it is paid, added up and divided by total principal. US$10.0M repaid US$1.0M, US$1.5M, US$2.0M, US$2.5M and US$3.0M over five years has an average life of 3.5 years."
+  },
+  "/insights/what-is-the-difference-between-tvpi-dpi-and-irr": {
+    "title": "What Is the Difference Between TVPI, DPI and IRR? | Zenith",
+    "description": "DPI is cash returned over cash paid in; TVPI adds NAV; IRR is the yearly rate. US$10.0M paid in, US$8.0M distributed and US$6.0M of NAV after five years: DPI 0.80x, TVPI 1.40x, IRR 10.49%."
+  },
+  "/insights/how-does-a-distribution-waterfall-work": {
+    "title": "How Does a Distribution Waterfall Split Carried Interest? | Zenith",
+    "description": "Capital back first, then a preferred return, a catch-up and a split. US$100.0M in, US$200.0M out after five years, 8% preferred return, full catch-up, 20% carry: LPs US$180.0M, GP US$20.0M."
+  },
+  "/insights/how-to-get-from-gross-irr-to-net-irr": {
+    "title": "How Do You Get from Gross IRR to Net IRR? | Zenith",
+    "description": "Deduct fees and carry from gross proceeds, then take the yearly rate. US$10.0M at 20% gross for five years is US$24.88M; after US$1.0M of fees and US$2.78M of carry, US$21.11M is left: 16.11% net."
+  },
+  "/insights/how-to-calculate-yield-to-maturity": {
+    "title": "How Do You Calculate Yield to Maturity? | Zenith",
+    "description": "The yearly rate at which coupons and face value, discounted to today, equal the price. A five-year 8% bond paid twice a year, bought at US$950 per US$1,000, yields 9.27% to maturity; current yield 8.42%."
+  },
+  "/insights/how-much-should-an-lp-commit-each-year": {
+    "title": "How Much Should an LP Commit Each Year? | Zenith",
+    "description": "It depends on the target and on how fast capital is called and returned. A US$100.0M portfolio with US$5.0M in private funds reaches a 20% target in five years on US$7.66M a year at the rates assumed."
+  },
+  "/insights/how-to-calculate-public-market-equivalent-pme": {
+    "title": "How Do You Calculate Public Market Equivalent (PME)? | Zenith",
+    "description": "Grow each cash flow to the end date at the index return; divide grown distributions plus NAV by grown contributions. US$8.93M plus US$6.0M of NAV over US$13.61M is a KS-PME of 1.10 and a direct alpha of 2.79%."
+  },
+  "/insights/how-does-leverage-change-a-credit-funds-return": {
+    "title": "How Does Leverage Change a Credit Fund's Return? | Zenith",
+    "description": "Borrowing adds the gap between asset yield after losses and the cost of borrowing. 11% yield, 1.5% losses, 1.0x leverage at 7% and a 1.5% fee: 10.5% net against 8.0% unlevered; zero at 6.75% losses."
+  },
+  "/insights/how-to-convert-between-smm-cpr-and-cdr": {
+    "title": "How Do You Convert Between SMM, CPR and CDR? | Zenith",
+    "description": "CPR = 1 - (1 - SMM)^12, and SMM = 1 - (1 - CPR)^(1/12). An SMM of 1.00% is a CPR of 11.36%; a monthly default rate of 0.20% is a CDR of 2.37%; a 10% CPR is an SMM of 0.8742%."
+  },
+  "/capital-adequacy-ratio-calculator": {
+    "title": "Capital Adequacy Ratio Calculator for Lenders | Zenith",
+    "description": "Work out a lender's capital adequacy ratio from Tier 1 and Tier 2 capital and assets by risk weight, and how much new lending the capital supports."
+  },
+  "/weighted-average-life-calculator": {
+    "title": "Weighted Average Life Calculator for Loans | Zenith",
+    "description": "Work out the weighted average life of a loan or pool from its principal repayments by period, with final maturity and the interest a fixed rate implies."
+  },
+  "/fund-performance-calculator": {
+    "title": "Fund IRR, TVPI and DPI Calculator | Zenith",
+    "description": "Work out a private fund's IRR, TVPI, DPI and RVPI from yearly contributions, distributions and current NAV, and see how much of the result rests on NAV."
+  },
+  "/distribution-waterfall-calculator": {
+    "title": "Distribution Waterfall Calculator: Carried Interest | Zenith",
+    "description": "Split fund proceeds between LPs and the GP through a whole-fund distribution waterfall: return of capital, preferred return, catch-up and carried interest."
+  },
+  "/gross-to-net-irr-calculator": {
+    "title": "Gross to Net IRR Calculator for LPs | Zenith",
+    "description": "Convert a fund's gross IRR to the net IRR an investor keeps after management fees and carried interest, with the net multiple and the points lost to fees and carry."
+  },
+  "/yield-to-maturity-calculator": {
+    "title": "Yield to Maturity Calculator for Bonds and Loans | Zenith",
+    "description": "Work out the yield to maturity of a bond or loan from its price, coupon, maturity and payment frequency, with current yield and the effective annual yield."
+  },
+  "/commitment-pacing-calculator": {
+    "title": "Commitment Pacing Calculator for LPs | Zenith",
+    "description": "Work out how much to commit to private funds each year to reach a target allocation, with projected NAV and unfunded commitments by year."
+  },
+  "/pme-calculator": {
+    "title": "Public Market Equivalent (PME) Calculator for LPs | Zenith",
+    "description": "Work out the Kaplan-Schoar public market equivalent and direct alpha of a private fund from yearly cash flows, NAV and index levels on the same dates."
+  },
+  "/fund-leverage-return-calculator": {
+    "title": "Levered Return Calculator for Credit Funds | Zenith",
+    "description": "Work out the net return on equity of a credit fund that borrows against its portfolio, from asset yield, leverage, cost of borrowing, losses and fees."
+  },
+  "/cpr-cdr-calculator": {
+    "title": "CPR, CDR and SMM Calculator for Loan Pools | Zenith",
+    "description": "Work out SMM, CPR and CDR from one month of prepayments and defaults on a loan pool, and convert between monthly and annual rates."
   }
 }
