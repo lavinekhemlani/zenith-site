@@ -608,10 +608,10 @@
     }
   },
   "/investment-banking/valuation-services": {
-    "title": "Business Valuation and Quality of Earnings | Zenith",
+    "title": "Business Valuation and Quality of Earnings Review | Zenith",
     "description": "A two-week valuation and quality of earnings review for business owners: a valuation range, a normalised EBITDA bridge and a plan to raise the number.",
     "service": {
-      "name": "Business valuation and quality of earnings",
+      "name": "Business valuation and quality of earnings review",
       "serviceType": [
         "Business valuation",
         "Quality of earnings review",

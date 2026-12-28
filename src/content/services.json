@@ -749,7 +749,7 @@
     ],
     "h1": "Valuation and quality of earnings for business owners.",
     "h1_mark": "business owners.",
-    "answer_block": "Zenith values owner-led businesses and reviews the quality of their earnings in a fixed two-week engagement. You get a valuation range, the earnings a buyer or lender would accept, and a short list of changes that would raise the number. It is the work to do before a sale, a raise or a credit facility, and it carries into an M&A or capital mandate if you proceed.",
+    "answer_block": "Zenith values owner-led businesses and reviews the quality of their earnings in a fixed two-week engagement. You get a valuation range, the earnings figure we think a buyer or lender would accept, and a short list of changes that would raise the number. Do it before a sale, a raise or a credit facility.",
     "lede": "What your business is worth today and what would raise it. Two weeks, fixed fee.",
     "audience": [
       {
@@ -766,7 +766,7 @@
       },
       {
         "label": "Who it is not for",
-        "detail": "Valuations for tax, audit or litigation. Those need a formal opinion from an accredited valuer."
+        "detail": "Valuations for tax, audit, financial reporting, litigation or a lender's file. Those need a formal opinion from an accredited valuer."
       }
     ],
     "phases": [
@@ -774,7 +774,7 @@
         "label": "Week 1",
         "title": "Earnings",
         "items": [
-          "Normalised EBITDA, with every add-back rated supported, partly supported or unsupported",
+          "Normalised EBITDA: each add-back (a one-off or owner cost) rated supported, partly supported or unsupported",
           "Revenue, margin and customer concentration",
           "Working capital and net borrowings"
         ]
@@ -784,8 +784,8 @@
         "title": "Valuation",
         "items": [
           "Multiple ranges from comparable deals and listed peers",
-          "More than one method, reconciled to a low, base and high range",
-          "What a buyer would pay and what a lender would lend against"
+          "Market multiples and a discounted cash flow, reconciled to a low, base and high range",
+          "Our view of what a buyer might pay and how much credit the earnings could support"
         ]
       },
       {
@@ -793,7 +793,7 @@
         "title": "Value plan",
         "items": [
           "The changes that move the number most, in order",
-          "The revenue and margin the exit you want would need",
+          "The revenue and margin your target price needs",
           "A written report, the Excel model and a readout call with the partners"
         ]
       }
@@ -801,7 +801,7 @@
     "parameters_table": [
       {
         "parameter": "Duration",
-        "range": "Two weeks from receipt of the financials"
+        "range": "Two weeks from the day we have the full request list"
       },
       {
         "parameter": "Who leads",
@@ -809,7 +809,7 @@
       },
       {
         "parameter": "What we need",
-        "range": "Annual accounts, management accounts and one call with the owner"
+        "range": "Annual accounts, management accounts, sales by customer, support for add-backs and one call with the owner"
       },
       {
         "parameter": "Deliverables",
@@ -818,10 +818,6 @@
       {
         "parameter": "What it is not",
         "range": "An audit, a full quality of earnings report, or a valuation opinion for tax, litigation or lender reliance"
-      },
-      {
-        "parameter": "Next step",
-        "range": "M&A, credit placement or the Office of the CFO, if you choose"
       }
     ],
     "commercial_model": "A fixed fee, agreed before work begins. No success fee: the analysis has to be capable of telling you not to sell.",
@@ -833,11 +829,11 @@
     "faq": [
       {
         "question": "What do I get at the end of two weeks?",
-        "answer": "A low, base and high valuation range with the methods behind it, a normalised EBITDA bridge, and a value plan: the changes that would raise the number, in order. It comes as a written report and an Excel model, and we walk you through it on a call."
+        "answer": "A low, base and high valuation range with the methods behind it. A normalised EBITDA bridge. A value plan: the changes that would raise the number, in order. It comes as a written report and an Excel model, and we walk you through it on a call."
       },
       {
         "question": "Is this a formal valuation?",
-        "answer": "No. It is an advisory view of what a buyer or lender would pay or lend, prepared for the owner. It is not an audit and not a valuation opinion for tax, financial reporting, litigation or lender reliance."
+        "answer": "No. It is our advisory view of what a buyer might pay, prepared for the owner. We are not accredited valuers. It is not an audit and not a valuation opinion for tax, financial reporting, litigation or lender reliance."
       },
       {
         "question": "How is it different from a full quality of earnings report?",
@@ -845,11 +841,11 @@
       },
       {
         "question": "When should I do this before a sale?",
-        "answer": "As early as you can. Findings a buyer discovers become price adjustments; the same findings discovered early are housekeeping with time to fix them."
+        "answer": "As early as you can. A buyer who finds a problem cuts the price. Found a year or two out, you have time to fix it."
       },
       {
         "question": "What do you need from us?",
-        "answer": "Annual accounts, current management accounts and one call with the owner or finance lead. We send a short request list on day one."
+        "answer": "Annual accounts, current management accounts, sales by customer, support for any add-backs and one call with the owner or finance lead. We send the request list on day one."
       },
       {
         "question": "What if the number is lower than I hoped?",
@@ -857,7 +853,7 @@
       },
       {
         "question": "Can the work be reused in a sale or a raise?",
-        "answer": "Yes. The earnings bridge and the model are the starting point for a full quality of earnings report, a data room and lender or investor materials."
+        "answer": "Yes, as a starting point. The earnings bridge and the model feed a full quality of earnings report and a data room. A buyer or lender will still do their own work."
       },
       {
         "question": "Do we have to hire Zenith afterwards?",
