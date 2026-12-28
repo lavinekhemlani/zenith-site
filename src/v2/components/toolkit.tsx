@@ -56,6 +56,8 @@ export const TOOLS: ToolInfo[] = [
   { path: "/us-private-credit-map", file: "UsPrivateCreditMap", name: "US Private Credit Map", line: "Twelve US lender types: what each funds and needs to see.", service: { path: "/investment-management/private-credit", label: "Private Credit" }, related: ["/credit-readiness-score", "/term-sheet-decoder"] },
   { path: "/nav-financing-check", file: "NavFinancingCheck", name: "NAV Financing Eligibility Check", line: "Eligibility and indicative facility size for GPs and LPs.", service: { path: "/investment-management/lp-liquidity-and-nav-financing", label: "LP Liquidity and NAV Financing" }, related: ["/us-private-credit-map", "/term-sheet-decoder"] },
   { path: "/term-sheet-decoder", file: "TermSheetDecoder", name: "Private Credit Term Sheet Decoder", line: "All-in cost and red, amber, green pushback on ten terms.", service: { path: "/investment-banking/debt-placement", label: "Credit Placement" }, related: ["/credit-readiness-score", "/us-private-credit-map"] },
+  { path: "/credit-capacity-calculator", file: "CreditCapacityCalculator", name: "Credit Capacity Calculator", line: "An indicative range of the credit a company could raise.", service: { path: "/investment-banking/debt-placement", label: "Credit Placement" }, related: ["/lender-ready-check", "/term-sheet-decoder"] },
+  { path: "/lender-ready-check", file: "LenderReadyCheck", name: "Lender-Ready Check", line: "Ten questions, a score out of 10 and your gaps.", service: { path: "/investment-banking/debt-placement", label: "Credit Placement" }, related: ["/credit-capacity-calculator", "/credit-readiness-score"] },
 ];
 export const toolInfo = (path: string) => TOOLS.find((t) => t.path === path);
 /** Tool pages that exist in this build (a dropped tool's file is simply absent). Keys only, no import. */
@@ -377,7 +379,10 @@ export function QuestionList({
   onAnswer,
   onExample,
   onReset,
+  inline,
 }: {
+  /** Short options (Yes / Partly / No) side by side instead of stacked. */
+  inline?: boolean;
   questions: Question[];
   answers: Record<string, number>;
   onAnswer: (id: string, index: number) => void;
@@ -420,7 +425,7 @@ export function QuestionList({
               <h3 id={`q-${q.id}`}>{q.text}</h3>
               {q.help && <p className="t-q-help">{q.help}</p>}
             </div>
-            <div className="t-opts" role="group" aria-labelledby={`q-${q.id}`}>
+            <div className={`t-opts${inline ? " t-opts-inline" : ""}`} role="group" aria-labelledby={`q-${q.id}`}>
               {q.options.map((o, oi) => (
                 <button
                   key={o.label}
@@ -714,10 +719,13 @@ export function ToolCTA({
   title,
   body,
   toolName,
+  bookUrl,
 }: {
   title: string;
   body: string;
   toolName: string;
+  /** When set, the main button is "Book a call" to this calendar link instead of the contact page. */
+  bookUrl?: string;
 }) {
   return (
     <Block tone="dark">
@@ -726,9 +734,15 @@ export function ToolCTA({
         <div>
           <p className="t-lead">{body}</p>
           <div className="t-btns" style={{ marginTop: 28 }}>
-            <Link className="t-btn" to="/contact">
-              Contact Zenith →
-            </Link>
+            {bookUrl ? (
+              <a className="t-btn" href={bookUrl} target="_blank" rel="noopener noreferrer">
+                Book a call →
+              </a>
+            ) : (
+              <Link className="t-btn" to="/contact">
+                Contact Zenith →
+              </Link>
+            )}
             <a className="t-btn ghost" href={WHATSAPP} target="_blank" rel="noopener noreferrer">
               WhatsApp
             </a>

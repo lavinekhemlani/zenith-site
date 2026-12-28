@@ -75,13 +75,18 @@ const staticRoutes: SitemapEntry[] = [
 // Tool pages: each src/v2/pages/tools/*.tsx declares `export const TOOL_PATH = "/..."`.
 const TOOLS_DIR = resolve("src/v2/pages/tools");
 const TOOLS_LASTMOD = "2026-12-23"; // bump when the tool pages change
+// Tools added after that date carry their own date, so the older tools' lastmod does not move.
+const TOOL_LASTMOD_BY_PATH: Record<string, string> = {
+  "/credit-capacity-calculator": "2026-12-28",
+  "/lender-ready-check": "2026-12-28",
+};
 const toolRoutes: SitemapEntry[] = existsSync(TOOLS_DIR)
   ? readdirSync(TOOLS_DIR)
       .filter((f) => f.endsWith(".tsx"))
       .sort()
       .map((f) => readFileSync(resolve(TOOLS_DIR, f), "utf8").match(/export const TOOL_PATH = "([^"]+)"/)?.[1])
       .filter((p): p is string => Boolean(p))
-      .map((path): SitemapEntry => ({ path, lastmod: TOOLS_LASTMOD, changefreq: "monthly", priority: "0.8" }))
+      .map((path): SitemapEntry => ({ path, lastmod: TOOL_LASTMOD_BY_PATH[path] ?? TOOLS_LASTMOD, changefreq: "monthly", priority: "0.8" }))
   : [];
 
 const mainRoutes: SitemapEntry[] = [

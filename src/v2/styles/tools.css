@@ -63,6 +63,7 @@
 .lmt .t-q-help { grid-column: 2; font-size: 15px; color: var(--t-mute); margin-top: 4px; }
 .lmt .t-opts { display: grid; gap: 8px; }
 @media (min-width: 821px) { .lmt .t-opts { padding-left: 52px; } }
+.lmt .t-opts.t-opts-inline { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .lmt .t-opt {
   text-align: left; font: inherit; font-weight: 300; font-size: 17px; line-height: 1.4; color: var(--t-ink);
   background: var(--t-paper); border: 1px solid var(--t-rule); padding: 13px 16px; cursor: pointer;

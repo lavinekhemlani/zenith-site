@@ -293,6 +293,14 @@
     "title": "Valuation Multiples 2025: SDE, EBITDA and Revenue | Zenith",
     "description": "What private businesses sold for in 2025: SDE, EBITDA and revenue multiples from BizBuySell, GF Data, SaaS Capital and Damodaran, with an estimator."
   },
+  "/credit-capacity-calculator": {
+    "title": "How Much Credit Can Your Business Raise? Calculator | Zenith",
+    "description": "Enter revenue, EBITDA and sector for an indicative range of the credit a company could raise, from published US market multiples. Indicative only."
+  },
+  "/lender-ready-check": {
+    "title": "Are You Lender-Ready? 10-Question Check | Zenith",
+    "description": "Ten questions on what a lender asks for: audited accounts, management accounts, forecasts, security and covenant headroom. A score out of 10 and your gaps."
+  },
   "/work/west-africa-integrated-steel-complex": {
     "title": "Steel Project Finance: Phased Funding Plan | Zenith",
     "description": "Case study: phased project finance for an integrated steel build, with senior, subordinated, mezzanine and vendor credit across a brownfield revival."

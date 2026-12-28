@@ -97,6 +97,8 @@ const CRUMB_LABELS = {
   "us-private-credit-map": "US Private Credit Map",
   "nav-financing-check": "NAV Financing Eligibility Check",
   "term-sheet-decoder": "Term Sheet Decoder",
+  "credit-capacity-calculator": "Credit Capacity Calculator",
+  "lender-ready-check": "Lender-Ready Check",
   "life-sciences": "Life Sciences",
   healthcare: "Healthcare",
   fintech: "Fintech",

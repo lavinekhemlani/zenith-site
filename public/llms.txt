@@ -63,6 +63,8 @@ Key facts:
 - [Free 13-Week Cash Flow Template (Excel)](https://zenithglobal.io/13-week-cash-flow-template): Free 13-week cash flow forecast template in Excel: working formulas, minimum-cash flags, credit line liquidity and an actual vs forecast sheet.
 - [Types of Private Credit Lenders: US Lender Map](https://zenithglobal.io/us-private-credit-map): Twelve US lender types side by side: what each funds, typical ticket, tenor, structures and what it needs to see. Filter by need. Free PDF.
 - [Valuation Multiples 2025: SDE, EBITDA and Revenue](https://zenithglobal.io/valuation-multiples): What private businesses sold for in 2025: SDE, EBITDA and revenue multiples from BizBuySell, GF Data, SaaS Capital and Damodaran, with an estimator.
+- [How Much Credit Can Your Business Raise? Calculator](https://zenithglobal.io/credit-capacity-calculator): Enter revenue, EBITDA and sector for an indicative range of the credit a company could raise, from published US market multiples. Indicative only.
+- [Are You Lender-Ready? 10-Question Check](https://zenithglobal.io/lender-ready-check): Ten questions on what a lender asks for: audited accounts, management accounts, forecasts, security and covenant headroom. A score out of 10 and your gaps.
 
 ## Case studies
 - [Case Studies: Credit, Project Finance and M&A](https://zenithglobal.io/work): Selected Zenith mandates: credit placement, private credit, project finance, fund placement, fundraise readiness and lender reporting.
