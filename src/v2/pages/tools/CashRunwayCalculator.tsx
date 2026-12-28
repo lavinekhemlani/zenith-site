@@ -208,7 +208,7 @@ export default function CashRunwayCalculator() {
             </p>
             <p>
               If receipts grow 3% a month and costs hold, the same cash lasts 14.4 months. With the US$500K added,
-              receipts overtake costs in about month 19, before the cash is gone.
+              receipts overtake costs in about month 20, before the cash is gone.
             </p>
           </>
         }
