@@ -3067,5 +3067,985 @@
       "what-is-a-good-interest-coverage-ratio",
       "how-far-can-ebitda-fall-before-a-covenant-breaks"
     ]
+  },
+  {
+    "slug": "how-to-calculate-a-blended-interest-rate",
+    "title": "How do you calculate a blended interest rate?",
+    "answerBlock": "Multiply each loan's balance by its rate, add the results and divide by the total balance. Four loans totalling US$6.0M that cost US$531,250 a year in interest have a blended rate of 8.85%. The plain average of the four rates is 9.88%, which overstates the cost because the dearest loan is the smallest.",
+    "service": [
+      "debt-placement"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: four loans at 8.85%",
+      "What a lender looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /blended-interest-rate-calculator. Every figure is the tool's worked example.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: four loans at 8.85%",
+        "paragraphs": [
+          "A company carries four facilities: a term loan, a revolving line, an equipment loan and a mezzanine loan. Each has its own balance and rate. The blended rate weights each rate by the balance it applies to."
+        ],
+        "table": {
+          "columns": [
+            "Loan",
+            "Balance",
+            "Rate",
+            "Interest a year"
+          ],
+          "rows": [
+            [
+              "Term loan",
+              "US$3.0M",
+              "8.50%",
+              "US$255,000"
+            ],
+            [
+              "Revolving line",
+              "US$1.5M",
+              "7.25%",
+              "US$108,750"
+            ],
+            [
+              "Equipment loan",
+              "US$1.0M",
+              "9.75%",
+              "US$97,500"
+            ],
+            [
+              "Mezzanine loan",
+              "US$0.5M",
+              "14.00%",
+              "US$70,000"
+            ],
+            [
+              "All four",
+              "US$6.0M",
+              "8.85%",
+              "US$531,250"
+            ]
+          ],
+          "note": "US$531,250 / US$6,000,000 = 8.854%."
+        },
+        "after": [
+          "The mezzanine loan is 8.3% of the balance and 13.2% of the interest. Without it the other three cost US$461,250 on US$5.5M, a blended rate of 8.39%. Replacing the US$0.5M at that rate would save US$28,068 a year.",
+          "The blended rate is also the hurdle for a consolidation. One new loan for the full US$6.0M saves interest only if it is priced below 8.85%, before fees and prepayment charges.",
+          "Read the table by row as well. The revolving line is the cheapest money the company has, so using spare cash to repay it would raise the blended rate. The same cash does more against the mezzanine loan, where each dollar repaid saves 14 cents a year."
+        ]
+      },
+      {
+        "heading": "What a lender looks at",
+        "paragraphs": [
+          "The whole schedule. A lender asked to refinance one facility will ask for a list of all of them: balance, rate, maturity, security and covenants.",
+          "Maturities. The blended rate hides when each loan falls due. Two loans at the same rate carry different risk if one matures next year.",
+          "Ranking and security. The cheapest loan may be cheap because it holds the first claim on the assets. A new lender will ask what is left to secure its own loan.",
+          "Fixed or floating. The share of borrowings on a floating rate tells a lender how the interest bill moves when rates do.",
+          "Cover on the total. Work out interest cover and repayment cover on all borrowings together. The blended rate is the cost that goes into both.",
+          "Prepayment terms. A lender will check what it costs to repay each facility early, because that cost decides which loans can be replaced."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Averaging the rates. Rates of 8.50%, 7.25%, 9.75% and 14.00% average 9.88%. The weighted figure is 8.85%.",
+          "Using limits in place of balances. Weight a credit line by what is drawn. The unused part carries a fee, which belongs in the all-in cost.",
+          "Leaving out the small, dear loan. Half a million at 14% moves the blended rate by nearly half a point.",
+          "Treating the number as fixed. As the term loan amortises, the dearer loans weigh more and the blended rate rises even though no rate has changed.",
+          "Comparing a blended rate with a quote that includes fees. Put both on the same basis first.",
+          "Reading a lower blended rate as a stronger position. Repaying the dear loan lowers the rate. So does drawing more on the cheap line, which adds to borrowings."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/blended-interest-rate-calculator",
+      "name": "Blended Rate Calculator",
+      "line": "Enter the balance and rate of up to four loans. It returns the blended rate, the yearly interest and the loan that costs the most."
+    },
+    "book": "Bring a list of your facilities with balances, rates and maturity dates. We will tell you which are worth refinancing and what kind of lender to ask.",
+    "sources": [],
+    "related": [
+      "when-is-refinancing-a-business-loan-worth-it",
+      "what-does-a-1m-business-loan-cost-each-month"
+    ]
+  },
+  {
+    "slug": "how-much-does-pik-interest-add-to-a-loan",
+    "title": "How much does PIK interest add to a loan?",
+    "answerBlock": "PIK interest is added to the loan balance in place of being paid, and it compounds. On US$10.0M for 5 years at 5% cash and 7% PIK, the balance grows to US$14,025,517. The borrower keeps US$3,124,630 of cash during the term and pays US$900,887 more in dollars than on a 12% cash-pay loan, at the same yearly rate.",
+    "service": [
+      "debt-placement"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: US$10.0M becomes US$14.0M",
+      "What a lender looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /pik-interest-calculator. Every figure is the tool's worked example.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: US$10.0M becomes US$14.0M",
+        "paragraphs": [
+          "A company borrows US$10.0M for 5 years. The lender charges 5% a year in cash and 7% a year PIK, compounded yearly. PIK stands for payment in kind. Each year the 7% is added to the balance, and the 5% is paid on the balance at the start of the year."
+        ],
+        "table": {
+          "columns": [
+            "Year",
+            "PIK added",
+            "Balance"
+          ],
+          "rows": [
+            [
+              "1",
+              "US$700,000",
+              "US$10,700,000"
+            ],
+            [
+              "2",
+              "US$749,000",
+              "US$11,449,000"
+            ],
+            [
+              "3",
+              "US$801,430",
+              "US$12,250,430"
+            ],
+            [
+              "4",
+              "US$857,530",
+              "US$13,107,960"
+            ],
+            [
+              "5",
+              "US$917,557",
+              "US$14,025,517"
+            ]
+          ],
+          "note": "PIK interest totals US$4,025,517. Cash interest is 5% of each opening balance, from US$500,000 in year 1 to US$655,398 in year 5, US$2,875,370 in all."
+        },
+        "after": [
+          "The loan costs US$6,900,887 in all. Paying the same 12% in cash on a flat US$10.0M would cost US$1.2M a year, US$6.0M over the term. The PIK loan leaves US$3,124,630 more cash in the business during the five years and costs US$900,887 more by maturity.",
+          "Compounding more often raises the figure. Quarterly compounding at the same 7% leaves US$14,147,782 owed.",
+          "Set the US$900,887 against what the cash does. Keeping US$3,124,630 in the business during the term costs about 29 cents for each dollar deferred."
+        ]
+      },
+      {
+        "heading": "What a lender looks at",
+        "paragraphs": [
+          "The balance at maturity. A lender sizes a PIK loan against what the company should be worth, or able to refinance, when US$14.0M falls due.",
+          "Borrowings as they grow. Net borrowings rise each year even if the company borrows nothing new. A covenant set on borrowings to EBITDA needs EBITDA to grow at least as fast.",
+          "Cover on the cash-pay part. The 5% still has to be paid, on a balance that rises every year.",
+          "Where the loan ranks. A senior lender may bar cash payments to a junior lender.",
+          "The way out. A lender wants to know which event repays the loan: a sale, a refinancing or an equity raise.",
+          "A toggle. Where the borrower can choose between cash and PIK each period, a lender will ask what conditions allow the switch."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Reading the PIK rate as simple interest. 7% of US$10.0M for 5 years is US$3.5M. With compounding the figure is US$4,025,517.",
+          "Forgetting that cash interest rises too. In the example it goes from US$500,000 to US$655,398 a year.",
+          "Comparing headline rates across structures. A 12% rate split 5% cash and 7% PIK costs more dollars than 12% paid in cash.",
+          "Ignoring how often interest compounds. Yearly against quarterly is a US$122,265 difference on this loan.",
+          "Planning to refinance and never testing it. Work out what multiple of EBITDA US$14.0M will be in year 5.",
+          "Leaving the PIK balance out of covenant forecasts. The accrued interest is borrowing, and it counts in any test on total borrowings."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/pik-interest-calculator",
+      "name": "PIK Interest Calculator",
+      "line": "Enter your own amount, cash rate, PIK rate, term and compounding. It returns the balance by year, the amount owed at maturity and the extra cost of deferring."
+    },
+    "book": "Bring the term sheet and your forecast. We will tell you what the PIK option costs you and which lenders would offer cash-pay terms.",
+    "sources": [],
+    "related": [
+      "what-happens-to-interest-cover-if-rates-rise",
+      "what-does-venture-debt-cost-with-warrants"
+    ]
+  },
+  {
+    "slug": "is-a-sale-and-leaseback-cheaper-than-a-loan",
+    "title": "Is a sale and leaseback cheaper than a loan?",
+    "answerBlock": "Compare them on the implied rate of the lease: the yearly rate at which the rents, plus the asset you give up at the end, equal the sale price. In the example below that rate is 8.64%, against 7.50% on a loan. The sale raises US$10.0M and the loan US$6.5M, so the extra cash is what the higher rate pays for.",
+    "service": [
+      "debt-placement"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: 8.64% against 7.50%",
+      "What a lender looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /sale-leaseback-calculator. Every figure is the tool's worked example.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: 8.64% against 7.50%",
+        "paragraphs": [
+          "A manufacturer owns a site worth US$10.0M. An investor offers to buy it for US$10.0M and lease it back for 15 years at US$750,000 a year, rising 2.5% a year. A bank offers a loan of 65% of value at 7.5%."
+        ],
+        "table": {
+          "columns": [
+            "",
+            "Sale and leaseback",
+            "Loan"
+          ],
+          "rows": [
+            [
+              "Cash raised",
+              "US$10,000,000",
+              "US$6,500,000"
+            ],
+            [
+              "Cost in year 1",
+              "US$750,000 rent",
+              "US$487,500 interest"
+            ],
+            [
+              "Yearly rate",
+              "8.64%",
+              "7.50%"
+            ],
+            [
+              "Owner after 15 years",
+              "The investor",
+              "You"
+            ]
+          ],
+          "note": "Rent totals US$13,448,945 over 15 years and reaches US$1,059,730 in the last year. The 8.64% assumes the site is still worth US$10.0M when the lease ends and that rent is paid once a year."
+        },
+        "after": [
+          "The starting yield of 7.5% looks the same as the loan rate. The lease costs more because the rent rises each year and the site passes to the investor. The end value matters: at US$12.0M the implied rate is 9.28%, and at US$8.0M it is 7.92%.",
+          "The sale raises US$3.5M more than the loan. The question is whether the business needs that cash and what it would cost to raise another way.",
+          "Cash in year 1 shows the gap from another side. Rent is US$750,000 and interest on the loan US$487,500, so the lease takes US$262,500 more, and the difference widens as rent rises. Against that, the loan's US$6.5M has to be repaid or refinanced, and the lease has no principal to repay because the site is already sold."
+        ]
+      },
+      {
+        "heading": "What a lender looks at",
+        "paragraphs": [
+          "Fixed charge cover. Rent is a fixed charge. A lender adds it to interest and principal when it tests whether cash flow covers the commitments.",
+          "The lease as a liability. Lease accounting standards put most long leases on the balance sheet. Ask your auditor how this one would be treated. Whether it counts in a covenant depends on the definitions in the loan agreement.",
+          "Lost security. A property that has been sold can no longer secure a loan. A lender who relied on it will ask for other security or lend less.",
+          "Use of the proceeds. Cash that repays borrowings or funds growth reads differently from cash that covers losses.",
+          "The lease terms. Length, rent increases, repair duties and renewal options decide how fixed the cost is.",
+          "The investor's view. The buyer of the site is relying on your business as its tenant for 15 years, and will ask for the same accounts a lender would."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Comparing the starting yield with the loan rate. 7.5% and 7.5% look equal, and the lease still costs 1.14 points more.",
+          "Ignoring the rent increase. 2.5% a year takes rent from US$750,000 to US$1,059,730.",
+          "Valuing the site at nothing in 15 years. Leaving out the end value puts the rate at 3.72%, which flatters the lease.",
+          "Forgetting tax on the sale. A gain on the property may be taxed in the year of sale.",
+          "Signing a lease longer than the business will need the site.",
+          "Treating the proceeds as free of obligations. Fifteen years of rent is a commitment of US$13,448,945."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/sale-leaseback-calculator",
+      "name": "Sale and Leaseback Calculator",
+      "line": "Enter your own sale price, rent, increases, lease term and loan terms. It returns the cash each route releases and the implied rate of the lease."
+    },
+    "book": "Bring the offer, a recent valuation and last year's accounts. We will tell you what a secured loan would raise and at what cost.",
+    "sources": [],
+    "related": [
+      "how-do-lenders-calculate-fixed-charge-coverage-ratio",
+      "when-is-refinancing-a-business-loan-worth-it"
+    ]
+  },
+  {
+    "slug": "what-does-purchase-order-financing-cost",
+    "title": "What does purchase order financing cost on one order?",
+    "answerBlock": "The cost is a fee on the amount funded for every 30 days until your customer pays. On a US$500,000 order with US$350,000 of supplier cost, 3% per 30 days over 75 days is US$31,500. That takes the gross margin from 30.0% to 23.7% and equals an annual rate of 43.8%.",
+    "service": [
+      "debt-placement"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: US$31,500 on one order",
+      "What a lender looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /purchase-order-financing-calculator. Every figure is the tool's worked example.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: US$31,500 on one order",
+        "paragraphs": [
+          "An importer wins a US$500,000 order from a retailer. The factory wants US$350,000 before it ships. A funder pays the factory in full and charges 3% of that amount for each 30 days, or part of 30 days, until the retailer pays.",
+          "Shipping takes 45 days and the retailer pays 30 days after delivery, so the money is out for 75 days. That is three blocks. The table shows the same order with the retailer paying earlier and later."
+        ],
+        "table": {
+          "columns": [
+            "Customer pays",
+            "Fees",
+            "Margin left",
+            "Annual rate"
+          ],
+          "rows": [
+            [
+              "Day 60",
+              "US$21,000",
+              "US$129,000",
+              "36.5%"
+            ],
+            [
+              "Day 75",
+              "US$31,500",
+              "US$118,500",
+              "43.8%"
+            ],
+            [
+              "Day 91",
+              "US$42,000",
+              "US$108,000",
+              "48.1%"
+            ],
+            [
+              "Day 120",
+              "US$42,000",
+              "US$108,000",
+              "36.5%"
+            ]
+          ],
+          "note": "Margin before financing is US$150,000. Annual rate = fees / US$350,000 x 365 / days, with no compounding."
+        },
+        "after": [
+          "One day past the end of a block costs a whole block. Payment on day 91 in place of day 90 adds US$10,500.",
+          "The annual rate is high because 3% per 30 days is 36.5% a year, and a part block is charged as a whole one. Use it to compare with a credit line. To decide whether to take the order, look at the margin left: US$118,500 on an order the importer could not otherwise fill.",
+          "The funder is paid first. When the retailer pays US$500,000 on day 75, the funder takes back its US$350,000 and US$31,500 of fees, and the importer receives US$118,500."
+        ]
+      },
+      {
+        "heading": "What a lender looks at",
+        "paragraphs": [
+          "The customer. The funder is repaid by your customer, so expect it to check the customer's credit as well as yours.",
+          "The purchase order. It has to be firm: a fixed quantity, price and delivery date, with no right to cancel or return.",
+          "The supplier. The funder wants evidence that the factory has delivered on time and to specification before.",
+          "The margin. A thin margin leaves little room for the fees, a delay or a short payment.",
+          "The path of the goods. Who inspects, who ships, and who holds title at each stage until delivery.",
+          "Your record. A funder will ask how many orders of this size you have delivered, and what happened on the ones that slipped."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Counting days from shipment. The fee runs from the day the supplier is paid.",
+          "Assuming the customer pays to terms. Model the order with payment two weeks late.",
+          "Leaving out other charges. A set-up fee, a wire fee or the cost of a letter of credit adds to the 3%.",
+          "Using it on orders with a low margin. At a 10% margin on the same order, fees at this rate would take US$40,500 of a US$50,000 profit.",
+          "Staying order by order after volume has grown. A standing line on receivables and inventory is priced by the year.",
+          "Forgetting the costs the funder does not cover. Freight, duty and insurance may still need your own cash."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/purchase-order-financing-calculator",
+      "name": "Purchase Order Financing Calculator",
+      "line": "Enter your own order value, supplier cost, fee and days to payment. It returns the fees, the margin left and the annual rate."
+    },
+    "book": "Bring your order book, your supplier terms and last year's accounts. We will tell you what kind of facility your volume supports.",
+    "sources": [],
+    "related": [
+      "what-does-invoice-factoring-cost-as-an-annual-rate",
+      "how-is-a-borrowing-base-calculated"
+    ]
+  },
+  {
+    "slug": "is-a-loan-cheaper-than-raising-equity",
+    "title": "Is a loan cheaper than raising equity?",
+    "answerBlock": "It depends on what the company ends up worth: raising US$5.0M at US$20.0M pre-money sells 20%, which is worth US$20.0M at a US$100M exit. A US$5.0M loan at 12% over 4 years costs US$1,320,120 of interest. The loan is cheaper at any exit above US$31.6M, provided the business can make the payments.",
+    "service": [
+      "debt-placement"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: 20% of the company or US$1.3M of interest",
+      "What a lender looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /equity-dilution-calculator. Every figure is the tool's worked example.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: 20% of the company or US$1.3M of interest",
+        "paragraphs": [
+          "A software company needs US$5.0M. An investor offers it at a US$20.0M pre-money valuation. That is US$25.0M post-money, so the investor would own 20%.",
+          "A lender offers the same US$5.0M at 12% over 4 years, repaid in equal monthly payments of US$131,669. The table prices both at four exit values."
+        ],
+        "table": {
+          "columns": [
+            "Exit value",
+            "20% is worth",
+            "Cost of equity",
+            "Loan interest"
+          ],
+          "rows": [
+            [
+              "US$25.0M",
+              "US$5.0M",
+              "US$0",
+              "US$1.32M"
+            ],
+            [
+              "US$31.6M",
+              "US$6.32M",
+              "US$1.32M",
+              "US$1.32M"
+            ],
+            [
+              "US$50.0M",
+              "US$10.0M",
+              "US$5.0M",
+              "US$1.32M"
+            ],
+            [
+              "US$100.0M",
+              "US$20.0M",
+              "US$15.0M",
+              "US$1.32M"
+            ]
+          ],
+          "note": "Cost of equity = 20% of the exit value less the US$5.0M raised. The two are equal at (US$5,000,000 + US$1,320,120) / 20% = US$31.6M."
+        },
+        "after": [
+          "At a US$100M exit in 5 years the investor makes 4.0x, or 32.0% a year, and the loan would have cost US$13,679,880 less. Below US$31.6M the equity is the cheaper money. Below US$25.0M the investor gets back less than it put in.",
+          "The loan has a cost the table does not show. US$131,669 is due every month whatever happens to revenue. Equity asks for nothing until an exit.",
+          "Some of the difference has no dollar figure. An investor may also fund the next round. A lender brings covenants and a claim on the assets."
+        ]
+      },
+      {
+        "heading": "What a lender looks at",
+        "paragraphs": [
+          "Revenue that recurs. A lender to a growing company wants contracted or repeat revenue it can follow month by month.",
+          "Cash flow against the payments. US$131,669 a month is US$1.58M a year, and the forecast has to cover it with room to spare.",
+          "Runway. A lender wants enough cash, after its loan, to reach the next milestone.",
+          "The equity behind the company. A lender will ask about the last round and whether investors can add capital.",
+          "Security and covenants. Ask what security the lender takes and which covenants it tests.",
+          "Use of the money. A lender is more comfortable funding working capital, equipment or contracted growth than funding losses."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Comparing a rate with a percentage. 12% a year and 20% of the company are different units. Put both in dollars at exit.",
+          "Valuing dilution at today's price. The 20% costs US$5.0M today and US$20.0M at a US$100M exit.",
+          "Ignoring the payments. A loan the business cannot service can cost the founders the company.",
+          "Forgetting warrants and fees on the loan, and preferences on the equity.",
+          "Treating it as one or the other. A smaller round with a loan beside it sells less of the company and keeps the payments lower.",
+          "Using only a hopeful exit value. Run the comparison at the exit you would be disappointed with as well as the one you plan for."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/equity-dilution-calculator",
+      "name": "Equity Dilution Calculator",
+      "line": "Enter your own raise, valuation, loan terms and exit value. It returns the ownership sold, its value at exit, the loan's interest and the exit value at which the two cost the same."
+    },
+    "book": "Bring your last 12 months of revenue, your forecast and the equity terms on offer. We will tell you what lenders are likely to offer.",
+    "sources": [],
+    "related": [
+      "what-does-venture-debt-cost-with-warrants",
+      "running-non-dilutive-debt-in-parallel-with-an-equity-round"
+    ]
+  },
+  {
+    "slug": "how-many-shares-does-a-convertible-note-convert-into",
+    "title": "How many shares does a convertible note convert into?",
+    "answerBlock": "Divide the principal plus accrued interest by the conversion price, which is the lower of the discounted round price and the price implied by the cap. In the example a US$500,000 note with US$60,000 of interest converts at US$1.00, against a round price of US$1.50, into 560,000 shares. That is 5.30% of the company after the round.",
+    "service": [
+      "fundraise-readiness"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: 560,000 shares at US$1.00",
+      "What a lender looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /convertible-note-calculator. Every figure is the tool's worked example.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: 560,000 shares at US$1.00",
+        "paragraphs": [
+          "A company issued a US$500,000 note at 8% simple interest, with an US$8.0M valuation cap and a 20% discount. Eighteen months later it raises US$3.0M at a US$12.0M pre-money valuation. It has 8,000,000 shares outstanding before the round.",
+          "Interest for 18 months is US$60,000, so US$560,000 converts. The round price is US$12.0M / 8,000,000 = US$1.50 a share."
+        ],
+        "table": {
+          "columns": [
+            "Method",
+            "Price per share",
+            "Shares for the note"
+          ],
+          "rows": [
+            [
+              "Round price, no discount",
+              "US$1.50",
+              "373,333"
+            ],
+            [
+              "20% discount",
+              "US$1.20",
+              "466,667"
+            ],
+            [
+              "US$8.0M cap",
+              "US$1.00",
+              "560,000"
+            ]
+          ],
+          "note": "The note converts at the lowest price, here the cap: US$8,000,000 / 8,000,000 shares."
+        },
+        "after": [
+          "New investors buy 2,000,000 shares at US$1.50. After the round there are 10,560,000 shares. The note holder has 5.30%, new investors 18.94% and existing holders 75.76%. With no note the existing holders would have kept 80.00%.",
+          "The note's shares are worth US$840,000 at the round price, 1.68 times the US$500,000 lent. The cap applies because the round is priced above US$10.0M, which is the cap divided by 0.80.",
+          "Had the round been priced at US$9.0M pre-money, the round price would be US$1.125 and the discount price US$0.90, below the cap price of US$1.00. The discount would then set the price, and the note would become 622,222 shares."
+        ]
+      },
+      {
+        "heading": "What a lender looks at",
+        "paragraphs": [
+          "Maturity. A note that has not converted by its maturity date is repayable unless its terms say otherwise. A lender will ask when each note falls due and what happens if no round closes first.",
+          "Ranking. A lender will want its loan to rank ahead of the notes, in writing.",
+          "The total outstanding. Several notes on different caps add up. A lender reads them as claims that come before the ordinary shareholders.",
+          "Conversion triggers. The size of round that forces conversion, and what the note holder receives if the company is sold first.",
+          "The share count after conversion. If a lender takes warrants, check which share count they are priced on.",
+          "Who holds the notes. A lender will ask whether the holders intend to convert or expect to be repaid."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Forgetting the interest. It converts too: 60,000 extra shares in the example.",
+          "Applying the cap and the discount together. The holder gets the better of the two.",
+          "Using the wrong share count for the cap. Whether options and other notes are counted changes the price.",
+          "Ignoring who bears the dilution. New investors may require the note to convert inside the pre-money valuation, which moves all of it onto existing holders.",
+          "Setting a cap far below the likely round. Here the note holder pays a third less per share than the new investors.",
+          "Letting a note run past maturity with no extension in writing. A note past maturity may be in default, and the next investor's diligence will find it."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/convertible-note-calculator",
+      "name": "Convertible Note Calculator",
+      "line": "Enter your own principal, interest, cap, discount and round terms. It returns the conversion price, the shares issued and ownership after the round."
+    },
+    "book": "Bring your notes, your share register and the round you have in mind. We will show you the ownership table before investors do.",
+    "sources": [],
+    "related": [
+      "checks-before-taking-a-convertible-note-to-lenders",
+      "running-non-dilutive-debt-in-parallel-with-an-equity-round"
+    ]
+  },
+  {
+    "slug": "how-much-can-you-borrow-to-buy-a-business",
+    "title": "How much can you borrow to buy a business?",
+    "answerBlock": "The loan is set by the target's EBITDA and by how well that EBITDA covers the repayments. In the example a business with US$2.0M of EBITDA is bought for US$10.0M with a US$6.0M loan, 3.0x EBITDA, and US$4.0M of equity. Repayments of US$1,195,285 a year are covered 1.67 times.",
+    "service": [
+      "transaction-advisory"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: US$6.0M of loan, US$4.0M of equity",
+      "What a lender looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /lbo-calculator. Every figure is the tool's worked example.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: US$6.0M of loan, US$4.0M of equity",
+        "paragraphs": [
+          "A buyer agrees to pay 5.0x EBITDA for a distributor earning US$2.0M, a price of US$10.0M. A lender indicates a loan of 3.0x EBITDA at 10% over 7 years, repaid in equal monthly payments of US$99,607. The table sets that case between a smaller loan and a larger one."
+        ],
+        "table": {
+          "columns": [
+            "Loan multiple",
+            "Loan",
+            "Equity needed",
+            "Cover"
+          ],
+          "rows": [
+            [
+              "2.0x",
+              "US$4.0M",
+              "US$6.0M",
+              "2.51x"
+            ],
+            [
+              "3.0x",
+              "US$6.0M",
+              "US$4.0M",
+              "1.67x"
+            ],
+            [
+              "4.0x",
+              "US$8.0M",
+              "US$2.0M",
+              "1.25x"
+            ]
+          ],
+          "note": "Cover = EBITDA / yearly repayments at 10% over 7 years, before tax and capital spending."
+        },
+        "after": [
+          "More loan means less equity and less room. At 4.0x, EBITDA has to fall only about 20% before it no longer covers the repayments. At 3.0x the figure is about 40%.",
+          "On the 3.0x case, US$2,158,571 of the loan is left after 5 years. If EBITDA has grown 5% a year to US$2,552,563 and the business sells at the same 5.0x, it is worth US$12,762,816. The buyer's US$4.0M becomes US$10,604,245, a return of 21.5% a year before fees and tax.",
+          "The gain of US$6,604,245 has two sources. The loan falls by US$3,841,429, and growth adds US$2,762,816 to the value of the business. The multiple does not change. In this example repaying the loan does more for the buyer than growth does."
+        ]
+      },
+      {
+        "heading": "What a lender looks at",
+        "paragraphs": [
+          "Quality of earnings. The EBITDA figure is checked line by line, and add-backs the lender does not accept reduce the loan.",
+          "Cover after tax and capital spending. The 1.67x above is on EBITDA. Ask the lender how it defines cover. After tax and capital spending the figure is lower.",
+          "The buyer's equity. A lender wants to see the buyer's own cash in the deal and where it comes from.",
+          "Customers and management. A lender will ask how much revenue rests on a few customers or on the departing owner.",
+          "Security and guarantees. Expect a charge over the business. On a smaller deal a lender may also ask for a personal guarantee.",
+          "The seller's role. A lender will ask whether the seller is leaving part of the price in the business and how long the owner stays for the handover."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Sizing the loan on the seller's EBITDA. Use the figure a lender will accept after its own adjustments.",
+          "Reading cover on EBITDA as cover on cash.",
+          "Counting on growth. With the multiple held at 5.0x and no growth in EBITDA, the return in the example falls to 14.4% a year.",
+          "Leaving out fees and working capital. Both need cash at closing on top of the price.",
+          "Borrowing the maximum. The 4.0x case needs half the equity and leaves half the room for EBITDA to fall.",
+          "Testing one case. Run the model with EBITDA 20% lower in the first year and see whether cover holds."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/lbo-calculator",
+      "name": "Acquisition Financing Calculator",
+      "line": "Enter the target's EBITDA, the multiples, the loan terms and your exit assumptions. It returns the equity needed, repayment cover and the return on equity at exit."
+    },
+    "book": "Bring the target's last three years of accounts and the price under discussion. We will tell you what loan the business is likely to support.",
+    "sources": [],
+    "related": [
+      "what-repayment-cover-do-lenders-want",
+      "which-ebitda-add-backs-will-a-lender-accept"
+    ]
+  },
+  {
+    "slug": "how-do-payments-on-a-seller-note-work",
+    "title": "How do payments on a seller note work?",
+    "answerBlock": "The buyer pays part of the price at closing and signs a note for the rest, repaid monthly with interest and sometimes a lump sum at the end. On a US$2.0M sale with US$1.4M down, a US$600,000 note at 8% over 5 years with a US$200,000 balloon pays US$9,444 a month. The seller collects US$2,166,633 in all.",
+    "service": [
+      "transaction-advisory"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: US$9,444 a month for five years",
+      "What a lender looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /seller-financing-calculator. Every figure is the tool's worked example.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: US$9,444 a month for five years",
+        "paragraphs": [
+          "An owner sells for US$2.0M. The buyer pays US$1.4M at closing from savings and a bank loan. The owner carries the other US$600,000 at 8% over 5 years. To keep the payments down, US$200,000 is left as a balloon due with the last payment."
+        ],
+        "table": {
+          "columns": [
+            "Year",
+            "Interest",
+            "Still owed"
+          ],
+          "rows": [
+            [
+              "1",
+              "US$45,551",
+              "US$532,224"
+            ],
+            [
+              "2",
+              "US$39,925",
+              "US$458,823"
+            ],
+            [
+              "3",
+              "US$33,833",
+              "US$379,329"
+            ],
+            [
+              "4",
+              "US$27,235",
+              "US$293,237"
+            ],
+            [
+              "5",
+              "US$20,089",
+              "US$200,000"
+            ]
+          ],
+          "note": "Payments are US$113,327 in every year. The US$200,000 still owed at the end of year 5 is the balloon. Interest totals US$166,633."
+        },
+        "after": [
+          "With no balloon the payment would be US$12,166 a month and the interest US$129,950. The balloon lowers the monthly payment by US$2,722 and leaves 10% of the price outstanding until the last day.",
+          "On day one, 30% of the price is unpaid. The seller's return for carrying it is US$166,633 of interest.",
+          "Early payments are mostly interest. In year 1 the buyer pays US$113,327 and the balance falls by US$67,776. In year 5 the same payments reduce it by US$93,237."
+        ]
+      },
+      {
+        "heading": "What a lender looks at",
+        "paragraphs": [
+          "Where the note ranks. A bank lending to the buyer may require the seller note to rank behind its loan.",
+          "Payments on the note. The bank may limit or pause them in the early years of its own loan, or if a covenant is missed.",
+          "Cover on everything. Cash flow has to cover the bank loan and the note together. Here the note alone takes US$113,327 a year.",
+          "The balloon. A lump sum due in year 5 is a refinancing, and the bank will want to see a plan for it.",
+          "The seller's stake. A bank may read a seller note as a sign that the seller stands behind the figures.",
+          "Standstill. The bank may ask the seller to agree not to enforce the note while the bank's own loan is in default."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Agreeing the price before the terms. Price, down payment, rate and security are one negotiation.",
+          "Taking no security. A note with no charge over the business and no guarantee is hard to enforce.",
+          "Setting the rate too low. Where the note ranks behind a bank loan, the rate should reflect that.",
+          "Ignoring where the balloon comes from. If the buyer cannot refinance US$200,000 in year 5, the seller waits.",
+          "Forgetting tax. Payments spread over several years can change when the gain is taxed.",
+          "Leaving default undefined. The note should say what happens after a missed payment and how quickly the seller can act."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/seller-financing-calculator",
+      "name": "Seller Financing Calculator",
+      "line": "Enter your own price, down payment, rate, term and balloon. It returns the monthly payment, a yearly schedule and the total the seller receives."
+    },
+    "book": "Bring the offer and last year's accounts. We will tell you what a lender might fund for the buyer and what that leaves for a seller note.",
+    "sources": [],
+    "related": [
+      "what-does-a-1m-business-loan-cost-each-month",
+      "what-repayment-cover-do-lenders-want"
+    ]
+  },
+  {
+    "slug": "what-goes-in-a-due-diligence-data-room",
+    "title": "What goes in a due diligence data room?",
+    "answerBlock": "The documents a buyer needs to confirm what it is paying for, grouped into finance, legal, tax, commercial and people. A core list is 25 documents, five in each group. A seller holding 16 of them is 64% ready and has 9 to find before going to buyers.",
+    "service": [
+      "transaction-advisory"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: 16 of 25 in place",
+      "What a lender looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /due-diligence-checklist. Every figure is the tool's worked example.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: 16 of 25 in place",
+        "paragraphs": [
+          "An owner planning to sell next year goes through the checklist and ticks only what exists today as a document that could be uploaded.",
+          "Finance covers three years of statements, 24 months of management accounts, the bridge to adjusted EBITDA, aged receivables and payables, and a schedule of loans. Legal, tax, commercial and people each have five items of their own."
+        ],
+        "table": {
+          "columns": [
+            "Area",
+            "In place",
+            "Missing"
+          ],
+          "rows": [
+            [
+              "Finance",
+              "4 of 5",
+              "Schedule of loans, leases and guarantees"
+            ],
+            [
+              "Legal",
+              "3 of 5",
+              "IP assignments; list of claims"
+            ],
+            [
+              "Tax",
+              "4 of 5",
+              "Transfer pricing documents"
+            ],
+            [
+              "Commercial",
+              "3 of 5",
+              "Order book and budget; property and equipment register"
+            ],
+            [
+              "People",
+              "2 of 5",
+              "Option grants; contractor agreements; benefit plans"
+            ]
+          ],
+          "note": "16 / 25 = 64%. People is the weakest area at 2 of 5."
+        },
+        "after": [
+          "The loan schedule and the transfer pricing file come from the finance team. The IP assignments and the option grants need a lawyer, and unsigned contractor agreements need the contractors.",
+          "The score only counts whether a document exists. A buyer will read what it says. A share register that exists but does not match the option grants is still a problem.",
+          "Each area answers a different question for the buyer. Finance shows what the business earns. Legal shows who owns it and what it has promised. Tax shows what it may still owe. Commercial shows where the revenue comes from, and people shows who the business depends on."
+        ]
+      },
+      {
+        "heading": "What a lender looks at",
+        "paragraphs": [
+          "The same room. When the buyer borrows to fund the purchase, its lender reads the financial, legal and tax files too.",
+          "The loan schedule. Existing facilities, security and guarantees have to be released at closing, and the lender needs the list to do it.",
+          "Change-of-control clauses. A customer contract or a lease that can be ended on a sale affects the cash flow the lender is relying on.",
+          "Adjusted EBITDA. The loan is sized on it, so every adjustment needs a document behind it.",
+          "Tax exposure. An open audit is a possible claim on the business, and a lender will ask how large it could be.",
+          "Claims. A lender will want the list of open claims, with an estimate for each, before it commits."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Starting after the buyer asks. Gaps found in diligence slow the sale and weaken the seller's position on price.",
+          "Uploading everything unsorted. A room indexed to the buyer's request list is quicker to review.",
+          "Leaving contracts unsigned or undated.",
+          "Showing management accounts that do not tie to the annual statements.",
+          "Forgetting people. Option promises made by email, and contractors who still own what they built, surface late.",
+          "Giving every bidder everything on day one. Release sensitive items, such as customer names and pay, in stages as bidders commit."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/due-diligence-checklist",
+      "name": "Due Diligence Data Room Checklist",
+      "line": "Tick the documents you already have. It returns a readiness score, the weakest area and a list of what is missing."
+    },
+    "book": "Bring the list of what you have and what is missing. We will tell you which gaps to close first and how long it is likely to take.",
+    "sources": [],
+    "related": [
+      "what-a-diligence-tracker-is-actually-for",
+      "which-ebitda-add-backs-will-a-lender-accept"
+    ]
+  },
+  {
+    "slug": "what-founders-keep-after-a-liquidation-preference",
+    "title": "What do founders keep after a liquidation preference?",
+    "answerBlock": "The sale price less net borrowings and deal costs, less whatever the preference takes first. On a US$40.0M sale with US$5.0M of net borrowings and 3% costs, US$33.8M reaches shareholders. Investors with a US$10.0M 1x non-participating preference take US$10.0M, and a founder with 40% receives US$12,693,333.",
+    "service": [
+      "transaction-advisory"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: a US$40.0M sale",
+      "What a lender looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /exit-waterfall-calculator. Every figure is the tool's worked example.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: a US$40.0M sale",
+        "paragraphs": [
+          "Investors put US$10.0M into a company for 25%, with a 1x non-participating preference. The founder owns 40% and other ordinary shareholders 35%. The company has US$5.0M of net borrowings, and a sale costs 3% of the price in fees.",
+          "At US$40.0M, shareholders receive US$40.0M less US$5.0M less US$1.2M, which is US$33.8M. The investors' 25% would be US$8.45M, so they take their US$10.0M preference. The remaining US$23.8M goes to the other 75% of the shares, and the founder holds 40 of those 75 points."
+        ],
+        "table": {
+          "columns": [
+            "Sale price",
+            "To holders",
+            "Preferred",
+            "Founder"
+          ],
+          "rows": [
+            [
+              "US$20.0M",
+              "US$14.4M",
+              "US$10.0M",
+              "US$2.35M"
+            ],
+            [
+              "US$30.0M",
+              "US$24.1M",
+              "US$10.0M",
+              "US$7.52M"
+            ],
+            [
+              "US$40.0M",
+              "US$33.8M",
+              "US$10.0M",
+              "US$12.69M"
+            ],
+            [
+              "US$60.0M",
+              "US$53.2M",
+              "US$13.3M",
+              "US$21.28M"
+            ]
+          ],
+          "note": "Above about US$46.4M the investors do better converting to ordinary shares, and the preference no longer changes the split."
+        },
+        "after": [
+          "At US$40.0M the preference costs the founder US$826,667 against a plain 40% share. At US$20.0M the founder receives 11.7% of the price while holding 40% of the shares.",
+          "If the preferred shares were participating, the investors would take US$10.0M and then 25% of the rest: US$15,950,000 at a US$40.0M price, leaving the founder US$9,520,000.",
+          "The preference matters most at low prices. At US$20.0M the investors' US$10.0M is 69% of what reaches shareholders, though they hold 25% of the shares."
+        ]
+      },
+      {
+        "heading": "What a lender looks at",
+        "paragraphs": [
+          "Repayment at closing. A sale is a change of control. Check whether your loan agreement makes the loan repayable when one happens.",
+          "Prepayment fees. Repaying early may carry a fee, which adds to the borrowings figure.",
+          "Cash and borrowings. The lender is repaid its full balance. The price adjustment nets cash against borrowings, and the definitions in the sale agreement decide what counts.",
+          "Release of security. The lender releases its charges only against payment in full, so its payoff letter sets the exact figure.",
+          "Warrants. A lender that exercises warrants shares in the proceeds.",
+          "Timing. A lender needs notice to prepare a payoff figure, and interest runs to the day of repayment."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Multiplying the price by your percentage. 40% of US$40.0M is US$16.0M. The founder in the example receives US$12.7M.",
+          "Forgetting net borrowings and costs. They take US$6.2M before any shareholder is paid.",
+          "Missing the word participating. It is worth US$3,173,333 to the founder in the example.",
+          "Ignoring options. Exercised options dilute every percentage in the table.",
+          "Leaving out tax, escrow and earn-outs. The cash on closing day is less than the headline.",
+          "Reading a 1x preference as harmless. At every price in the table below US$46.4M it moves money from the ordinary shareholders to the investors."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/exit-waterfall-calculator",
+      "name": "Exit Proceeds Calculator",
+      "line": "Enter your own sale price, net borrowings, preference terms and ownership. It returns what each group receives at four prices."
+    },
+    "book": "Bring your capitalisation table, your shareholder agreement and the offer. We will show you what each class receives at the prices under discussion.",
+    "sources": [],
+    "related": [
+      "what-is-a-good-debt-to-ebitda-ratio",
+      "which-ebitda-add-backs-will-a-lender-accept"
+    ]
   }
 ]

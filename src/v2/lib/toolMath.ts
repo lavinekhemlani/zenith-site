@@ -639,3 +639,314 @@ export function floatingRateStress(i: { borrowings: number; margin: number; refe
     breakRiseUnhedged: i.borrowings > 0 ? extra / (i.borrowings / 100) : Infinity,
   };
 }
+
+/* ---------------- batch 3 (28 Dec 2026) ---------------- */
+
+/** Blended rate = yearly interest across all facilities / total balance. Facilities with no balance are ignored. */
+export function blendedRate(facilities: { name: string; balance: number; rate: number }[]) {
+  const live = facilities.filter((f) => f.balance > 0);
+  const total = live.reduce((s, f) => s + f.balance, 0);
+  const rows = live.map((f) => ({ ...f, interest: (f.balance * f.rate) / 100 }));
+  const interest = rows.reduce((s, f) => s + f.interest, 0);
+  const blended = total > 0 ? (interest / total) * 100 : 0;
+  const dearest = rows.reduce<(typeof rows)[number] | null>((a, f) => (!a || f.rate > a.rate ? f : a), null);
+  const restBalance = dearest ? total - dearest.balance : 0;
+  const restInterest = dearest ? interest - dearest.interest : 0;
+  return {
+    rows: rows.map((f) => ({ ...f, balanceShare: total > 0 ? (f.balance / total) * 100 : 0, interestShare: interest > 0 ? (f.interest / interest) * 100 : 0 })),
+    total,
+    interest,
+    blended,
+    dearest,
+    dearestBalanceShare: dearest && total > 0 ? (dearest.balance / total) * 100 : 0,
+    dearestInterestShare: dearest && interest > 0 ? (dearest.interest / interest) * 100 : 0,
+    blendedWithoutDearest: restBalance > 0 ? (restInterest / restBalance) * 100 : 0,
+    // Interest saved each year if the dearest facility were repriced at the blended rate of the others.
+    savingIfRepriced: dearest && restBalance > 0 ? dearest.interest - (dearest.balance * restInterest) / restBalance : 0,
+  };
+}
+
+/**
+ * PIK loan. Each period the PIK rate / periods is added to the balance; the cash rate / periods is paid on the
+ * balance at the start of the period. The comparison loan pays cash rate + PIK rate in cash on a flat balance.
+ */
+export function pikLoan(i: { amount: number; cashRate: number; pikRate: number; years: number; periods: number }) {
+  const m = Math.max(1, Math.round(i.periods));
+  const n = Math.max(0, Math.round(i.years));
+  let bal = i.amount;
+  let cashPaid = 0;
+  const years: { year: number; opening: number; pik: number; cash: number; closing: number }[] = [];
+  for (let y = 1; y <= n; y++) {
+    const opening = bal;
+    let cash = 0;
+    for (let k = 0; k < m; k++) {
+      cash += (bal * i.cashRate) / 100 / m;
+      bal += (bal * i.pikRate) / 100 / m;
+    }
+    cashPaid += cash;
+    years.push({ year: y, opening, pik: bal - opening, cash, closing: bal });
+  }
+  const pikAccrued = bal - i.amount;
+  const allCashInterest = (i.amount * (i.cashRate + i.pikRate) * n) / 100;
+  return {
+    years,
+    owed: bal,
+    multiple: i.amount > 0 ? bal / i.amount : 0,
+    pikAccrued,
+    cashPaid,
+    totalCost: cashPaid + pikAccrued,
+    allCashInterest,
+    cashKept: allCashInterest - cashPaid,
+    extraCost: cashPaid + pikAccrued - allCashInterest,
+  };
+}
+
+/** Yearly rate that prices a list of year-end cash flows (index 0 = today) to zero. Bisection between -99% and 1,000%. */
+export function yearlyRate(flows: number[]) {
+  const npv = (r: number) => flows.reduce((s, c, t) => s + c / Math.pow(1 + r, t), 0);
+  let lo = -0.99, hi = 10;
+  if (npv(lo) * npv(hi) > 0) return NaN;
+  for (let k = 0; k < 200; k++) {
+    const mid = (lo + hi) / 2;
+    if (npv(lo) * npv(mid) <= 0) hi = mid;
+    else lo = mid;
+  }
+  return ((lo + hi) / 2) * 100;
+}
+
+/**
+ * Sale and leaseback against a loan on the same asset. Rent is paid at each year end and rises by the escalator.
+ * Implied rate of the lease = the yearly rate at which the sale price equals the rents plus the asset value
+ * given up at the end of the lease. The loan releases loan-to-value x asset value and leaves the asset with the owner.
+ */
+export function saleLeaseback(i: { price: number; rent: number; escalatorPct: number; years: number; endValue: number; ltvPct: number; loanRate: number }) {
+  const n = Math.max(0, Math.round(i.years));
+  const rents = Array.from({ length: n }, (_, k) => i.rent * Math.pow(1 + i.escalatorPct / 100, k));
+  const totalRent = rents.reduce((s, x) => s + x, 0);
+  const flows = [i.price, ...rents.map((x, k) => -(x + (k === n - 1 ? i.endValue : 0)))];
+  const loan = (i.price * i.ltvPct) / 100;
+  return {
+    rents,
+    totalRent,
+    lastRent: n > 0 ? rents[n - 1] : 0,
+    yieldPct: i.price > 0 ? (i.rent / i.price) * 100 : 0,
+    impliedRate: n > 0 && i.price > 0 ? yearlyRate(flows) : NaN,
+    rentOnlyRate: n > 0 && i.price > 0 && totalRent > i.price ? yearlyRate([i.price, ...rents.map((x) => -x)]) : NaN,
+    loan,
+    extraCash: i.price - loan,
+    loanInterestYear1: (loan * i.loanRate) / 100,
+    rentOverInterest: i.rent - (loan * i.loanRate) / 100,
+  };
+}
+
+/**
+ * Purchase order financing on one order. The funder pays the supplier; the fee is a percentage of the amount
+ * funded for every 30 days or part of 30 days until the customer pays. Annual rate is simple: fee / funded x 365 / days.
+ */
+export function purchaseOrderFinance(i: { order: number; cost: number; fundedPct: number; feePct: number; days: number }) {
+  const funded = (i.cost * i.fundedPct) / 100;
+  const blocks = Math.max(1, Math.ceil(i.days / 30));
+  const perBlock = (funded * i.feePct) / 100;
+  const fees = perBlock * blocks;
+  const margin = i.order - i.cost;
+  return {
+    funded,
+    ownCash: i.cost - funded,
+    blocks,
+    perBlock,
+    fees,
+    margin,
+    marginPct: i.order > 0 ? (margin / i.order) * 100 : 0,
+    marginAfter: margin - fees,
+    marginAfterPct: i.order > 0 ? ((margin - fees) / i.order) * 100 : 0,
+    feeShareOfMargin: margin > 0 ? (fees / margin) * 100 : Infinity,
+    apr: funded > 0 && i.days > 0 ? (fees / funded) * (365 / i.days) * 100 : 0,
+    nextBlockDay: blocks * 30 + 1,
+  };
+}
+
+/**
+ * Equity against a loan for the same amount. Equity: the investor's share = raise / (pre-money + raise), and its
+ * cost is that share of the exit value less the money received. Loan: equal monthly payments; its cost is the interest.
+ */
+export function creditOrEquity(i: { raise: number; preMoney: number; loanRate: number; loanYears: number; exitValue: number; exitYears: number }) {
+  const post = i.preMoney + i.raise;
+  const sold = post > 0 ? i.raise / post : 0;
+  const givenUp = sold * i.exitValue;
+  const months = Math.max(0, Math.round(i.loanYears * 12));
+  const payment = months > 0 ? monthlyPayment(i.raise, i.loanRate, months) : 0;
+  const interest = payment * months - (months > 0 ? i.raise : 0);
+  return {
+    post,
+    soldPct: sold * 100,
+    givenUp,
+    equityCost: givenUp - i.raise,
+    investorMultiple: i.raise > 0 ? givenUp / i.raise : 0,
+    investorReturnPct: i.raise > 0 && i.exitYears > 0 && givenUp > 0 ? (Math.pow(givenUp / i.raise, 1 / i.exitYears) - 1) * 100 : 0,
+    payment,
+    interest,
+    // Exit value at which the share sold is worth the raise plus the loan's interest: below it equity cost less.
+    breakEvenExit: sold > 0 ? (i.raise + interest) / sold : Infinity,
+    difference: givenUp - i.raise - interest,
+  };
+}
+
+/**
+ * Convertible note at a priced round. Interest is simple. Round price = pre-money / shares before the round.
+ * Cap price = cap / shares before the round. Discount price = round price x (1 − discount). The note converts at the lower.
+ */
+export function convertibleNote(i: { principal: number; ratePct: number; months: number; cap: number; discountPct: number; preMoney: number; newMoney: number; shares: number }) {
+  const owed = i.principal * (1 + ((i.ratePct / 100) * i.months) / 12);
+  const roundPrice = i.shares > 0 ? i.preMoney / i.shares : 0;
+  const discountPrice = roundPrice * (1 - i.discountPct / 100);
+  const capPrice = i.cap > 0 && i.shares > 0 ? i.cap / i.shares : Infinity;
+  const price = Math.min(discountPrice, capPrice);
+  const noteShares = price > 0 ? owed / price : 0;
+  const newShares = roundPrice > 0 ? i.newMoney / roundPrice : 0;
+  const total = i.shares + noteShares + newShares;
+  const noNote = i.shares + newShares;
+  return {
+    owed,
+    interest: owed - i.principal,
+    roundPrice,
+    discountPrice,
+    capPrice,
+    price,
+    capApplies: capPrice < discountPrice,
+    effectiveDiscountPct: roundPrice > 0 ? (1 - price / roundPrice) * 100 : 0,
+    noteShares,
+    newShares,
+    total,
+    notePct: total > 0 ? (noteShares / total) * 100 : 0,
+    newPct: total > 0 ? (newShares / total) * 100 : 0,
+    existingPct: total > 0 ? (i.shares / total) * 100 : 0,
+    existingPctNoNote: noNote > 0 ? (i.shares / noNote) * 100 : 0,
+    noteValue: noteShares * roundPrice,
+    noteMultiple: i.principal > 0 ? (noteShares * roundPrice) / i.principal : 0,
+  };
+}
+
+/**
+ * Buying a business with a loan. Price = EBITDA x purchase multiple; loan = EBITDA x loan multiple, repaid in equal
+ * monthly payments. Cover = year-one EBITDA / yearly repayments. At exit: value = grown EBITDA x exit multiple, less
+ * the loan still owed. Cash left after repayments is assumed spent or paid out, so none builds up.
+ */
+export function acquisitionFinance(i: { ebitda: number; buyMultiple: number; loanMultiple: number; rate: number; loanYears: number; growthPct: number; exitMultiple: number; holdYears: number }) {
+  const price = i.ebitda * i.buyMultiple;
+  const loan = Math.min(price, i.ebitda * i.loanMultiple);
+  const equity = price - loan;
+  const months = Math.max(0, Math.round(i.loanYears * 12));
+  const payment = months > 0 ? monthlyPayment(loan, i.rate, months) : 0;
+  const yearly = payment * 12;
+  const held = Math.max(0, Math.round(i.holdYears * 12));
+  const r = i.rate / 100 / 12;
+  const left = Math.max(0, months - held);
+  const balance = months === 0 ? loan : left === 0 ? 0 : r === 0 ? payment * left : (payment * (1 - Math.pow(1 + r, -left))) / r;
+  const exitEbitda = i.ebitda * Math.pow(1 + i.growthPct / 100, i.holdYears);
+  const exitValue = exitEbitda * i.exitMultiple;
+  const exitEquity = exitValue - balance;
+  const multiple = equity > 0 ? exitEquity / equity : Infinity;
+  return {
+    price,
+    loan,
+    equity,
+    equityPct: price > 0 ? (equity / price) * 100 : 0,
+    payment,
+    yearly,
+    cover: yearly > 0 ? i.ebitda / yearly : Infinity,
+    balance,
+    repaidPct: loan > 0 ? ((loan - balance) / loan) * 100 : 0,
+    exitEbitda,
+    exitValue,
+    exitEquity,
+    multiple,
+    returnPct: equity > 0 && i.holdYears > 0 && exitEquity > 0 ? (Math.pow(multiple, 1 / i.holdYears) - 1) * 100 : NaN,
+  };
+}
+
+/**
+ * Seller note. The buyer pays the down payment at closing; the rest is a note repaid in equal monthly payments
+ * with an optional balloon at the end. Yearly rows give payments, interest and the balance still owed.
+ */
+export function sellerNote(i: { price: number; down: number; rate: number; years: number; balloon: number }) {
+  const note = Math.max(0, i.price - i.down);
+  const months = Math.max(0, Math.round(i.years * 12));
+  const balloon = Math.min(Math.max(0, i.balloon), note);
+  const payment = months > 0 ? monthlyPayment(note, i.rate, months, balloon) : 0;
+  const r = i.rate / 100 / 12;
+  let bal = note;
+  const years: { year: number; paid: number; interest: number; closing: number }[] = [];
+  for (let y = 1; y <= Math.ceil(months / 12); y++) {
+    let paid = 0, interest = 0;
+    for (let k = (y - 1) * 12; k < Math.min(months, y * 12); k++) {
+      const int = bal * r;
+      interest += int;
+      paid += payment;
+      bal = bal + int - payment;
+    }
+    years.push({ year: y, paid, interest, closing: Math.max(0, bal) });
+  }
+  const totalPayments = payment * months;
+  const interest = totalPayments + balloon - note;
+  return {
+    note,
+    notePct: i.price > 0 ? (note / i.price) * 100 : 0,
+    payment,
+    balloon,
+    balloonPct: i.price > 0 ? (balloon / i.price) * 100 : 0,
+    years,
+    totalPayments,
+    interest,
+    totalReceived: i.down + totalPayments + balloon,
+  };
+}
+
+/** Data room readiness: items in place / items on the list, in total and by area. */
+export function dataRoomScore(areas: { name: string; items: boolean[] }[]) {
+  const rows = areas.map((a) => {
+    const have = a.items.filter(Boolean).length;
+    return { name: a.name, have, total: a.items.length, missing: a.items.length - have, pct: a.items.length > 0 ? (have / a.items.length) * 100 : 0 };
+  });
+  const have = rows.reduce((s, r) => s + r.have, 0);
+  const total = rows.reduce((s, r) => s + r.total, 0);
+  const weakest = rows.reduce<(typeof rows)[number] | null>((a, r) => (!a || r.pct < a.pct ? r : a), null);
+  return { rows, have, total, missing: total - have, score: total > 0 ? Math.round((have / total) * 100) : 0, weakest, complete: rows.filter((r) => r.missing === 0).length };
+}
+
+/**
+ * Exit proceeds. Equity proceeds = price − net borrowings − deal costs. Preferred holders take the larger of their
+ * preference (investment x multiple) and their share as converted; with participating preferred they take the
+ * preference and then share the rest. The founder takes a pro-rata share of what the ordinary shares receive.
+ */
+export function exitWaterfall(i: { price: number; borrowings: number; costPct: number; invested: number; prefMultiple: number; prefPct: number; founderPct: number; participating: boolean }) {
+  const at = (price: number) => {
+    const equity = Math.max(0, price - i.borrowings - (price * i.costPct) / 100);
+    const pref = Math.min(equity, i.invested * i.prefMultiple);
+    const asConverted = (equity * i.prefPct) / 100;
+    const commonPct = 100 - i.prefPct;
+    let preferred: number, founder: number, converts = false;
+    if (i.participating) {
+      preferred = pref + ((equity - pref) * i.prefPct) / 100;
+      founder = ((equity - pref) * i.founderPct) / 100;
+    } else if (asConverted > pref) {
+      converts = true;
+      preferred = asConverted;
+      founder = (equity * i.founderPct) / 100;
+    } else {
+      preferred = pref;
+      founder = commonPct > 0 ? ((equity - pref) * i.founderPct) / commonPct : 0;
+    }
+    return { price, equity, preferred, founder, others: equity - preferred - founder, converts, founderShareOfPrice: price > 0 ? (founder / price) * 100 : 0 };
+  };
+  const pref = i.invested * i.prefMultiple;
+  // Price above which non-participating preferred converts: equity x share = preference.
+  const convertEquity = i.prefPct > 0 ? (pref / i.prefPct) * 100 : Infinity;
+  const convertPrice = i.costPct < 100 ? (convertEquity + i.borrowings) / (1 - i.costPct / 100) : Infinity;
+  const headline = at(i.price);
+  return {
+    ...headline,
+    steps: [0.5, 0.75, 1, 1.5].map((k) => at(i.price * k)),
+    convertPrice,
+    noPreference: (headline.equity * i.founderPct) / 100,
+  };
+}

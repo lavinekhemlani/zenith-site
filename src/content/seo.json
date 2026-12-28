@@ -373,6 +373,46 @@
     "title": "Floating-Rate Loan Stress Test for Interest Cover | Zenith",
     "description": "See what a rise in SOFR does to your interest bill and interest cover, with and without a hedge, and the rate at which a covenant breaks."
   },
+  "/blended-interest-rate-calculator": {
+    "title": "Blended Rate Calculator for Multiple Business Loans | Zenith",
+    "description": "Work out the blended interest rate across up to four loans: weighted average rate, yearly interest, the loan that costs most and the rate a refinancing has to beat."
+  },
+  "/pik-interest-calculator": {
+    "title": "PIK Interest Calculator: Balance Owed at Maturity | Zenith",
+    "description": "Work out what a PIK loan grows to: balance by year, the amount owed at maturity, cash interest paid, and the extra cost against paying all interest in cash."
+  },
+  "/sale-leaseback-calculator": {
+    "title": "Sale and Leaseback Calculator: Implied Rate vs a Loan | Zenith",
+    "description": "Compare a sale and leaseback with a loan on the same asset: cash released, total rent, the implied yearly rate of the lease and first-year cost against loan interest."
+  },
+  "/purchase-order-financing-calculator": {
+    "title": "Purchase Order Financing Calculator: Fees and Rate | Zenith",
+    "description": "Work out what purchase order financing costs on one order: fees per 30 days, the margin left after financing, the annual rate and the cost of a late-paying customer."
+  },
+  "/equity-dilution-calculator": {
+    "title": "Equity Dilution Calculator: Equity Cost vs a Loan | Zenith",
+    "description": "Work out the ownership you sell in an equity round, what that share is worth at exit, and how it compares with the interest on a loan for the same amount."
+  },
+  "/convertible-note-calculator": {
+    "title": "Convertible Note Calculator: Cap, Discount and Shares | Zenith",
+    "description": "Work out how a convertible note converts at the next round: accrued interest, the cap price and the discount price, shares issued and ownership after the round."
+  },
+  "/lbo-calculator": {
+    "title": "LBO Calculator: Acquisition Loan, Equity and Return | Zenith",
+    "description": "A simple LBO calculator for business buyers: price from an EBITDA multiple, the loan and equity needed, repayment cover, and the return on equity at exit."
+  },
+  "/seller-financing-calculator": {
+    "title": "Seller Financing Calculator with Balloon Payment | Zenith",
+    "description": "Work out a seller note on a business sale: monthly payment, balloon, a year-by-year schedule, the total the seller receives and the share of the price at risk."
+  },
+  "/due-diligence-checklist": {
+    "title": "Due Diligence Checklist: Data Room for Business Sellers | Zenith",
+    "description": "A 25-item due diligence checklist for selling a business: finance, legal, tax, commercial and people. Tick what you have and see a readiness score and what is missing."
+  },
+  "/exit-waterfall-calculator": {
+    "title": "Exit Waterfall Calculator: Liquidation Preference | Zenith",
+    "description": "Work out what a founder takes home from a sale after loans, deal costs and a liquidation preference, at four sale prices, for participating or non-participating preferred."
+  },
   "/work/west-africa-integrated-steel-complex": {
     "title": "Steel Project Finance: Phased Funding Plan | Zenith",
     "description": "Case study: phased project finance for an integrated steel build, with senior, subordinated, mezzanine and vendor credit across a brownfield revival."
@@ -792,5 +832,45 @@
   "/insights/what-happens-to-interest-cover-if-rates-rise": {
     "title": "What Happens to Interest Cover If Rates Rise? | Zenith",
     "description": "Each point adds 1% of unhedged borrowings to the interest bill. On US$20M, half hedged, cover falls from 2.87x to a 2.50x minimum after 2.56 points."
+  },
+  "/insights/how-to-calculate-a-blended-interest-rate": {
+    "title": "How Do You Calculate a Blended Interest Rate? | Zenith",
+    "description": "Total yearly interest divided by total balance. Four loans totalling US$6.0M that cost US$531,250 a year have a blended rate of 8.85%, against a plain average of 9.88%."
+  },
+  "/insights/how-much-does-pik-interest-add-to-a-loan": {
+    "title": "How Much Does PIK Interest Add to a Loan? | Zenith",
+    "description": "PIK interest compounds onto the balance. US$10.0M for 5 years at 5% cash and 7% PIK grows to US$14,025,517 and costs US$900,887 more than 12% paid in cash."
+  },
+  "/insights/is-a-sale-and-leaseback-cheaper-than-a-loan": {
+    "title": "Is a Sale and Leaseback Cheaper Than a Loan? | Zenith",
+    "description": "Compare the implied rate of the lease with the loan rate. A US$10.0M sale leased back at US$750,000 a year rising 2.5% works out at 8.64%, against 7.50% on a 65% loan."
+  },
+  "/insights/what-does-purchase-order-financing-cost": {
+    "title": "What Does Purchase Order Financing Cost? | Zenith",
+    "description": "A fee on the amount funded for every 30 days. On a US$500,000 order with US$350,000 of supplier cost, 3% per 30 days over 75 days costs US$31,500, or 43.8% a year."
+  },
+  "/insights/is-a-loan-cheaper-than-raising-equity": {
+    "title": "Is a Loan Cheaper Than Raising Equity? | Zenith",
+    "description": "US$5.0M of equity at US$20.0M pre-money sells 20%, worth US$20.0M at a US$100M exit. The same amount as a loan at 12% over 4 years costs US$1,320,120 of interest."
+  },
+  "/insights/how-many-shares-does-a-convertible-note-convert-into": {
+    "title": "How Many Shares Does a Convertible Note Convert Into? | Zenith",
+    "description": "Principal plus interest, divided by the lower of the cap price and the discounted round price. US$560,000 at US$1.00 becomes 560,000 shares, 5.30% after the round."
+  },
+  "/insights/how-much-can-you-borrow-to-buy-a-business": {
+    "title": "How Much Can You Borrow to Buy a Business? | Zenith",
+    "description": "The loan follows the target's EBITDA and repayment cover. US$2.0M of EBITDA bought at 5.0x with a 3.0x loan needs US$4.0M of equity; repayments are covered 1.67 times."
+  },
+  "/insights/how-do-payments-on-a-seller-note-work": {
+    "title": "How Do Payments on a Seller Note Work? | Zenith",
+    "description": "Part of the price at closing, the rest on a note. US$600,000 at 8% over 5 years with a US$200,000 balloon pays US$9,444 a month; the seller collects US$2,166,633 in all."
+  },
+  "/insights/what-goes-in-a-due-diligence-data-room": {
+    "title": "What Goes in a Due Diligence Data Room? | Zenith",
+    "description": "Finance, legal, tax, commercial and people documents: a core list of 25. A seller with 16 in place is 64% ready and has 9 to find before going to buyers."
+  },
+  "/insights/what-founders-keep-after-a-liquidation-preference": {
+    "title": "What Do Founders Keep After a Liquidation Preference? | Zenith",
+    "description": "Price less net borrowings and costs, less the preference. On a US$40.0M sale with a US$10.0M 1x non-participating preference, a 40% founder receives US$12,693,333."
   }
 }

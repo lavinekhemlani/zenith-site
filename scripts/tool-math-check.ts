@@ -275,5 +275,166 @@ near("stress cover +3", fl.steps[3].cover, 2.446, 0.001);
 near("stress break rise", fl.breakRise, 2.56, 0.0001);
 near("stress break rise unhedged", fl.breakRiseUnhedged, 1.28, 0.0001);
 
+// ---------------- batch 3 ----------------
+
+// 21. Blended rate. Interest: 3,000,000 x 8.5% = 255,000; 1,500,000 x 7.25% = 108,750; 1,000,000 x 9.75% = 97,500;
+//     500,000 x 14% = 70,000. Total 531,250 on 6,000,000 = 8.854%. The mezzanine is 500,000 / 6,000,000 = 8.33% of the
+//     balance and 70,000 / 531,250 = 13.18% of the interest. Without it: 461,250 / 5,500,000 = 8.386%.
+//     Repriced at 8.386% it would cost 41,932, a saving of 28,068.
+const bl = m.blendedRate([
+  { name: "Term loan", balance: 3e6, rate: 8.5 },
+  { name: "Revolver", balance: 1.5e6, rate: 7.25 },
+  { name: "Equipment loan", balance: 1e6, rate: 9.75 },
+  { name: "Mezzanine", balance: 5e5, rate: 14 },
+]);
+near("blended interest", bl.interest, 531250, 0.01);
+near("blended rate %", bl.blended, 8.854, 0.001);
+near("blended dearest balance share %", bl.dearestBalanceShare, 8.33, 0.01);
+near("blended dearest interest share %", bl.dearestInterestShare, 13.18, 0.01);
+near("blended without dearest %", bl.blendedWithoutDearest, 8.386, 0.001);
+near("blended saving if repriced", bl.savingIfRepriced, 28068, 1);
+
+// 22. PIK loan. 10,000,000 at 5% cash and 7% PIK, compounded yearly for 5 years.
+//     Balance: 10,700,000; 11,449,000; 12,250,430; 13,107,960; 14,025,517 (x 1.07 each year). PIK added 4,025,517.
+//     Cash interest at 5% of each opening balance: 500,000 + 535,000 + 572,450 + 612,522 + 655,398 = 2,875,370.
+//     Total cost 6,900,887. The same 12% all in cash: 1,200,000 x 5 = 6,000,000. Cash kept during the term 3,124,630;
+//     extra cost 900,887.
+const pk = m.pikLoan({ amount: 1e7, cashRate: 5, pikRate: 7, years: 5, periods: 1 });
+near("pik balance year 1", pk.years[0].closing, 10700000);
+near("pik balance year 3", pk.years[2].closing, 12250430);
+near("pik owed at maturity", pk.owed, 14025517, 1);
+near("pik cash interest", pk.cashPaid, 2875370, 1);
+near("pik total cost", pk.totalCost, 6900887, 1);
+near("pik cash kept", pk.cashKept, 3124630, 1);
+near("pik extra cost", pk.extraCost, 900887, 1);
+//     Quarterly: 10,000,000 x 1.0175^20. 1.0175^4 = 1.071859; ^5 = 1.414778 -> 14,147,782.
+near("pik owed, quarterly", m.pikLoan({ amount: 1e7, cashRate: 5, pikRate: 7, years: 5, periods: 4 }).owed, 14147782, 5);
+
+// 23. Sale and leaseback. Sale 10,000,000; rent 750,000 rising 2.5% a year for 15 years; property worth 10,000,000 at the end.
+//     Rents = 750,000 x (1.025^15 - 1) / 0.025. 1.025^15 = 1.448298 -> 750,000 x 17.93193 = 13,448,945.
+//     Last rent 750,000 x 1.025^14 = 750,000 x 1.412974 = 1,059,730. Starting yield 7.5%.
+//     Implied rate: the rate at which the rents plus 10,000,000 in year 15 are worth 10,000,000 today = 8.64%
+//     (checked below by discounting). Loan at 65% = 6,500,000; first-year interest at 7.5% = 487,500.
+const sl = m.saleLeaseback({ price: 1e7, rent: 750000, escalatorPct: 2.5, years: 15, endValue: 1e7, ltvPct: 65, loanRate: 7.5 });
+near("leaseback total rent", sl.totalRent, 13448945, 2);
+near("leaseback last rent", sl.lastRent, 1059730, 1);
+near("leaseback implied rate %", sl.impliedRate, 8.64, 0.01);
+near("leaseback loan", sl.loan, 6500000);
+near("leaseback extra cash", sl.extraCash, 3500000);
+near("leaseback loan interest year 1", sl.loanInterestYear1, 487500);
+{
+  const r = sl.impliedRate / 100;
+  let pv = 0;
+  for (let k = 1; k <= 15; k++) pv += (750000 * Math.pow(1.025, k - 1)) / Math.pow(1 + r, k);
+  pv += 1e7 / Math.pow(1 + r, 15);
+  near("leaseback implied rate prices the lease back to the sale price", pv, 1e7, 1);
+}
+
+// 24. Purchase order financing. Order 500,000, supplier cost 350,000, all funded. 75 days = 3 blocks of 30 days.
+//     Fee 3% x 350,000 = 10,500 a block -> 31,500. Margin 150,000 (30%) -> 118,500 (23.7%). Fees = 21% of the margin.
+//     Annual rate = 31,500 / 350,000 x 365 / 75 = 9% x 4.8667 = 43.8%. A fourth block starts on day 91.
+const po = m.purchaseOrderFinance({ order: 5e5, cost: 3.5e5, fundedPct: 100, feePct: 3, days: 75 });
+near("po blocks", po.blocks, 3, 0);
+near("po fees", po.fees, 31500, 0.01);
+near("po margin after", po.marginAfter, 118500, 0.01);
+near("po margin after %", po.marginAfterPct, 23.7, 0.001);
+near("po fee share of margin %", po.feeShareOfMargin, 21, 0.001);
+near("po annual rate %", po.apr, 43.8, 0.01);
+near("po next block day", po.nextBlockDay, 91, 0);
+
+// 25. Credit or equity. 5,000,000 at 20,000,000 pre-money: 5 / 25 = 20% sold. At a 100,000,000 exit that is 20,000,000,
+//     15,000,000 more than the money raised, 4.0x in 5 years = 4^(1/5) - 1 = 31.95% a year.
+//     Loan: 12% over 48 months. 1.01^-48 = 0.620260; payment = 50,000 / 0.379740 = 131,669; x 48 = 6,320,120; interest 1,320,120.
+//     Equity costs the same as the loan at an exit of (5,000,000 + 1,320,120) / 0.20 = 31,600,600.
+const ce = m.creditOrEquity({ raise: 5e6, preMoney: 2e7, loanRate: 12, loanYears: 4, exitValue: 1e8, exitYears: 5 });
+near("equity sold %", ce.soldPct, 20, 0.0001);
+near("equity given up", ce.givenUp, 2e7);
+near("equity cost", ce.equityCost, 1.5e7);
+near("equity investor return %", ce.investorReturnPct, 31.95, 0.01);
+near("equity loan payment", ce.payment, 131669, 1);
+near("equity loan interest", ce.interest, 1320120, 20);
+near("equity break-even exit", ce.breakEvenExit, 31600600, 100);
+
+// 26. Convertible note. 500,000 at 8% simple for 18 months = 560,000. Round: 12,000,000 pre-money on 8,000,000 shares = 1.50.
+//     Discount price 1.50 x 0.8 = 1.20. Cap price 8,000,000 / 8,000,000 = 1.00, the lower. Shares = 560,000 / 1.00 = 560,000.
+//     New investors: 3,000,000 / 1.50 = 2,000,000 shares. Total 10,560,000. Note 5.303%, new 18.939%, existing 75.758%
+//     (80% with no note). Note shares at 1.50 = 840,000 = 1.68x the principal. Effective discount 33.33%.
+const cn = m.convertibleNote({ principal: 5e5, ratePct: 8, months: 18, cap: 8e6, discountPct: 20, preMoney: 12e6, newMoney: 3e6, shares: 8e6 });
+near("note owed", cn.owed, 560000, 0.01);
+near("note round price", cn.roundPrice, 1.5, 0.0001);
+near("note conversion price", cn.price, 1, 0.0001);
+near("note shares", cn.noteShares, 560000, 0.01);
+near("note ownership %", cn.notePct, 5.303, 0.001);
+near("note new investors %", cn.newPct, 18.939, 0.001);
+near("note existing holders %", cn.existingPct, 75.758, 0.001);
+near("note value at round price", cn.noteValue, 840000, 0.01);
+near("note effective discount %", cn.effectiveDiscountPct, 33.33, 0.01);
+//     With no cap the 20% discount sets the price: 560,000 / 1.20 = 466,667 shares.
+near("note shares, no cap", m.convertibleNote({ principal: 5e5, ratePct: 8, months: 18, cap: 0, discountPct: 20, preMoney: 12e6, newMoney: 3e6, shares: 8e6 }).noteShares, 466667, 1);
+
+// 27. Acquisition financing. EBITDA 2,000,000 x 5.0 = 10,000,000 price; loan 3.0x = 6,000,000; equity 4,000,000 (40%).
+//     10% over 84 months: r = 0.0083333; 1.0083333^-84 = 0.498029; payment = 50,000 / 0.501971 = 99,607; x 12 = 1,195,285.
+//     Cover = 2,000,000 / 1,195,285 = 1.67x. After 60 payments 24 are left: 1.0083333^-24 = 0.819410;
+//     99,607 x (1 - 0.819410) / 0.0083333 = 2,158,571 still owed (64% repaid).
+//     Exit: 2,000,000 x 1.05^5 = 2,552,563 x 5.0 = 12,762,816; less 2,158,571 = 10,604,245 = 2.65x = 21.5% a year.
+const aq = m.acquisitionFinance({ ebitda: 2e6, buyMultiple: 5, loanMultiple: 3, rate: 10, loanYears: 7, growthPct: 5, exitMultiple: 5, holdYears: 5 });
+near("acquisition price", aq.price, 1e7);
+near("acquisition equity", aq.equity, 4e6);
+near("acquisition payment", aq.payment, 99607, 1);
+near("acquisition cover", aq.cover, 1.673, 0.001);
+near("acquisition balance at exit", aq.balance, 2158571, 30);
+near("acquisition exit value", aq.exitValue, 12762816, 1);
+near("acquisition exit equity", aq.exitEquity, 10604245, 30);
+near("acquisition multiple", aq.multiple, 2.651, 0.001);
+near("acquisition return %", aq.returnPct, 21.53, 0.01);
+
+// 28. Seller note. Price 2,000,000, 1,400,000 down, note 600,000 (30%) at 8% over 60 months with a 200,000 balloon.
+//     r = 0.0066667; 1.0066667^-60 = 0.671210. Balloon today = 134,242; 600,000 - 134,242 = 465,758;
+//     payment = 465,758 x 0.0066667 / 0.328790 = 9,444. 60 payments = 566,633; + balloon 200,000 = 766,633; interest 166,633.
+//     Seller receives 1,400,000 + 766,633 = 2,166,633. Year 1: interest 45,551, balance 532,224.
+const sn = m.sellerNote({ price: 2e6, down: 1.4e6, rate: 8, years: 5, balloon: 2e5 });
+near("seller note", sn.note, 600000);
+near("seller note payment", sn.payment, 9444, 0.5);
+near("seller note interest", sn.interest, 166633, 5);
+near("seller total received", sn.totalReceived, 2166633, 5);
+near("seller note year 1 interest", sn.years[0].interest, 45551, 2);
+near("seller note year 1 balance", sn.years[0].closing, 532224, 5);
+near("seller note final balance", sn.years[4].closing, 200000, 1);
+
+// 29. Data room. Finance 4 of 5, legal 3 of 5, tax 4 of 5, commercial 3 of 5, people 2 of 5 = 16 of 25 = 64%.
+//     Nine items missing; people is the weakest area at 40%.
+const T = true, F = false;
+const dr = m.dataRoomScore([
+  { name: "Finance", items: [T, T, T, T, F] },
+  { name: "Legal", items: [T, T, T, F, F] },
+  { name: "Tax", items: [T, T, T, T, F] },
+  { name: "Commercial", items: [T, T, T, F, F] },
+  { name: "People", items: [T, T, F, F, F] },
+]);
+near("data room items", dr.have, 16, 0);
+near("data room score", dr.score, 64, 0);
+near("data room missing", dr.missing, 9, 0);
+near("data room weakest %", dr.weakest!.pct, 40, 0);
+
+// 30. Exit proceeds. Price 40,000,000 less 5,000,000 of net borrowings and 3% costs (1,200,000) = 33,800,000 for shareholders.
+//     Preferred: 10,000,000 at 1x, 25% as converted = 8,450,000, so it takes the 10,000,000. 23,800,000 is left for
+//     75% of the shares; the founder's 40 / 75 = 12,693,333. With no preference: 40% x 33,800,000 = 13,520,000 (826,667 more).
+//     Conversion pays above 10,000,000 / 25% = 40,000,000 of equity = (40,000,000 + 5,000,000) / 0.97 = 46,391,753.
+//     At 20,000,000: equity 14,400,000; founder 4,400,000 x 40 / 75 = 2,346,667.
+//     At 60,000,000: equity 53,200,000; preferred converts for 13,300,000; founder 21,280,000.
+//     Participating at 40,000,000: preferred 10,000,000 + 25% x 23,800,000 = 15,950,000; founder 40% x 23,800,000 = 9,520,000.
+const xw = { price: 4e7, borrowings: 5e6, costPct: 3, invested: 1e7, prefMultiple: 1, prefPct: 25, founderPct: 40 };
+const ex = m.exitWaterfall({ ...xw, participating: false });
+near("exit equity proceeds", ex.equity, 33800000);
+near("exit preferred", ex.preferred, 1e7);
+near("exit founder", ex.founder, 12693333, 1);
+near("exit founder, no preference", ex.noPreference, 13520000);
+near("exit conversion price", ex.convertPrice, 46391753, 1);
+near("exit founder at half price", ex.steps[0].founder, 2346667, 1);
+near("exit founder at 1.5x price", ex.steps[3].founder, 21280000);
+const exP = m.exitWaterfall({ ...xw, participating: true });
+near("exit preferred, participating", exP.preferred, 15950000);
+near("exit founder, participating", exP.founder, 9520000);
+
 console.log(bad ? `\n${bad} FAILED` : "\nall checks pass");
 process.exit(bad ? 1 : 0);
