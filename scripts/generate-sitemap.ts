@@ -107,6 +107,16 @@ const TOOL_LASTMOD_BY_PATH: Record<string, string> = {
   "/seller-financing-calculator": "2026-12-28",
   "/due-diligence-checklist": "2026-12-28",
   "/exit-waterfall-calculator": "2026-12-28",
+  "/earn-out-calculator": "2026-12-28",
+  "/credit-enhancement-calculator": "2026-12-28",
+  "/npl-portfolio-valuation-calculator": "2026-12-28",
+  "/letter-of-credit-cost-calculator": "2026-12-28",
+  "/founder-secondary-sale-calculator": "2026-12-28",
+  "/management-fee-calculator": "2026-12-28",
+  "/ship-finance-calculator": "2026-12-28",
+  "/npv-irr-calculator": "2026-12-28",
+  "/wacc-calculator": "2026-12-28",
+  "/free-cash-flow-calculator": "2026-12-28",
 };
 const toolRoutes: SitemapEntry[] = existsSync(TOOLS_DIR)
   ? readdirSync(TOOLS_DIR)

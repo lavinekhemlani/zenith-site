@@ -436,5 +436,133 @@ const exP = m.exitWaterfall({ ...xw, participating: true });
 near("exit preferred, participating", exP.preferred, 15950000);
 near("exit founder, participating", exP.founder, 9520000);
 
+// 31. Earn-out. 8,000,000 at closing plus up to 2,000,000 on year-two EBITDA: nothing at or below 1,600,000, all of it at 2,000,000.
+//     At 1,500,000: 0. At 1,800,000: (1,800,000 - 1,600,000) / 400,000 = 50% -> 1,000,000. At 2,100,000: 2,000,000.
+//     Expected = 25% x 0 + 50% x 1,000,000 + 25% x 2,000,000 = 1,000,000. 1.12^2 = 1.2544; 1,000,000 / 1.2544 = 797,194.
+//     Value today = 8,797,194 = 87.97% of the 10,000,000 headline.
+const eout = m.earnOut({ upfront: 8e6, max: 2e6, threshold: 1.6e6, target: 2e6, cases: [{ result: 1.5e6, prob: 25 }, { result: 1.8e6, prob: 50 }, { result: 2.1e6, prob: 25 }], years: 2, rate: 12 });
+near("earn-out low case", eout.cases[0].payout, 0);
+near("earn-out base case", eout.cases[1].payout, 1000000);
+near("earn-out high case", eout.cases[2].payout, 2000000);
+near("earn-out expected", eout.expected, 1000000);
+near("earn-out value today", eout.pv, 797194, 1);
+near("earn-out deal value today", eout.valueToday, 8797194, 1);
+near("earn-out % of headline", eout.valuePct, 87.97, 0.01);
+
+// 32. Credit enhancement. Pool 50,000,000, expected loss 6%, multiple 3: required 18%.
+//     Excess spread 4% a year x 1.5 years x 50% credit = 3%. Reserve 1%. Subordination = 18 - 3 - 1 = 14% = 7,000,000.
+//     Advance rate 86% = 43,000,000. At 2x: 12 - 4 = 8%. At 4x: 24 - 4 = 20%. At 5x: 30 - 4 = 26%.
+const cen = m.creditEnhancement({ pool: 5e7, lossPct: 6, multiple: 3, spreadPct: 4, life: 1.5, creditPct: 50, reservePct: 1 });
+near("enhancement required %", cen.required, 18, 0.0001);
+near("enhancement spread credit %", cen.spreadCredit, 3, 0.0001);
+near("enhancement subordination %", cen.subordination, 14, 0.0001);
+near("enhancement advance rate %", cen.advance, 86, 0.0001);
+near("enhancement senior", cen.senior, 43000000);
+near("enhancement junior", cen.junior, 7000000);
+near("enhancement subordination at 2x", cen.steps[0].subordination, 8, 0.0001);
+near("enhancement subordination at 5x", cen.steps[3].subordination, 26, 0.0001);
+
+// 33. Non-performing loans. Face 20,000,000. Gross recoveries 1,600,000 + 1,400,000 + 1,000,000 + 600,000 + 400,000 = 5,000,000 (25%).
+//     Less 25% collection cost: 1,200,000, 1,050,000, 750,000, 450,000, 300,000 = 3,750,000.
+//     At 15%: 1,200,000 / 1.15 = 1,043,478; 1,050,000 / 1.3225 = 793,951; 750,000 / 1.520875 = 493,137;
+//     450,000 / 1.749006 = 257,289; 300,000 / 2.011357 = 149,153. Sum 2,737,008 = 13.69% of face. 3,750,000 / 2,737,008 = 1.37x.
+//     At 10%: 1,090,909 + 867,769 + 563,486 + 307,356 + 186,276 = 3,015,796 = 15.08%.
+const npl = m.nplValue({ face: 2e7, recoveries: [1.6e6, 1.4e6, 1e6, 6e5, 4e5], costPct: 25, rate: 15 });
+near("npl gross recoveries", npl.gross, 5000000);
+near("npl net recoveries", npl.netTotal, 3750000);
+near("npl price", npl.price, 2737008, 2);
+near("npl % of face", npl.pctOfFace, 13.69, 0.01);
+near("npl multiple", npl.multiple, 1.37, 0.005);
+near("npl price at 10%", npl.steps[0].price, 3015796, 2);
+
+// 34. Letter of credit. Cargo 5,000,000, 10,000 tonnes, open 90 days. Issuance 5,000,000 x 1% x 90 / 360 = 12,500.
+//     Confirmation 5,000,000 x 1.5% x 90 / 360 = 18,750. Discounting 5,000,000 x 7% x 60 / 360 = 58,333. Fixed 2,500.
+//     Total 92,083 = 1.842% of the cargo = 9.21 a tonne. Annual rate = 1.8417% x 360 / 90 = 7.37%.
+const loc = m.letterOfCreditCost({ value: 5e6, tonnes: 10000, issuePct: 1, confirmPct: 1.5, days: 90, discountPct: 7, discountDays: 60, fixed: 2500 });
+near("loc issuance", loc.issuance, 12500);
+near("loc confirmation", loc.confirmation, 18750);
+near("loc discounting", loc.discounting, 58333, 1);
+near("loc total", loc.total, 92083, 1);
+near("loc % of cargo", loc.pctOfValue, 1.842, 0.001);
+near("loc per tonne", loc.perTonne, 9.21, 0.005);
+near("loc annual rate %", loc.annualPct, 7.37, 0.005);
+
+// 35. Founder secondary. 4,000,000 of 10,000,000 shares (40%). Round price 5.00 less 20% = 4.00. Sell 400,000: 1,600,000.
+//     3,600,000 shares kept = 36%. Discount given up = 400,000 x 1.00 = 400,000. Sold shares are worth 4.00 each when
+//     the company is worth 40,000,000. At a 100,000,000 exit: 10.00 a share; kept 36,000,000; the sold shares would be 4,000,000;
+//     with the sale 37,600,000 against 40,000,000 without. At 25,000,000: 2.50 a share; 9,000,000 + 1,600,000 = 10,600,000 against 10,000,000.
+const fsec = m.founderSecondary({ held: 4e6, total: 1e7, roundPrice: 5, discountPct: 20, sell: 4e5, exits: [2.5e7, 5e7, 1e8, 2e8] });
+near("secondary price", fsec.price, 4, 0.0001);
+near("secondary proceeds", fsec.proceeds, 1600000);
+near("secondary ownership after %", fsec.after, 36, 0.0001);
+near("secondary discount cost", fsec.discountCost, 400000);
+near("secondary break-even exit", fsec.breakEvenExit, 40000000);
+near("secondary total at 100M", fsec.exits[2].total, 37600000);
+near("secondary no sale at 100M", fsec.exits[2].noSale, 40000000);
+near("secondary total at 25M", fsec.exits[0].total, 10600000);
+
+// 36. Management fee. 100,000,000 fund, 2% of commitments for 5 years = 2,000,000 a year = 10,000,000.
+//     Then 1.5% of invested capital: 80,000,000, 64,000,000, 48,000,000, 32,000,000, 16,000,000
+//     -> 1,200,000 + 960,000 + 720,000 + 480,000 + 240,000 = 3,600,000. Total 13,600,000 = 13.6% of commitments.
+//     Flat 2% for 10 years = 20,000,000, so the step-down saves 6,400,000. Left to invest 86,400,000.
+const mfee = m.managementFee({ fund: 1e8, ratePct: 2, investYears: 5, laterPct: 1.5, term: 10, investedPct: 80 });
+near("fee year 1", mfee.years[0].fee, 2000000);
+near("fee year 6", mfee.years[5].fee, 1200000);
+near("fee year 10", mfee.years[9].fee, 240000);
+near("fee total", mfee.total, 13600000);
+near("fee % of fund", mfee.pctOfFund, 13.6, 0.0001);
+near("fee saving against flat", mfee.saving, 6400000);
+near("fee left to invest", mfee.toInvest, 86400000);
+
+// 37. Ship loan. Vessel 30,000,000, loan 18,000,000 (60%), 7.5%, 5 years on a 15-year profile.
+//     Instalment = 18,000,000 / 60 quarters = 300,000. First interest = 18,000,000 x 7.5% / 4 = 337,500.
+//     Year 1 interest = (18.0 + 17.7 + 17.4 + 17.1)M x 1.875% = 1,316,250. Balance after year 1 = 16,800,000.
+//     Balloon = 18,000,000 - 20 x 300,000 = 12,000,000. Interest over 5 years: balances fall 300,000 a quarter from
+//     18,000,000 to 12,300,000, average 15,150,000 x 20 x 1.875% = 5,681,250.
+//     Clause at 130%: vessel must be worth 23,400,000, a fall of 22%. Value after year 1 at 5% decline = 28,500,000;
+//     loan-to-value 16,800,000 / 28,500,000 = 58.95%. After year 5: 30,000,000 x 0.95^5 = 23,213,428; 12,000,000 / 23,213,428 = 51.69%.
+const shp = m.shipLoan({ value: 3e7, loan: 1.8e7, rate: 7.5, term: 5, profile: 15, coverPct: 130, declinePct: 5 });
+near("ship instalment", shp.instalment, 300000);
+near("ship first payment", shp.firstPayment, 637500);
+near("ship year 1 interest", shp.years[0].interest, 1316250);
+near("ship balloon", shp.balloon, 12000000);
+near("ship total interest", shp.totalInterest, 5681250);
+near("ship minimum value", shp.minValue, 23400000);
+near("ship room %", shp.roomPct, 22, 0.0001);
+near("ship ltv year 1 %", shp.years[0].ltv, 58.95, 0.01);
+near("ship ltv year 5 %", shp.years[4].ltv, 51.69, 0.01);
+
+// 38. NPV and IRR. Outlay 1,000,000; cash flows 250,000, 300,000, 350,000, 350,000, 300,000; 10%.
+//     227,273 + 247,934 + 262,960 + 239,055 + 186,276 = 1,163,498. NPV = 163,498.
+//     At 15% NPV = 217,391 + 226,843 + 230,131 + 200,114 + 149,153 - 1,000,000 = 23,632; at 16% it is -1,168,
+//     so IRR = 15 + 23,632 / 24,800 = 15.95%. Payback: 900,000 back after year 3, 100,000 / 350,000 = 0.29 -> 3.29 years.
+//     Discounted: 977,222 back after year 4; 22,778 / 186,276 = 0.12 -> 4.12 years.
+const nvi = m.npvIrr({ outlay: 1e6, flows: [250000, 300000, 350000, 350000, 300000], rate: 10 });
+near("npv", nvi.npv, 163498, 1);
+near("npv at 15%", m.npvAt(1e6, [250000, 300000, 350000, 350000, 300000], 15), 23632, 1);
+near("irr %", nvi.irr, 15.95, 0.005);
+near("payback years", nvi.payback, 3.29, 0.005);
+near("discounted payback years", nvi.discountedPayback, 4.12, 0.005);
+near("profitability index", nvi.index, 1.16, 0.005);
+
+// 39. WACC. Equity 60,000,000, borrowings 40,000,000: 60% and 40%. Cost of equity = 4 + 1.2 x 5 = 10%.
+//     After-tax cost of borrowing = 8 x (1 - 0.25) = 6%. WACC = 0.6 x 10 + 0.4 x 6 = 6.0 + 2.4 = 8.4%. Before the tax saving: 9.2%.
+const wc4 = m.wacc({ equity: 6e7, borrowings: 4e7, riskFree: 4, beta: 1.2, premium: 5, borrowRate: 8, taxPct: 25 });
+near("wacc cost of equity %", wc4.costEquity, 10, 0.0001);
+near("wacc after-tax borrowing %", wc4.afterTax, 6, 0.0001);
+near("wacc %", wc4.wacc, 8.4, 0.0001);
+near("wacc before tax saving %", wc4.preTax, 9.2, 0.0001);
+
+// 40. Free cash flow. EBITDA 5,000,000 - tax 800,000 - capital spending 1,200,000 - working capital 400,000 = 2,600,000 (52% of EBITDA).
+//     Less interest 600,000 = 2,000,000 = 8% of 25,000,000 revenue. Less repayments 1,000,000 = 1,000,000 left.
+//     Cover = 2,600,000 / 1,600,000 = 1.625.
+const fcf = m.freeCashFlow({ revenue: 2.5e7, ebitda: 5e6, tax: 8e5, capex: 1.2e6, wcIncrease: 4e5, interest: 6e5, principal: 1e6 });
+near("fcf before interest", fcf.beforeInterest, 2600000);
+near("fcf after interest", fcf.afterInterest, 2000000);
+near("fcf left after repayments", fcf.left, 1000000);
+near("fcf conversion %", fcf.conversion, 52, 0.0001);
+near("fcf margin %", fcf.margin, 8, 0.0001);
+near("fcf cover", fcf.cover, 1.625, 0.0001);
+
 console.log(bad ? `\n${bad} FAILED` : "\nall checks pass");
 process.exit(bad ? 1 : 0);

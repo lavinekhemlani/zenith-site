@@ -4047,5 +4047,1019 @@
       "what-is-a-good-debt-to-ebitda-ratio",
       "which-ebitda-add-backs-will-a-lender-accept"
     ]
+  },
+  {
+    "slug": "what-is-an-earn-out-worth-to-a-seller",
+    "title": "What is an earn-out worth to a seller?",
+    "answerBlock": "Its expected payout, discounted for the wait and for the risk that the buyer does not pay. On an offer of US$8.0M at closing plus up to US$2.0M on year-two EBITDA, a seller who sees a 25% chance of nothing, 50% of US$1.0M and 25% of US$2.0M has an expected payout of US$1.0M. At 12% over two years that is worth US$797,194 today.",
+    "service": [
+      "transaction-advisory"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: a US$10.0M offer",
+      "What a buyer looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /earn-out-calculator. Every figure is the tool's worked example.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: a US$10.0M offer",
+        "paragraphs": [
+          "A buyer offers US$10.0M for a business. US$8.0M is paid at closing. Up to US$2.0M follows on EBITDA in the second year after the sale.",
+          "Nothing is paid if EBITDA is US$1.6M or less. The full US$2.0M is paid if EBITDA reaches US$2.0M or more, and between the two the payout rises in a straight line. The owner sets out three results and a chance for each."
+        ],
+        "table": {
+          "columns": [
+            "Case",
+            "EBITDA",
+            "Chance",
+            "Payout"
+          ],
+          "rows": [
+            [
+              "Low",
+              "US$1.5M",
+              "25%",
+              "US$0"
+            ],
+            [
+              "Middle",
+              "US$1.8M",
+              "50%",
+              "US$1.0M"
+            ],
+            [
+              "High",
+              "US$2.1M",
+              "25%",
+              "US$2.0M"
+            ]
+          ],
+          "note": "Expected payout: 25% x 0 + 50% x US$1.0M + 25% x US$2.0M = US$1.0M."
+        },
+        "after": [
+          "The middle case sits halfway between the threshold and the target, so it pays half the maximum.",
+          "The payout arrives in two years. Discounted at 12%, US$1.0M is worth US$797,194 today. Add the US$8.0M at closing and the offer is worth US$8,797,194, which is 88.0% of the headline.",
+          "An all-cash offer of US$8.8M would be worth as much. If the owner thought the low case had a 50% chance and the middle case 25%, the expected payout would fall to US$750,000 and its value today to US$597,895.",
+          "The probabilities matter more than the discount rate. At 8% the US$1.0M expected payout is worth US$857,339 today, and at 16% it is worth US$743,163. Halving the chance of the middle case moved the value further than either."
+        ]
+      },
+      {
+        "heading": "What a buyer looks at",
+        "paragraphs": [
+          "The gap on price. An earn-out is one way to close a gap between the seller's forecast and what the buyer will pay at closing.",
+          "The measure. On an EBITDA measure, costs the buyer adds after closing reduce the payout unless the agreement excludes them.",
+          "Control. The buyer may ask for freedom to run the business as it sees fit. Check what the agreement lets it change.",
+          "The cap. The maximum limits what the buyer can owe, however well the business does.",
+          "Its lenders. A loan agreement on the buyer's side may restrict earn-out payments while the loan is outstanding, so ask where the payment ranks.",
+          "Set-off. The buyer may ask for the right to deduct warranty claims from the earn-out."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Counting the headline as the price. In the example US$10.0M is worth US$8.8M.",
+          "Using only one case. Here the middle case happens to equal the expected payout. Move 25 points of chance from the middle case to the low case and the expected payout falls to US$750,000.",
+          "Leaving the measure undefined. EBITDA after the buyer's head-office charges is a different number from EBITDA before them.",
+          "Ignoring the buyer's ability to pay. An earn-out is a claim on the buyer in two years, and it is unsecured unless the agreement says otherwise.",
+          "Accepting a cliff. If US$1 below target pays nothing, a small miss costs the whole amount. A sliding scale, as here, pays in proportion.",
+          "Forgetting tax. When the earn-out is taxed, and at what rate, depends on your country and on how the agreement is drafted."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/earn-out-calculator",
+      "name": "Earn-Out Calculator",
+      "line": "Enter your own cash at closing, earn-out terms, three cases and a discount rate. It returns the payout in each case, the expected payout and its value today."
+    },
+    "book": "Bring the offer letter and your forecast. We will tell you what the earn-out is worth and which terms to ask the buyer to change.",
+    "sources": [],
+    "related": [
+      "how-do-payments-on-a-seller-note-work",
+      "what-founders-keep-after-a-liquidation-preference"
+    ]
+  },
+  {
+    "slug": "how-much-credit-enhancement-does-a-loan-pool-need",
+    "title": "How much credit enhancement does a loan pool need?",
+    "answerBlock": "Enough to absorb a stressed level of loss before the senior funder is touched. A simple method multiplies the pool's expected loss by a stress multiple. A US$50.0M pool with a 6% expected loss and a multiple of 3 needs 18%. After 3% of credit for excess spread and a 1% reserve, the originator funds 14%, and the advance rate is 86%.",
+    "service": [
+      "debt-placement"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: a US$50.0M pool",
+      "What a lender looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /credit-enhancement-calculator. Every figure is the tool's worked example.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: a US$50.0M pool",
+        "paragraphs": [
+          "An originator has US$50.0M of eligible consumer loans. Its own vintage data shows an expected lifetime loss of 6%, net of recoveries. The funder applies a stress multiple of 3, so the structure has to withstand an 18% loss.",
+          "Part of that protection comes from excess spread. The loans earn 4% a year after funding cost, servicing and losses, and have an average life of 1.5 years, which is 6% over their life. The funder counts half of it, 3%. A cash reserve of 1% of the pool counts in full."
+        ],
+        "table": {
+          "columns": [
+            "Multiple",
+            "Required",
+            "You fund",
+            "Advance rate"
+          ],
+          "rows": [
+            [
+              "2x",
+              "12.0%",
+              "8.0%",
+              "92.0%"
+            ],
+            [
+              "3x",
+              "18.0%",
+              "14.0%",
+              "86.0%"
+            ],
+            [
+              "4x",
+              "24.0%",
+              "20.0%",
+              "80.0%"
+            ],
+            [
+              "5x",
+              "30.0%",
+              "26.0%",
+              "74.0%"
+            ]
+          ],
+          "note": "You fund = required enhancement less 3% of excess spread credit and a 1% reserve."
+        },
+        "after": [
+          "At a multiple of 3 the originator funds 14% of the pool, US$7.0M, and the senior funder advances US$43.0M.",
+          "Each step in the multiple moves the subordination by the full expected loss, 6 points. Moving from 3 to 4 costs the originator another US$3.0M of capital on this pool.",
+          "To write US$10.0M of new loans at an 86% advance rate, the originator needs US$1.4M of its own money, plus the reserve.",
+          "If the funder gave no credit for excess spread, the originator would fund 17% at a multiple of 3. That is US$8.5M on this pool, and the advance rate would be 83%."
+        ]
+      },
+      {
+        "heading": "What a lender looks at",
+        "paragraphs": [
+          "Loss history by vintage. The expected loss comes from how each month's lending has performed over time. A funder reads it from the loan tape.",
+          "Length of history. With few seasoned vintages a funder has less to go on and may set a higher multiple.",
+          "Excess spread. It is earned over time and shrinks when losses rise, so a funder may give credit for only part of it, or none.",
+          "Concentration. Limits by borrower, region or product take loans out of the eligible pool.",
+          "Triggers. If delinquencies or losses pass set levels, cash that would go to the originator is held back or used to repay the senior funder.",
+          "Servicing. The funder will ask who collects the loans if the originator fails, and may require a back-up servicer."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Using gross yield for excess spread. It is what remains after funding cost, servicing and losses.",
+          "Quoting the advance rate on the whole book. It applies to eligible loans only.",
+          "Mixing up yearly and lifetime loss. The multiple is applied to lifetime loss.",
+          "Treating the reserve as free. It is cash the originator has to put in.",
+          "Assuming the multiple is fixed. It is set by the funder, and better data can change it.",
+          "Planning growth on the senior line alone. Every US$1.0M lent needs US$140,000 of the originator's capital in this example, plus US$10,000 for the reserve."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/credit-enhancement-calculator",
+      "name": "Credit Enhancement Calculator",
+      "line": "Enter your own pool, expected loss, stress multiple, excess spread and reserve. It returns the subordination you fund and the advance rate at four multiples."
+    },
+    "book": "Bring your loan tape and your loss data by vintage. We will tell you how a funder is likely to size the enhancement and which funders fit.",
+    "sources": [],
+    "related": [
+      "how-lenders-size-a-warehouse-facility",
+      "what-a-credit-committee-looks-for-in-a-loan-tape"
+    ]
+  },
+  {
+    "slug": "how-is-a-non-performing-loan-portfolio-priced",
+    "title": "How is a non-performing loan portfolio priced?",
+    "answerBlock": "On the cash it is still expected to collect, net of the cost of collecting, discounted at the buyer's required return. A US$20.0M book expected to recover US$5.0M over five years, at a 25% collection cost, yields US$3.75M net. Discounted at 15% that is US$2,737,008, or 13.7% of face value.",
+    "service": [
+      "debt-placement"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: a US$20.0M book",
+      "What a buyer looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /npl-portfolio-valuation-calculator. Every figure is the tool's worked example.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: a US$20.0M book",
+        "paragraphs": [
+          "A lender holds US$20.0M of unsecured consumer loans that are more than 180 days past due. From its own collection history it expects to recover US$1.6M, US$1.4M, US$1.0M, US$0.6M and US$0.4M over the next five years. That is US$5.0M, 25% of face.",
+          "Collecting costs 25% of what comes in, for staff, agencies and legal fees. The net amounts are US$1.2M, US$1.05M, US$0.75M, US$0.45M and US$0.3M, US$3.75M in all. A buyer discounts each year's net amount at the return it needs."
+        ],
+        "table": {
+          "columns": [
+            "Discount rate",
+            "Price",
+            "% of face"
+          ],
+          "rows": [
+            [
+              "10%",
+              "US$3,015,796",
+              "15.1%"
+            ],
+            [
+              "15%",
+              "US$2,737,008",
+              "13.7%"
+            ],
+            [
+              "20%",
+              "US$2,500,772",
+              "12.5%"
+            ],
+            [
+              "25%",
+              "US$2,298,624",
+              "11.5%"
+            ]
+          ],
+          "note": "Each year's net recovery is taken at the end of that year."
+        },
+        "after": [
+          "At 15% the price is US$2,737,008. A buyer paying that collects US$3.75M net over five years, 1.37 times its money.",
+          "Timing drives the price. At 15% a dollar collected in year 1 is worth 87 cents today and a dollar in year 5 is worth 50 cents. The same US$5.0M collected more slowly would be worth less.",
+          "The lender can run the same sum on its own figures. If its net collections, discounted at its own cost of funds, come to more than the offer, keeping the book is worth more than selling it.",
+          "Collection cost moves the price in proportion. At 35% of recoveries the net amount falls to US$3.25M and the price at 15% to US$2,372,074, which is 11.9% of face."
+        ]
+      },
+      {
+        "heading": "What a buyer looks at",
+        "paragraphs": [
+          "The loan tape. Balance, days past due, last payment date and amount, and legal status for each loan.",
+          "Collection history. Monthly recoveries on older books of the same type show the shape of the curve.",
+          "Documents. A loan without a signed agreement and a clear chain of ownership may not be enforceable.",
+          "Security. A secured loan is valued on the collateral and the time and cost of enforcing it.",
+          "Age. The buyer will ask how long each loan has been in default and when it last paid.",
+          "Its own costs. The buyer prices on its cost of collecting, which may be lower or higher than the seller's."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Quoting gross recoveries. The buyer pays for what is left after collection cost.",
+          "Ignoring timing. US$5.0M over five years is worth much less than US$5.0M today.",
+          "Mixing secured and unsecured loans in one curve. They recover in different ways, so forecast them separately.",
+          "Using the book's carrying value as a floor. A price below the carrying value net of provisions produces a loss on sale, and one above it a gain. Neither changes what a buyer will pay.",
+          "Selling without clean data. Gaps in the tape can lower the price, because a buyer may assume the worst about missing fields.",
+          "Forgetting warranties. The sale agreement may let the buyer return loans that turn out not to be as described."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/npl-portfolio-valuation-calculator",
+      "name": "NPL Portfolio Valuation Calculator",
+      "line": "Enter your own face value, yearly recoveries, collection cost and discount rate. It returns the price in dollars and as a share of face value at four rates."
+    },
+    "book": "Bring the loan tape and three years of collections. We will tell you what the recovery curve supports and how to present the book.",
+    "sources": [],
+    "related": [
+      "what-a-credit-committee-looks-for-in-a-loan-tape",
+      "how-lenders-size-a-warehouse-facility"
+    ]
+  },
+  {
+    "slug": "what-does-a-letter-of-credit-cost-per-cargo",
+    "title": "What does a letter of credit cost per cargo?",
+    "answerBlock": "The issuance fee, a confirmation fee if the letter of credit is confirmed, interest if the seller is paid early, and fixed charges. On a US$5.0M cargo of 10,000 tonnes with the letter of credit open for 90 days, these come to US$92,083. That is 1.84% of the cargo, US$9.21 a tonne, or 7.37% as an annual rate.",
+    "service": [
+      "debt-placement"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: a US$5.0M cargo",
+      "What a lender looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /letter-of-credit-cost-calculator. Every figure is the tool's worked example.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: a US$5.0M cargo",
+        "paragraphs": [
+          "A trader buys 10,000 tonnes at US$500 a tonne. Its bank issues a letter of credit for US$5.0M that stays open for 90 days, at a fee of 1% a year.",
+          "The seller asks its own bank to confirm the letter of credit, at 1.5% a year. Payment is due 60 days after shipment, and the seller discounts the letter of credit at 7% a year to be paid at once. Fixed charges for messages and document handling are US$2,500. Fees are worked out on a 360-day year."
+        ],
+        "table": {
+          "columns": [
+            "Charge",
+            "Basis",
+            "Cost"
+          ],
+          "rows": [
+            [
+              "Issuance",
+              "1.0%, 90 days",
+              "US$12,500"
+            ],
+            [
+              "Confirmation",
+              "1.5%, 90 days",
+              "US$18,750"
+            ],
+            [
+              "Discounting",
+              "7.0%, 60 days",
+              "US$58,333"
+            ],
+            [
+              "Fixed charges",
+              "Flat",
+              "US$2,500"
+            ],
+            [
+              "Total",
+              "",
+              "US$92,083"
+            ]
+          ],
+          "note": "Fee = cargo value x yearly rate x days / 360."
+        },
+        "after": [
+          "The total is 1.84% of the cargo value, or US$9.21 on each tonne. On a cargo with a US$20 a tonne margin that is close to half the margin.",
+          "Discounting is 63% of the total. If the seller waits the 60 days, the cost falls to US$33,750, or US$3.38 a tonne.",
+          "Scaled from 90 days to a year, the cost is 7.37%. Use it to compare bank quotes on the same terms. It is not a borrowing rate, because only the discounting provides funding.",
+          "Confirmation is the second largest item. Without it the total would be US$73,333, or US$7.33 a tonne."
+        ]
+      },
+      {
+        "heading": "What a lender looks at",
+        "paragraphs": [
+          "The applicant's credit. The issuing bank is promising to pay, so it treats the letter of credit as credit extended to the buyer.",
+          "Cash margin. A bank may ask the buyer to deposit part of the value as cash, which ties up working capital and adds to the true cost.",
+          "The goods. Title documents, the commodity's price history and how easily it sells can affect what the bank will finance.",
+          "The counterparties. Expect the bank to screen the parties, the vessel and the route for sanctions.",
+          "The documents. The bank pays against documents that comply with the letter of credit, and discrepancies delay payment or incur a fee.",
+          "The source of repayment. A bank wants to see the sale contract that will repay it."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Looking at the rate and not the days. A fee of 1% a year for 90 days is 0.25% of the cargo.",
+          "Leaving out confirmation. Where the seller insists on it, it can cost more than issuance.",
+          "Forgetting who pays. If the contract is silent on charges, the parties argue after shipment.",
+          "Ignoring minimum fees and charges per quarter. A 100-day letter of credit may be billed for two full quarters.",
+          "Missing amendment fees. Each change to the amount, dates or documents is charged.",
+          "Pricing the cargo before the bank quotes. The cost per tonne belongs in the margin calculation from the start."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/letter-of-credit-cost-calculator",
+      "name": "Letter of Credit Cost Calculator",
+      "line": "Enter your own cargo value, tonnage, fee rates and days. It returns each fee, the total, the cost per tonne and the annual rate."
+    },
+    "book": "Bring your last six cargoes and the bank fees on each. We will tell you which lenders fund trades like yours and on what terms.",
+    "sources": [],
+    "related": [
+      "what-does-purchase-order-financing-cost",
+      "commodity-scenario-analysis-as-a-matrix"
+    ]
+  },
+  {
+    "slug": "how-much-should-a-founder-sell-in-a-secondary",
+    "title": "How much should a founder sell in a secondary?",
+    "answerBlock": "Enough to meet a real need for cash, and no more than investors will accept. The cost is the future value of the shares sold. A founder with 4,000,000 of 10,000,000 shares who sells 400,000 at US$4.00, a 20% discount to the last round, receives US$1.6M and keeps 36%. At a US$100M exit that sale costs US$2.4M.",
+    "service": [
+      "fund-placement"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: selling 10% of a holding",
+      "What a buyer looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /founder-secondary-sale-calculator. Every figure is the tool's worked example.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: selling 10% of a holding",
+        "paragraphs": [
+          "A founder holds 4,000,000 of a company's 10,000,000 shares, which is 40%. The last round was priced at US$5.00 a share. A buyer offers to take 400,000 of the founder's shares at US$4.00, a 20% discount.",
+          "The founder receives US$1,600,000 and keeps 3,600,000 shares. No new shares are issued, so the company receives nothing and the founder's stake falls to 36%. The table shows the founder's total, sale proceeds included, at four exit values."
+        ],
+        "table": {
+          "columns": [
+            "Exit value",
+            "With sale",
+            "No sale"
+          ],
+          "rows": [
+            [
+              "US$25M",
+              "US$10.6M",
+              "US$10.0M"
+            ],
+            [
+              "US$50M",
+              "US$19.6M",
+              "US$20.0M"
+            ],
+            [
+              "US$100M",
+              "US$37.6M",
+              "US$40.0M"
+            ],
+            [
+              "US$200M",
+              "US$73.6M",
+              "US$80.0M"
+            ]
+          ],
+          "note": "Exit values are split evenly across all shares, with no preferences and no further dilution."
+        },
+        "after": [
+          "The two columns cross at a US$40.0M exit, where a share is worth the US$4.00 the founder sold at. Below that the sale leaves the founder better off. Above it the shares sold would have been worth more.",
+          "At US$100M each share is worth US$10.00. The 400,000 shares sold would have been worth US$4.0M, against US$1.6M received.",
+          "The discount itself costs US$400,000. At the round price the same shares would have brought US$2.0M.",
+          "Selling twice as many shares, 800,000, would bring US$3.2M and leave the founder with 32%. At a US$100M exit the founder's total would be US$35.2M, which is US$4.8M less than with no sale.",
+          "The founder is trading a certain amount today for an uncertain one."
+        ]
+      },
+      {
+        "heading": "What a buyer looks at",
+        "paragraphs": [
+          "The class of share. If the founder holds ordinary shares, they rank behind any preferred shares issued in the round.",
+          "Information. A secondary buyer may get less access to the company's numbers than an investor in a primary round.",
+          "Transfer restrictions. Rights of first refusal, co-sale rights and board consent decide whether the sale can happen at all.",
+          "Why the founder is selling. A buyer will ask what the money is for and how much the founder keeps.",
+          "The route to an exit. The buyer cannot easily resell, so it prices the wait.",
+          "The size of the sale. A board may be more willing to consent to a small sale than a large one."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Reading the round price as the value of ordinary shares. The round may have priced preferred shares.",
+          "Looking only at the cash. US$1.6M today costs US$2.4M at a US$100M exit.",
+          "Skipping the shareholder agreement. Other holders may have the right to buy the shares first or to sell alongside.",
+          "Forgetting tax. The tax on the gain depends on where the founder is tax resident and how long the shares were held. Take advice before signing.",
+          "Selling without telling the board. Consent may be required.",
+          "Ignoring later dilution. The 36% kept will fall again with each new round and option grant."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/founder-secondary-sale-calculator",
+      "name": "Founder Secondary Sale Calculator",
+      "line": "Enter your own shares, round price, discount and the number of shares to sell. It returns the proceeds, your ownership afterwards and your total at four exit values."
+    },
+    "book": "Bring your capitalisation table and the terms of your last round. We will tell you what discount to expect and which consents you need.",
+    "sources": [],
+    "related": [
+      "what-founders-keep-after-a-liquidation-preference",
+      "is-a-loan-cheaper-than-raising-equity"
+    ]
+  },
+  {
+    "slug": "how-much-management-fee-does-a-fund-pay",
+    "title": "How much management fee does a fund pay?",
+    "answerBlock": "The sum of each year's fee over the fund's term. A US$100M fund that charges 2% of commitments for a five-year investment period pays US$10.0M. If the fee then steps down to 1.5% of invested capital, falling from US$80.0M as holdings are sold, the next five years add US$3.6M. The total is US$13.6M, 13.6% of commitments.",
+    "service": [
+      "fund-placement"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: a US$100M fund",
+      "What a fund investor looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /management-fee-calculator. Every figure is the tool's worked example.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: a US$100M fund",
+        "paragraphs": [
+          "A manager raises a US$100M closed-end fund with a ten-year term and a five-year investment period. During the period the fee is 2% of commitments, US$2.0M a year.",
+          "At the end of year 5 the fund has US$80.0M invested. From year 6 the fee is 1.5% of invested capital, measured at the start of each year. The fund sells its holdings evenly, so invested capital falls by US$16.0M a year."
+        ],
+        "table": {
+          "columns": [
+            "Years",
+            "Fee base",
+            "Rate",
+            "Fee"
+          ],
+          "rows": [
+            [
+              "1 to 5",
+              "US$100M",
+              "2.0%",
+              "US$10.0M"
+            ],
+            [
+              "6",
+              "US$80M",
+              "1.5%",
+              "US$1.20M"
+            ],
+            [
+              "7",
+              "US$64M",
+              "1.5%",
+              "US$0.96M"
+            ],
+            [
+              "8",
+              "US$48M",
+              "1.5%",
+              "US$0.72M"
+            ],
+            [
+              "9",
+              "US$32M",
+              "1.5%",
+              "US$0.48M"
+            ],
+            [
+              "10",
+              "US$16M",
+              "1.5%",
+              "US$0.24M"
+            ]
+          ],
+          "note": "Total: US$10.0M + US$3.6M = US$13.6M. The first row is five years at US$2.0M each."
+        },
+        "after": [
+          "The fee takes 13.6% of commitments over ten years, an average of 1.36% a year. US$86.4M is the most the fund can put into investments and other fund expenses. The example assumes US$80.0M is still invested at the end of year 5.",
+          "A flat 2% of commitments for all ten years would cost US$20.0M. The step-down saves investors US$6.4M.",
+          "Almost three quarters of the fee, US$10.0M of US$13.6M, is charged in the investment period.",
+          "After year 5 the base matters more than the rate. Moving to invested capital at an unchanged 2% cuts years 6 to 10 from US$10.0M to US$4.8M. Cutting the rate to 1.5% and staying on commitments would only take it to US$7.5M."
+        ]
+      },
+      {
+        "heading": "What a fund investor looks at",
+        "paragraphs": [
+          "The fee base after the investment period. Invested capital falls as holdings are sold. Commitments do not.",
+          "The management company's budget. Investors may ask for it and compare it with the fee.",
+          "Offsets. Transaction and monitoring fees paid to the manager by portfolio companies may be set against the management fee.",
+          "The fee on a successor fund. The agreement may step the fee down when the manager starts charging on its next fund.",
+          "Extensions. The agreement says whether a fee is charged if the term is extended, and at what rate.",
+          "The manager's own commitment. Investors may weigh the team's own money in the fund against the fee it earns."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Multiplying the rate by the term. 2% for ten years is US$20.0M only if there is no step-down.",
+          "Budgeting the management company on the year-1 fee. By year 8 the fee in the example is US$720,000.",
+          "Forgetting that fees reduce what is invested. A US$100M fund here puts at most US$86.4M to work unless it reinvests proceeds.",
+          "Confusing invested capital with net asset value. A fee on invested capital is charged on cost.",
+          "Leaving other expenses out. Audit, legal and administration costs are charged to the fund on top of the fee.",
+          "Assuming sales arrive evenly. A fund that sells late pays more on invested capital than this schedule shows."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/management-fee-calculator",
+      "name": "Management Fee Calculator",
+      "line": "Enter your own fund size, fee rates, investment period and term. It returns the fee for each year, the total and its share of commitments."
+    },
+    "book": "Bring your draft terms and your budget for the management company. We will tell you how the fee compares with what the team costs to run.",
+    "sources": [],
+    "related": [
+      "two-failure-modes-of-sub-scale-gp-fundraising",
+      "what-goes-in-a-due-diligence-data-room"
+    ]
+  },
+  {
+    "slug": "how-do-ship-loan-repayments-and-balloons-work",
+    "title": "How do ship loan repayments and balloons work?",
+    "answerBlock": "On a loan with a repayment profile, principal is repaid in equal instalments and interest is charged on the balance. When the profile is longer than the loan term, a balloon is left at maturity. US$18.0M over 5 years on a 15-year profile repays US$300,000 a quarter and leaves a US$12.0M balloon.",
+    "service": [
+      "debt-placement"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: an US$18.0M loan",
+      "What a lender looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /ship-finance-calculator. Every figure is the tool's worked example.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: an US$18.0M loan",
+        "paragraphs": [
+          "An owner buys a vessel valued at US$30.0M with an US$18.0M loan, which is 60% loan-to-value. The loan runs for 5 years at 7.5% on a 15-year repayment profile.",
+          "The quarterly instalment is US$18.0M divided by 60 quarters, US$300,000. Interest in the first quarter is US$18.0M x 7.5% / 4, US$337,500, so the first payment is US$637,500. For the table the owner assumes the vessel loses 5% of its value each year."
+        ],
+        "table": {
+          "columns": [
+            "Year",
+            "Paid",
+            "Loan at end",
+            "LTV"
+          ],
+          "rows": [
+            [
+              "1",
+              "US$2,516,250",
+              "US$16.8M",
+              "58.9%"
+            ],
+            [
+              "2",
+              "US$2,426,250",
+              "US$15.6M",
+              "57.6%"
+            ],
+            [
+              "3",
+              "US$2,336,250",
+              "US$14.4M",
+              "56.0%"
+            ],
+            [
+              "4",
+              "US$2,246,250",
+              "US$13.2M",
+              "54.0%"
+            ],
+            [
+              "5",
+              "US$2,156,250",
+              "US$12.0M",
+              "51.7%"
+            ]
+          ],
+          "note": "Paid is principal of US$1.2M a year plus interest. LTV is the loan at year end divided by the vessel's value then."
+        },
+        "after": [
+          "After 20 instalments the owner has repaid US$6.0M, one third of the loan. The other US$12.0M is the balloon. Interest over the five years comes to US$5,681,250.",
+          "The loan has a minimum value clause of 130%. Against the opening loan the vessel has to be worth US$23.4M, so its value can fall 22% from US$30.0M before the clause is breached.",
+          "On the 5% assumption the vessel is worth US$23.2M at the end of year 5 against a US$12.0M balloon. That is the loan-to-value a refinancing lender would start from.",
+          "The profile sets the trade between payments and balloon. A 12-year profile would raise the instalment to US$375,000 a quarter and cut the balloon to US$10.5M."
+        ]
+      },
+      {
+        "heading": "What a lender looks at",
+        "paragraphs": [
+          "Age. A lender may set the profile against the vessel's remaining working life, which gives an older vessel a shorter profile.",
+          "Employment. A time charter to a strong charterer gives contracted income. A vessel trading on the spot market does not.",
+          "Earnings against repayments. A lender will test the vessel's net earnings against principal and interest.",
+          "Value. The minimum value clause is tested on broker valuations, on dates set in the loan agreement.",
+          "The balloon. The lender compares it with what the vessel is likely to be worth at maturity.",
+          "The owner. Fleet size, cash, track record and any guarantee from the parent company."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Reading the profile as the term. A 15-year profile on a 5-year loan still falls due in 5 years.",
+          "Planning to refinance the balloon without testing it. The vessel will be five years older and the market may be lower.",
+          "Ignoring the minimum value clause. A fall in values can force a prepayment when earnings are also weak.",
+          "Budgeting on the quarterly payment alone. Payments fall each quarter as interest declines, but US$12.0M still falls due in one amount at maturity.",
+          "Leaving out fees. Arrangement and commitment fees add to the cost.",
+          "Treating a floating rate as fixed. Interest resets with the reference rate each period."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/ship-finance-calculator",
+      "name": "Ship Loan Calculator",
+      "line": "Enter your own vessel value, loan, rate, term and profile. It returns the quarterly payment, the balloon, loan-to-value by year and the room under a minimum value clause."
+    },
+    "book": "Bring the vessel's particulars, its valuation and its employment. We will tell you what loan-to-value and profile lenders are likely to offer.",
+    "sources": [],
+    "related": [
+      "what-does-a-1m-business-loan-cost-each-month",
+      "how-far-can-ebitda-fall-before-a-covenant-breaks"
+    ]
+  },
+  {
+    "slug": "npv-or-irr-which-should-decide-an-investment",
+    "title": "NPV or IRR: which should decide an investment?",
+    "answerBlock": "NPV. It measures the value an investment adds in dollars at the return you require. IRR is the rate at which NPV is zero, and it says nothing about scale. A US$1.0M outlay returning US$1.55M over five years has an NPV of US$163,498 at 10% and an IRR of 15.95%.",
+    "service": [
+      "fractional-cfo"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: a US$1.0M project",
+      "What a lender looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /npv-irr-calculator. Every figure is the tool's worked example.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: a US$1.0M project",
+        "paragraphs": [
+          "A manufacturer is considering a US$1.0M production line. It expects net cash of US$250,000, US$300,000, US$350,000, US$350,000 and US$300,000 over the next five years, US$1.55M in all. It requires a 10% return.",
+          "Discounted at 10%, the five cash flows are worth US$227,273, US$247,934, US$262,960, US$239,055 and US$186,276 today. That is US$1,163,498, so NPV is US$163,498. The table shows NPV at four required returns."
+        ],
+        "table": {
+          "columns": [
+            "Required return",
+            "Value today",
+            "NPV"
+          ],
+          "rows": [
+            [
+              "5%",
+              "US$1,335,551",
+              "US$335,551"
+            ],
+            [
+              "10%",
+              "US$1,163,498",
+              "US$163,498"
+            ],
+            [
+              "15%",
+              "US$1,023,632",
+              "US$23,632"
+            ],
+            [
+              "20%",
+              "US$908,565",
+              "-US$91,435"
+            ]
+          ],
+          "note": "Value today is the five cash flows discounted at the rate shown. NPV deducts the US$1.0M outlay."
+        },
+        "after": [
+          "NPV falls as the required return rises, and crosses zero just below 16%. That crossing point is the IRR, 15.95%.",
+          "Payback is 3.29 years. US$900,000 is back after year 3, and the last US$100,000 comes 0.29 of the way through year 4. Counting discounted cash flows, payback takes 4.12 years.",
+          "Each dollar invested returns US$1.16 of value today. A company with more projects than capital can rank them on that ratio.",
+          "A 10% shortfall in every year's cash flow would cut the value today to US$1,047,148 and NPV to US$47,148. The project would still clear the 10% required return, with little room left.",
+          "IRR is useful as a measure of that room. The required return can rise from 10% to 15.95% before the project stops adding value."
+        ]
+      },
+      {
+        "heading": "What a lender looks at",
+        "paragraphs": [
+          "The low case. Expect a lender to size a loan on a cautious case and not on your central one.",
+          "Cover. A lender may compare each year's cash flow with the interest and principal due in that year.",
+          "Payback against the loan term. A project that pays back in 3.3 years fits a five-year loan more easily than one that pays back in 4.8.",
+          "The rest of the business. A corporate lender is repaid from the whole company, so its existing cash flow and borrowings count.",
+          "Your own money. The lender will ask how much of the outlay the company funds itself.",
+          "Security. The lender asks what the equipment would be worth if it had to be sold."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Ranking projects by IRR alone. A small project can show a higher IRR and add less value.",
+          "Using the borrowing rate as the required return. The return should reflect the risk of the project.",
+          "Leaving out working capital. A new line needs inventory and receivables as well as equipment.",
+          "Counting sunk costs. Money already spent does not belong in the outlay.",
+          "Forgetting the end. A sale value or a clean-up cost in the final year changes the result.",
+          "Trusting a single forecast. Here a 10% shortfall in cash flow cuts NPV from US$163,498 to US$47,148."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/npv-irr-calculator",
+      "name": "NPV and IRR Calculator",
+      "line": "Enter your own outlay, five years of cash flows and a required return. It returns NPV, IRR, payback and discounted payback."
+    },
+    "book": "Bring the forecast and the quote for the project. We will tell you which assumptions carry the result and how a lender would look at funding it.",
+    "sources": [],
+    "related": [
+      "revenue-model-and-cash-model-answer-different-questions",
+      "how-does-a-loan-change-your-break-even-point"
+    ]
+  },
+  {
+    "slug": "how-to-calculate-wacc-for-a-private-company",
+    "title": "How do you calculate WACC for a private company?",
+    "answerBlock": "Weight the cost of equity and the after-tax cost of borrowing by their shares of total capital, using market values. A company with US$60.0M of equity at a 10% cost and US$40.0M of borrowings at 8% before 25% tax has a WACC of 0.6 x 10% + 0.4 x 6% = 8.4%. A private company has no share price, so the equity weight comes from a current valuation and beta from listed companies in the same sector.",
+    "service": [
+      "valuation-services"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: US$100.0M of capital",
+      "What a buyer looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /wacc-calculator. Every figure is the tool's worked example.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: US$100.0M of capital",
+        "paragraphs": [
+          "A company's equity is valued at US$60.0M and it has US$40.0M of borrowings. Total capital is US$100.0M, 60% equity and 40% borrowings.",
+          "For the cost of equity its CFO uses the capital asset pricing model with a 4% risk-free rate, a beta of 1.2 and a 5% equity risk premium: 4% + 1.2 x 5% = 10%. The company borrows at 8% and pays tax at 25%, so borrowing costs 8% x 0.75 = 6% after tax. These rates are an illustration."
+        ],
+        "table": {
+          "columns": [
+            "Source",
+            "Share",
+            "Cost",
+            "Adds"
+          ],
+          "rows": [
+            [
+              "Equity",
+              "60%",
+              "10.0%",
+              "6.0%"
+            ],
+            [
+              "Borrowings",
+              "40%",
+              "6.0%",
+              "2.4%"
+            ],
+            [
+              "WACC",
+              "100%",
+              "",
+              "8.4%"
+            ]
+          ],
+          "note": "Adds = share x cost. The cost of borrowings is after tax."
+        },
+        "after": [
+          "WACC is 8.4%. An investment with the same risk as the existing business has to earn more than that to add value.",
+          "Tax relief on interest is worth 0.8 points. With no relief the borrowings would cost 8% and WACC would be 9.2%.",
+          "The cost of equity carries most of the answer. With a beta of 1.5 it would be 11.5% and WACC would rise to 9.3%.",
+          "The mix matters too. At 40% equity and 60% borrowings, with the same two costs, WACC would be 0.4 x 10% + 0.6 x 6% = 7.6%. As borrowings grow, lenders and shareholders can both be expected to ask for more, so the real saving is smaller than that sum suggests."
+        ]
+      },
+      {
+        "heading": "What a buyer looks at",
+        "paragraphs": [
+          "Its own cost of capital. A buyer values the business at the return it requires, which may differ from the seller's WACC.",
+          "The mix it plans to use. A buyer that will fund the purchase with more borrowing uses its own weights.",
+          "Beta. A buyer may take betas from listed companies in the same sector and adjusts them for the target's borrowings.",
+          "Size and liquidity. Buyers of private companies may add a premium to the cost of equity for both.",
+          "Country. A buyer may add a premium for cash flows earned in a riskier country.",
+          "The cash flows. The rate is applied to a forecast, and a buyer will test the forecast harder than the rate."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Weighting on book values. The balance sheet figure for equity is not what the shares are worth.",
+          "Using the rate on old loans. The cost of borrowing is the rate the company would pay today.",
+          "Taking tax relief that is not available. A company with losses, or with limits on interest deductions, does not get the full saving.",
+          "Mixing currencies. A risk-free rate in one currency does not go with cash flows in another.",
+          "Applying one WACC to every project. A riskier project needs a higher rate.",
+          "Treating the answer as exact. Two reasonable sets of inputs can differ by a point or more, so show a range."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/wacc-calculator",
+      "name": "WACC Calculator",
+      "line": "Enter your own equity value, borrowings, risk-free rate, beta, premium, borrowing rate and tax rate. It returns WACC and what each source of capital adds."
+    },
+    "book": "Bring your last three years of accounts and your forecast. We will tell you what range a buyer or lender is likely to accept.",
+    "sources": [],
+    "related": [
+      "what-is-a-good-debt-to-ebitda-ratio",
+      "is-a-loan-cheaper-than-raising-equity"
+    ]
+  },
+  {
+    "slug": "how-to-get-from-ebitda-to-free-cash-flow",
+    "title": "How do you get from EBITDA to free cash flow?",
+    "answerBlock": "Deduct cash taxes, capital spending and the increase in working capital, then interest. A business with US$5.0M of EBITDA that pays US$0.8M of tax, spends US$1.2M on equipment and ties up US$0.4M more in working capital produces US$2.6M before interest. After US$0.6M of interest, free cash flow is US$2.0M.",
+    "service": [
+      "fractional-cfo"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: US$5.0M of EBITDA",
+      "What a lender looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /free-cash-flow-calculator. Every figure is the tool's worked example.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: US$5.0M of EBITDA",
+        "paragraphs": [
+          "A distributor has US$25.0M of revenue and US$5.0M of EBITDA. During the year it paid US$800,000 of tax and spent US$1,200,000 on equipment. Its receivables and inventory grew by US$400,000 more than its payables.",
+          "It paid US$600,000 of interest and had US$1,000,000 of scheduled loan repayments."
+        ],
+        "table": {
+          "columns": [
+            "Line",
+            "Amount"
+          ],
+          "rows": [
+            [
+              "EBITDA",
+              "US$5,000,000"
+            ],
+            [
+              "Cash taxes",
+              "-US$800,000"
+            ],
+            [
+              "Capital spending",
+              "-US$1,200,000"
+            ],
+            [
+              "Increase in working capital",
+              "-US$400,000"
+            ],
+            [
+              "Free cash flow before interest",
+              "US$2,600,000"
+            ],
+            [
+              "Interest paid",
+              "-US$600,000"
+            ],
+            [
+              "Free cash flow",
+              "US$2,000,000"
+            ],
+            [
+              "Loan repayments",
+              "-US$1,000,000"
+            ],
+            [
+              "Cash left",
+              "US$1,000,000"
+            ]
+          ],
+          "note": "Free cash flow is after interest and before loan repayments."
+        },
+        "after": [
+          "Of each dollar of EBITDA, 52 cents becomes cash before interest. After interest, free cash flow is 8% of revenue.",
+          "Lenders are due US$1,600,000 in the year, interest and principal together. Cash flow before interest covers that 1.63 times.",
+          "US$1,000,000 is left after lenders are paid. That is what the business can distribute, keep or use to repay early.",
+          "The same figure can be reached from the cash flow statement. Where interest paid is shown in operating activities, operating cash flow is EBITDA less tax, interest and the increase in working capital, US$3,200,000. Less US$1,200,000 of capital spending, free cash flow is US$2,000,000.",
+          "Capital spending can move a long way from one year to the next. Had the distributor replaced equipment for US$2,000,000 in the year, free cash flow before interest would have been US$1,800,000. Cover would have fallen to 1.13 times, and US$200,000 would have been left after lenders."
+        ]
+      },
+      {
+        "heading": "What a lender looks at",
+        "paragraphs": [
+          "Cash conversion. A lender wants to know how much of EBITDA reaches the bank account, year after year.",
+          "Maintenance spending. A lender may treat capital spending needed to keep the business running as coming before repayments, and spending on growth as something that can be postponed.",
+          "Working capital swings. A seasonal business can show strong cash flow at year end and need a credit line in between.",
+          "Tax actually paid. Deferred tax and instalment timing can flatter one year.",
+          "Cover. Cash flow is compared with interest and principal, and a minimum may be written into the loan agreement.",
+          "Three years of figures. One year shows a level, and three show whether it holds."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Treating EBITDA as cash. In the example US$2.4M of it is spent before lenders see any.",
+          "Leaving out working capital. Growth draws cash into receivables and inventory.",
+          "Using the tax charge from the income statement. The cash paid can be very different.",
+          "Capitalising costs to lift EBITDA. The spending still leaves the business as capital spending.",
+          "Counting loan drawdowns as cash flow. Borrowed money is financing.",
+          "Quoting a year with unusually low capital spending. A lender will ask what a normal year costs."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/free-cash-flow-calculator",
+      "name": "Free Cash Flow Calculator",
+      "line": "Enter your own EBITDA, taxes, capital spending, working capital change, interest and repayments. It returns free cash flow before and after interest, and the cash left."
+    },
+    "book": "Bring three years of accounts and this year's forecast. We will tell you what a lender is likely to size against your cash flow.",
+    "sources": [],
+    "related": [
+      "what-repayment-cover-do-lenders-want",
+      "which-ebitda-add-backs-will-a-lender-accept"
+    ]
   }
 ]
