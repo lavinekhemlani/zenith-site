@@ -102,7 +102,7 @@ const FAQ: ToolFaq[] = [
   {
     question: "Which 7(a) loans pay no upfront fee in fiscal year 2027?",
     answer:
-      "Loans of US$700,000 or less to manufacturers in NAICS sectors 31 to 33, to the food supply chain industries the SBA lists, and to businesses in a rural area. SBA Express loans to veteran-owned businesses also carry no upfront fee.",
+      "Loans of US$700,000 or less to manufacturers in NAICS sectors 31 to 33, to the food supply chain industries the SBA lists, and to businesses in a rural area.",
   },
 ];
 
