@@ -26,6 +26,7 @@ export const insights: Insight[] = insightsJson
     author: "Zenith",
     published_at: i.publishedAt,
     updated_at: i.updatedAt,
+    publish_at: i.publishAt,
     tool: i.tool,
     book: i.book,
     sources: i.sources,

@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import {
   AboutCards,
   BigFigure,
@@ -22,6 +21,7 @@ import {
   usd,
   useCompleted,
   type ToolFaq,
+  ToolLink,
 } from "@/v2/components/toolkit";
 import { sustainableGrowth } from "@/v2/lib/toolMath";
 
@@ -261,9 +261,9 @@ export default function SustainableGrowthRateCalculator() {
           Zenith does not lend its own money.
         </p>
         <p>
-          <Link className="t-link" to="/working-capital-calculator">
+          <ToolLink to="/working-capital-calculator">
             Next: work out the working capital your growth will tie up →
-          </Link>
+          </ToolLink>
         </p>
       </HowZenithHelps>
 

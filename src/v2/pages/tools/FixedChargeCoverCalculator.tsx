@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import {
   AboutCards,
   BigFigure,
@@ -21,6 +20,7 @@ import {
   times,
   useCompleted,
   type ToolFaq,
+  ToolLink,
 } from "@/v2/components/toolkit";
 import { fixedChargeCover } from "@/v2/lib/toolMath";
 
@@ -223,9 +223,9 @@ export default function FixedChargeCoverCalculator() {
           We act as adviser and arranger with lending partners. Zenith does not lend its own money.
         </p>
         <p>
-          <Link className="t-link" to="/borrowing-base-calculator">
+          <ToolLink to="/borrowing-base-calculator">
             Next: work out your borrowing base →
-          </Link>
+          </ToolLink>
         </p>
       </HowZenithHelps>
 

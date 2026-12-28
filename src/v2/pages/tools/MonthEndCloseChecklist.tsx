@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import {
   AboutCards,
   BigFigure,
@@ -17,6 +16,7 @@ import {
   BOOK_URL,
   useCompleted,
   type ToolFaq,
+  ToolLink,
 } from "@/v2/components/toolkit";
 import { checklistScore } from "@/v2/lib/toolMath";
 
@@ -314,9 +314,9 @@ export default function MonthEndCloseChecklist() {
         </p>
         <p className="t-mute">The scope is agreed around your systems, your reporting needs and your own finance team.</p>
         <p>
-          <Link className="t-link" to="/audit-readiness-check">
+          <ToolLink to="/audit-readiness-check">
             Next: check whether the year-end records are ready for an auditor →
-          </Link>
+          </ToolLink>
         </p>
       </HowZenithHelps>
 

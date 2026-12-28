@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import {
   AboutCards,
   BigFigure,
@@ -21,6 +20,7 @@ import {
   usd,
   useCompleted,
   type ToolFaq,
+  ToolLink,
 } from "@/v2/components/toolkit";
 import { earnOut } from "@/v2/lib/toolMath";
 
@@ -247,9 +247,9 @@ export default function EarnOutCalculator() {
         </p>
         <p className="t-mute">We act as adviser. Legal drafting of the earn-out sits with your lawyers.</p>
         <p>
-          <Link className="t-link" to="/seller-financing-calculator">
+          <ToolLink to="/seller-financing-calculator">
             Next: price a seller note, where the later payments are fixed →
-          </Link>
+          </ToolLink>
         </p>
       </HowZenithHelps>
 

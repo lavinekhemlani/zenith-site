@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import {
   AboutCards,
   BigFigure,
@@ -21,6 +20,7 @@ import {
   usd,
   useCompleted,
   type ToolFaq,
+  ToolLink,
 } from "@/v2/components/toolkit";
 import { roic } from "@/v2/lib/toolMath";
 
@@ -242,9 +242,9 @@ export default function RoicCalculator() {
           valuation.
         </p>
         <p>
-          <Link className="t-link" to="/wacc-calculator">
+          <ToolLink to="/wacc-calculator">
             Next: work out the cost of capital to compare this return with →
-          </Link>
+          </ToolLink>
         </p>
       </HowZenithHelps>
 

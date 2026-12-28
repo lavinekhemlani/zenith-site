@@ -3,7 +3,7 @@ import { AnswerBlock, LastReviewed, MonoLink, Section, SectionHead, ToBeSupplied
 import { ArticleSchema, CTASection, LinkRows, PageHero, TagRow, V2Page } from "@/v2/components/pagekit";
 import { insights } from "@/v2/data/content";
 import { Prose } from "@/v2/components/autolink";
-import { glossaryTermBySlug, lastReviewed } from "@/content";
+import { fullDate, glossaryTermBySlug, lastReviewed } from "@/content";
 import { serviceBySlug, industryBySlug } from "@/v2/data/taxonomy";
 
 const BOOK_URL = "https://calendly.com/hemlani-lavine";
@@ -34,7 +34,7 @@ export default function InsightDetail() {
       />
 
       <PageHero
-        eyebrow={lastReviewed(post.published_at) ?? "Insight"}
+        eyebrow={fullDate(post.publish_at) ?? lastReviewed(post.published_at) ?? "Insight"}
         title={post.title}
         crumbs={[
           { to: "/", label: "Zenith" },

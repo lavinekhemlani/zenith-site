@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import {
   AboutCards,
   BarChart,
@@ -20,6 +19,7 @@ import {
   money,
   useCompleted,
   type ToolFaq,
+  ToolLink,
 } from "@/v2/components/toolkit";
 import { cashConversionCycle } from "@/v2/lib/toolMath";
 
@@ -208,9 +208,9 @@ export default function CashConversionCycleCalculator() {
           does not lend its own money.
         </p>
         <p>
-          <Link className="t-link" to="/working-capital-calculator">
+          <ToolLink to="/working-capital-calculator">
             Next: turn the days into a working capital need →
-          </Link>
+          </ToolLink>
         </p>
       </HowZenithHelps>
 

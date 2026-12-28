@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import {
   AboutCards,
   BarChart,
@@ -24,6 +23,7 @@ import {
   useCompleted,
   type Source,
   type ToolFaq,
+  ToolLink,
 } from "@/v2/components/toolkit";
 import { SECTOR_LEVERAGE, leverageRatio } from "@/v2/lib/toolMath";
 
@@ -285,9 +285,9 @@ export default function LeverageRatioCalculator() {
           We act as adviser and arranger with lending partners. Zenith does not lend its own money.
         </p>
         <p>
-          <Link className="t-link" to="/covenant-headroom-calculator">
+          <ToolLink to="/covenant-headroom-calculator">
             Next: check headroom on all three covenants →
-          </Link>
+          </ToolLink>
         </p>
       </HowZenithHelps>
 

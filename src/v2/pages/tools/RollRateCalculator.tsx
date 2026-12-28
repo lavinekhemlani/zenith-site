@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import {
   AboutCards,
   BigFigure,
@@ -21,6 +20,7 @@ import {
   usd,
   useCompleted,
   type ToolFaq,
+  ToolLink,
 } from "@/v2/components/toolkit";
 import { rollRates } from "@/v2/lib/toolMath";
 
@@ -249,9 +249,9 @@ export default function RollRateCalculator() {
         </p>
         <p className="t-mute">We act as adviser and arranger with lending partners. Zenith does not lend its own money.</p>
         <p>
-          <Link className="t-link" to="/expected-credit-loss-calculator">
+          <ToolLink to="/expected-credit-loss-calculator">
             Next: turn default and loss rates into an expected loss for the book →
-          </Link>
+          </ToolLink>
         </p>
       </HowZenithHelps>
 

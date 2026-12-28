@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import {
   AboutCards,
   BigFigure,
@@ -21,6 +20,7 @@ import {
   usd,
   useCompleted,
   type ToolFaq,
+  ToolLink,
 } from "@/v2/components/toolkit";
 import { convertibleNote } from "@/v2/lib/toolMath";
 
@@ -218,9 +218,9 @@ export default function ConvertibleNoteCalculator() {
           partners. Zenith does not lend its own money.
         </p>
         <p>
-          <Link className="t-link" to="/equity-dilution-calculator">
+          <ToolLink to="/equity-dilution-calculator">
             Next: compare the cost of the equity round with a loan →
-          </Link>
+          </ToolLink>
         </p>
       </HowZenithHelps>
 

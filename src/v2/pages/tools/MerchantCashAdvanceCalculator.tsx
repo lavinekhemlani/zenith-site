@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import {
   AboutCards,
   BigFigure,
@@ -20,6 +19,7 @@ import {
   usd,
   useCompleted,
   type ToolFaq,
+  ToolLink,
 } from "@/v2/components/toolkit";
 import { merchantCashAdvance } from "@/v2/lib/toolMath";
 
@@ -215,9 +215,9 @@ export default function MerchantCashAdvanceCalculator() {
           merchant cash advances.
         </p>
         <p>
-          <Link className="t-link" to="/business-loan-repayment-calculator">
+          <ToolLink to="/business-loan-repayment-calculator">
             Next: see what the same money costs as a loan →
-          </Link>
+          </ToolLink>
         </p>
       </HowZenithHelps>
 

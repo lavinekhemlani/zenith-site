@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 import {
   AboutCards,
   BigFigure,
@@ -20,6 +19,7 @@ import {
   pct,
   useCompleted,
   type ToolFaq,
+  ToolLink,
 } from "@/v2/components/toolkit";
 import { cashRunway } from "@/v2/lib/toolMath";
 
@@ -237,9 +237,9 @@ export default function CashRunwayCalculator() {
           does not lend its own money.
         </p>
         <p>
-          <Link className="t-link" to="/13-week-cash-flow-template">
+          <ToolLink to="/13-week-cash-flow-template">
             Next: build the week-by-week forecast →
-          </Link>
+          </ToolLink>
         </p>
       </HowZenithHelps>
 

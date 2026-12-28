@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import {
   AboutCards,
   BigFigure,
@@ -22,6 +21,7 @@ import {
   useCompleted,
   type Source,
   type ToolFaq,
+  ToolLink,
 } from "@/v2/components/toolkit";
 import { ruleOf40 } from "@/v2/lib/toolMath";
 
@@ -248,9 +248,9 @@ export default function RuleOf40Calculator() {
           partners. Zenith does not lend its own money.
         </p>
         <p>
-          <Link className="t-link" to="/cash-runway-calculator">
+          <ToolLink to="/cash-runway-calculator">
             Next: work out how many months of cash the current burn leaves →
-          </Link>
+          </ToolLink>
         </p>
       </HowZenithHelps>
 

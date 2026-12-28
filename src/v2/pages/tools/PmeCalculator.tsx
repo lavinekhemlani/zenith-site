@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import {
   AboutCards,
   BigFigure,
@@ -22,6 +21,7 @@ import {
   useCompleted,
   type Source,
   type ToolFaq,
+  ToolLink,
 } from "@/v2/components/toolkit";
 import { publicMarketEquivalent } from "@/v2/lib/toolMath";
 
@@ -273,9 +273,9 @@ export default function PmeCalculator() {
           and relevant permissions assessed for each transaction.
         </p>
         <p>
-          <Link className="t-link" to="/fund-performance-calculator">
+          <ToolLink to="/fund-performance-calculator">
             Next: work out IRR, TVPI and DPI on the same cash flows →
-          </Link>
+          </ToolLink>
         </p>
       </HowZenithHelps>
 

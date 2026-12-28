@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import {
   AboutCards,
   BigFigure,
@@ -22,6 +21,7 @@ import {
   usd,
   useCompleted,
   type ToolFaq,
+  ToolLink,
 } from "@/v2/components/toolkit";
 import { liquidityRatios } from "@/v2/lib/toolMath";
 
@@ -243,9 +243,9 @@ export default function LiquidityRatioCalculator() {
           Zenith does not lend its own money.
         </p>
         <p>
-          <Link className="t-link" to="/working-capital-calculator">
+          <ToolLink to="/working-capital-calculator">
             Next: see how much cash your trading cycle ties up →
-          </Link>
+          </ToolLink>
         </p>
       </HowZenithHelps>
 

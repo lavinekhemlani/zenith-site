@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import {
   AboutCards,
   BarChart,
@@ -21,6 +20,7 @@ import {
   pct,
   useCompleted,
   type ToolFaq,
+  ToolLink,
 } from "@/v2/components/toolkit";
 import { workingCapital } from "@/v2/lib/toolMath";
 
@@ -210,9 +210,9 @@ export default function WorkingCapitalCalculator() {
           Zenith does not lend its own money.
         </p>
         <p>
-          <Link className="t-link" to="/borrowing-base-calculator">
+          <ToolLink to="/borrowing-base-calculator">
             Next: see what your receivables and inventory let you draw →
-          </Link>
+          </ToolLink>
         </p>
       </HowZenithHelps>
 

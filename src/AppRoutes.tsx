@@ -26,8 +26,9 @@ import { ScrollToTop } from "./components/ScrollToTop";
 
 /** Tool pages: every file in src/v2/pages/tools exports TOOL_PATH and a default page. */
 const TOOL_PAGES = Object.values(
-  import.meta.glob<{ TOOL_PATH: string; default: ComponentType }>("./v2/pages/tools/*.tsx", { eager: true }),
-);
+  import.meta.glob<{ TOOL_PATH: string | null; default: ComponentType | null }>("./v2/pages/tools/*.tsx", { eager: true }),
+  // A tool held back by the release schedule is built as an empty module (scripts/release.mjs): no route.
+).filter((m): m is { TOOL_PATH: string; default: ComponentType } => Boolean(m.TOOL_PATH && m.default));
 
 /** Old /v2/... URLs now live at the root — redirect them permanently. */
 const V2PrefixRedirect = () => {

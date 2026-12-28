@@ -1,5 +1,6 @@
 // Copy the built site into docs/ for GitHub Pages (main branch, /docs). Run via `bun run build:pages`.
 import { cpSync, rmSync, writeFileSync, existsSync, mkdirSync, copyFileSync, readFileSync } from "node:fs";
+import { gateLlms, releaseGate } from "./release.mjs";
 rmSync("docs", { recursive: true, force: true });
 cpSync("dist", "docs", { recursive: true });
 writeFileSync("docs/CNAME", "zenithglobal.io\n");
@@ -26,5 +27,16 @@ for (const r of routes) {
   if (existsSync(`docs/${r}.html`) || existsSync(`docs/${r}/index.html`)) continue;
   mkdirSync(`docs/${r}`, { recursive: true });
   copyFileSync("docs/index.html", `docs/${r}/index.html`);
+}
+// The publish-date gate (src/content/release-schedule.json): static files of a held route stay out of docs/.
+const gate = releaseGate();
+if (gate.gated.size) {
+  if (existsSync("docs/llms.txt")) writeFileSync("docs/llms.txt", gateLlms(readFileSync("docs/llms.txt", "utf8"), gate));
+  for (const route of gate.gated) {
+    rmSync(`docs${route}`, { recursive: true, force: true });
+    rmSync(`docs${route}.html`, { force: true });
+    rmSync(`docs/og/tools${route}.png`, { force: true });
+  }
+  console.log(`[pages] ${gate.today}: ${gate.gated.size} scheduled routes held back`);
 }
 console.log(`[pages] docs/ ready (${routes.size} routes checked)`);

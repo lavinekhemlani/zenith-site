@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import {
   AboutCards,
   BigFigure,
@@ -22,6 +21,7 @@ import {
   usd,
   useCompleted,
   type ToolFaq,
+  ToolLink,
 } from "@/v2/components/toolkit";
 import { grossToNet } from "@/v2/lib/toolMath";
 
@@ -262,9 +262,9 @@ export default function GrossToNetIrrCalculator() {
           and relevant permissions assessed for each transaction.
         </p>
         <p>
-          <Link className="t-link" to="/distribution-waterfall-calculator">
+          <ToolLink to="/distribution-waterfall-calculator">
             Next: see the carry tier by tier in a waterfall →
-          </Link>
+          </ToolLink>
         </p>
       </HowZenithHelps>
 

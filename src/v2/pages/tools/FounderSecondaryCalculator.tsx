@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import {
   AboutCards,
   BigFigure,
@@ -21,6 +20,7 @@ import {
   usd,
   useCompleted,
   type ToolFaq,
+  ToolLink,
 } from "@/v2/components/toolkit";
 import { founderSecondary } from "@/v2/lib/toolMath";
 
@@ -239,9 +239,9 @@ export default function FounderSecondaryCalculator() {
         </p>
         <p className="t-mute">We act as adviser. Any transaction depends on the company's consent rights and the buyer's own diligence.</p>
         <p>
-          <Link className="t-link" to="/exit-waterfall-calculator">
+          <ToolLink to="/exit-waterfall-calculator">
             Next: see what ordinary shares receive at exit after preferences →
-          </Link>
+          </ToolLink>
         </p>
       </HowZenithHelps>
 

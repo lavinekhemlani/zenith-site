@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import {
   AboutCards,
   BigFigure,
@@ -21,6 +20,7 @@ import {
   usd,
   useCompleted,
   type ToolFaq,
+  ToolLink,
 } from "@/v2/components/toolkit";
 import { purchaseOrderFinance } from "@/v2/lib/toolMath";
 
@@ -206,9 +206,9 @@ export default function PurchaseOrderFinancingCalculator() {
         </p>
         <p className="t-mute">We act as adviser and arranger with lending partners. Zenith does not lend its own money.</p>
         <p>
-          <Link className="t-link" to="/borrowing-base-calculator">
+          <ToolLink to="/borrowing-base-calculator">
             Next: see what a line on receivables and inventory would let you draw →
-          </Link>
+          </ToolLink>
         </p>
       </HowZenithHelps>
 

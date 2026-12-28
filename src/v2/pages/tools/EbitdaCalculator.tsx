@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import {
   AboutCards,
   BarChart,
@@ -22,6 +21,7 @@ import {
   times,
   useCompleted,
   type ToolFaq,
+  ToolLink,
 } from "@/v2/components/toolkit";
 import { adjustedEbitda } from "@/v2/lib/toolMath";
 
@@ -228,9 +228,9 @@ export default function EbitdaCalculator() {
           does not lend its own money.
         </p>
         <p>
-          <Link className="t-link" to="/quality-of-earnings-precheck">
+          <ToolLink to="/quality-of-earnings-precheck">
             Next: see what a diligence team will find in your numbers →
-          </Link>
+          </ToolLink>
         </p>
       </HowZenithHelps>
 

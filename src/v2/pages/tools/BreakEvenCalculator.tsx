@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import {
   AboutCards,
   BarChart,
@@ -23,6 +22,7 @@ import {
   useCompleted,
   type Source,
   type ToolFaq,
+  ToolLink,
 } from "@/v2/components/toolkit";
 import { breakEven } from "@/v2/lib/toolMath";
 
@@ -237,9 +237,9 @@ export default function BreakEvenCalculator() {
           does not lend its own money.
         </p>
         <p>
-          <Link className="t-link" to="/business-loan-repayment-calculator">
+          <ToolLink to="/business-loan-repayment-calculator">
             Next: work out the repayment on a loan →
-          </Link>
+          </ToolLink>
         </p>
       </HowZenithHelps>
 

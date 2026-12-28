@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import {
   AboutCards,
   BigFigure,
@@ -22,6 +21,7 @@ import {
   usd,
   useCompleted,
   type ToolFaq,
+  ToolLink,
 } from "@/v2/components/toolkit";
 import { distributionWaterfall } from "@/v2/lib/toolMath";
 
@@ -259,9 +259,9 @@ export default function DistributionWaterfallCalculator() {
           and relevant permissions assessed for each transaction.
         </p>
         <p>
-          <Link className="t-link" to="/gross-to-net-irr-calculator">
+          <ToolLink to="/gross-to-net-irr-calculator">
             Next: see what fees and carry take from a gross return →
-          </Link>
+          </ToolLink>
         </p>
       </HowZenithHelps>
 

@@ -92,6 +92,8 @@ export interface Insight {
   service: Service[];
   publishedAt: string;
   updatedAt: string;
+  /** Release date from src/content/release-schedule.json, set at build time. Never typed into insights.json. */
+  publishAt?: string;
   relatedTerms?: string[];
   /** The free tool this note is paired with; rendered as the closing link. */
   tool?: { path: string; name: string; line: string };
@@ -186,6 +188,14 @@ export function relatedCases(c: Case, limit = 3) {
         (o.service.some((s) => c.service.includes(s)) || o.sector.some((s) => c.sector.includes(s)))
     )
     .slice(0, limit);
+}
+
+/** "29 December 2026"; the release date of a scheduled post. */
+export function fullDate(iso?: string | null) {
+  if (!iso) return null;
+  const d = new Date(`${iso.slice(0, 10)}T00:00:00Z`);
+  if (Number.isNaN(d.getTime())) return null;
+  return d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 }
 
 /** "Last reviewed August 2026"; driven by updatedAt, never by build time. */

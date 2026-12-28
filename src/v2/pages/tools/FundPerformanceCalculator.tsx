@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import {
   AboutCards,
   BigFigure,
@@ -21,6 +20,7 @@ import {
   times,
   useCompleted,
   type ToolFaq,
+  ToolLink,
 } from "@/v2/components/toolkit";
 import { fundPerformance } from "@/v2/lib/toolMath";
 
@@ -244,9 +244,9 @@ export default function FundPerformanceCalculator() {
           and relevant permissions assessed for each transaction.
         </p>
         <p>
-          <Link className="t-link" to="/pme-calculator">
+          <ToolLink to="/pme-calculator">
             Next: test the same cash flows against a public index →
-          </Link>
+          </ToolLink>
         </p>
       </HowZenithHelps>
 

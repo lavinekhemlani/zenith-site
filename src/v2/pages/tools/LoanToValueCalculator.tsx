@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import {
   AboutCards,
   BigFigure,
@@ -21,6 +20,7 @@ import {
   usd,
   useCompleted,
   type ToolFaq,
+  ToolLink,
 } from "@/v2/components/toolkit";
 import { loanToValue } from "@/v2/lib/toolMath";
 
@@ -263,9 +263,9 @@ export default function LoanToValueCalculator() {
         </p>
         <p className="t-mute">We act as adviser and arranger with lending partners. Zenith does not lend its own money.</p>
         <p>
-          <Link className="t-link" to="/dscr-calculator">
+          <ToolLink to="/dscr-calculator">
             Next: check whether cash flow covers the repayments on this loan →
-          </Link>
+          </ToolLink>
         </p>
       </HowZenithHelps>
 

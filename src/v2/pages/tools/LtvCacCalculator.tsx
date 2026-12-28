@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import {
   AboutCards,
   BigFigure,
@@ -21,6 +20,7 @@ import {
   usd,
   useCompleted,
   type ToolFaq,
+  ToolLink,
 } from "@/v2/components/toolkit";
 import { ltvCac } from "@/v2/lib/toolMath";
 
@@ -268,9 +268,9 @@ export default function LtvCacCalculator() {
           lending partners. Zenith does not lend its own money.
         </p>
         <p>
-          <Link className="t-link" to="/burn-multiple-calculator">
+          <ToolLink to="/burn-multiple-calculator">
             Next: work out what each new dollar of ARR costs in cash →
-          </Link>
+          </ToolLink>
         </p>
       </HowZenithHelps>
 

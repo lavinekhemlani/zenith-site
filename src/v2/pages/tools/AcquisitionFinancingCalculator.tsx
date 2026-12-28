@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import {
   AboutCards,
   BigFigure,
@@ -22,6 +21,7 @@ import {
   usd,
   useCompleted,
   type ToolFaq,
+  ToolLink,
 } from "@/v2/components/toolkit";
 import { acquisitionFinance } from "@/v2/lib/toolMath";
 
@@ -230,9 +230,9 @@ export default function AcquisitionFinancingCalculator() {
           We act as adviser and arranger with lending partners. Zenith does not lend its own money.
         </p>
         <p>
-          <Link className="t-link" to="/dscr-calculator">
+          <ToolLink to="/dscr-calculator">
             Next: test repayment cover after tax and capital spending →
-          </Link>
+          </ToolLink>
         </p>
       </HowZenithHelps>
 

@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import {
   AboutCards,
   BigFigure,
@@ -21,6 +20,7 @@ import {
   usd,
   useCompleted,
   type ToolFaq,
+  ToolLink,
 } from "@/v2/components/toolkit";
 import { expectedCreditLoss } from "@/v2/lib/toolMath";
 
@@ -265,9 +265,9 @@ export default function ExpectedCreditLossCalculator() {
         </p>
         <p className="t-mute">We act as adviser and arranger with lending partners. Zenith does not lend its own money.</p>
         <p>
-          <Link className="t-link" to="/portfolio-at-risk-calculator">
+          <ToolLink to="/portfolio-at-risk-calculator">
             Next: work out PAR 30, 60 and 90 on your balances →
-          </Link>
+          </ToolLink>
         </p>
       </HowZenithHelps>
 

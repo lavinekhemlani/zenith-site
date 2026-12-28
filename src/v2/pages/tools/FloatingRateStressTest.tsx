@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import {
   AboutCards,
   BigFigure,
@@ -22,6 +21,7 @@ import {
   useCompleted,
   type Source,
   type ToolFaq,
+  ToolLink,
 } from "@/v2/components/toolkit";
 import { floatingRateStress } from "@/v2/lib/toolMath";
 
@@ -253,9 +253,9 @@ export default function FloatingRateStressTest() {
           hedging products.
         </p>
         <p>
-          <Link className="t-link" to="/interest-coverage-ratio-calculator">
+          <ToolLink to="/interest-coverage-ratio-calculator">
             Next: check interest cover and the rating it maps to →
-          </Link>
+          </ToolLink>
         </p>
       </HowZenithHelps>
 

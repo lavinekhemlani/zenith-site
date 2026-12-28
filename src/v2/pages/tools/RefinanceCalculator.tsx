@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import {
   AboutCards,
   BigFigure,
@@ -21,6 +20,7 @@ import {
   usd,
   useCompleted,
   type ToolFaq,
+  ToolLink,
 } from "@/v2/components/toolkit";
 import { refinance } from "@/v2/lib/toolMath";
 
@@ -221,9 +221,9 @@ export default function RefinanceCalculator() {
           We act as adviser and arranger with lending partners. Zenith does not lend its own money.
         </p>
         <p>
-          <Link className="t-link" to="/term-sheet-decoder">
+          <ToolLink to="/term-sheet-decoder">
             Next: read the new term sheet line by line →
-          </Link>
+          </ToolLink>
         </p>
       </HowZenithHelps>
 

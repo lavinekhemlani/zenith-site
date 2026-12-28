@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import {
   AboutCards,
   BarChart,
@@ -22,6 +21,7 @@ import {
   times,
   useCompleted,
   type ToolFaq,
+  ToolLink,
 } from "@/v2/components/toolkit";
 import { covenantHeadroom } from "@/v2/lib/toolMath";
 
@@ -243,9 +243,9 @@ export default function CovenantHeadroomCalculator() {
           does not lend its own money.
         </p>
         <p>
-          <Link className="t-link" to="/dscr-calculator">
+          <ToolLink to="/dscr-calculator">
             Next: check your repayment cover on cash flow →
-          </Link>
+          </ToolLink>
         </p>
       </HowZenithHelps>
 

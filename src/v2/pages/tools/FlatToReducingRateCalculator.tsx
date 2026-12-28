@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import {
   AboutCards,
   BigFigure,
@@ -22,6 +21,7 @@ import {
   usd,
   useCompleted,
   type ToolFaq,
+  ToolLink,
 } from "@/v2/components/toolkit";
 import { flatToReducing } from "@/v2/lib/toolMath";
 
@@ -261,9 +261,9 @@ export default function FlatToReducingRateCalculator() {
         </p>
         <p className="t-mute">We act as adviser and arranger with lending partners. Zenith does not lend its own money.</p>
         <p>
-          <Link className="t-link" to="/business-loan-repayment-calculator">
+          <ToolLink to="/business-loan-repayment-calculator">
             Next: build the repayment schedule on a reducing balance →
-          </Link>
+          </ToolLink>
         </p>
       </HowZenithHelps>
 

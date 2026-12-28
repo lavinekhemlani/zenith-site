@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import {
   AboutCards,
   BigFigure,
@@ -22,6 +21,7 @@ import {
   useCompleted,
   type Source,
   type ToolFaq,
+  ToolLink,
 } from "@/v2/components/toolkit";
 import { altmanZ, ALTMAN_PRIVATE_ZONES } from "@/v2/lib/toolMath";
 
@@ -263,9 +263,9 @@ export default function AltmanZScoreCalculator() {
         </p>
         <p className="t-mute">We act as adviser and arranger with lending partners. Zenith does not lend its own money.</p>
         <p>
-          <Link className="t-link" to="/interest-coverage-ratio-calculator">
+          <ToolLink to="/interest-coverage-ratio-calculator">
             Next: check how many times earnings cover interest →
-          </Link>
+          </ToolLink>
         </p>
       </HowZenithHelps>
 

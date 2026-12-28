@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import {
   AboutCards,
   BigFigure,
@@ -20,6 +19,7 @@ import {
   pct,
   useCompleted,
   type ToolFaq,
+  ToolLink,
 } from "@/v2/components/toolkit";
 import { wacc } from "@/v2/lib/toolMath";
 
@@ -229,9 +229,9 @@ export default function WaccCalculator() {
           valuation.
         </p>
         <p>
-          <Link className="t-link" to="/npv-irr-calculator">
+          <ToolLink to="/npv-irr-calculator">
             Next: use your WACC as the required return on an investment →
-          </Link>
+          </ToolLink>
         </p>
       </HowZenithHelps>
 

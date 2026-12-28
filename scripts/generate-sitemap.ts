@@ -6,6 +6,11 @@ import insightsJson from "../src/content/insights.json";
 import platform from "../src/content/platform.json";
 import seo from "../src/content/seo.json";
 import blogPostsJson from "../src/data/blogPosts.json";
+// The publish-date gate: a route scheduled after the build date stays out of the sitemap,
+// and the prerender only builds what the sitemap lists.
+import { gateInsights, releaseGate } from "./release.mjs";
+
+const gate = releaseGate();
 
 // Pages whose search title/description changed on this date (src/content/seo.json).
 const SEO_LASTMOD = "2026-12-26";
@@ -160,7 +165,9 @@ const toolRoutes: SitemapEntry[] = existsSync(TOOLS_DIR)
       .sort()
       .map((f) => readFileSync(resolve(TOOLS_DIR, f), "utf8").match(/export const TOOL_PATH = "([^"]+)"/)?.[1])
       .filter((p): p is string => Boolean(p))
-      .map((path): SitemapEntry => ({ path, lastmod: TOOL_LASTMOD_BY_PATH[path] ?? TOOLS_LASTMOD, changefreq: "monthly", priority: "0.8" }))
+      .filter((p) => gate.isLive(p))
+      // A scheduled tool carries its release date as lastmod.
+      .map((path): SitemapEntry => ({ path, lastmod: gate.publishAt(path) ?? TOOL_LASTMOD_BY_PATH[path] ?? TOOLS_LASTMOD, changefreq: "monthly", priority: "0.8" }))
   : [];
 
 const mainRoutes: SitemapEntry[] = [
@@ -205,7 +212,7 @@ const mainRoutes: SitemapEntry[] = [
       priority: "0.7",
     }),
   ),
-  ...insightsJson.map(
+  ...(gateInsights(insightsJson, gate) as typeof insightsJson).map(
     (i): SitemapEntry => ({
       path: `/insights/${i.slug}`,
       lastmod: i.updatedAt,
@@ -262,12 +269,13 @@ async function main() {
   // Legacy pages now live under /v1 and are intentionally excluded from the sitemap.
   void staticRoutes;
   void serviceEntries;
-  const entries = [...mainRoutes, ...blogEntries].map((e) =>
-    !e.lastmod && SEO_PATHS.has(e.path) ? { ...e, lastmod: SEO_LASTMOD } : e,
-  );
+  const entries = [...mainRoutes, ...blogEntries]
+    // The schedule can hold any route, not only tools and posts.
+    .filter((e) => gate.isLive(e.path))
+    .map((e) => (!e.lastmod && SEO_PATHS.has(e.path) ? { ...e, lastmod: SEO_LASTMOD } : e));
 
   writeFileSync(resolve("public/sitemap.xml"), generateSitemap(entries));
-  console.log(`sitemap.xml written (${entries.length} entries)`);
+  console.log(`sitemap.xml written (${entries.length} entries${gate.gated.size ? `, ${gate.gated.size} scheduled routes held back on ${gate.today}` : ""})`);
 }
 
 main();

@@ -97,6 +97,8 @@ export interface Insight {
   author: string;
   published_at: string;
   updated_at: string;
+  /** Release date from the schedule (src/content/release-schedule.json), when the post has one. */
+  publish_at?: string;
   tool?: { path: string; name: string; line: string };
   book?: string;
   sources?: { label: string; url: string; year: string }[];

@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Helmet } from "react-helmet-async";
-import { Link } from "react-router-dom";
 import {
   Block,
   FaqBlock,
@@ -18,6 +17,7 @@ import {
   useExample,
   type Question,
   type ToolFaq,
+  ToolLink,
 } from "@/v2/components/toolkit";
 
 export const TOOL_PATH = "/term-sheet-decoder";
@@ -478,9 +478,9 @@ export default function TermSheetDecoder() {
             </div>
             {HAS_CREDIT_SCORE && (
               <p style={{ marginTop: 28 }}>
-                <Link className="t-link" to="/credit-readiness-score">
+                <ToolLink to="/credit-readiness-score">
                   Before the term sheet: check your Credit Readiness Score →
-                </Link>
+                </ToolLink>
               </p>
             )}
             <ToolFine>

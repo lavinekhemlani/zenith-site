@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import {
   AboutCards,
   BigFigure,
@@ -22,6 +21,7 @@ import {
   usd,
   useCompleted,
   type ToolFaq,
+  ToolLink,
 } from "@/v2/components/toolkit";
 import { exitWaterfall } from "@/v2/lib/toolMath";
 
@@ -267,9 +267,9 @@ export default function ExitWaterfallCalculator() {
           The same finance team prepares the numbers a buyer's diligence will test.
         </p>
         <p>
-          <Link className="t-link" to="/valuation-multiples">
+          <ToolLink to="/valuation-multiples">
             Next: see what businesses like yours have sold for →
-          </Link>
+          </ToolLink>
         </p>
       </HowZenithHelps>
 

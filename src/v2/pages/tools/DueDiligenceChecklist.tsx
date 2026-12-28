@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import {
   AboutCards,
   BigFigure,
@@ -16,6 +15,7 @@ import {
   BOOK_URL,
   useCompleted,
   type ToolFaq,
+  ToolLink,
 } from "@/v2/components/toolkit";
 import { dataRoomScore } from "@/v2/lib/toolMath";
 
@@ -286,9 +286,9 @@ export default function DueDiligenceChecklist() {
         </p>
         <p className="t-mute">When the business is ready, the same team runs the sale process.</p>
         <p>
-          <Link className="t-link" to="/quality-of-earnings-precheck">
+          <ToolLink to="/quality-of-earnings-precheck">
             Next: see what a buyer's diligence team is likely to raise →
-          </Link>
+          </ToolLink>
         </p>
       </HowZenithHelps>
 

@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import {
   AboutCards,
   BigFigure,
@@ -23,6 +22,7 @@ import {
   useCompleted,
   type Source,
   type ToolFaq,
+  ToolLink,
 } from "@/v2/components/toolkit";
 import { SBA_7A_MAX, sbaLoan } from "@/v2/lib/toolMath";
 
@@ -320,9 +320,9 @@ export default function SbaLoanCalculator() {
           lender.
         </p>
         <p>
-          <Link className="t-link" to="/dscr-calculator">
+          <ToolLink to="/dscr-calculator">
             Next: check the repayment cover a lender will test →
-          </Link>
+          </ToolLink>
         </p>
       </HowZenithHelps>
 

@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import {
   AboutCards,
   BigFigure,
@@ -21,6 +20,7 @@ import {
   usd,
   useCompleted,
   type ToolFaq,
+  ToolLink,
 } from "@/v2/components/toolkit";
 import { revenueBasedFinancing } from "@/v2/lib/toolMath";
 
@@ -219,9 +219,9 @@ export default function RevenueBasedFinancingCalculator() {
           We act as adviser and arranger with lending partners. Zenith does not lend its own money.
         </p>
         <p>
-          <Link className="t-link" to="/cash-runway-calculator">
+          <ToolLink to="/cash-runway-calculator">
             Next: see what the payments do to your runway →
-          </Link>
+          </ToolLink>
         </p>
       </HowZenithHelps>
 

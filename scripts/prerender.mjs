@@ -10,6 +10,7 @@
 import { execSync } from "node:child_process";
 import { readFileSync, writeFileSync, mkdirSync, existsSync, renameSync } from "node:fs";
 import { resolve, dirname } from "node:path";
+import { releaseGate } from "./release.mjs";
 
 const ROOT = resolve(dirname(new URL(import.meta.url).pathname), "..");
 const BASE_URL = "https://zenithglobal.io";
@@ -448,11 +449,15 @@ async function loadRenderer() {
   return mod.render;
 }
 
+const RELEASE = releaseGate();
+
 function routesFromSitemap() {
   const xml = readFileSync(resolve(ROOT, "public/sitemap.xml"), "utf8");
   const paths = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)]
     .map((m) => new URL(m[1]).pathname.replace(/\/$/, "") || "/")
-    .filter((p) => !EXCLUDE.has(p));
+    .filter((p) => !EXCLUDE.has(p))
+    // The sitemap is already gated (scripts/generate-sitemap.ts); this holds even if it is stale.
+    .filter((p) => RELEASE.isLive(p));
   // /blog redirects to /v1/blog, so it stays out of the sitemap but keeps a static file.
   return [...new Set([...paths, ...EXTRA_ROUTES])];
 }

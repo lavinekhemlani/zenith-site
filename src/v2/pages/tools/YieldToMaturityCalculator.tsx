@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import {
   AboutCards,
   BigFigure,
@@ -21,6 +20,7 @@ import {
   times,
   useCompleted,
   type ToolFaq,
+  ToolLink,
 } from "@/v2/components/toolkit";
 import { yieldToMaturity } from "@/v2/lib/toolMath";
 
@@ -254,9 +254,9 @@ export default function YieldToMaturityCalculator() {
           Zenith is not currently running a fund, and does not promise financing or investment returns.
         </p>
         <p>
-          <Link className="t-link" to="/fund-leverage-return-calculator">
+          <ToolLink to="/fund-leverage-return-calculator">
             Next: see what borrowing does to the return on a credit portfolio →
-          </Link>
+          </ToolLink>
         </p>
       </HowZenithHelps>
 

@@ -47,8 +47,12 @@ export function whatsappHref(text?: string) {
 
 export type ToolInfo = { path: string; file: string; name: string; line: string; service: { path: string; label: string }; related: string[] };
 
+/** Tools held back by the release schedule (src/content/release-schedule.json); set at build time by scripts/release.mjs. */
+declare const __HELD_TOOLS__: string[] | undefined;
+const HELD_TOOLS = new Set<string>(typeof __HELD_TOOLS__ !== "undefined" ? __HELD_TOOLS__ : []);
+
 /** One source of truth for cross-links. Every tool links to its Zenith service and two related tools. */
-export const TOOLS: ToolInfo[] = [
+export const TOOLS: ToolInfo[] = ([
   { path: "/credit-readiness-score", file: "CreditReadinessScore", name: "Credit Readiness Score", line: "A 0-100 read of how a lender will see your business.", service: { path: "/investment-banking/debt-placement", label: "Credit Placement" }, related: ["/term-sheet-decoder", "/us-private-credit-map"] },
   { path: "/quality-of-earnings-precheck", file: "QoePrecheck", name: "Quality of Earnings Pre-check", line: "The findings a buyer's diligence team is likely to raise.", service: { path: "/investment-banking/transaction-advisory", label: "M&A" }, related: ["/valuation-multiples", "/13-week-cash-flow-template"] },
   { path: "/fractional-cfo-cost-calculator", file: "FractionalCfoCost", name: "Fractional CFO Cost Calculator", line: "Full-time CFO and team against a fractional engagement.", service: { path: "/office-of-the-cfo/fractional-cfo", label: "Fractional CFO" }, related: ["/13-week-cash-flow-template", "/quality-of-earnings-precheck"] },
@@ -132,8 +136,21 @@ export const TOOLS: ToolInfo[] = [
   { path: "/tce-calculator", file: "TceCalculator", name: "Time Charter Equivalent Calculator", line: "Daily earnings of a voyage after voyage costs.", service: { path: "/investment-banking/debt-placement", label: "Credit Placement" }, related: ["/demurrage-calculator", "/ship-finance-calculator"] },
   { path: "/demurrage-calculator", file: "DemurrageCalculator", name: "Laytime and Demurrage Calculator", line: "Time on demurrage or despatch and the amount due.", service: { path: "/investment-banking/debt-placement", label: "Credit Placement" }, related: ["/tce-calculator", "/trade-deal-margin-calculator"] },
   { path: "/ship-scrap-value-calculator", file: "ShipScrapValueCalculator", name: "Ship Scrap Value Calculator", line: "Scrap value of a vessel, gross and net of costs.", service: { path: "/investment-banking/debt-placement", label: "Credit Placement" }, related: ["/ship-finance-calculator", "/tce-calculator"] },
-];
+] as ToolInfo[]).filter((t) => !HELD_TOOLS.has(t.path));
 export const toolInfo = (path: string) => TOOLS.find((t) => t.path === path);
+
+/**
+ * An inline link from one tool page to another tool. When the target is held back by the release
+ * schedule (src/content/release-schedule.json) the words stay and the link goes.
+ */
+export function ToolLink({ to, children }: { to: string; children: ReactNode }) {
+  if (HELD_TOOLS.has(to)) return <>{children}</>;
+  return (
+    <Link className="t-link" to={to}>
+      {children}
+    </Link>
+  );
+}
 /** Tool pages that exist in this build (a dropped tool's file is simply absent). Keys only, no import. */
 const PRESENT = new Set(Object.keys(import.meta.glob("../pages/tools/*.tsx")).map((k) => k.replace(/^.*\//, "").replace(/\.tsx$/, "")));
 export const liveTools = () => TOOLS.filter((t) => PRESENT.has(t.file));

@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import {
   AboutCards,
   BigFigure,
@@ -21,6 +20,7 @@ import {
   usd,
   useCompleted,
   type ToolFaq,
+  ToolLink,
 } from "@/v2/components/toolkit";
 import { evToEquity } from "@/v2/lib/toolMath";
 
@@ -253,9 +253,9 @@ export default function EnterpriseValueCalculator() {
         </p>
         <p className="t-mute">We act as adviser. Legal drafting of the sale agreement sits with your lawyers.</p>
         <p>
-          <Link className="t-link" to="/exit-waterfall-calculator">
+          <ToolLink to="/exit-waterfall-calculator">
             Next: split the proceeds where investors hold preference shares →
-          </Link>
+          </ToolLink>
         </p>
       </HowZenithHelps>
 

@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import {
   AboutCards,
   BigFigure,
@@ -21,6 +20,7 @@ import {
   usd,
   useCompleted,
   type ToolFaq,
+  ToolLink,
 } from "@/v2/components/toolkit";
 import { saleLeaseback } from "@/v2/lib/toolMath";
 
@@ -225,9 +225,9 @@ export default function SaleLeasebackCalculator() {
         </p>
         <p className="t-mute">We act as adviser and arranger with lending partners. Zenith does not lend its own money.</p>
         <p>
-          <Link className="t-link" to="/fixed-charge-coverage-ratio-calculator">
+          <ToolLink to="/fixed-charge-coverage-ratio-calculator">
             Next: see what the new rent does to fixed charge cover →
-          </Link>
+          </ToolLink>
         </p>
       </HowZenithHelps>
 

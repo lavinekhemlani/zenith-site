@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import {
   AboutCards,
   BigFigure,
@@ -21,6 +20,7 @@ import {
   usd,
   useCompleted,
   type ToolFaq,
+  ToolLink,
 } from "@/v2/components/toolkit";
 import { nplValue } from "@/v2/lib/toolMath";
 
@@ -229,9 +229,9 @@ export default function NplValuationCalculator() {
         </p>
         <p className="t-mute">We act as adviser and arranger. Zenith does not lend its own money.</p>
         <p>
-          <Link className="t-link" to="/credit-enhancement-calculator">
+          <ToolLink to="/credit-enhancement-calculator">
             Next: size the credit enhancement on your performing loans →
-          </Link>
+          </ToolLink>
         </p>
       </HowZenithHelps>
 

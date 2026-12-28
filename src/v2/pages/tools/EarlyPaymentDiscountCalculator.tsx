@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import {
   AboutCards,
   BigFigure,
@@ -19,6 +18,7 @@ import {
   pct,
   useCompleted,
   type ToolFaq,
+  ToolLink,
 } from "@/v2/components/toolkit";
 import { earlyPaymentDiscount } from "@/v2/lib/toolMath";
 
@@ -234,9 +234,9 @@ export default function EarlyPaymentDiscountCalculator() {
           Zenith does not lend its own money.
         </p>
         <p>
-          <Link className="t-link" to="/line-of-credit-cost-calculator">
+          <ToolLink to="/line-of-credit-cost-calculator">
             Next: work out what your credit line really costs a year →
-          </Link>
+          </ToolLink>
         </p>
       </HowZenithHelps>
 

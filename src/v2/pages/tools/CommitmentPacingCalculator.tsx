@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import {
   AboutCards,
   BigFigure,
@@ -20,6 +19,7 @@ import {
   pct,
   useCompleted,
   type ToolFaq,
+  ToolLink,
 } from "@/v2/components/toolkit";
 import { commitmentPacing } from "@/v2/lib/toolMath";
 
@@ -247,9 +247,9 @@ export default function CommitmentPacingCalculator() {
           fund.
         </p>
         <p>
-          <Link className="t-link" to="/fund-performance-calculator">
+          <ToolLink to="/fund-performance-calculator">
             Next: work out IRR, TVPI and DPI on a fund you hold →
-          </Link>
+          </ToolLink>
         </p>
       </HowZenithHelps>
 

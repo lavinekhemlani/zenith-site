@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import {
   AboutCards,
   BigFigure,
@@ -21,6 +20,7 @@ import {
   usd,
   useCompleted,
   type ToolFaq,
+  ToolLink,
 } from "@/v2/components/toolkit";
 import { blendedRate } from "@/v2/lib/toolMath";
 
@@ -237,9 +237,9 @@ export default function BlendedRateCalculator() {
         </p>
         <p className="t-mute">We act as adviser and arranger with lending partners. Zenith does not lend its own money.</p>
         <p>
-          <Link className="t-link" to="/refinance-calculator">
+          <ToolLink to="/refinance-calculator">
             Next: test whether refinancing pays after the fees →
-          </Link>
+          </ToolLink>
         </p>
       </HowZenithHelps>
 

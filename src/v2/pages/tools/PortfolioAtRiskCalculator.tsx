@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import {
   AboutCards,
   BigFigure,
@@ -21,6 +20,7 @@ import {
   usd,
   useCompleted,
   type ToolFaq,
+  ToolLink,
 } from "@/v2/components/toolkit";
 import { portfolioAtRisk } from "@/v2/lib/toolMath";
 
@@ -250,9 +250,9 @@ export default function PortfolioAtRiskCalculator() {
         </p>
         <p className="t-mute">We act as adviser and arranger with lending partners. Zenith does not lend its own money.</p>
         <p>
-          <Link className="t-link" to="/roll-rate-calculator">
+          <ToolLink to="/roll-rate-calculator">
             Next: work out how much of each bucket rolls into the next →
-          </Link>
+          </ToolLink>
         </p>
       </HowZenithHelps>
 

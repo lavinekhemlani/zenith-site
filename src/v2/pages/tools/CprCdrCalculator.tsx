@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import {
   AboutCards,
   BigFigure,
@@ -22,6 +21,7 @@ import {
   useCompleted,
   type Source,
   type ToolFaq,
+  ToolLink,
 } from "@/v2/components/toolkit";
 import { prepaymentRates } from "@/v2/lib/toolMath";
 
@@ -252,9 +252,9 @@ export default function CprCdrCalculator() {
         </p>
         <p className="t-mute">We act as adviser and arranger with lending partners. Zenith does not lend its own money.</p>
         <p>
-          <Link className="t-link" to="/weighted-average-life-calculator">
+          <ToolLink to="/weighted-average-life-calculator">
             Next: work out the weighted average life of the pool →
-          </Link>
+          </ToolLink>
         </p>
       </HowZenithHelps>
 

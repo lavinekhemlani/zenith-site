@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import {
   AboutCards,
   BigFigure,
@@ -21,6 +20,7 @@ import {
   usd,
   useCompleted,
   type ToolFaq,
+  ToolLink,
 } from "@/v2/components/toolkit";
 import { revenueRetention } from "@/v2/lib/toolMath";
 
@@ -255,9 +255,9 @@ export default function NetRevenueRetentionCalculator() {
           lending partners. Zenith does not lend its own money.
         </p>
         <p>
-          <Link className="t-link" to="/ltv-cac-calculator">
+          <ToolLink to="/ltv-cac-calculator">
             Next: work out what a customer is worth against the cost of winning them →
-          </Link>
+          </ToolLink>
         </p>
       </HowZenithHelps>
 

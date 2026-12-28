@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Helmet } from "react-helmet-async";
-import { Link } from "react-router-dom";
 import {
   Block,
   SourcesBlock,
@@ -17,6 +16,7 @@ import {
   useExample,
   type Question,
   type ToolFaq,
+  ToolLink,
 } from "@/v2/components/toolkit";
 
 export const TOOL_PATH = "/credit-readiness-score";
@@ -595,9 +595,9 @@ export default function CreditReadinessScore() {
               </div>
               {HAS_DECODER && (
                 <p style={{ marginTop: 28 }}>
-                  <Link className="t-link" to="/term-sheet-decoder">
+                  <ToolLink to="/term-sheet-decoder">
                     Have a term sheet? Decode it and get the all-in cost →
-                  </Link>
+                  </ToolLink>
                 </p>
               )}
               <ToolFine>

@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import {
   AboutCards,
   BigFigure,
@@ -22,6 +21,7 @@ import {
   usd,
   useCompleted,
   type ToolFaq,
+  ToolLink,
 } from "@/v2/components/toolkit";
 import { freeCashFlow } from "@/v2/lib/toolMath";
 
@@ -261,9 +261,9 @@ export default function FreeCashFlowCalculator() {
           Zenith does not lend its own money.
         </p>
         <p>
-          <Link className="t-link" to="/dscr-calculator">
+          <ToolLink to="/dscr-calculator">
             Next: test repayment cover against a lender's minimum →
-          </Link>
+          </ToolLink>
         </p>
       </HowZenithHelps>
 
