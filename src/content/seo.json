@@ -606,5 +606,18 @@
         "Secondary share sale"
       ]
     }
+  },
+  "/investment-banking/valuation-services": {
+    "title": "Business Valuation and Quality of Earnings | Zenith",
+    "description": "A two-week valuation and quality of earnings review for business owners: a valuation range, a normalised EBITDA bridge and a plan to raise the number.",
+    "service": {
+      "name": "Business valuation and quality of earnings",
+      "serviceType": [
+        "Business valuation",
+        "Quality of earnings review",
+        "Exit readiness",
+        "Value improvement plan"
+      ]
+    }
   }
 }

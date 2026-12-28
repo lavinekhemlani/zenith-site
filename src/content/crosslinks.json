@@ -286,5 +286,23 @@
     "industry": "asset-managers-and-funds",
     "copy": "Commitment financing assessed around the general partner’s obligations and cash flows.",
     "weight": 1
+  },
+  {
+    "service": "valuation-services",
+    "industry": "industrials-and-materials",
+    "weight": 90,
+    "copy": "Valuation for manufacturers and industrial groups, where working capital, capital spending and the cycle decide the multiple a buyer will pay."
+  },
+  {
+    "service": "valuation-services",
+    "industry": "ecommerce-and-dtc",
+    "weight": 70,
+    "copy": "Valuation for online brands: contribution margin after marketing, repeat purchase and stock are tested before any multiple is applied."
+  },
+  {
+    "service": "valuation-services",
+    "industry": "consumer-and-cpg",
+    "weight": 65,
+    "copy": "Valuation for consumer brands, with retailer terms, trade spend and channel mix taken out of headline revenue first."
   }
 ]

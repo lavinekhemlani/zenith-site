@@ -3,7 +3,16 @@
     "slug": "debt-placement",
     "pillar": "investment-banking",
     "name": "Credit Placement",
-    "tools": [{ "path": "/credit-readiness-score", "label": "Check your Credit Readiness Score" }, { "path": "/term-sheet-decoder", "label": "Decode a private credit term sheet" }],
+    "tools": [
+      {
+        "path": "/credit-readiness-score",
+        "label": "Check your Credit Readiness Score"
+      },
+      {
+        "path": "/term-sheet-decoder",
+        "label": "Decode a private credit term sheet"
+      }
+    ],
     "h1": "Credit for companies that lend.",
     "h1_mark": "that lend.",
     "answer_block": "Credit placement is the process of structuring a credit facility and taking it to the lenders most likely to fund it. It applies to lending businesses and asset-backed originators that have outgrown their existing funding. Zenith structures warehouse, onward-lending and corporate facilities from USD 10m to USD 150m and runs the placement process across banks, private credit funds and development finance institutions.",
@@ -121,7 +130,12 @@
     "slug": "private-credit",
     "pillar": "investment-management",
     "name": "Private Credit",
-    "tools": [{ "path": "/us-private-credit-map", "label": "Who lends to what: the US private credit map" }],
+    "tools": [
+      {
+        "path": "/us-private-credit-map",
+        "label": "Who lends to what: the US private credit map"
+      }
+    ],
     "h1": "Bank terms are a starting point, not a ceiling.",
     "h1_mark": "not a ceiling.",
     "answer_block": "Zenith arranges and structures private credit with lending partners. Each opportunity is assessed against the borrower’s cash flows, security, repayment capacity and financing purpose. Zenith is not currently running a fund, and does not promise financing or investment returns. Terms and availability depend on diligence and the lending partner’s requirements.",
@@ -469,7 +483,12 @@
     "slug": "fractional-cfo",
     "pillar": "office-of-the-cfo",
     "name": "Fractional CFO",
-    "tools": [{ "path": "/fractional-cfo-cost-calculator", "label": "Fractional CFO cost calculator" }],
+    "tools": [
+      {
+        "path": "/fractional-cfo-cost-calculator",
+        "label": "Fractional CFO cost calculator"
+      }
+    ],
     "h1": "A finance function that answers to lenders.",
     "h1_mark": "answers to lenders.",
     "answer_block": "A fractional CFO is a senior finance leader engaged part-time on a fixed monthly cadence. Zenith embeds an operator who owns the model, the monthly close, cash and covenant management and the lender or investor relationship; the facility-grade finance function a company needs before it can afford a full-time hire.",
@@ -587,7 +606,16 @@
     "slug": "transaction-advisory",
     "pillar": "investment-banking",
     "name": "M&A",
-    "tools": [{ "path": "/quality-of-earnings-precheck", "label": "Run the Quality of Earnings Pre-check" }, { "path": "/valuation-multiples", "label": "Valuation multiples by industry" }],
+    "tools": [
+      {
+        "path": "/quality-of-earnings-precheck",
+        "label": "Run the Quality of Earnings Pre-check"
+      },
+      {
+        "path": "/valuation-multiples",
+        "label": "Valuation multiples by industry"
+      }
+    ],
     "h1": "M&A advice through the transaction.",
     "h1_mark": "the transaction.",
     "answer_block": "Zenith supports founders, families and institutions through acquisitions, divestments and exits. M&A work connects financial analysis, diligence preparation, transaction materials and process coordination. The Office of the CFO can establish the reporting and model before a transaction starts, so the same relationship carries from finance preparation into execution.",
@@ -700,6 +728,143 @@
         "answer": "It gets written down plainly and early. The value of the exercise is the client deciding what to do with a finding on their own timetable, rather than responding to it in a call with the counterparty."
       }
     ]
+  },
+  {
+    "slug": "valuation-services",
+    "pillar": "investment-banking",
+    "name": "Valuation Services",
+    "leads": [
+      "Lavine Hemlani",
+      "Shreyas Manchanda"
+    ],
+    "tools": [
+      {
+        "path": "/valuation-multiples",
+        "label": "Valuation multiples by industry"
+      },
+      {
+        "path": "/quality-of-earnings-precheck",
+        "label": "Run the Quality of Earnings Pre-check"
+      }
+    ],
+    "h1": "Valuation and quality of earnings for business owners.",
+    "h1_mark": "business owners.",
+    "answer_block": "Zenith values owner-led businesses and reviews the quality of their earnings in a fixed two-week engagement. You get a valuation range, the earnings a buyer or lender would accept, and a short list of changes that would raise the number. It is the work to do before a sale, a raise or a credit facility, and it carries into an M&A or capital mandate if you proceed.",
+    "lede": "What your business is worth today and what would raise it. Two weeks, fixed fee.",
+    "audience": [
+      {
+        "label": "Owners asking what the business is worth",
+        "detail": "Founders and families who want a number they can defend before they speak to a buyer, an investor or a lender."
+      },
+      {
+        "label": "Owners two to three years from an exit",
+        "detail": "Companies with time to fix what lowers the price: add-backs with no evidence, customer concentration and thin reporting."
+      },
+      {
+        "label": "Industrial and manufacturing businesses",
+        "detail": "Companies where working capital, capital spending and cyclical earnings decide the multiple."
+      },
+      {
+        "label": "Who it is not for",
+        "detail": "Valuations for tax, audit or litigation. Those need a formal opinion from an accredited valuer."
+      }
+    ],
+    "phases": [
+      {
+        "label": "Week 1",
+        "title": "Earnings",
+        "items": [
+          "Normalised EBITDA, with every add-back rated supported, partly supported or unsupported",
+          "Revenue, margin and customer concentration",
+          "Working capital and net borrowings"
+        ]
+      },
+      {
+        "label": "Week 2",
+        "title": "Valuation",
+        "items": [
+          "Multiple ranges from comparable deals and listed peers",
+          "More than one method, reconciled to a low, base and high range",
+          "What a buyer would pay and what a lender would lend against"
+        ]
+      },
+      {
+        "label": "Readout",
+        "title": "Value plan",
+        "items": [
+          "The changes that move the number most, in order",
+          "The revenue and margin the exit you want would need",
+          "A written report, the Excel model and a readout call with the partners"
+        ]
+      }
+    ],
+    "parameters_table": [
+      {
+        "parameter": "Duration",
+        "range": "Two weeks from receipt of the financials"
+      },
+      {
+        "parameter": "Who leads",
+        "range": "Lavine Hemlani and Shreyas Manchanda"
+      },
+      {
+        "parameter": "What we need",
+        "range": "Annual accounts, management accounts and one call with the owner"
+      },
+      {
+        "parameter": "Deliverables",
+        "range": "Valuation range (low, base, high), normalised EBITDA bridge, value plan, written report and Excel model"
+      },
+      {
+        "parameter": "What it is not",
+        "range": "An audit, a full quality of earnings report, or a valuation opinion for tax, litigation or lender reliance"
+      },
+      {
+        "parameter": "Next step",
+        "range": "M&A, credit placement or the Office of the CFO, if you choose"
+      }
+    ],
+    "commercial_model": "A fixed fee, agreed before work begins. No success fee: the analysis has to be capable of telling you not to sell.",
+    "industries": [
+      "industrials-and-materials",
+      "ecommerce-and-dtc",
+      "consumer-and-cpg"
+    ],
+    "faq": [
+      {
+        "question": "What do I get at the end of two weeks?",
+        "answer": "A low, base and high valuation range with the methods behind it, a normalised EBITDA bridge, and a value plan: the changes that would raise the number, in order. It comes as a written report and an Excel model, and we walk you through it on a call."
+      },
+      {
+        "question": "Is this a formal valuation?",
+        "answer": "No. It is an advisory view of what a buyer or lender would pay or lend, prepared for the owner. It is not an audit and not a valuation opinion for tax, financial reporting, litigation or lender reliance."
+      },
+      {
+        "question": "How is it different from a full quality of earnings report?",
+        "answer": "A full sell-side report takes three to six weeks and is written for a buyer's adviser to rely on. This is a shorter review written for you, so the findings arrive while there is still time to fix them."
+      },
+      {
+        "question": "When should I do this before a sale?",
+        "answer": "As early as you can. Findings a buyer discovers become price adjustments; the same findings discovered early are housekeeping with time to fix them."
+      },
+      {
+        "question": "What do you need from us?",
+        "answer": "Annual accounts, current management accounts and one call with the owner or finance lead. We send a short request list on day one."
+      },
+      {
+        "question": "What if the number is lower than I hoped?",
+        "answer": "Then you know before a buyer tells you. The value plan shows what closes the gap and how long each change takes."
+      },
+      {
+        "question": "Can the work be reused in a sale or a raise?",
+        "answer": "Yes. The earnings bridge and the model are the starting point for a full quality of earnings report, a data room and lender or investor materials."
+      },
+      {
+        "question": "Do we have to hire Zenith afterwards?",
+        "answer": "No. The engagement stands alone."
+      }
+    ],
+    "layout": "engagement"
   },
   {
     "slug": "embedded-operators",
@@ -939,7 +1104,12 @@
     "slug": "finance-operations-and-bookkeeping",
     "pillar": "office-of-the-cfo",
     "name": "Finance Operations and Bookkeeping",
-    "tools": [{ "path": "/13-week-cash-flow-template", "label": "Free 13-week cash flow template" }],
+    "tools": [
+      {
+        "path": "/13-week-cash-flow-template",
+        "label": "Free 13-week cash flow template"
+      }
+    ],
     "h1": "Finance Operations and Bookkeeping",
     "answer_block": "Zenith supports bookkeeping, reconciliations, management reporting and the monthly close. Finance operations sit within the Office of the CFO, creating a reliable base for cash planning, lender reporting and future transaction preparation. The scope is agreed around the business’s systems, reporting needs and internal finance team.",
     "lede": "Reliable records, a consistent close and finance operations that support decisions.",
@@ -1000,7 +1170,12 @@
     "slug": "lp-liquidity-and-nav-financing",
     "pillar": "investment-management",
     "name": "LP Liquidity and NAV Financing",
-    "tools": [{ "path": "/nav-financing-check", "label": "NAV financing eligibility check" }],
+    "tools": [
+      {
+        "path": "/nav-financing-check",
+        "label": "NAV financing eligibility check"
+      }
+    ],
     "h1": "LP Liquidity and NAV Financing",
     "answer_block": "Zenith arranges and structures financing opportunities against illiquid positions in PE, VC, credit and alternative investment funds. Assessment considers fund documents, transfer and borrowing restrictions, underlying portfolio value and expected distributions. Financing is delivered with lending partners, subject to diligence and transaction-specific requirements. Zenith does not currently run a fund.",
     "lede": "Liquidity against illiquid fund interests and portfolio value, with lending partners.",

@@ -23,6 +23,7 @@ import { crossLinksForService } from "@/v2/data/crosslinks";
 import { PILLARS, SERVICES, industryBySlug } from "@/v2/data/taxonomy";
 import { caseCount, insightsByService, tombstonesByService } from "@/v2/data/content";
 import { IMG } from "@/v2/pages/homes/parts";
+import { PeopleGrid, peopleByName } from "@/v2/components/PersonCard";
 import type { PillarSlug } from "@/v2/data/types";
 
 const SERVICE_IMAGE: Record<string, string> = {
@@ -32,6 +33,7 @@ const SERVICE_IMAGE: Record<string, string> = {
   "fund-placement": IMG.glass,
   "fractional-cfo": IMG.atrium,
   "transaction-advisory": IMG.stair,
+  "valuation-services": IMG.desk,
   "embedded-operators": IMG.bridge,
   "fundraise-readiness": IMG.harbour,
 };
@@ -44,7 +46,8 @@ export default function ServicePage({ pillar }: { pillar: PillarSlug }) {
   const siblings = SERVICES.filter((s) => s.pillar === pillar && s.slug !== service.slug);
   const links = crossLinksForService(service.slug);
   const insights = insightsByService(service.slug, 3);
-  const isCapital = pillar === "investment-banking";
+  const isCapital = pillar === "investment-banking" && (service as { layout?: string }).layout !== "engagement";
+  const leads = peopleByName((service as { leads?: string[] }).leads ?? []);
 
   return (
     <V2Page
@@ -175,6 +178,13 @@ export default function ServicePage({ pillar }: { pillar: PillarSlug }) {
           }))}
         />
       </Section>
+
+      {leads.length > 0 && (
+        <Section tone="band">
+          <SectionHead title="Who leads it" />
+          <PeopleGrid people={leads} />
+        </Section>
+      )}
 
       {tombstonesByService(service.slug).length > 0 && (
         <Section tone="band">
