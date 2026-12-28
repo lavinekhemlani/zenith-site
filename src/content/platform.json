@@ -284,6 +284,13 @@
       "oneLine": "Acquisitions, divestments and exits, supported by a finance team that knows the business."
     },
     {
+      "slug": "valuation-services",
+      "name": "Valuation Services",
+      "pillar": "investment-banking",
+      "path": "/investment-banking/valuation-services",
+      "oneLine": "What the business is worth today and what would raise it, in a fixed two-week engagement."
+    },
+    {
       "slug": "debt-placement",
       "name": "Credit Placement",
       "pillar": "investment-banking",

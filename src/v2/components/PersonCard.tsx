@@ -207,3 +207,8 @@ export function headsForIndustry(slug: string): Person[] {
   const everyone = team.sections.flatMap((s) => s.people as Person[]);
   return (map[slug] ?? []).map((n) => everyone.find((p) => p.name === n)).filter((p): p is Person => Boolean(p));
 }
+
+export function peopleByName(names: string[]): Person[] {
+  const everyone = team.sections.flatMap((s) => s.people as Person[]);
+  return names.map((n) => everyone.find((p) => p.name === n)).filter((p): p is Person => Boolean(p));
+}

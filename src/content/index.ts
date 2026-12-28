@@ -20,6 +20,7 @@ export type Service =
   | "fund-placement"
   | "fractional-cfo"
   | "transaction-advisory"
+  | "valuation-services"
   | "embedded-operators"
   | "fundraise-readiness"
   | "finance-operations-and-bookkeeping"

@@ -230,9 +230,13 @@ export function FaqList({ faq }: { faq: FAQ[] }) {
 export function CTASection({
   title = "Start with the structure, not the pitch.",
   body = "Tell us the transaction and the timetable. If it is not something we should run, we will say so.",
+  linkTo = "/contact",
+  linkLabel = "Contact Zenith",
 }: {
   title?: string;
   body?: string;
+  linkTo?: string;
+  linkLabel?: string;
 }) {
   return (
     <Section tone="dark">
@@ -243,7 +247,7 @@ export function CTASection({
             {body}
           </p>
           <div style={{ marginTop: 24 }}>
-            <MonoLink to="/contact">Contact Zenith →</MonoLink>
+            <MonoLink to={linkTo}>{linkLabel} →</MonoLink>
           </div>
         </div>
       </div>
