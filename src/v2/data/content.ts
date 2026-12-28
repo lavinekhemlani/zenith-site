@@ -26,6 +26,10 @@ export const insights: Insight[] = insightsJson
     author: "Zenith",
     published_at: i.publishedAt,
     updated_at: i.updatedAt,
+    tool: i.tool,
+    book: i.book,
+    sources: i.sources,
+    related: i.related,
   }))
   // Reverse-chronological. publishedAt runs forward on a fortnightly cadence.
   .sort((a, b) => (a.published_at < b.published_at ? 1 : -1));

@@ -69,6 +69,10 @@ export interface Case {
 export interface Section {
   heading: string;
   paragraphs: string[];
+  /** Optional small comparison table, shown after the paragraphs. */
+  table?: { columns: string[]; rows: string[][]; note?: string };
+  /** Paragraphs shown after the table. */
+  after?: string[];
 }
 
 export interface Insight {
@@ -87,7 +91,15 @@ export interface Insight {
   service: Service[];
   publishedAt: string;
   updatedAt: string;
-  relatedTerms: string[];
+  relatedTerms?: string[];
+  /** The free tool this note is paired with; rendered as the closing link. */
+  tool?: { path: string; name: string; line: string };
+  /** One line for the booking step that closes a tool note. */
+  book?: string;
+  /** Public sources for any outside figure in the note. */
+  sources?: { label: string; url: string; year: string }[];
+  /** Slugs of related notes. */
+  related?: string[];
 }
 
 export interface GlossaryTerm {

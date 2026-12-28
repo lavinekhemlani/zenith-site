@@ -12,6 +12,7 @@ import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { V2Page } from "@/v2/components/pagekit";
 import { sendLead } from "@/lib/sendContact";
+import { insights } from "@/content";
 import "@/v2/styles/tools.css";
 
 export type ToolFaq = { question: string; answer: string };
@@ -56,6 +57,16 @@ export const TOOLS: ToolInfo[] = [
   { path: "/us-private-credit-map", file: "UsPrivateCreditMap", name: "US Private Credit Map", line: "Twelve US lender types: what each funds and needs to see.", service: { path: "/investment-management/private-credit", label: "Private Credit" }, related: ["/credit-readiness-score", "/term-sheet-decoder"] },
   { path: "/nav-financing-check", file: "NavFinancingCheck", name: "NAV Financing Eligibility Check", line: "Eligibility and indicative facility size for GPs and LPs.", service: { path: "/investment-management/lp-liquidity-and-nav-financing", label: "LP Liquidity and NAV Financing" }, related: ["/us-private-credit-map", "/term-sheet-decoder"] },
   { path: "/term-sheet-decoder", file: "TermSheetDecoder", name: "Private Credit Term Sheet Decoder", line: "All-in cost and red, amber, green pushback on ten terms.", service: { path: "/investment-banking/debt-placement", label: "Credit Placement" }, related: ["/credit-readiness-score", "/us-private-credit-map"] },
+  { path: "/dscr-calculator", file: "DscrCalculator", name: "Repayment Cover Calculator", line: "Cash flow against loan repayments, and the most you could carry.", service: { path: "/investment-banking/debt-placement", label: "Credit Placement" }, related: ["/interest-coverage-ratio-calculator", "/covenant-headroom-calculator"] },
+  { path: "/interest-coverage-ratio-calculator", file: "InterestCoverCalculator", name: "Interest Cover Calculator", line: "Earnings against interest, with a synthetic rating.", service: { path: "/investment-banking/debt-placement", label: "Credit Placement" }, related: ["/dscr-calculator", "/covenant-headroom-calculator"] },
+  { path: "/covenant-headroom-calculator", file: "CovenantHeadroomCalculator", name: "Covenant Headroom Calculator", line: "How far earnings can fall before a covenant breaks.", service: { path: "/office-of-the-cfo/fractional-cfo", label: "Fractional CFO" }, related: ["/dscr-calculator", "/interest-coverage-ratio-calculator"] },
+  { path: "/borrowing-base-calculator", file: "BorrowingBaseCalculator", name: "Borrowing Base Calculator", line: "What receivables and inventory let you draw.", service: { path: "/investment-banking/debt-placement", label: "Credit Placement" }, related: ["/working-capital-calculator", "/invoice-factoring-cost-calculator"] },
+  { path: "/business-loan-repayment-calculator", file: "LoanRepaymentCalculator", name: "Business Loan Repayment Calculator", line: "Payment, total interest and a full schedule.", service: { path: "/investment-banking/debt-placement", label: "Credit Placement" }, related: ["/dscr-calculator", "/term-sheet-decoder"] },
+  { path: "/working-capital-calculator", file: "WorkingCapitalCalculator", name: "Working Capital Calculator", line: "The cash your trading cycle ties up, and what growth adds.", service: { path: "/office-of-the-cfo/fractional-cfo", label: "Fractional CFO" }, related: ["/cash-conversion-cycle-calculator", "/borrowing-base-calculator"] },
+  { path: "/invoice-factoring-cost-calculator", file: "InvoiceFactoringCostCalculator", name: "Invoice Factoring Cost Calculator", line: "Fees on an invoice as an annual rate.", service: { path: "/investment-banking/debt-placement", label: "Credit Placement" }, related: ["/borrowing-base-calculator", "/working-capital-calculator"] },
+  { path: "/cash-runway-calculator", file: "CashRunwayCalculator", name: "Cash Runway Calculator", line: "Months of cash left, and the date it runs out.", service: { path: "/office-of-the-cfo/fractional-cfo", label: "Fractional CFO" }, related: ["/13-week-cash-flow-template", "/break-even-calculator"] },
+  { path: "/cash-conversion-cycle-calculator", file: "CashConversionCycleCalculator", name: "Cash Conversion Cycle Calculator", line: "Days from paying suppliers to collecting from customers.", service: { path: "/office-of-the-cfo/finance-operations-and-bookkeeping", label: "Finance Operations and Bookkeeping" }, related: ["/working-capital-calculator", "/13-week-cash-flow-template"] },
+  { path: "/break-even-calculator", file: "BreakEvenCalculator", name: "Break-Even Calculator", line: "The sales that cover your costs, with or without a loan.", service: { path: "/office-of-the-cfo/fractional-cfo", label: "Fractional CFO" }, related: ["/cash-runway-calculator", "/dscr-calculator"] },
 ];
 export const toolInfo = (path: string) => TOOLS.find((t) => t.path === path);
 /** Tool pages that exist in this build (a dropped tool's file is simply absent). Keys only, no import. */
@@ -165,6 +176,8 @@ function RelatedTools({ info }: { info: ToolInfo }) {
     ...info.related.map(toolInfo).filter((t): t is ToolInfo => Boolean(t) && live.includes(t as ToolInfo)),
     ...live.filter((t) => t.path !== info.path && !info.related.includes(t.path)),
   ].slice(0, 2);
+  // The insight written for this tool (src/content/insights.json, field "tool").
+  const note = insights.find((i) => i.tool?.path === info.path);
   return (
     <Block label="Related" title="Keep going.">
       <div className="t-cards">
@@ -180,6 +193,13 @@ function RelatedTools({ info }: { info: ToolInfo }) {
             <p className="t-mute t-small">{t.line}</p>
           </Link>
         ))}
+        {note && (
+          <Link className="t-card t-rel" to={`/insights/${note.slug}`}>
+            <p className="t-label">Insight</p>
+            <h3>{note.title}</h3>
+            <p className="t-mute t-small">A worked example on the same figures, and what a lender looks at.</p>
+          </Link>
+        )}
       </div>
     </Block>
   );
@@ -235,7 +255,7 @@ export function MethodBlock({
 export function SourcesBlock({ sources, note }: { sources: Source[]; note?: string }) {
   return (
     <Block label="Sources" narrow>
-      <ol className="t-sources">
+      {sources.length > 0 && <ol className="t-sources">
         {sources.map((s) => (
           <li key={s.url + s.label}>
             <a href={s.url} target="_blank" rel="noopener noreferrer">
@@ -244,7 +264,7 @@ export function SourcesBlock({ sources, note }: { sources: Source[]; note?: stri
             <span className="t-mute">({s.year})</span>
           </li>
         ))}
-      </ol>
+      </ol>}
       {note && <p className="t-fine">{note}</p>}
     </Block>
   );
@@ -377,7 +397,10 @@ export function QuestionList({
   onAnswer,
   onExample,
   onReset,
+  inline,
 }: {
+  /** Short options (Yes / Partly / No) side by side instead of stacked. */
+  inline?: boolean;
   questions: Question[];
   answers: Record<string, number>;
   onAnswer: (id: string, index: number) => void;
@@ -420,7 +443,7 @@ export function QuestionList({
               <h3 id={`q-${q.id}`}>{q.text}</h3>
               {q.help && <p className="t-q-help">{q.help}</p>}
             </div>
-            <div className="t-opts" role="group" aria-labelledby={`q-${q.id}`}>
+            <div className={`t-opts${inline ? " t-opts-inline" : ""}`} role="group" aria-labelledby={`q-${q.id}`}>
               {q.options.map((o, oi) => (
                 <button
                   key={o.label}
@@ -714,10 +737,16 @@ export function ToolCTA({
   title,
   body,
   toolName,
+  bookUrl,
+  slug,
 }: {
   title: string;
   body: string;
   toolName: string;
+  /** Tool slug: the booking button then fires booking_click through the tag manager. */
+  slug?: string;
+  /** When set, the main button is "Book a call" to this calendar link instead of the contact page. */
+  bookUrl?: string;
 }) {
   return (
     <Block tone="dark">
@@ -726,9 +755,15 @@ export function ToolCTA({
         <div>
           <p className="t-lead">{body}</p>
           <div className="t-btns" style={{ marginTop: 28 }}>
-            <Link className="t-btn" to="/contact">
-              Contact Zenith →
-            </Link>
+            {bookUrl ? (
+              <a className="t-btn" href={bookUrl} target="_blank" rel="noopener noreferrer" data-event={slug ? "booking_click" : undefined} data-tool={slug} onClick={slug ? () => track("booking_click", slug) : undefined}>
+                Book a call →
+              </a>
+            ) : (
+              <Link className="t-btn" to="/contact">
+                Contact Zenith →
+              </Link>
+            )}
             <a className="t-btn ghost" href={WHATSAPP} target="_blank" rel="noopener noreferrer">
               WhatsApp
             </a>
@@ -746,3 +781,121 @@ export function ToolCTA({
 export function ToolFine({ children }: { children: ReactNode }) {
   return <p className="t-fine">{children}</p>;
 }
+
+
+/* ---------------- calculator pages (batch 1, 28 Dec 2026): events, booking step, shared blocks ---------------- */
+
+/** Lavine's calendar (same link as the Valuation Services page, services.json cta). Calendly collects the details. */
+export const BOOK_URL = "https://calendly.com/hemlani-lavine";
+
+/** Events go through the tag manager already in index.html (dataLayer). No other script is loaded. */
+export function track(event: "tool_completed" | "booking_click", tool: string) {
+  if (typeof window === "undefined") return;
+  const w = window as unknown as { dataLayer?: Record<string, unknown>[] };
+  (w.dataLayer = w.dataLayer || []).push({ event, tool });
+}
+
+/** Fires tool_completed once, the first time a visitor's own inputs give a result. */
+export function useCompleted(slug: string, done: boolean) {
+  const fired = useRef(false);
+  useEffect(() => {
+    if (done && !fired.current) {
+      fired.current = true;
+      track("tool_completed", slug);
+    }
+  }, [done, slug]);
+}
+
+/** The headline figure of a result. */
+export function BigFigure({ children }: { children: ReactNode }) {
+  return <p className="t-num t-figure">{children}</p>;
+}
+
+/** One booking step at the end of a result block, worded for the result shown. */
+export function BookStep({ slug, line }: { slug: string; line: string }) {
+  return (
+    <div className="t-book t-noprint">
+      <p>{line}</p>
+      <a
+        className="t-btn"
+        href={BOOK_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-event="booking_click"
+        data-tool={slug}
+        onClick={() => track("booking_click", slug)}
+      >
+        Book a call →
+      </a>
+    </div>
+  );
+}
+
+export function ExampleNote({ touched }: { touched: boolean }) {
+  return touched ? null : (
+    <p className="t-note" style={{ marginTop: 16 }}>
+      Example figures shown. Replace them with yours.
+    </p>
+  );
+}
+
+export function AboutCards({ what, who, notFor }: { what: string; who: string; notFor: string }) {
+  return (
+    <Block label="About" title="What it is and who it is for">
+      <div className="t-cards">
+        <div className="t-card">
+          <p className="t-label">What it is</p>
+          <p style={{ marginTop: 10 }}>{what}</p>
+        </div>
+        <div className="t-card">
+          <p className="t-label">Who it is for</p>
+          <p style={{ marginTop: 10 }}>{who}</p>
+        </div>
+        <div className="t-card">
+          <p className="t-label">Who it is not for</p>
+          <p style={{ marginTop: 10 }}>{notFor}</p>
+        </div>
+      </div>
+    </Block>
+  );
+}
+
+/** Result rows: a numbered list of figures with one line of explanation each. */
+export function ResultRows({ rows }: { rows: { title: ReactNode; text: ReactNode }[] }) {
+  return (
+    <div className="t-rows" style={{ marginTop: 32 }}>
+      {rows.map((r, i) => (
+        <div className="t-row" key={i}>
+          <span className="n">{String(i + 1).padStart(2, "0")}</span>
+          <div>
+            <h3>{r.title}</h3>
+            <p>{r.text}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** The fine print that closes every calculator result. */
+export function IndicativeFine({ children }: { children?: ReactNode }) {
+  return (
+    <ToolFine>
+      Indicative only, not an offer of credit or advice. {children} The calculation runs in your browser; nothing you
+      enter is stored or sent.
+    </ToolFine>
+  );
+}
+
+/** US$19.5M, US$850K, US$1,250: for calculators that take whole dollars. */
+export const money = (n: number) => {
+  const a = Math.abs(n);
+  const sign = n < 0 ? "-" : "";
+  const trim = (x: string) => (x.includes(".") ? x.replace(/0+$/, "").replace(/\.$/, "") : x);
+  if (a >= 1e9) return `${sign}US$${trim((a / 1e9).toFixed(2))}B`;
+  if (a >= 1e6) return `${sign}US$${trim((a / 1e6).toFixed(a >= 1e8 ? 0 : 2))}M`;
+  if (a >= 1e4) return `${sign}US$${Math.round(a / 1e3).toLocaleString("en-US")}K`;
+  return `${sign}US$${Math.round(a).toLocaleString("en-US")}`;
+};
+export const times = (x: number) => `${x.toFixed(2)}x`;
+export const pct = (x: number, d = 1) => `${x.toFixed(d)}%`;

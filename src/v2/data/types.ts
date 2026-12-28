@@ -50,6 +50,8 @@ export type MandateStatus = "secured" | "live" | "closed" | "advised" | "ongoing
 export interface BodySection {
   heading: string;
   paragraphs: string[];
+  table?: { columns: string[]; rows: string[][]; note?: string };
+  after?: string[];
 }
 
 export interface Tombstone {
@@ -94,6 +96,10 @@ export interface Insight {
   author: string;
   published_at: string;
   updated_at: string;
+  tool?: { path: string; name: string; line: string };
+  book?: string;
+  sources?: { label: string; url: string; year: string }[];
+  related?: string[];
 }
 
 

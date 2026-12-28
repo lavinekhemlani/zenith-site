@@ -1127,5 +1127,946 @@
         ]
       }
     ]
+  },
+  {
+    "slug": "what-repayment-cover-do-lenders-want",
+    "title": "What repayment cover do lenders want?",
+    "answerBlock": "Lenders want the cash a business generates in a year to cover that year's interest and principal with room to spare, so the minimum is normally set above 1.00x. There is no single market figure, because each facility agreement sets its own. One public reference is the US Small Business Administration's lending rules, which ask for at least 1.15x on 7(a) loans and 1.10x on 7(a) Small Loans other than changes of ownership.",
+    "service": [
+      "debt-placement"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example at 1.50x",
+      "What a lender looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /dscr-calculator. Every figure is the tool's worked example or a cited public source.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example at 1.50x",
+        "paragraphs": [
+          "Repayment cover is cash flow available for lenders divided by the interest and principal due over the next 12 months. Lenders call it the debt service coverage ratio, or DSCR.",
+          "Take a company with US$2.0M of EBITDA. It pays US$300K of tax and US$200K of capital spending from its own cash. That leaves US$1.5M for lenders. Interest of US$400K and principal of US$600K make US$1.0M of repayments. Cover is 1.50x.",
+          "How much room that gives depends on the minimum in the agreement. The table sets the same company against three minimums."
+        ],
+        "table": {
+          "columns": [
+            "Minimum cover",
+            "Cash flow needed",
+            "Fall you can absorb"
+          ],
+          "rows": [
+            [
+              "1.10x (SBA 7(a) Small Loans)",
+              "US$1.10M",
+              "26.7%"
+            ],
+            [
+              "1.15x (SBA 7(a))",
+              "US$1.15M",
+              "23.3%"
+            ],
+            [
+              "1.25x (the lender in this example)",
+              "US$1.25M",
+              "16.7%"
+            ]
+          ],
+          "note": "US$1.0M of repayments against US$1.5M of cash flow. The SBA figures are from SOP 50 10 8.1, effective 1 October 2026. The SBA starts from EBITDA with the lender's adjustments, so its measure of cash flow can differ from the one in this example."
+        },
+        "after": [
+          "At 1.25x this company can carry US$1.2M of repayments, US$200K more than today. Over 5 years at 9%, US$200K a year supports a new loan of about US$803K."
+        ]
+      },
+      {
+        "heading": "What a lender looks at",
+        "paragraphs": [
+          "The first thing is the definition. This example starts from EBITDA and takes off cash taxes and the capital spending you paid for yourself. Other agreements add back one-off costs, or deduct all capital spending or dividends. Two lenders can read the same accounts and get two different covers.",
+          "The second is how cover moves. A lender runs it across your forecast and again in a downside case. A loan with a large final payment can show strong cover every year until the year that payment falls due.",
+          "Below 1.00x the business is paying its lenders from reserves, new borrowing or fresh equity. A minimum set above 1.00x is there so the lender hears about a problem before that point."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Putting EBITDA on top with nothing taken off. In the example that shows 2.00x. After tax and capital spending the same company is at 1.50x.",
+          "Leaving out principal. Earnings over interest alone is interest cover, a different test, and it will always look better.",
+          "Borrowing all the spare room. The US$803K loan above takes cover down to exactly 1.25x. Any fall in cash flow after that is a breach.",
+          "Testing on the wrong period. Your agreement may set cash flow and repayments over the same 12 months, or last year's cash flow against next year's repayments. Use the definition in your agreement."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/dscr-calculator",
+      "name": "Repayment Cover Calculator",
+      "line": "Enter your own EBITDA, taxes, capital spending and repayments. It returns your cover, the fall in cash flow you can absorb and the new loan your spare room supports."
+    },
+    "book": "Bring your cash flow and your repayment schedule. We will tell you which kinds of lender fit your cover.",
+    "sources": [
+      {
+        "label": "US Small Business Administration, SOP 50 10 8.1, Lender and Development Company Loan Programs (repayment ability)",
+        "url": "https://www.sba.gov/document/sop-50-10-lender-development-company-loan-programs",
+        "year": "effective 1 October 2026"
+      }
+    ],
+    "related": [
+      "what-is-a-good-interest-coverage-ratio",
+      "how-far-can-ebitda-fall-before-a-covenant-breaks"
+    ]
+  },
+  {
+    "slug": "what-is-a-good-interest-coverage-ratio",
+    "title": "What is a good interest coverage ratio?",
+    "answerBlock": "There is no single pass mark, but a published table gives a reference. In Aswath Damodaran's January 2026 table for smaller and riskier firms, earnings before interest and tax of 4.0x interest or more map to an investment grade rating, and cover under 1.5x maps to Caa/CCC or lower. The figure that binds you is the minimum in your own facility agreement.",
+    "service": [
+      "debt-placement"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example at 4.00x and 3.20x",
+      "What a lender looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /interest-coverage-ratio-calculator. Every figure is the tool's worked example or a cited public source.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example at 4.00x and 3.20x",
+        "paragraphs": [
+          "Interest cover is a year of earnings divided by a year of interest. Lenders test it on EBITDA or on EBIT, and the two give different answers.",
+          "Take a company with US$5.0M of EBITDA, US$1.0M of depreciation and amortisation, US$1.25M of interest and US$15M of floating-rate borrowings. EBITDA cover is 4.00x. EBIT is US$4.0M, so EBIT cover is 3.20x.",
+          "Damodaran's tables are set on EBIT. In his table for smaller firms, which his workbook marks as under US$5 billion, 3.20x sits in the Ba2/BB band."
+        ],
+        "table": {
+          "columns": [
+            "EBIT cover",
+            "Rating",
+            "Spread"
+          ],
+          "rows": [
+            [
+              "4.5x to under 6x",
+              "A3/A-",
+              "0.89%"
+            ],
+            [
+              "4x to under 4.5x",
+              "Baa2/BBB",
+              "1.11%"
+            ],
+            [
+              "3.5x to under 4x",
+              "Ba1/BB+",
+              "1.38%"
+            ],
+            [
+              "3x to under 3.5x (the example)",
+              "Ba2/BB",
+              "1.84%"
+            ],
+            [
+              "2.5x to under 3x",
+              "B1/B+",
+              "2.75%"
+            ],
+            [
+              "2x to under 2.5x",
+              "B2/B",
+              "3.21%"
+            ],
+            [
+              "1.5x to under 2x",
+              "B3/B-",
+              "5.09%"
+            ]
+          ],
+          "note": "Aswath Damodaran, NYU Stern, January 2026, table for smaller and riskier firms. The spread is added to a risk-free rate to estimate a pre-tax cost of borrowing."
+        },
+        "after": [
+          "This company's lender asks for 3.00x on EBITDA. That needs US$3.75M of EBITDA, so EBITDA can fall 25% before the minimum. At 3.00x the company can carry US$1.67M of interest, US$417K more than today. On US$15M of floating-rate borrowings that is about 2.78 percentage points of rate rise."
+        ]
+      },
+      {
+        "heading": "What a lender looks at",
+        "paragraphs": [
+          "Which earnings figure the agreement uses. EBIT cover is lower than EBITDA cover, because depreciation and amortisation have come off, and it is what the rating tables use. Test the one your agreement names.",
+          "The room above the minimum, in both directions: how far earnings can fall and how far rates can rise before the test fails. A floating-rate borrower with no hedge needs both figures.",
+          "Everything the ratio leaves out. Interest cover ignores principal. A business can cover its interest several times and still struggle with a repayment schedule. A lender also weighs size, sector, security and cash flow."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Reading EBITDA cover against an EBIT table. At 4.00x the example company would look like Baa2/BBB. On EBIT it is Ba2/BB, two bands lower.",
+          "Using the large-firm table. Damodaran's table for large firms reaches each rating at lower cover. It puts 3.20x at A3/A-, and Baa2/BBB starts at 2.5x there against 4x for smaller firms.",
+          "Calling the result a credit rating. It is where one ratio sits in a table built from rated US companies. A private company has no traded bonds to set its spread.",
+          "Assuming earnings hold while rates rise. The 2.78 points of room in the example shrinks if EBITDA falls at the same time."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/interest-coverage-ratio-calculator",
+      "name": "Interest Cover Calculator",
+      "line": "Enter your own earnings, interest and borrowings. It returns cover on EBITDA and EBIT, the rating band that cover maps to, and how far earnings or rates can move before your minimum."
+    },
+    "book": "Bring your numbers and your facility terms. We will tell you which kinds of lender fit your cover.",
+    "sources": [
+      {
+        "label": "Aswath Damodaran, NYU Stern, Ratings, Interest Coverage Ratios and Default Spread (table for large non-financial firms)",
+        "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ratings.html",
+        "year": "data as of January 2026"
+      },
+      {
+        "label": "Aswath Damodaran, NYU Stern, ratings workbook (table for smaller and riskier firms, under US$5 billion)",
+        "url": "https://pages.stern.nyu.edu/~adamodar/pc/ratings.xls",
+        "year": "saved January 2026"
+      }
+    ],
+    "related": [
+      "what-repayment-cover-do-lenders-want",
+      "how-far-can-ebitda-fall-before-a-covenant-breaks"
+    ]
+  },
+  {
+    "slug": "how-far-can-ebitda-fall-before-a-covenant-breaks",
+    "title": "How far can EBITDA fall before a covenant breaks?",
+    "answerBlock": "For each covenant, work out the EBITDA at which the test would fail and compare it with EBITDA today. The gap, as a percentage of today's EBITDA, is your headroom on that covenant, and the covenant with the smallest gap breaks first. In the example below that is interest cover, at a 20.0% fall in EBITDA.",
+    "service": [
+      "debt-placement",
+      "fractional-cfo"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example on US$10M of EBITDA",
+      "What a lender looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /covenant-headroom-calculator. Every figure is the tool's worked example or a cited public source.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example on US$10M of EBITDA",
+        "paragraphs": [
+          "A company has US$10M of EBITDA, US$35M of net borrowings, US$3.2M of interest and US$1.8M of scheduled principal. Its facility agreement has three financial covenants: maximum leverage of 4.50x, minimum interest cover of 2.50x and minimum repayment cover on EBITDA of 1.20x.",
+          "Each test has EBITDA in it, so each has an EBITDA at which it fails. For leverage, divide net borrowings by the maximum. For interest cover, multiply interest by the minimum. For repayment cover, multiply interest plus principal by the minimum.",
+          "Headroom is one minus that EBITDA divided by EBITDA today."
+        ],
+        "table": {
+          "columns": [
+            "Covenant",
+            "Today",
+            "Fails at EBITDA of",
+            "Headroom"
+          ],
+          "rows": [
+            [
+              "Leverage, 4.50x max",
+              "3.50x",
+              "US$7.78M",
+              "22.2%"
+            ],
+            [
+              "Interest cover, 2.50x min",
+              "3.13x",
+              "US$8.0M",
+              "20.0%"
+            ],
+            [
+              "Repayment cover, 1.20x min",
+              "2.00x",
+              "US$6.0M",
+              "40.0%"
+            ]
+          ],
+          "note": "Borrowings, interest and principal held at today's figures."
+        },
+        "after": [
+          "Interest cover breaks first, when EBITDA falls from US$10M to US$8.0M. Inside the leverage limit there is still room for US$10M more of net borrowings, because 4.50x of US$10M is US$45M."
+        ]
+      },
+      {
+        "heading": "What a lender looks at",
+        "paragraphs": [
+          "The definitions in the agreement. Real agreements adjust EBITDA for one-off items and often set repayment cover on cash flow after tax and capital spending. The EBITDA in your management accounts may be a different number from the one in the compliance certificate.",
+          "The levels on each test date. Agreements can step the levels down over time, so 4.50x today can be a lower maximum in two years. Measure headroom against the level that applies on the test date.",
+          "The forecast. A lender sets the covenants against the plan both sides agree at signing, then watches actual results against it. A borrower who sees a breach coming and talks to the lender early can ask for a waiver or a reset. Either can carry a fee.",
+          "What a breach means. A failed test is an event of default unless the lender waives it or the agreement allows a cure, such as new equity. An event of default lets the lender demand repayment."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Moving EBITDA alone. In a downturn borrowings and interest can rise as EBITDA falls. Headroom is then smaller than a one-variable test shows.",
+          "Borrowing up to the leverage limit. The US$10M of room in the example uses all the leverage headroom, and the added interest may break interest cover before leverage is reached.",
+          "Negotiating the rate harder than the covenant levels. The levels decide how much room you have in a bad year. Test them on your own downside case before you sign."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/covenant-headroom-calculator",
+      "name": "Covenant Headroom Calculator",
+      "line": "Enter your own EBITDA, net borrowings, interest, principal and covenant levels. It returns the headroom on each test and which one breaks first."
+    },
+    "book": "Bring your covenant schedule and your forecast. We will tell you whether to ask for a reset, a waiver or a new facility.",
+    "sources": [],
+    "related": [
+      "what-is-a-good-interest-coverage-ratio",
+      "what-repayment-cover-do-lenders-want"
+    ]
+  },
+  {
+    "slug": "how-is-a-borrowing-base-calculated",
+    "title": "How is a borrowing base calculated?",
+    "answerBlock": "A borrowing base is eligible receivables and eligible inventory, each multiplied by an advance rate, less any reserves the lender holds back. What you can draw is the lower of that figure and the facility limit, less what is already drawn. The OCC's handbook for US bank examiners puts common advance rates at 70% to 85% of eligible receivables and up to 65% of the book value of eligible inventory.",
+    "service": [
+      "debt-placement"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example from US$7.0M of collateral",
+      "What a lender looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /borrowing-base-calculator. Every figure is the tool's worked example or a cited public source.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example from US$7.0M of collateral",
+        "paragraphs": [
+          "A distributor has US$4.0M of receivables and US$3.0M of inventory. Its lender excludes US$600K of the receivables and US$500K of the inventory, then advances 85% against what is left of the receivables and 50% against what is left of the inventory."
+        ],
+        "table": {
+          "columns": [
+            "",
+            "Eligible",
+            "Rate",
+            "Counts for"
+          ],
+          "rows": [
+            [
+              "Receivables",
+              "US$3.4M",
+              "85%",
+              "US$2.89M"
+            ],
+            [
+              "Inventory",
+              "US$2.5M",
+              "50%",
+              "US$1.25M"
+            ],
+            [
+              "Reserves",
+              "",
+              "",
+              "less US$150K"
+            ],
+            [
+              "Borrowing base",
+              "",
+              "",
+              "US$3.99M"
+            ]
+          ],
+          "note": "The rates are example inputs. The lender sets the real ones."
+        },
+        "after": [
+          "The borrowing base is US$3.99M, which is 57% of the US$7.0M of gross collateral. The facility limit is US$5.0M and US$2.5M is already drawn, so US$1.49M is available."
+        ]
+      },
+      {
+        "heading": "What a lender looks at",
+        "paragraphs": [
+          "Which receivables count. The OCC handbook lists the ones commonly excluded: delinquent accounts, amounts over a customer concentration limit, amounts owed by affiliates, foreign receivables, unbilled amounts, government receivables, and contra-accounts where you also buy from the customer. It says an account is normally ineligible once it is past due by three times its terms, such as 90 days on 30-day terms. It adds that some banks advance up to 90% against business-to-business receivables, and that their effective rates are often lower once dilution and minimum reserves are taken off.",
+          "Dilution. Returns, disputes and credit notes shrink a receivable before it is paid. The handbook says dilution is usually expected to be 5% or less of receivables, and a rising trend is read as a warning.",
+          "What the inventory would fetch. A lender relies on an appraisal, and the handbook notes that work in process is frequently excluded because it needs more production before it can be sold.",
+          "How often the numbers move. The base is recalculated as the collateral changes, and the lender can change reserves during the life of the facility.",
+          "Cash flow as well as collateral. The handbook says financial covenants on these facilities, when present, typically take the form of a minimum fixed charge cover test, and that limits on capital spending are common."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Reading the facility limit as cash you can draw. The limit here is US$5.0M. The collateral supports US$3.99M, and after what is drawn US$1.49M is left.",
+          "Counting on one large customer. Anything over the concentration limit for a single customer comes out of the base.",
+          "Forgetting the base falls when sales fall. Fewer invoices means a smaller base in the same months that cash is tight."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/borrowing-base-calculator",
+      "name": "Borrowing Base Calculator",
+      "line": "Enter your own receivables, inventory, exclusions, advance rates and reserves. It returns the borrowing base and what you can still draw under your limit."
+    },
+    "book": "Bring your receivables ageing and your inventory report. We will tell you which lenders fit and what they are likely to exclude.",
+    "sources": [
+      {
+        "label": "Office of the Comptroller of the Currency, Comptroller's Handbook: Asset-Based Lending",
+        "url": "https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/files/asset-based-lending/pub-ch-asset-based-lending.pdf",
+        "year": "version 1.1, January 2017"
+      }
+    ],
+    "related": [
+      "how-much-working-capital-does-a-growing-business-need",
+      "what-does-invoice-factoring-cost-as-an-annual-rate"
+    ]
+  },
+  {
+    "slug": "what-does-a-1m-business-loan-cost-each-month",
+    "title": "What does a US$1M business loan cost each month?",
+    "answerBlock": "At 9% over 5 years in equal monthly payments, a US$1.0M loan costs US$20,758 a month and US$245,501 of interest in total. How the loan repays changes the figure. With a 30% balloon the payment falls to US$16,781, and on interest-only terms it is US$7,500, with the full US$1.0M still owed on the last day.",
+    "service": [
+      "debt-placement"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: three ways to repay US$1.0M",
+      "What a lender looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /business-loan-repayment-calculator. Every figure is the tool's worked example or a cited public source.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: three ways to repay US$1.0M",
+        "paragraphs": [
+          "Take US$1.0M over 5 years at a fixed 9%. The monthly rate is 0.75% and there are 60 payments. Each month, interest is the opening balance times 0.75%, and the rest of the payment reduces the principal.",
+          "On equal payments the first month's US$20,758 is US$7,500 of interest and US$13,258 of principal. The interest share falls every month as the balance comes down.",
+          "With a balloon, part of the loan is left unpaid until the last day. On interest-only terms the balance never falls."
+        ],
+        "table": {
+          "columns": [
+            "How it repays",
+            "Monthly payment",
+            "Total interest"
+          ],
+          "rows": [
+            [
+              "Equal payments, nothing due at the end",
+              "US$20,758",
+              "US$245,501"
+            ],
+            [
+              "30% balloon, US$300,000 due at the end",
+              "US$16,781",
+              "US$306,851"
+            ],
+            [
+              "Interest only, US$1.0M due at the end",
+              "US$7,500",
+              "US$450,000"
+            ]
+          ],
+          "note": "US$1.0M, 5 years, 9% fixed, monthly payments."
+        },
+        "after": [
+          "A 1% upfront fee adds US$10,000 to each. On equal payments the total cost is then US$255,501."
+        ]
+      },
+      {
+        "heading": "What a lender looks at",
+        "paragraphs": [
+          "Whether the cash flow carries the payment. Equal payments on this loan come to about US$249K a year. A lender sets that against the cash the business has left after tax and capital spending.",
+          "What happens on the last day. A balloon or an interest-only loan has to be repaid or refinanced at maturity. The lender asks today how that will be done.",
+          "Whether the term fits what the money buys. If the asset pays back over 5 years, a 2-year loan means refinancing part-way through, possibly at a bad time.",
+          "Security and track record. The calculation shows what a loan costs. Whether a lender offers it depends on your cash flow, what you can pledge and how you have handled credit before."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Comparing offers on the monthly payment. Interest only looks cheapest at US$7,500 a month. It costs US$450,000 of interest against US$245,501, and the whole US$1.0M is still due.",
+          "Leaving out fees. The 1% fee in the example is US$10,000, paid on day one. Add every fee before you compare two offers.",
+          "Having no plan for the balloon. US$300,000 falls due on one day. If the business or the credit market is weaker that year, the new loan may be dearer or smaller.",
+          "Treating a floating rate as fixed. The figures above hold the rate at 9% for 5 years. On a floating loan, run the payment again at a higher rate to see what a rise would cost.",
+          "Showing the deal to one lender. With one offer you have nothing to set the payment, the fee or the final balance against."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/business-loan-repayment-calculator",
+      "name": "Business Loan Repayment Calculator",
+      "line": "Enter your own amount, rate, term and fee, and choose how the loan repays. It returns the monthly payment, the total interest and a schedule for each year."
+    },
+    "book": "Bring the amount and what it is for. We will tell you which kinds of lender to approach and what terms to expect.",
+    "sources": [],
+    "related": [
+      "how-does-a-loan-change-your-break-even-point",
+      "what-repayment-cover-do-lenders-want"
+    ]
+  },
+  {
+    "slug": "how-much-working-capital-does-a-growing-business-need",
+    "title": "How much working capital does a growing business need?",
+    "answerBlock": "Enough to fund receivables and inventory after the credit your suppliers give you. A business with US$12M of revenue, US$8M of cost of sales, 60 receivable days, 45 inventory days and 30 payable days needs about US$2.3M, or 19% of revenue. If the days stay the same, growing 25% adds about US$575K.",
+    "service": [
+      "fractional-cfo",
+      "debt-placement"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example on US$12M of revenue",
+      "What a lender looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /working-capital-calculator. Every figure is the tool's worked example or a cited public source.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example on US$12M of revenue",
+        "paragraphs": [
+          "A distributor has US$12M of revenue and US$8M of cost of sales. Customers pay in 60 days, stock sits for 45 days and suppliers are paid in 30.",
+          "Each set of days turns into a balance. Receivable days apply to revenue. Inventory and payable days apply to cost of sales, because stock and supplier bills are carried at cost.",
+          "Receivables and inventory are cash the business has paid out and not yet collected. Payables are the part suppliers fund. The need is the first two less the third."
+        ],
+        "table": {
+          "columns": [
+            "",
+            "Days",
+            "Balance"
+          ],
+          "rows": [
+            [
+              "Receivables",
+              "60",
+              "US$1.97M"
+            ],
+            [
+              "Inventory",
+              "45",
+              "US$986K"
+            ],
+            [
+              "Payables",
+              "30",
+              "less US$658K"
+            ],
+            [
+              "Working capital need",
+              "",
+              "US$2.30M"
+            ]
+          ],
+          "note": "Balance = yearly revenue or cost of sales x days / 365."
+        },
+        "after": [
+          "The need is US$2.30M, 19.2% of revenue. A plan to grow 25% on the same terms adds US$575K, and that cash goes out before the extra sales are collected. Each day cut from receivable days frees US$33K."
+        ]
+      },
+      {
+        "heading": "What a lender looks at",
+        "paragraphs": [
+          "What the need is made of. Receivables from creditworthy customers and stock that sells are assets a lender can advance against, and a working capital facility can be sized on those balances.",
+          "The peak. Yearly averages are a starting point. A seasonal business needs more at its busiest month, and a business with a few large customers swings with their payment dates. A lender asks for the month-by-month view.",
+          "Whether growth is funded. If the plan adds US$575K of working capital, the lender wants to see where it comes from: retained cash, a larger facility or new equity.",
+          "What you have done already. There are three ways to cut the need: collect faster, hold less stock, or take longer to pay suppliers. Expect to be asked about the first two before a lender funds the gap."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Planning growth on the profit and loss account. Sales and profit rise in the forecast while the bank balance falls, because receivables and stock are paid for first.",
+          "Leaving out the rest of the balance sheet. Customer deposits, accrued payroll and tax are working capital too. If invoices carry VAT or sales tax, receivables and payables are higher than a revenue-based sum shows.",
+          "Overlooking deposits. Where customers will pay part upfront, the need falls by that amount.",
+          "Treating supplier credit as free. Paying suppliers later lowers the need, but stretched suppliers can shorten terms or stop shipping, and that lands when cash is already tight."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/working-capital-calculator",
+      "name": "Working Capital Calculator",
+      "line": "Enter your own revenue, cost of sales, days and growth plan. It returns the cash your trading cycle ties up, what growth adds and what one day is worth."
+    },
+    "book": "Bring your revenue, your days and your growth plan. We will tell you how much of the need a lender is likely to fund.",
+    "sources": [],
+    "related": [
+      "what-is-a-good-cash-conversion-cycle",
+      "how-is-a-borrowing-base-calculated"
+    ]
+  },
+  {
+    "slug": "what-does-invoice-factoring-cost-as-an-annual-rate",
+    "title": "What does invoice factoring cost as an annual rate?",
+    "answerBlock": "Divide the fees by the cash you receive upfront and scale that to a year. On a US$100,000 invoice with 85% advanced, a fee of 2% per 30 days and a 0.5% flat fee, paid in 45 days, the fees are US$3,500. That is 3.5% of the invoice and an annual rate of about 33% on the US$85,000 received.",
+    "service": [
+      "debt-placement"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example on a US$100,000 invoice",
+      "What a funder looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /invoice-factoring-cost-calculator. Every figure is the tool's worked example or a cited public source.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example on a US$100,000 invoice",
+        "paragraphs": [
+          "The factor advances 85% of a US$100,000 invoice, so US$85,000 arrives upfront. The fee is 2% per 30 days, charged by the day, plus a 0.5% flat fee. The customer pays in 45 days.",
+          "The periodic fee for 45 days is 3% of the invoice, US$3,000. The flat fee is US$500. Total fees are US$3,500. Set against the US$85,000 received, that is 4.12% for 45 days.",
+          "Some factors charge the full periodic fee as soon as a new 30-day period starts. An invoice paid on day 45 is then charged for 60 days."
+        ],
+        "table": {
+          "columns": [
+            "How the fee is charged",
+            "Fees",
+            "Annual rate"
+          ],
+          "rows": [
+            [
+              "By the day",
+              "US$3,500",
+              "33.4%"
+            ],
+            [
+              "Per started 30 days",
+              "US$4,500",
+              "42.9%"
+            ]
+          ],
+          "note": "Annual rate = fees / cash advanced x 365 / days. Compounded, the by-the-day case is 38.7%."
+        },
+        "after": [
+          "The rate is higher than the fee for two reasons. The fee is charged on the full invoice, but you receive only the advance. The fee also covers only 45 days, and a year holds about eight such periods."
+        ]
+      },
+      {
+        "heading": "What a funder looks at",
+        "paragraphs": [
+          "Your customers' credit. The factor is repaid when the customer pays the invoice, so it prices the customer's credit and payment record.",
+          "Concentration. A facility can set a limit per customer, and invoices over that limit are not funded.",
+          "Volume and term. A facility can carry a minimum volume, and charges for late payment and for leaving early. Each of those belongs in the cost.",
+          "Recourse. In non-recourse factoring the funder takes the loss if a customer does not pay. Part of the fee is paying for that cover and for the collections work.",
+          "Who collects. In factoring the funder buys the invoices and collects from your customers. In invoice discounting you keep collecting and customers may not know. The cost works the same way in both."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Reading 2% per 30 days as 24% a year. On the cash received, with the flat fee, the example comes to 33.4%.",
+          "Ignoring when the balance is released. The annual rate treats the advance as outstanding until the customer pays. If the remaining 15% reaches you late, the real cost is higher.",
+          "Assuming customers pay on time. The fee runs until the customer pays. If the 45 days in the example becomes 60, the periodic fee rises from US$3,000 to US$4,000.",
+          "Comparing it with a loan on rate alone. A loan does not collect your invoices or cover a customer who fails to pay. Set the annual rate beside the credit line you have been offered, then weigh what else each one does."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/invoice-factoring-cost-calculator",
+      "name": "Invoice Factoring Cost Calculator",
+      "line": "Enter your own invoice, advance rate, fees and days to payment. It returns the fees in dollars and the annual rate on the cash you receive."
+    },
+    "book": "Bring the offer and your receivables ledger. We will set it beside the other ways to fund the same invoices.",
+    "sources": [],
+    "related": [
+      "how-is-a-borrowing-base-calculated",
+      "how-much-working-capital-does-a-growing-business-need"
+    ]
+  },
+  {
+    "slug": "when-to-start-raising-before-cash-runs-out",
+    "title": "When should you start raising before cash runs out?",
+    "answerBlock": "Count back from the month cash runs out by the time a raise takes you, from first call to money in the bank. A company with US$1.5M in the bank that spends US$350K and collects US$200K a month has 10 months of runway. If a raise takes it 6 months, the raise has to start within 4.",
+    "service": [
+      "fractional-cfo",
+      "fundraise-readiness"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example on US$1.5M of cash",
+      "What a lender looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /cash-runway-calculator. Every figure is the tool's worked example or a cited public source.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example on US$1.5M of cash",
+        "paragraphs": [
+          "Runway is cash in the bank divided by net burn. Net burn is monthly cash out less monthly cash in.",
+          "A company has US$1.5M in the bank. It collects US$200K a month and spends US$350K. Net burn is US$150K and runway is 10 months. The time a raise takes is your own estimate. At 6 months, this company has 4 months before it must start.",
+          "Two things move the date: new funding and growth in receipts."
+        ],
+        "table": {
+          "columns": [
+            "Case",
+            "Runway"
+          ],
+          "rows": [
+            [
+              "Today",
+              "10.0 months"
+            ],
+            [
+              "With US$500K of new funding",
+              "13.3 months"
+            ],
+            [
+              "Receipts grow 3% a month, costs flat",
+              "14.4 months"
+            ],
+            [
+              "Both",
+              "Cash does not run out"
+            ]
+          ],
+          "note": "US$1.5M of cash, US$200K in and US$350K out each month."
+        },
+        "after": [
+          "The growth cases are sensitive. A slightly higher growth rate, or growth that starts one month sooner, is the difference between running out and never running out."
+        ]
+      },
+      {
+        "heading": "What a lender looks at",
+        "paragraphs": [
+          "Cash against burn, backwards and forwards. The OCC's asset-based lending handbook tells US bank examiners to ask whether a borrower's liquidity covers its cash burn over the last 12 months, and whether forecast liquidity covers projected burn and other needs over the next 12 to 18 months. It defines cash burn as cash inflows less cash outflows for a period, and notes that the calculation can vary by borrower and by bank.",
+          "The path to positive cash flow. A loan adds cash and adds repayments. A lender asks how the business stops burning before the loan falls due.",
+          "What the money is for. A lender asks what the funding gets the business to: a signed contract, a licence, break-even. More months of the same burn is a weaker answer.",
+          "How much time is left. Meet lenders while there is still time to choose between them."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Running on monthly averages. Payroll, tax and large supplier payments land on set dates, and a company can run out in a month the average says is safe. A 13-week forecast shows that.",
+          "Holding costs flat in the growth case. If growth needs more people or more stock, burn rises with it and runway is shorter than the growth case shows.",
+          "Counting a loan as runway and leaving out the repayments. Enter the loan as funding, then add the monthly repayment to cash out.",
+          "Stopping the clock at the term sheet. The time that counts runs to money in the bank, including diligence and documents."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/cash-runway-calculator",
+      "name": "Cash Runway Calculator",
+      "line": "Enter your own cash, monthly cash in and out, and the time a raise takes you. It returns the months left, the month cash runs out and when the raise has to start."
+    },
+    "book": "Bring your cash balance and your monthly numbers. We will tell you whether credit or equity fits and how long the raise is likely to take.",
+    "sources": [
+      {
+        "label": "Office of the Comptroller of the Currency, Comptroller's Handbook: Asset-Based Lending",
+        "url": "https://www.occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/files/asset-based-lending/pub-ch-asset-based-lending.pdf",
+        "year": "version 1.1, January 2017"
+      }
+    ],
+    "related": [
+      "how-much-working-capital-does-a-growing-business-need",
+      "how-does-a-loan-change-your-break-even-point"
+    ]
+  },
+  {
+    "slug": "what-is-a-good-cash-conversion-cycle",
+    "title": "What is a good cash conversion cycle?",
+    "answerBlock": "There is no single good figure, because the cycle depends on the sector. A grocer is paid before it pays suppliers and can run a negative cycle. A manufacturer that pays for materials weeks before it is paid cannot. Test your own cycle against your past quarters, against direct competitors that publish accounts, and against what each day costs you in cash.",
+    "service": [
+      "fractional-cfo"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: 74.5 days",
+      "What a lender looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /cash-conversion-cycle-calculator. Every figure is the tool's worked example or a cited public source.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: 74.5 days",
+        "paragraphs": [
+          "The cash conversion cycle is receivable days plus inventory days, less payable days. It is the number of days between paying suppliers and collecting from customers.",
+          "A distributor has US$12M of revenue and US$8M of cost of sales. Its balance sheet shows US$2.0M of receivables, US$1.0M of inventory and US$700K of payables. Receivables are set against revenue. Inventory and payables are set against cost of sales.",
+          "A day is worth the yearly flow divided by 365. One day of receivables is US$12M over 365. One day of inventory or payables is US$8M over 365."
+        ],
+        "table": {
+          "columns": [
+            "Leg",
+            "Balance",
+            "Days",
+            "One day is worth"
+          ],
+          "rows": [
+            [
+              "Receivables",
+              "US$2.0M",
+              "60.8",
+              "US$33K"
+            ],
+            [
+              "Inventory",
+              "US$1.0M",
+              "45.6",
+              "US$22K"
+            ],
+            [
+              "Payables",
+              "US$700K",
+              "less 31.9",
+              "US$22K"
+            ],
+            [
+              "Cycle",
+              "US$2.3M tied up",
+              "74.5",
+              ""
+            ]
+          ],
+          "note": "Days = balance / yearly revenue or cost of sales x 365."
+        },
+        "after": [
+          "The cycle is 74.5 days and US$2.3M is tied up in it. Collecting five days sooner would free about US$164K.",
+          "The cycle can be negative. When payable days are longer than receivable and inventory days together, customers pay before suppliers are due, and growth brings cash in."
+        ]
+      },
+      {
+        "heading": "What a lender looks at",
+        "paragraphs": [
+          "The trend. Days that lengthen quarter after quarter tell a lender that customers are paying later or stock is building, before either shows in profit.",
+          "Receivable days against your terms. If invoices say 30 days and receivable days are 60.8, a lender will ask which customers pay late and why.",
+          "How the payables leg got long. Payable days that rise because you negotiated longer terms are a strength. Payable days that rise because bills are overdue are a warning, and a lender can tell from the payables ageing.",
+          "Whether the cycle is funded. A long cycle is workable when a facility is sized to it. The question is whether the funding grows as the balances grow."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Measuring on one date. A year end timed after a busy month overstates receivables, and one timed before a supplier run overstates payables. Use an average of month-end balances if you have them.",
+          "Changing the method between periods. Some analysts set payables against purchases instead of cost of sales. Either works. Mixing them makes the trend meaningless.",
+          "Leaving tax in one side. If invoices carry VAT or sales tax and revenue does not, receivable days are overstated.",
+          "Watching only the total. Two businesses can both show 74.5 days, one with slow customers and one with slow stock. The fix is different for each, so manage the three sets of days separately."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/cash-conversion-cycle-calculator",
+      "name": "Cash Conversion Cycle Calculator",
+      "line": "Enter your own revenue, cost of sales, receivables, inventory and payables. It returns the three sets of days, the cycle and the cash one day frees."
+    },
+    "book": "Bring your last four quarters of balances. We will tell you which leg to work on first and whether the rest should be funded.",
+    "sources": [],
+    "related": [
+      "how-much-working-capital-does-a-growing-business-need",
+      "how-is-a-borrowing-base-calculated"
+    ]
+  },
+  {
+    "slug": "how-does-a-loan-change-your-break-even-point",
+    "title": "How does a loan change your break-even point?",
+    "answerBlock": "A loan repayment has to be met every month whatever you sell, so it raises break-even the way any fixed cost does. With US$80,000 of monthly fixed costs, a US$50 price and a US$30 variable cost, break-even is 4,000 units. Add a US$10,000 monthly repayment and it rises to 4,500 units, or US$225,000 of sales.",
+    "service": [
+      "fractional-cfo",
+      "debt-placement"
+    ],
+    "sector": [],
+    "outline": [
+      "A worked example: 4,000 units to 4,500",
+      "What a lender looks at",
+      "Common mistakes"
+    ],
+    "relatedTerms": [],
+    "note": "Paired with the tool at /break-even-calculator. Every figure is the tool's worked example or a cited public source.",
+    "publishedAt": "2026-12-28",
+    "updatedAt": "2026-12-28",
+    "sections": [
+      {
+        "heading": "A worked example: 4,000 units to 4,500",
+        "paragraphs": [
+          "Break-even in units is fixed costs divided by the price of a unit less its variable cost. That is the formula the US Small Business Administration publishes.",
+          "A business has US$80,000 of monthly fixed costs. It sells a unit for US$50 that costs US$30 to make and ship, so each unit contributes US$20. It sells 5,500 units a month. The loan it is planning has a US$10,000 monthly repayment.",
+          "Treating the repayment as a fixed cost is our addition to the SBA formula. It gives a cash view of break-even, which is the view a lender takes."
+        ],
+        "table": {
+          "columns": [
+            "",
+            "Before the loan",
+            "With the loan"
+          ],
+          "rows": [
+            [
+              "Fixed costs plus repayment",
+              "US$80,000",
+              "US$90,000"
+            ],
+            [
+              "Break-even, units",
+              "4,000",
+              "4,500"
+            ],
+            [
+              "Break-even, sales",
+              "US$200,000",
+              "US$225,000"
+            ],
+            [
+              "Left over at 5,500 units",
+              "US$30,000",
+              "US$20,000"
+            ],
+            [
+              "Margin of safety",
+              "27.3%",
+              "18.2%"
+            ]
+          ],
+          "note": "Monthly figures. Margin of safety = (units sold - break-even units) / units sold."
+        },
+        "after": [
+          "The repayment adds 500 units a month to break-even. Sales could fall 27.3% before the loan and still cover costs. With the loan they can fall 18.2%."
+        ]
+      },
+      {
+        "heading": "What a lender looks at",
+        "paragraphs": [
+          "The margin of safety after the loan. A lender wants to know how far sales can fall before the repayment is at risk. The SBA notes that a break-even analysis is usually required when a business takes on investors or lenders.",
+          "How the costs were split. Rent, salaried payroll and insurance are fixed. Materials, shipping and commission move with each sale. A cost placed on the wrong side moves break-even, and a lender will rebuild the split from your accounts.",
+          "Whether the price holds. Break-even assumes the same price and variable cost at every volume. A lender tests what a discount or a rise in input costs does to the contribution of each unit.",
+          "What the loan is for. A loan that buys equipment to cut the variable cost of a unit, or to add volume, changes the contribution side as well. The lender wants both sides of that sum in the same forecast."
+        ]
+      },
+      {
+        "heading": "Common mistakes",
+        "paragraphs": [
+          "Counting only the interest. The profit and loss account shows interest alone, but principal is cash you must find every month. Count the whole repayment.",
+          "Forgetting tax. Principal is repaid from profit after tax, so a taxpaying business needs more sales than the table shows to cover the repayment.",
+          "Missing the step in fixed costs. A second shift or a second site lifts fixed costs at a certain volume, and break-even moves with it.",
+          "Using one product's numbers for a mixed range. With several products, use the average price and variable cost across your usual mix, and rework it when the mix changes."
+        ]
+      }
+    ],
+    "tool": {
+      "path": "/break-even-calculator",
+      "name": "Break-Even Calculator",
+      "line": "Enter your own fixed costs, price, variable cost and repayment. It returns break-even in units and sales, with and without the loan, and your margin of safety."
+    },
+    "book": "Bring your costs, your price and the loan you have in mind. We will tell you what size of loan the business can carry.",
+    "sources": [
+      {
+        "label": "US Small Business Administration, Break-even point",
+        "url": "https://www.sba.gov/business-guide/plan-your-business/calculate-your-startup-costs/break-even-point",
+        "year": "page read December 2026"
+      }
+    ],
+    "related": [
+      "what-does-a-1m-business-loan-cost-each-month",
+      "what-repayment-cover-do-lenders-want"
+    ]
   }
 ]

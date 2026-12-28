@@ -293,6 +293,46 @@
     "title": "Valuation Multiples 2025: SDE, EBITDA and Revenue | Zenith",
     "description": "What private businesses sold for in 2025: SDE, EBITDA and revenue multiples from BizBuySell, GF Data, SaaS Capital and Damodaran, with an estimator."
   },
+  "/dscr-calculator": {
+    "title": "DSCR Calculator: Repayment Cover for Business Loans | Zenith",
+    "description": "Work out repayment cover (DSCR) from EBITDA, taxes, capital spending and loan repayments. See your room above a lender's minimum. Indicative only."
+  },
+  "/interest-coverage-ratio-calculator": {
+    "title": "Interest Coverage Ratio Calculator for Borrowers | Zenith",
+    "description": "Work out interest cover on EBITDA and EBIT, see the synthetic rating that cover maps to, and how far earnings or rates can move before you reach a covenant minimum."
+  },
+  "/covenant-headroom-calculator": {
+    "title": "Covenant Headroom Calculator for CFOs | Zenith",
+    "description": "Enter EBITDA, net borrowings, interest and your covenant levels. See how far EBITDA can fall before each covenant breaks, and which breaks first."
+  },
+  "/borrowing-base-calculator": {
+    "title": "Borrowing Base Calculator: Receivables and Inventory | Zenith",
+    "description": "Work out a borrowing base from receivables, inventory, advance rates and reserves, and see what you can still draw. Advance-rate ranges from the OCC handbook."
+  },
+  "/business-loan-repayment-calculator": {
+    "title": "Business Loan Repayment Calculator with Schedule | Zenith",
+    "description": "Monthly payment, total interest and a year-by-year schedule for a business loan: equal payments, interest-only or with a balloon. Runs in your browser."
+  },
+  "/working-capital-calculator": {
+    "title": "Working Capital Calculator: How Much You Need | Zenith",
+    "description": "Work out the working capital your business needs from revenue, cost of sales and receivable, inventory and payable days, and what growth adds."
+  },
+  "/invoice-factoring-cost-calculator": {
+    "title": "Invoice Factoring Cost Calculator: Annual Rate | Zenith",
+    "description": "Turn factoring and invoice finance fees into an annual rate. Enter the invoice, advance rate, fee and days to payment. Runs in your browser."
+  },
+  "/cash-runway-calculator": {
+    "title": "Cash Runway Calculator: Months of Cash Left | Zenith",
+    "description": "Work out cash runway from cash in the bank, monthly cash in and out, and growth in receipts. See when cash runs out and when to start raising."
+  },
+  "/cash-conversion-cycle-calculator": {
+    "title": "Cash Conversion Cycle Calculator (DSO, DIO, DPO) | Zenith",
+    "description": "Work out the cash conversion cycle from revenue, cost of sales, receivables, inventory and payables. See DSO, DIO, DPO and what one day is worth."
+  },
+  "/break-even-calculator": {
+    "title": "Break-Even Calculator with Loan Repayments | Zenith",
+    "description": "Work out break-even in units and sales from fixed costs, price and variable cost, then add a loan repayment to see the new break-even and your margin of safety."
+  },
   "/work/west-africa-integrated-steel-complex": {
     "title": "Steel Project Finance: Phased Funding Plan | Zenith",
     "description": "Case study: phased project finance for an integrated steel build, with senior, subordinated, mezzanine and vendor credit across a brownfield revival."
@@ -619,5 +659,45 @@
         "Value improvement plan"
       ]
     }
+  },
+  "/insights/what-repayment-cover-do-lenders-want": {
+    "title": "What Repayment Cover (DSCR) Do Lenders Want? | Zenith",
+    "description": "Lenders set minimum repayment cover facility by facility, normally above 1.00x. The SBA asks for 1.15x. A worked example at 1.50x and common mistakes."
+  },
+  "/insights/what-is-a-good-interest-coverage-ratio": {
+    "title": "What Is a Good Interest Coverage Ratio? | Zenith",
+    "description": "In Damodaran's January 2026 table for smaller firms, EBIT of 4.0x interest maps to investment grade and under 1.5x to CCC. A worked example at 3.20x."
+  },
+  "/insights/how-far-can-ebitda-fall-before-a-covenant-breaks": {
+    "title": "How Far Can EBITDA Fall Before a Covenant Breaks? | Zenith",
+    "description": "Find the EBITDA at which each covenant fails and compare it with today. A worked example with leverage, interest cover and repayment cover on US$10M of EBITDA."
+  },
+  "/insights/how-is-a-borrowing-base-calculated": {
+    "title": "How Is a Borrowing Base Calculated? | Zenith",
+    "description": "Eligible receivables and inventory, each times an advance rate, less reserves. A worked example from US$7.0M of collateral to US$3.99M, with OCC advance rates."
+  },
+  "/insights/what-does-a-1m-business-loan-cost-each-month": {
+    "title": "What Does a US$1M Business Loan Cost Each Month? | Zenith",
+    "description": "US$1.0M over 5 years at 9% is US$20,758 a month and US$245,501 of interest. With a 30% balloon it is US$16,781. Interest only, US$7,500. The full comparison."
+  },
+  "/insights/how-much-working-capital-does-a-growing-business-need": {
+    "title": "How Much Working Capital Does a Growing Business Need? | Zenith",
+    "description": "Receivables plus inventory less payables. A US$12M distributor on 60, 45 and 30 days needs about US$2.3M, and 25% growth adds about US$575K. Worked example."
+  },
+  "/insights/what-does-invoice-factoring-cost-as-an-annual-rate": {
+    "title": "What Does Invoice Factoring Cost as an Annual Rate? | Zenith",
+    "description": "Divide the fees by the cash advanced and scale to a year. A 2% per 30 days fee on an 85% advance, paid in 45 days, is about 33% a year. Worked example."
+  },
+  "/insights/when-to-start-raising-before-cash-runs-out": {
+    "title": "When to Start Raising Before Cash Runs Out | Zenith",
+    "description": "Count back from the month cash runs out by the time a raise takes. US$1.5M of cash and US$150K of net burn is 10 months. A 6-month raise must start within 4."
+  },
+  "/insights/what-is-a-good-cash-conversion-cycle": {
+    "title": "What Is a Good Cash Conversion Cycle? | Zenith",
+    "description": "No single figure fits every sector. Test your cycle against your own past quarters and what a day costs. Worked example: 74.5 days ties up US$2.3M."
+  },
+  "/insights/how-does-a-loan-change-your-break-even-point": {
+    "title": "How Does a Loan Change Your Break-Even Point? | Zenith",
+    "description": "A repayment is a fixed cost in cash terms. US$80,000 of fixed costs at US$20 a unit breaks even at 4,000 units. A US$10,000 repayment lifts it to 4,500."
   }
 }
