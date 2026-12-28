@@ -950,3 +950,255 @@ export function exitWaterfall(i: { price: number; borrowings: number; costPct: n
     noPreference: (headline.equity * i.founderPct) / 100,
   };
 }
+
+/* ---------------- batch 4 (28 Dec 2026) ---------------- */
+
+/**
+ * Earn-out. Nothing is paid at or below the threshold, the maximum is paid at or above the target, and the payout
+ * rises in a straight line between the two. Expected payout = sum of probability x payout over three cases;
+ * value today = expected payout / (1 + discount rate)^years to payment.
+ */
+export function earnOut(i: { upfront: number; max: number; threshold: number; target: number; cases: { result: number; prob: number }[]; years: number; rate: number }) {
+  const pay = (result: number) => {
+    if (result >= i.target) return i.max;
+    if (result <= i.threshold || i.target <= i.threshold) return 0;
+    return (i.max * (result - i.threshold)) / (i.target - i.threshold);
+  };
+  const cases = i.cases.map((c) => ({ ...c, payout: pay(c.result) }));
+  const probTotal = cases.reduce((s, c) => s + c.prob, 0);
+  const expected = cases.reduce((s, c) => s + (c.prob / 100) * c.payout, 0);
+  const factor = Math.pow(1 + i.rate / 100, -i.years);
+  const pv = expected * factor;
+  const headline = i.upfront + i.max;
+  return {
+    cases,
+    probTotal,
+    expected,
+    pv,
+    factor,
+    headline,
+    valueToday: i.upfront + pv,
+    valuePct: headline > 0 ? ((i.upfront + pv) / headline) * 100 : 0,
+    earnOutPct: headline > 0 ? (i.max / headline) * 100 : 0,
+    pvPctOfMax: i.max > 0 ? (pv / i.max) * 100 : 0,
+  };
+}
+
+/**
+ * Credit enhancement, loss-multiple method. Required enhancement = expected loss x stress multiple. Excess spread
+ * counts for (yearly excess spread x life in years x the share a funder gives credit for). The reserve counts in
+ * full. What is left is subordination: the share of the pool the originator funds. Advance rate = 100% − subordination.
+ */
+export function creditEnhancement(i: { pool: number; lossPct: number; multiple: number; spreadPct: number; life: number; creditPct: number; reservePct: number }) {
+  const at = (multiple: number) => {
+    const required = i.lossPct * multiple;
+    const spreadCredit = (i.spreadPct * i.life * i.creditPct) / 100;
+    const subordination = Math.min(100, Math.max(0, required - spreadCredit - i.reservePct));
+    const advance = 100 - subordination;
+    return { multiple, required, spreadCredit, subordination, advance, senior: (i.pool * advance) / 100, junior: (i.pool * subordination) / 100 };
+  };
+  const m = Math.max(0, i.multiple);
+  return { ...at(m), reserve: (i.pool * i.reservePct) / 100, expectedLoss: (i.pool * i.lossPct) / 100, steps: [m - 1, m, m + 1, m + 2].filter((x) => x > 0).map(at) };
+}
+
+/**
+ * Non-performing loan book. Net recovery each year = gross recovery x (1 − collection cost). Price = sum of net
+ * recoveries discounted at the buyer's rate, each taken at the end of its year. Shown as a share of face value.
+ */
+export function nplValue(i: { face: number; recoveries: number[]; costPct: number; rate: number }) {
+  const gross = i.recoveries.reduce((s, x) => s + x, 0);
+  const net = i.recoveries.map((x) => x * (1 - i.costPct / 100));
+  const netTotal = net.reduce((s, x) => s + x, 0);
+  const at = (rate: number) => {
+    const price = net.reduce((s, x, k) => s + x / Math.pow(1 + rate / 100, k + 1), 0);
+    return { rate, price, pctOfFace: i.face > 0 ? (price / i.face) * 100 : 0, multiple: price > 0 ? netTotal / price : 0 };
+  };
+  const rates = [i.rate - 5, i.rate, i.rate + 5, i.rate + 10].filter((x) => x >= 0);
+  return { gross, grossPct: i.face > 0 ? (gross / i.face) * 100 : 0, net, netTotal, cost: gross - netTotal, ...at(i.rate), steps: rates.map(at) };
+}
+
+/**
+ * Letter of credit on one cargo, 360-day year. Issuance and confirmation fees run for the days the credit is open;
+ * discounting runs for the days between the bank paying the seller and the buyer's due date.
+ * Annual rate = total cost / cargo value x 360 / days open.
+ */
+export function letterOfCreditCost(i: { value: number; tonnes: number; issuePct: number; confirmPct: number; days: number; discountPct: number; discountDays: number; fixed: number }) {
+  const issuance = (i.value * i.issuePct * i.days) / 36000;
+  const confirmation = (i.value * i.confirmPct * i.days) / 36000;
+  const discounting = (i.value * i.discountPct * i.discountDays) / 36000;
+  const total = issuance + confirmation + discounting + i.fixed;
+  return {
+    issuance,
+    confirmation,
+    discounting,
+    total,
+    pctOfValue: i.value > 0 ? (total / i.value) * 100 : 0,
+    perTonne: i.tonnes > 0 ? total / i.tonnes : 0,
+    annualPct: i.value > 0 && i.days > 0 ? (total / i.value) * (360 / i.days) * 100 : 0,
+    feesOnly: issuance + confirmation + i.fixed,
+  };
+}
+
+/**
+ * Founder secondary sale. Sale price = last round price x (1 − discount). Each exit value is equity value for all
+ * shares, split evenly per share (no preferences, no new shares issued).
+ */
+export function founderSecondary(i: { held: number; total: number; roundPrice: number; discountPct: number; sell: number; exits: number[] }) {
+  const sell = Math.min(Math.max(0, i.sell), i.held);
+  const price = i.roundPrice * (1 - i.discountPct / 100);
+  const proceeds = sell * price;
+  const kept = i.held - sell;
+  const exits = i.exits.map((x) => {
+    const perShare = i.total > 0 ? x / i.total : 0;
+    return { exit: x, perShare, keptValue: kept * perShare, soldValue: sell * perShare, total: proceeds + kept * perShare, noSale: i.held * perShare };
+  });
+  return {
+    sell,
+    price,
+    proceeds,
+    kept,
+    sellPct: i.held > 0 ? (sell / i.held) * 100 : 0,
+    before: i.total > 0 ? (i.held / i.total) * 100 : 0,
+    after: i.total > 0 ? (kept / i.total) * 100 : 0,
+    discountCost: sell * (i.roundPrice - price),
+    roundValue: i.total * i.roundPrice,
+    breakEvenExit: i.total * price,
+    exits,
+  };
+}
+
+/**
+ * Management fee over a fund's life. During the investment period: rate x commitments. After it: the later rate x
+ * invested capital, which starts at a share of commitments and falls in equal yearly steps to zero at the end of the term.
+ */
+export function managementFee(i: { fund: number; ratePct: number; investYears: number; laterPct: number; term: number; investedPct: number }) {
+  const term = Math.max(0, Math.round(i.term));
+  const inv = Math.min(term, Math.max(0, Math.round(i.investYears)));
+  const later = term - inv;
+  const invested = (i.fund * i.investedPct) / 100;
+  const years: { year: number; base: number; rate: number; fee: number }[] = [];
+  for (let y = 1; y <= term; y++) {
+    const inPeriod = y <= inv;
+    const base = inPeriod ? i.fund : (invested * (later - (y - inv - 1))) / later;
+    const rate = inPeriod ? i.ratePct : i.laterPct;
+    years.push({ year: y, base, rate, fee: (base * rate) / 100 });
+  }
+  const total = years.reduce((s, y) => s + y.fee, 0);
+  const inPeriodTotal = years.filter((y) => y.year <= inv).reduce((s, y) => s + y.fee, 0);
+  const flat = (i.fund * i.ratePct * term) / 100;
+  return { years, total, inPeriodTotal, afterTotal: total - inPeriodTotal, pctOfFund: i.fund > 0 ? (total / i.fund) * 100 : 0, flat, saving: flat - total, toInvest: i.fund - total, avgPct: i.fund > 0 && term > 0 ? (total / i.fund / term) * 100 : 0 };
+}
+
+/**
+ * Ship loan. Equal quarterly principal instalments on a repayment profile longer than the loan term, so a balloon
+ * is left at maturity. Interest each quarter = balance x rate / 4. Minimum value clause: vessel value must stay at
+ * or above cover% of the loan. The vessel's value falls by a fixed percentage each year.
+ */
+export function shipLoan(i: { value: number; loan: number; rate: number; term: number; profile: number; coverPct: number; declinePct: number }) {
+  const term = Math.max(0, Math.round(i.term));
+  const profile = Math.max(term, i.profile);
+  const instalment = profile > 0 ? i.loan / (profile * 4) : 0;
+  let bal = i.loan;
+  let value = i.value;
+  const years: { year: number; principal: number; interest: number; paid: number; closing: number; value: number; ltv: number; cover: number; room: number }[] = [];
+  for (let y = 1; y <= term; y++) {
+    let interest = 0;
+    for (let q = 0; q < 4; q++) {
+      interest += (bal * i.rate) / 400;
+      bal -= instalment;
+    }
+    value = value * (1 - i.declinePct / 100);
+    const closing = Math.max(0, bal);
+    years.push({ year: y, principal: instalment * 4, interest, paid: instalment * 4 + interest, closing, value, ltv: value > 0 ? (closing / value) * 100 : 0, cover: closing > 0 ? (value / closing) * 100 : Infinity, room: value > 0 ? (1 - (closing * i.coverPct) / 100 / value) * 100 : 0 });
+  }
+  const balloon = term > 0 ? years[term - 1].closing : i.loan;
+  const minValue = (i.loan * i.coverPct) / 100;
+  return {
+    instalment,
+    firstInterest: (i.loan * i.rate) / 400,
+    firstPayment: instalment + (i.loan * i.rate) / 400,
+    balloon,
+    balloonPct: i.loan > 0 ? (balloon / i.loan) * 100 : 0,
+    ltv: i.value > 0 ? (i.loan / i.value) * 100 : 0,
+    cover: i.loan > 0 ? (i.value / i.loan) * 100 : 0,
+    minValue,
+    roomPct: i.value > 0 ? (1 - minValue / i.value) * 100 : 0,
+    maxLtv: i.coverPct > 0 ? 10000 / i.coverPct : 0,
+    totalInterest: years.reduce((s, y) => s + y.interest, 0),
+    years,
+    firstBreach: years.find((y) => y.room < 0)?.year ?? null,
+  };
+}
+
+/** NPV at a rate: outlay today, then one cash flow at the end of each year. */
+export function npvAt(outlay: number, flows: number[], ratePct: number) {
+  return flows.reduce((s, x, k) => s + x / Math.pow(1 + ratePct / 100, k + 1), -outlay);
+}
+
+/**
+ * NPV, IRR and payback. IRR is the rate at which NPV is zero, found by bisection between −99% and 1,000%.
+ * Payback counts years until cumulative cash flow covers the outlay, taking the last year pro rata.
+ */
+export function npvIrr(i: { outlay: number; flows: number[]; rate: number }) {
+  const npv = npvAt(i.outlay, i.flows, i.rate);
+  const total = i.flows.reduce((s, x) => s + x, 0);
+  let irr = NaN;
+  let lo = -99, hi = 1000;
+  if (i.outlay > 0 && npvAt(i.outlay, i.flows, lo) > 0 && npvAt(i.outlay, i.flows, hi) < 0) {
+    for (let k = 0; k < 200; k++) {
+      const mid = (lo + hi) / 2;
+      if (npvAt(i.outlay, i.flows, mid) > 0) lo = mid;
+      else hi = mid;
+    }
+    irr = (lo + hi) / 2;
+  }
+  const paybackOf = (flows: number[]) => {
+    let cum = 0;
+    for (let k = 0; k < flows.length; k++) {
+      if (flows[k] > 0 && cum + flows[k] >= i.outlay) return k + (i.outlay - cum) / flows[k];
+      cum += flows[k];
+    }
+    return NaN;
+  };
+  const discounted = i.flows.map((x, k) => x / Math.pow(1 + i.rate / 100, k + 1));
+  let cum = -i.outlay;
+  const years = i.flows.map((x, k) => {
+    cum += x;
+    return { year: k + 1, flow: x, pv: discounted[k], cumulative: cum };
+  });
+  return { npv, irr, total, pvInflows: npv + i.outlay, index: i.outlay > 0 ? (npv + i.outlay) / i.outlay : 0, payback: paybackOf(i.flows), discountedPayback: paybackOf(discounted), years };
+}
+
+/**
+ * WACC. Cost of equity = risk-free rate + beta x equity risk premium. After-tax cost of borrowing = rate x (1 − tax).
+ * WACC = equity share x cost of equity + borrowings share x after-tax cost of borrowing, on market values.
+ */
+export function wacc(i: { equity: number; borrowings: number; riskFree: number; beta: number; premium: number; borrowRate: number; taxPct: number }) {
+  const capital = i.equity + i.borrowings;
+  const we = capital > 0 ? i.equity / capital : 0;
+  const wd = capital > 0 ? i.borrowings / capital : 0;
+  const costEquity = i.riskFree + i.beta * i.premium;
+  const afterTax = i.borrowRate * (1 - i.taxPct / 100);
+  const value = we * costEquity + wd * afterTax;
+  return { capital, equityPct: we * 100, borrowPct: wd * 100, costEquity, afterTax, wacc: value, equityPart: we * costEquity, borrowPart: wd * afterTax, taxSaving: wd * (i.borrowRate - afterTax), preTax: we * costEquity + wd * i.borrowRate };
+}
+
+/**
+ * Free cash flow. Before interest = EBITDA − cash taxes − capital spending − increase in working capital.
+ * After interest = that less interest paid. Cash left = after interest less scheduled loan repayments.
+ */
+export function freeCashFlow(i: { revenue: number; ebitda: number; tax: number; capex: number; wcIncrease: number; interest: number; principal: number }) {
+  const beforeInterest = i.ebitda - i.tax - i.capex - i.wcIncrease;
+  const afterInterest = beforeInterest - i.interest;
+  const service = i.interest + i.principal;
+  return {
+    operating: i.ebitda - i.tax - i.wcIncrease - i.interest,
+    beforeInterest,
+    afterInterest,
+    left: afterInterest - i.principal,
+    conversion: i.ebitda > 0 ? (beforeInterest / i.ebitda) * 100 : 0,
+    margin: i.revenue > 0 ? (afterInterest / i.revenue) * 100 : 0,
+    service,
+    cover: service > 0 ? beforeInterest / service : Infinity,
+  };
+}

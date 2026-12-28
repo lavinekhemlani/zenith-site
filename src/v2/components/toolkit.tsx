@@ -87,6 +87,16 @@ export const TOOLS: ToolInfo[] = [
   { path: "/seller-financing-calculator", file: "SellerFinancingCalculator", name: "Seller Financing Calculator", line: "Payments, balloon and the share of the price at risk.", service: { path: "/investment-banking/transaction-advisory", label: "M&A" }, related: ["/lbo-calculator", "/valuation-multiples"] },
   { path: "/due-diligence-checklist", file: "DueDiligenceChecklist", name: "Due Diligence Data Room Checklist", line: "25 documents a buyer asks for, with a readiness score.", service: { path: "/investment-banking/transaction-advisory", label: "M&A" }, related: ["/quality-of-earnings-precheck", "/valuation-multiples"] },
   { path: "/exit-waterfall-calculator", file: "ExitWaterfallCalculator", name: "Exit Proceeds Calculator", line: "What a founder takes home after loans and preferences.", service: { path: "/investment-banking/transaction-advisory", label: "M&A" }, related: ["/valuation-multiples", "/convertible-note-calculator"] },
+  { path: "/earn-out-calculator", file: "EarnOutCalculator", name: "Earn-Out Calculator", line: "What an earn-out pays in three cases, and its value today.", service: { path: "/investment-banking/transaction-advisory", label: "M&A" }, related: ["/seller-financing-calculator", "/exit-waterfall-calculator"] },
+  { path: "/credit-enhancement-calculator", file: "CreditEnhancementCalculator", name: "Credit Enhancement Calculator", line: "Subordination and advance rate on a pool of loans.", service: { path: "/investment-banking/debt-placement", label: "Credit Placement" }, related: ["/npl-portfolio-valuation-calculator", "/borrowing-base-calculator"] },
+  { path: "/npl-portfolio-valuation-calculator", file: "NplValuationCalculator", name: "NPL Portfolio Valuation Calculator", line: "Price of a non-performing loan book as a share of face value.", service: { path: "/investment-banking/debt-placement", label: "Credit Placement" }, related: ["/credit-enhancement-calculator", "/us-private-credit-map"] },
+  { path: "/letter-of-credit-cost-calculator", file: "LetterOfCreditCostCalculator", name: "Letter of Credit Cost Calculator", line: "Bank fees on one cargo, per tonne and as an annual rate.", service: { path: "/investment-banking/debt-placement", label: "Credit Placement" }, related: ["/purchase-order-financing-calculator", "/invoice-factoring-cost-calculator"] },
+  { path: "/founder-secondary-sale-calculator", file: "FounderSecondaryCalculator", name: "Founder Secondary Sale Calculator", line: "Proceeds, ownership after the sale and value kept at exit.", service: { path: "/investment-banking/fund-placement", label: "Equity and Fund Placement" }, related: ["/exit-waterfall-calculator", "/equity-dilution-calculator"] },
+  { path: "/management-fee-calculator", file: "ManagementFeeCalculator", name: "Management Fee Calculator", line: "A fund's fee year by year, with the step-down.", service: { path: "/investment-banking/fund-placement", label: "Equity and Fund Placement" }, related: ["/nav-financing-check", "/npv-irr-calculator"] },
+  { path: "/ship-finance-calculator", file: "ShipLoanCalculator", name: "Ship Loan Calculator", line: "Payments, balloon and loan-to-value on a vessel loan.", service: { path: "/investment-banking/debt-placement", label: "Credit Placement" }, related: ["/dscr-calculator", "/floating-rate-stress-test"] },
+  { path: "/npv-irr-calculator", file: "NpvIrrCalculator", name: "NPV and IRR Calculator", line: "Net present value, internal rate of return and payback.", service: { path: "/office-of-the-cfo/fractional-cfo", label: "Fractional CFO" }, related: ["/wacc-calculator", "/free-cash-flow-calculator"] },
+  { path: "/wacc-calculator", file: "WaccCalculator", name: "WACC Calculator", line: "Cost of equity and borrowing, weighted into one rate.", service: { path: "/investment-banking/valuation-services", label: "Valuation Services" }, related: ["/npv-irr-calculator", "/valuation-multiples"] },
+  { path: "/free-cash-flow-calculator", file: "FreeCashFlowCalculator", name: "Free Cash Flow Calculator", line: "EBITDA to cash, before and after interest.", service: { path: "/office-of-the-cfo/fractional-cfo", label: "Fractional CFO" }, related: ["/dscr-calculator", "/ebitda-calculator"] },
 ];
 export const toolInfo = (path: string) => TOOLS.find((t) => t.path === path);
 /** Tool pages that exist in this build (a dropped tool's file is simply absent). Keys only, no import. */
@@ -217,7 +227,7 @@ function RelatedTools({ info }: { info: ToolInfo }) {
           <Link className="t-card t-rel" to={`/insights/${note.slug}`}>
             <p className="t-label">Insight</p>
             <h3>{note.title}</h3>
-            <p className="t-mute t-small">A worked example on the same figures, and what a lender looks at.</p>
+            <p className="t-mute t-small">{note.outline?.[1] === "What a lender looks at" || !note.outline ? "A worked example on the same figures, and what a lender looks at." : "A worked example on the same figures, and the common mistakes."}</p>
           </Link>
         )}
       </div>
@@ -898,10 +908,11 @@ export function ResultRows({ rows }: { rows: { title: ReactNode; text: ReactNode
 }
 
 /** The fine print that closes every calculator result. */
-export function IndicativeFine({ children }: { children?: ReactNode }) {
+export function IndicativeFine({ children, kind }: { children?: ReactNode; kind?: "credit" | "advice" }) {
+  const lead = kind === "credit" ? "Indicative only, not an offer of credit." : kind === "advice" ? "Indicative only, not advice." : "Indicative only, not an offer of credit or advice.";
   return (
     <ToolFine>
-      Indicative only, not an offer of credit or advice. {children} The calculation runs in your browser; nothing you
+      {lead} {children} The calculation runs in your browser; nothing you
       enter is stored or sent.
     </ToolFine>
   );

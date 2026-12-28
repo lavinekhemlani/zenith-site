@@ -872,5 +872,85 @@
   "/insights/what-founders-keep-after-a-liquidation-preference": {
     "title": "What Do Founders Keep After a Liquidation Preference? | Zenith",
     "description": "Price less net borrowings and costs, less the preference. On a US$40.0M sale with a US$10.0M 1x non-participating preference, a 40% founder receives US$12,693,333."
+  },
+  "/earn-out-calculator": {
+    "title": "Earn-Out Calculator: What Is My Earn-Out Worth? | Zenith",
+    "description": "Value an earn-out on a business sale: the payout at three results, the probability-weighted payout, its value today and the deal value against the headline price."
+  },
+  "/credit-enhancement-calculator": {
+    "title": "Credit Enhancement Calculator for Loan Pools | Zenith",
+    "description": "Work out the credit enhancement a loan pool needs from expected loss and a stress multiple, net of excess spread and a reserve, and the advance rate that follows."
+  },
+  "/npl-portfolio-valuation-calculator": {
+    "title": "NPL Portfolio Valuation Calculator | Zenith",
+    "description": "Value a non-performing loan book from expected recoveries by year, collection cost and a buyer's discount rate. See the price as a share of face value at four rates."
+  },
+  "/letter-of-credit-cost-calculator": {
+    "title": "Letter of Credit Cost Calculator: Fees per Cargo | Zenith",
+    "description": "Work out what a letter of credit costs on one cargo: issuance, confirmation and discounting fees, the total, the cost per tonne and the cost as an annual rate."
+  },
+  "/founder-secondary-sale-calculator": {
+    "title": "Founder Secondary Sale Calculator: Proceeds and Stake | Zenith",
+    "description": "Work out a founder secondary sale: the price after a discount to the last round, cash proceeds, ownership after the sale and the value kept at four exit values."
+  },
+  "/management-fee-calculator": {
+    "title": "Private Equity Management Fee Calculator | Zenith",
+    "description": "Work out a fund's management fee year by year: the rate on commitments in the investment period, the step-down on invested capital, the total and its share of the fund."
+  },
+  "/ship-finance-calculator": {
+    "title": "Ship Finance Calculator: Payments, Balloon and LTV | Zenith",
+    "description": "Work out a ship loan: quarterly instalments on a repayment profile, interest, the balloon, loan-to-value by year and the room under a minimum value clause."
+  },
+  "/npv-irr-calculator": {
+    "title": "NPV and IRR Calculator with Payback Period | Zenith",
+    "description": "Work out net present value, internal rate of return, payback and discounted payback for an investment with up to five years of cash flows."
+  },
+  "/wacc-calculator": {
+    "title": "WACC Calculator: Weighted Average Cost of Capital | Zenith",
+    "description": "Work out weighted average cost of capital from the value of equity and borrowings, a CAPM cost of equity, the borrowing rate and the tax rate."
+  },
+  "/free-cash-flow-calculator": {
+    "title": "Free Cash Flow Calculator: FCF from EBITDA | Zenith",
+    "description": "Work out free cash flow from EBITDA, cash taxes, capital spending and working capital, before and after interest, with cash conversion and cover of loan repayments."
+  },
+  "/insights/what-is-an-earn-out-worth-to-a-seller": {
+    "title": "What Is an Earn-Out Worth to a Seller? | Zenith",
+    "description": "Its expected payout, discounted for the wait. US$8.0M at closing plus up to US$2.0M: an expected US$1.0M is worth US$797,194 today at 12% over two years."
+  },
+  "/insights/how-much-credit-enhancement-does-a-loan-pool-need": {
+    "title": "How Much Credit Enhancement Does a Loan Pool Need? | Zenith",
+    "description": "Expected loss times a stress multiple. A US$50.0M pool at 6% and 3x needs 18%; after excess spread and a reserve the originator funds 14% and the advance rate is 86%."
+  },
+  "/insights/how-is-a-non-performing-loan-portfolio-priced": {
+    "title": "How Is a Non-Performing Loan Portfolio Priced? | Zenith",
+    "description": "On expected recoveries net of collection cost, discounted at the buyer's return. A US$20.0M book recovering US$5.0M over five years is worth 13.7% of face at 15%."
+  },
+  "/insights/what-does-a-letter-of-credit-cost-per-cargo": {
+    "title": "What Does a Letter of Credit Cost per Cargo? | Zenith",
+    "description": "Issuance, confirmation, discounting and fixed charges. On a US$5.0M cargo open 90 days the total is US$92,083: 1.84% of the cargo, US$9.21 a tonne, 7.37% a year."
+  },
+  "/insights/how-much-should-a-founder-sell-in-a-secondary": {
+    "title": "How Much Should a Founder Sell in a Secondary? | Zenith",
+    "description": "Selling 400,000 of 4,000,000 shares at a 20% discount to a US$5.00 round brings US$1.6M and leaves 36%. At a US$100M exit the sale costs US$2.4M."
+  },
+  "/insights/how-much-management-fee-does-a-fund-pay": {
+    "title": "How Much Management Fee Does a Fund Pay? | Zenith",
+    "description": "A US$100M fund at 2% of commitments for five years, then 1.5% of invested capital, pays US$13.6M over ten years: 13.6% of commitments."
+  },
+  "/insights/how-do-ship-loan-repayments-and-balloons-work": {
+    "title": "How Do Ship Loan Repayments and Balloons Work? | Zenith",
+    "description": "Equal principal instalments on a repayment profile, plus interest. US$18.0M over 5 years on a 15-year profile repays US$300,000 a quarter and leaves a US$12.0M balloon."
+  },
+  "/insights/npv-or-irr-which-should-decide-an-investment": {
+    "title": "NPV or IRR: Which Should Decide an Investment? | Zenith",
+    "description": "NPV measures value added in dollars; IRR is the rate at which it is zero. A US$1.0M outlay returning US$1.55M over five years: NPV US$163,498 at 10%, IRR 15.95%."
+  },
+  "/insights/how-to-calculate-wacc-for-a-private-company": {
+    "title": "How Do You Calculate WACC for a Private Company? | Zenith",
+    "description": "Weight the cost of equity and the after-tax cost of borrowing by market value. 60% equity at 10% and 40% borrowings at 6% after tax gives a WACC of 8.4%."
+  },
+  "/insights/how-to-get-from-ebitda-to-free-cash-flow": {
+    "title": "How Do You Get from EBITDA to Free Cash Flow? | Zenith",
+    "description": "Deduct cash taxes, capital spending and the rise in working capital, then interest. US$5.0M of EBITDA becomes US$2.6M before interest and US$2.0M after."
   }
 }
