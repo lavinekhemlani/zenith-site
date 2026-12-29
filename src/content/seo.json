@@ -1240,5 +1240,9 @@
   "/insights/how-much-is-a-ship-worth-as-scrap": {
     "title": "How Much Is a Ship Worth as Scrap? | Zenith",
     "description": "Lightweight tonnage times the price per lightweight tonne. 10,000 tonnes at US$450 is US$4,500,000 gross and US$4,115,000 after 3% commission and US$250,000 of delivery costs."
+  },
+  "/insights/who-arranges-acquisition-financing-for-independent-sponsors": {
+    "title": "Acquisition Financing for Independent Sponsors | Zenith",
+    "description": "Who arranges acquisition credit for independent sponsors in the US, what lenders ask for, and the loan and equity on a US$36M buyout."
   }
 }
