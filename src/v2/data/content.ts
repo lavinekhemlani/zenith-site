@@ -27,6 +27,7 @@ export const insights: Insight[] = insightsJson
     published_at: i.publishedAt,
     updated_at: i.updatedAt,
     tool: i.tool,
+    faq: i.faq,
     book: i.book,
     sources: i.sources,
     related: i.related,

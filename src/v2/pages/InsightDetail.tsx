@@ -1,6 +1,6 @@
 import { Navigate, useParams } from "react-router-dom";
 import { AnswerBlock, LastReviewed, MonoLink, Section, SectionHead, ToBeSupplied } from "@/v2/components/kit";
-import { ArticleSchema, CTASection, LinkRows, PageHero, TagRow, V2Page } from "@/v2/components/pagekit";
+import { ArticleSchema, CTASection, FaqAccordion, FaqSchema, LinkRows, PageHero, TagRow, V2Page } from "@/v2/components/pagekit";
 import { insights } from "@/v2/data/content";
 import { Prose } from "@/v2/components/autolink";
 import { glossaryTermBySlug, lastReviewed } from "@/content";
@@ -57,7 +57,7 @@ export default function InsightDetail() {
                   {s.table && (
                     <>
                       <div className="ins-table-wrap">
-                        <table className="ins-table">
+                        <table className={s.table.text ? "ins-table ins-table-text" : "ins-table"}>
                           <thead>
                             <tr>
                               {s.table.columns.map((c, i) => (
@@ -85,7 +85,7 @@ export default function InsightDetail() {
               {post.tool && (
                 <div style={{ minWidth: 0 }}>
                   <h2 style={{ fontSize: 24, margin: 0 }}>Run your own numbers</h2>
-                  <Prose text={`The figures above are the example in our ${post.tool.name}. ${post.tool.line}`} />
+                  <Prose text={`${post.tool.lead ?? `The figures above are the example in our ${post.tool.name}.`} ${post.tool.line}`} />
                   <div style={{ marginTop: 20 }}>
                     <MonoLink to={post.tool.path}>Open the {post.tool.name} →</MonoLink>
                   </div>
@@ -130,6 +130,14 @@ export default function InsightDetail() {
           <LastReviewed date={lastReviewed(post.updated_at)} />
         </div>
       </Section>
+
+      {post.faq && post.faq.length > 0 && (
+        <Section>
+          <FaqSchema faq={post.faq} />
+          <SectionHead title="Questions" />
+          <FaqAccordion faq={post.faq} />
+        </Section>
+      )}
 
       {relatedPosts.length > 0 && (
         <Section tone="band">

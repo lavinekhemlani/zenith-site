@@ -1687,3 +1687,7 @@
   .zen .ins-table td:not(:first-child) { white-space: normal; }
   .zen .ins-table tbody th { min-width: 96px; }
 }
+/* Tables of words: left-aligned and wrapping, so nothing is cut off. */
+.zen .ins-table-text th:not(:first-child), .zen .ins-table-text td:not(:first-child) { text-align: left; white-space: normal; }
+.zen .ins-table-text tbody th { white-space: nowrap; }
+@media (max-width: 640px) { .zen .ins-table-text tbody th { white-space: normal; min-width: 72px; } }

@@ -71,7 +71,7 @@ export interface Section {
   heading: string;
   paragraphs: string[];
   /** Optional small comparison table, shown after the paragraphs. */
-  table?: { columns: string[]; rows: string[][]; note?: string };
+  table?: { columns: string[]; rows: string[][]; note?: string; /** Words, not figures: left-aligned and wrapping. */ text?: boolean };
   /** Paragraphs shown after the table. */
   after?: string[];
 }
@@ -94,7 +94,9 @@ export interface Insight {
   updatedAt: string;
   relatedTerms?: string[];
   /** The free tool this note is paired with; rendered as the closing link. */
-  tool?: { path: string; name: string; line: string };
+  tool?: { path: string; name: string; line: string; lead?: string };
+  /** Questions shown at the end of the note, with FAQPage data. */
+  faq?: FAQ[];
   /** One line for the booking step that closes a tool note. */
   book?: string;
   /** Public sources for any outside figure in the note. */

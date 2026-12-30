@@ -8672,5 +8672,195 @@
       "how-do-ship-loan-repayments-and-balloons-work",
       "how-is-time-charter-equivalent-calculated"
     ]
+  },
+  {
+    "slug": "who-arranges-acquisition-financing-for-independent-sponsors",
+    "title": "Who arranges acquisition financing for independent sponsors?",
+    "answerBlock": "Credit advisors arrange it: they take an independent sponsor's deal to senior, unitranche and mezzanine lenders and run the process to closing. Zenith does this for lower middle market buyouts in the US that need US$10M to US$100M of credit, arranged with lending partners. An independent sponsor has no committed fund, so lenders first ask who is putting in the equity.",
+    "service": [
+      "private-credit",
+      "transaction-advisory"
+    ],
+    "sector": [],
+    "outline": [
+      "Who to call, by size of loan",
+      "What the loan looks like on a US$36M buyout",
+      "What lenders ask an independent sponsor for",
+      "The order to do it in",
+      "When Zenith is the wrong call"
+    ],
+    "relatedTerms": [],
+    "note": "Answer page for independent sponsors. The worked example is our own arithmetic; market figures are GF Data as cited. No client or live deal is described.",
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "sections": [
+      {
+        "heading": "Who to call, by size of loan",
+        "paragraphs": [
+          "The size of the loan decides who can help. Work it out from the target's EBITDA before you call anyone."
+        ],
+        "table": {
+          "text": true,
+          "columns": [
+            "Loan needed",
+            "Who usually arranges it",
+            "Typical lenders"
+          ],
+          "rows": [
+            [
+              "Up to US$5M",
+              "A bank or an SBA loan broker",
+              "SBA 7(a) lenders, local banks"
+            ],
+            [
+              "US$5M to US$10M",
+              "The sponsor directly, or a small credit advisor",
+              "Regional banks, mezzanine funds"
+            ],
+            [
+              "US$10M to US$100M",
+              "A credit advisor such as Zenith",
+              "Private credit funds, special situations desks, family capital"
+            ],
+            [
+              "Above US$100M",
+              "An investment bank's financing team",
+              "Large direct lenders, loan syndicates"
+            ]
+          ],
+          "note": "US$5M is the maximum SBA 7(a) loan. The other size bands are our own guide, and they overlap in practice."
+        },
+        "after": [
+          "You can also go to lenders yourself. That works when you already know two or three who fund deals without a committed fund. An advisor earns the fee by widening the list and holding every lender to one timetable."
+        ]
+      },
+      {
+        "heading": "What the loan looks like on a US$36M buyout",
+        "paragraphs": [
+          "Take a company with US$6.0M of EBITDA bought at 6.0x, a price of US$36.0M. The loan is priced at 11.5%, with 1% of the balance repaid each year. The table shows three loan sizes."
+        ],
+        "table": {
+          "columns": [
+            "Loan",
+            "Equity needed",
+            "Cover",
+            "Cover, EBITDA down 20%"
+          ],
+          "rows": [
+            [
+              "2.5x: US$15.0M",
+              "US$21.0M (58%)",
+              "3.20x",
+              "2.56x"
+            ],
+            [
+              "3.0x: US$18.0M",
+              "US$18.0M (50%)",
+              "2.67x",
+              "2.13x"
+            ],
+            [
+              "3.5x: US$21.0M",
+              "US$15.0M (42%)",
+              "2.29x",
+              "1.83x"
+            ]
+          ],
+          "note": "Our own example. Cover = EBITDA / first-year interest and repayments, before tax, capital spending and deal fees."
+        },
+        "after": [
+          "GF Data tracks buyouts by private equity firms. Total borrowings on new platforms averaged 2.9x EBITDA in the second quarter of 2026, down from 3.4x in the first. The average purchase price was 7.0x.",
+          "Unitranche loans averaged 11.6% in the first quarter of 2026, including the base rate. Equity, including any seller rollover, averaged 54.7% of the price on platform deals in the same quarter.",
+          "So plan for equity of a little over half the price, counting any seller rollover. Some lenders also count a seller note."
+        ]
+      },
+      {
+        "heading": "What lenders ask an independent sponsor for",
+        "paragraphs": [
+          "The equity. Names, amounts and how firm each one is. This is the first question, because there is no fund behind the bid.",
+          "A signed letter of intent, with enough exclusivity left to close.",
+          "Quality of earnings. The loan is sized on the EBITDA a lender accepts, after its own view of the add-backs.",
+          "Your record. Deals you have closed, or your operating history in the sector.",
+          "Management. Who runs the company the day after closing, and what they own.",
+          "Your fees. Lenders will want to see any closing fee and yearly management fee, and may ask for the yearly fee to rank behind the loan."
+        ]
+      },
+      {
+        "heading": "The order to do it in",
+        "paragraphs": [
+          "1. Before the letter of intent: get soft commitments for the equity. Holland & Knight warns that sponsors who skip this risk running out of time before exclusivity ends.",
+          "2. Also before it: get an early read from an advisor or lender on loan size, so the price you offer can be funded.",
+          "3. Once it is signed: start quality of earnings, and send lenders the credit memo and model.",
+          "4. Compare term sheets on total cost, covenant headroom and control.",
+          "5. Then run final diligence, loan documents and the purchase agreement to one closing date.",
+          "Our usual range is 12 to 24 weeks from mandate to funding. If your exclusivity is shorter than that, start the credit work before you sign."
+        ]
+      },
+      {
+        "heading": "When Zenith is the wrong call",
+        "paragraphs": [
+          "The loan is under US$10M. An SBA lender or a local bank will usually be the better route.",
+          "You need the equity as well as the loan and have no investors yet. Find the lead equity investor first.",
+          "You want a lender that commits its own money. Zenith arranges credit with lending partners and is not currently running a fund. We do not promise financing."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "Can an independent sponsor get a loan without a committed fund?",
+        "answer": "Yes. The lender looks at the company's cash flow and at the equity investors named for that deal. Expect it to ask for signed equity commitments before its own final approval."
+      },
+      {
+        "question": "How much can an independent sponsor borrow?",
+        "answer": "It depends on the EBITDA the lender accepts and how well it covers the payments. GF Data's average for new platform buyouts by private equity firms was 2.9x EBITDA in the second quarter of 2026. On US$6.0M of EBITDA that is US$17.4M."
+      },
+      {
+        "question": "How much equity does the deal need?",
+        "answer": "Plan for a little over half the price. GF Data's average was 54.7% in the first quarter of 2026, including seller rollover."
+      },
+      {
+        "question": "Senior loan, unitranche or mezzanine?",
+        "answer": "A senior loan is usually the cheapest and the smallest of the three. A unitranche puts senior and junior credit into one loan with one lender, at a higher rate. Mezzanine sits behind a senior loan, fills part of the gap to the equity and costs the most."
+      },
+      {
+        "question": "What does Zenith charge?",
+        "answer": "A monthly retainer for the structuring and the lender process, and a success fee on the credit that funds. Both are agreed in writing before work begins."
+      }
+    ],
+    "tool": {
+      "path": "/lbo-calculator",
+      "name": "Acquisition Financing Calculator",
+      "lead": "Put your own deal into our Acquisition Financing Calculator.",
+      "line": "Enter the target's EBITDA, the purchase multiple and the loan terms. It returns the equity needed, repayment cover and the return on equity at exit. It repays the loan in equal monthly payments, so its cover will be lower than in the table above."
+    },
+    "book": "Bring the target's EBITDA, the price and where the equity stands. We will tell you what size of loan the deal is likely to support.",
+    "sources": [
+      {
+        "label": "GF Data via ACG, second quarter 2026 reports: purchase multiple and platform borrowings",
+        "url": "https://www.acg.org/news-trends/news/gf-data-reports-show-steady-middle-market-deal-flow-amid-more-selective",
+        "year": "2026"
+      },
+      {
+        "label": "GF Data via Middle Market Growth: equity share and unitranche pricing, first quarter 2026",
+        "url": "https://middlemarketgrowth.org/gf-data-new-normal-middle-market-m-a/",
+        "year": "2026"
+      },
+      {
+        "label": "Holland & Knight, Key Considerations for Independent Sponsors",
+        "url": "https://hklaw.com/en/insights/publications/2024/04/key-considerations-for-independent-sponsors",
+        "year": "2024"
+      },
+      {
+        "label": "US Small Business Administration, 7(a) loans",
+        "url": "https://www.sba.gov/funding-programs/loans/7a-loans",
+        "year": "2026"
+      }
+    ],
+    "related": [
+      "how-much-can-you-borrow-to-buy-a-business",
+      "which-ebitda-add-backs-will-a-lender-accept",
+      "what-repayment-cover-do-lenders-want",
+      "how-do-payments-on-a-seller-note-work"
+    ]
   }
 ]
