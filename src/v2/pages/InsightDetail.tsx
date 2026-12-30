@@ -178,7 +178,7 @@ export default function InsightDetail() {
         </Section>
       )}
 
-      {post.tool ? (
+      {post.tool || post.book ? (
         <CTASection
           title="Talk it through with a Zenith partner."
           body={post.book ?? "Bring your numbers. We will tell you which kinds of lender fit."}

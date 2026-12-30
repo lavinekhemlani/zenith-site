@@ -1245,5 +1245,17 @@
   "/insights/who-arranges-acquisition-financing-for-independent-sponsors": {
     "title": "Acquisition Financing for Independent Sponsors | Zenith",
     "description": "Who arranges acquisition credit for independent sponsors in the US, what lenders ask for, and the loan and equity on a US$36M buyout."
+  },
+  "/insights/how-much-equity-do-you-need-to-buy-a-business-with-debt": {
+    "title": "How Much Equity Do You Need to Buy a Business With Debt? | Zenith",
+    "description": "The gap between the price and the loan the earnings can repay. A US$10.0M business with US$2.0M of EBITDA and a US$6.0M senior loan needs US$4.0M of equity, 40%."
+  },
+  "/insights/how-do-you-finance-a-10m-50m-business-acquisition": {
+    "title": "How to Finance a $10M-$50M Business Acquisition | Zenith",
+    "description": "In layers: senior debt, a seller note, seller rollover equity and buyer's equity. Example: US$30.0M funded with US$15.0M senior, US$3.0M note, US$3.0M rollover, US$9.0M equity."
+  },
+  "/insights/who-finances-a-holding-company-buying-several-businesses": {
+    "title": "Who Finances a Holding Company Buying Several Businesses? | Zenith",
+    "description": "Banks and private credit funds. First purchases are usually financed deal by deal. Once one business is reporting, a lender can commit one facility for the next."
   }
 }

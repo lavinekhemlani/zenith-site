@@ -138,7 +138,7 @@
     ],
     "h1": "Bank terms are a starting point, not a ceiling.",
     "h1_mark": "not a ceiling.",
-    "answer_block": "Zenith arranges and structures private credit with lending partners. Each opportunity is assessed against the borrower’s cash flows, security, repayment capacity and financing purpose. Zenith is not currently running a fund, and does not promise financing or investment returns. Terms and availability depend on diligence and the lending partner’s requirements.",
+    "answer_block": "Zenith arranges and structures private credit with lending partners. Each opportunity is assessed against the borrower’s cash flows, security, repayment capacity and financing purpose. For a buyer financing an acquisition, the assessment also covers the target’s EBITDA, the senior debt and any seller note. Zenith is not currently running a fund, and does not promise financing or investment returns. Terms and availability depend on diligence and the lending partner’s requirements.",
     "lede": "Private credit arranged with lending partners around cash flows, assets and repayment capacity.",
     "audience": [
       {
@@ -622,7 +622,7 @@
     ],
     "h1": "M&A advice through the transaction.",
     "h1_mark": "the transaction.",
-    "answer_block": "Zenith supports founders, families and institutions through acquisitions, divestments and exits. M&A work connects financial analysis, diligence preparation, transaction materials and process coordination. The Office of the CFO can establish the reporting and model before a transaction starts, so the same relationship carries from finance preparation into execution.",
+    "answer_block": "Zenith supports founders, families and institutions through acquisitions, divestments and exits. M&A work connects financial analysis, diligence preparation, transaction materials and process coordination. For buyers, the analysis covers the target’s earnings and how the price is funded, including senior debt and any seller note. The Office of the CFO can establish the reporting and model before a transaction starts, so the same relationship carries from finance preparation into execution.",
     "lede": "Acquisitions, divestments and exits, supported by a finance team that knows the business.",
     "audience": [
       {
