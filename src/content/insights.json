@@ -8699,7 +8699,7 @@
         ],
         "table": {
           "columns": [
-            "Senior loan",
+            "Loan multiple",
             "Loan",
             "Equity needed",
             "Equity share",
@@ -8733,7 +8733,7 @@
         "after": [
           "With 20% equity, cover is 1.25x. EBITDA has to fall only about 20% before it no longer covers the repayments. With 40% equity it can fall about 40%.",
           "There is no single market figure for the equity share. Each lender sets its own minimum.",
-          "One public reference is the US Small Business Administration. On a change of ownership, its 7(a) rules set a minimum equity injection of 10% of the total project cost. The largest standard 7(a) loan is US$5 million, so that rule covers smaller purchases."
+          "One public reference is the US Small Business Administration. When a buyer acquires a business, its 7(a) rules require an equity injection of at least 10% of the total project cost. The largest standard 7(a) loan is US$5 million, so that rule covers smaller purchases."
         ]
       },
       {
@@ -8743,14 +8743,14 @@
           "Cash from equity partners. Investors who come in alongside you count as equity. The lender will ask who controls the company after closing.",
           "Seller rollover equity. The seller keeps a share of the business and takes less of the price in cash. That lowers the cash needed at closing.",
           "A seller note. The seller is paid part of the price over time. If the seller carries US$1.0M of the US$10.0M price in the 40% case, the cash needed at closing falls from US$4.0M to US$3.0M.",
-          "Whether a seller note counts as equity is the senior lender's decision. Under the SBA's 7(a) rules it counts only if it ranks behind the lender and receives no payments for the term of the loan. It can then make up no more than half of the required injection.",
-          "An earn-out. It is paid later and only if agreed targets are met. It lowers the cash needed at closing, and lenders do not treat it as equity."
+          "Whether a seller note counts as equity is the senior lender's decision. Under the SBA's 7(a) rules a seller note on standby, together with other limited sources, can make up no more than half of the required injection.",
+          "An earn-out. It is paid later and only if agreed targets are met. It lowers the cash needed at closing, and lenders generally do not treat it as equity."
         ]
       },
       {
         "heading": "What a lender looks at",
         "paragraphs": [
-          "EBITDA or SDE. A small business is often priced on seller's discretionary earnings (SDE), which adds the owner's pay back to profit. A lender sizes the loan after the cost of a manager to replace the owner.",
+          "EBITDA or SDE. A small business is often priced on seller's discretionary earnings (SDE), which adds the owner's pay back to profit. A lender deducts a market salary for whoever runs the business, the buyer included.",
           "Where the equity comes from. A lender will ask for evidence of the cash and of any investor's commitment.",
           "Cover on everything. Cash flow has to cover the senior debt and any seller note that is paid during the loan.",
           "Cover after tax and capital spending. The table uses EBITDA. After tax and capital spending the figure is lower.",
@@ -8761,8 +8761,8 @@
       {
         "heading": "Common mistakes",
         "paragraphs": [
-          "Starting from the equity you have. Start from the loan the earnings can repay. The gap is the equity you need.",
-          "Sizing the loan on SDE when you will not run the business yourself. Take off a manager's pay first.",
+          "Starting from the equity you have. Start from the loan the earnings can repay.",
+          "Sizing the loan on SDE. Take off a market salary for whoever runs the business first.",
           "Counting a seller note as equity before the senior lender has agreed to it.",
           "Leaving out fees and working capital. Both need cash at closing on top of the price.",
           "Borrowing the maximum. The 20% case needs half the equity of the 40% case and leaves half the room for EBITDA to fall.",
@@ -8846,17 +8846,17 @@
         },
         "after": [
           "The senior debt is repaid over 7 years at 10%. That is US$2,988,213 a year, and EBITDA covers it 1.67 times.",
-          "The seller note is repaid over 5 years at 8%. That is US$729,950 a year. With both, repayments are US$3,718,163 a year and cover is 1.34 times.",
+          "The seller note is repaid over 5 years at 8%. That is US$729,950 a year. With both, repayments are US$3,718,163 a year and cover is 1.34 times. A senior lender may not allow payments this fast. The example shows what they cost in cover.",
           "On the senior debt alone, EBITDA can fall about 40% before it stops covering repayments. With the seller note it can fall about 26%.",
           "The seller receives US$24.0M in cash at closing, 80% of the price. The other 20% depends on how the business performs after the sale.",
-          "Rollover equity has no repayments, so it does not reduce cover. The seller note does."
+          "Rollover equity has no repayments, so only the seller note reduces cover."
         ]
       },
       {
         "heading": "Who provides each layer",
         "paragraphs": [
           "Senior debt. A bank lends against steady cash flow and assets. A private credit fund may lend more against the same earnings, at a higher cost.",
-          "Seller note. Only the seller can offer it. The senior lender will require it to rank behind the senior debt and may limit its payments.",
+          "Seller note. The senior lender will require it to rank behind the senior debt and may limit its payments.",
           "Seller rollover equity. The seller keeps a minority share. Agree in writing how and when that share can be sold.",
           "Buyer's equity. If your own cash does not cover it, equity partners fund the rest. They will want a say in the main decisions.",
           "Junior credit. Where those four layers still leave a gap, a junior lender can sit between the senior debt and the equity at a higher cost."
@@ -8866,7 +8866,7 @@
         "heading": "What a lender looks at",
         "paragraphs": [
           "Quality of earnings. The US$5.0M is checked line by line. Add-backs the lender rejects reduce the loan.",
-          "Customer concentration. In manufacturing, industrial services and other B2B businesses, a lender will ask how much revenue rests on the largest few customers.",
+          "Customer concentration. A lender will ask how much revenue rests on the largest few customers.",
           "Capital spending. A plant that needs new equipment has less cash for repayments than its EBITDA suggests.",
           "Cover on every layer that is paid in cash. Here that is 1.34x with the seller note included.",
           "The agreement between lenders. The senior lender and the seller agree who is paid first and what happens after a missed payment.",
@@ -8879,7 +8879,7 @@
           "Signing a letter of intent before talking to lenders. The price and the seller's terms decide what can be financed.",
           "Taking one offer. You can only compare a bank's terms with a fund's terms when both are on the table.",
           "Agreeing the seller note without the senior lender. The senior lender's terms decide when the seller can be paid.",
-          "Reading cover on the senior debt alone.",
+          "Reading cover on the senior debt alone. With the seller note it falls from 1.67x to 1.34x.",
           "Leaving the equity partners until last. A lender will want to know who owns the company before it commits.",
           "Financing one deal when you plan several. If more acquisitions will follow, say so at the start so the documents allow for them."
         ]
@@ -8907,7 +8907,7 @@
   {
     "slug": "who-finances-a-holding-company-buying-several-businesses",
     "title": "Who finances a holding company buying several businesses?",
-    "answerBlock": "Banks and private credit funds do, through one credit facility the holding company draws on for each purchase. The lender approves the holdco, its plan and its buying criteria once, then checks each new business against those criteria. That repeat credit relationship replaces the search for a new lender on every deal.",
+    "answerBlock": "Banks and private credit funds do. The first purchases are usually financed deal by deal, and an SBA 7(a) lender can lend up to US$5 million. Once one business has closed and is reporting, a lender can commit one facility the holding company draws on for each purchase, checking each new business against agreed criteria.",
     "service": [
       "debt-placement"
     ],
@@ -8927,13 +8927,13 @@
       {
         "heading": "Who provides the capital",
         "paragraphs": [
-          "A holdco buying industrial services, manufacturing or other B2B businesses will meet five sources of capital. Each fits a different part of the plan.",
+          "A holdco buying industrial services, manufacturing or other B2B businesses will meet five sources of capital.",
           "An SBA 7(a) lender. It fits a first, small purchase. The largest standard 7(a) loan is US$5 million, and the SBA's rules on eligibility and equity apply.",
           "A commercial bank. It fits businesses with steady cash flow, assets and several years of accounts. It asks for security over each business and covenant tests.",
-          "A private credit fund. It fits a series of purchases, with senior debt sized on group earnings. It asks for a higher rate, regular reporting and agreed criteria for each purchase.",
+          "A private credit fund. It fits a series of purchases, with senior debt sized on group earnings. It usually costs more than a bank and asks for regular reporting and agreed criteria for each purchase.",
           "The seller. A seller note or seller rollover equity covers part of each price, on terms that rank behind the senior debt.",
           "Equity partners. They fund the share of each price that credit does not cover, in return for ownership and a say in the main decisions.",
-          "A holdco that plans several purchases is likely to pass the SBA limit early. After that, its main acquisition partners are one senior lender and its equity partners."
+          "A holdco that plans several purchases is likely to pass the SBA limit early. After that, it usually works with a senior lender and its equity partners."
         ]
       },
       {
@@ -8971,7 +8971,7 @@
       {
         "heading": "Where Zenith fits",
         "paragraphs": [
-          "Zenith arranges credit for holding companies and other buyers. We are not a lender. We take the group's numbers and its acquisition plan to banks and private credit funds, and negotiate one facility built for repeat purchases."
+          "Zenith arranges credit for holding companies and other buyers. We are not a lender. We take the group's numbers and its acquisition plan to banks and private credit funds, and run the process for a facility built for repeat purchases."
         ]
       }
     ],
