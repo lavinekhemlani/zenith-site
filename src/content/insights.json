@@ -8818,33 +8818,28 @@
           "columns": [
             "Layer",
             "Amount",
-            "Share of price",
-            "Who provides it"
+            "Share of price"
           ],
           "rows": [
             [
               "Senior debt",
               "US$15.0M",
-              "50%",
-              "A bank or a private credit fund"
+              "50%"
             ],
             [
               "Seller note",
               "US$3.0M",
-              "10%",
-              "The seller, paid over time"
+              "10%"
             ],
             [
               "Seller rollover equity",
               "US$3.0M",
-              "10%",
-              "The seller, as shares in the buyer's company"
+              "10%"
             ],
             [
               "Buyer's equity",
               "US$9.0M",
-              "30%",
-              "The buyer and its equity partners"
+              "30%"
             ]
           ],
           "note": "Senior debt is 3.0x EBITDA in this example. Fees and working capital are extra and need cash at closing."
@@ -8932,44 +8927,13 @@
       {
         "heading": "Who provides the capital",
         "paragraphs": [
-          "A holdco buying industrial services, manufacturing or other B2B businesses will meet five sources of capital. Each fits a different part of the plan."
-        ],
-        "table": {
-          "columns": [
-            "Source",
-            "Where it fits",
-            "What it asks for"
-          ],
-          "rows": [
-            [
-              "SBA 7(a) lender",
-              "A first, small purchase. The largest standard 7(a) loan is US$5 million.",
-              "The SBA's rules on eligibility and equity"
-            ],
-            [
-              "Commercial bank",
-              "Businesses with steady cash flow, assets and several years of accounts",
-              "Security over each business and covenant tests"
-            ],
-            [
-              "Private credit fund",
-              "A series of purchases, with senior debt sized on group earnings",
-              "A higher rate, regular reporting and agreed criteria for each purchase"
-            ],
-            [
-              "The seller",
-              "Part of each price, as a seller note or seller rollover equity",
-              "Terms that rank behind the senior debt"
-            ],
-            [
-              "Equity partners",
-              "The share of each price that credit does not cover",
-              "Ownership and a say in the main decisions"
-            ]
-          ]
-        },
-        "after": [
-          "A holdco that plans several purchases is likely to pass the SBA limit early. After that, the holdco's main acquisition partners are one senior lender and its equity partners."
+          "A holdco buying industrial services, manufacturing or other B2B businesses will meet five sources of capital. Each fits a different part of the plan.",
+          "An SBA 7(a) lender. It fits a first, small purchase. The largest standard 7(a) loan is US$5 million, and the SBA's rules on eligibility and equity apply.",
+          "A commercial bank. It fits businesses with steady cash flow, assets and several years of accounts. It asks for security over each business and covenant tests.",
+          "A private credit fund. It fits a series of purchases, with senior debt sized on group earnings. It asks for a higher rate, regular reporting and agreed criteria for each purchase.",
+          "The seller. A seller note or seller rollover equity covers part of each price, on terms that rank behind the senior debt.",
+          "Equity partners. They fund the share of each price that credit does not cover, in return for ownership and a say in the main decisions.",
+          "A holdco that plans several purchases is likely to pass the SBA limit early. After that, its main acquisition partners are one senior lender and its equity partners."
         ]
       },
       {
