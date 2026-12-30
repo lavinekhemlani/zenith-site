@@ -1462,7 +1462,7 @@
       },
       {
         "parameter": "Facility size",
-        "range": "From US$10M, sized on fee and carry cash flows"
+        "range": "Sized on fee and carry cash flows"
       },
       {
         "parameter": "Lenders",

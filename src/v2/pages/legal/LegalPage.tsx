@@ -45,7 +45,7 @@ export function Privacy() {
       description="How Zenith Group handles the details you send us."
       heading="Privacy policy"
       blocks={[
-        { h: "What we collect and why", p: "We collect what you send us through the contact and readiness forms: name, email, company and your message. When you send the contact form we also record the page you first landed on and the site that referred you, so we know how you found us. We use it only to reply to you and to discuss a possible mandate. It goes by email to our partners and is not sold or shared for marketing. You can ask us to see, correct or delete your details at any time at lavine@zenith-grp.co." },
+        { h: "What we collect and why", p: "We collect what you send us through the contact and readiness forms: name, email, company and your message, and on the contact form the deal size, timing and how you heard about us if you choose to give them. When you send the contact form we also record the page you first landed on and the site that referred you, so we know how you found us. We use it only to reply to you and to discuss a possible mandate. It goes by email to our partners and is not sold or shared for marketing. You can ask us to see, correct or delete your details at any time at lavine@zenith-grp.co." },
       ]}
     />
   );
