@@ -1290,7 +1290,7 @@
       }
     ],
     "h1": "NAV facilities for private equity and credit funds.",
-    "answer_block": "A NAV facility is credit to a fund, secured on the value of its portfolio. Zenith arranges NAV facilities for private equity, venture, credit and secondaries funds, from US$10M, with banks and specialist NAV lenders among the about 75 credit funds we work with. We read the fund documents, size the facility against what the investor committee will accept, run the lender process and negotiate the terms. Zenith arranges; it does not lend or run a fund. Investors borrowing against their own fund stakes should see LP liquidity.",
+    "answer_block": "A NAV facility is credit to a fund, secured on the value of its portfolio. Zenith arranges NAV facilities for private equity, venture, credit and secondaries funds, with banks and specialist NAV lenders among the about 75 credit funds we work with. We read the fund documents, size the facility against what the investor committee will accept, run the lender process and negotiate the terms. Zenith arranges; it does not lend or run a fund. Investors borrowing against their own fund stakes should see LP liquidity.",
     "lede": "The fund is invested, companies need follow-on capital and the next fundraise is years away. We arrange credit against the portfolio, at a size your investors will accept.",
     "audience": [
       {
@@ -1342,7 +1342,7 @@
       },
       {
         "parameter": "Facility size",
-        "range": "From US$10M, sized on the portfolio"
+        "range": "Sized on the portfolio"
       },
       {
         "parameter": "Loan-to-value",

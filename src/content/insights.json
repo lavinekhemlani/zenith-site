@@ -8690,7 +8690,7 @@
       "When Zenith is the wrong call"
     ],
     "relatedTerms": [],
-    "note": "Answer page for independent sponsors. The worked example is our own arithmetic; market figures are GF Data as cited. No client or live deal is described.",
+    "note": "Answer page for independent sponsors. The worked example is our own arithmetic. No client or live deal is described.",
     "publishedAt": "2026-12-29",
     "updatedAt": "2026-12-29",
     "sections": [
@@ -8769,9 +8769,8 @@
           "note": "Our own example. Cover = EBITDA / first-year interest and repayments, before tax, capital spending and deal fees."
         },
         "after": [
-          "GF Data tracks buyouts by private equity firms. Total borrowings on new platforms averaged 2.9x EBITDA in the second quarter of 2026, down from 3.4x in the first. The average purchase price was 7.0x.",
-          "Unitranche loans averaged 11.6% in the first quarter of 2026, including the base rate. Equity, including any seller rollover, averaged 54.7% of the price on platform deals in the same quarter.",
-          "So plan for equity of a little over half the price, counting any seller rollover. Some lenders also count a seller note."
+          "A lender sizes the loan on the EBITDA it accepts and the cover it wants. The equity is the rest of the price.",
+          "Seller rollover counts towards the equity. Some lenders also count a seller note."
         ]
       },
       {
@@ -8812,11 +8811,11 @@
       },
       {
         "question": "How much can an independent sponsor borrow?",
-        "answer": "It depends on the EBITDA the lender accepts and how well it covers the payments. GF Data's average for new platform buyouts by private equity firms was 2.9x EBITDA in the second quarter of 2026. On US$6.0M of EBITDA that is US$17.4M."
+        "answer": "It depends on the EBITDA the lender accepts and how well it covers the payments. In our example, a 3.0x loan on US$6.0M of EBITDA is US$18.0M, covered 2.67x."
       },
       {
         "question": "How much equity does the deal need?",
-        "answer": "Plan for a little over half the price. GF Data's average was 54.7% in the first quarter of 2026, including seller rollover."
+        "answer": "The price less the loan. In our example, a US$18.0M loan on a US$36.0M price leaves US$18.0M of equity, 50%. Seller rollover counts towards it."
       },
       {
         "question": "Senior loan, unitranche or mezzanine?",
@@ -8835,16 +8834,6 @@
     },
     "book": "Bring the target's EBITDA, the price and where the equity stands. We will tell you what size of loan the deal is likely to support.",
     "sources": [
-      {
-        "label": "GF Data via ACG, second quarter 2026 reports: purchase multiple and platform borrowings",
-        "url": "https://www.acg.org/news-trends/news/gf-data-reports-show-steady-middle-market-deal-flow-amid-more-selective",
-        "year": "2026"
-      },
-      {
-        "label": "GF Data via Middle Market Growth: equity share and unitranche pricing, first quarter 2026",
-        "url": "https://middlemarketgrowth.org/gf-data-new-normal-middle-market-m-a/",
-        "year": "2026"
-      },
       {
         "label": "Holland & Knight, Key Considerations for Independent Sponsors",
         "url": "https://hklaw.com/en/insights/publications/2024/04/key-considerations-for-independent-sponsors",

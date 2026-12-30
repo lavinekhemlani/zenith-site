@@ -155,7 +155,7 @@
   },
   "/investment-management/lp-liquidity-and-nav-financing": {
     "title": "NAV Facilities for PE and Credit Funds | Zenith",
-    "description": "NAV facilities for private equity, venture, credit and secondaries funds from US$10M, sized on the portfolio and placed with specialist NAV lenders.",
+    "description": "NAV facilities for private equity, venture, credit and secondaries funds, sized on the portfolio and placed with specialist NAV lenders.",
     "service": {
       "name": "NAV facilities for funds",
       "serviceType": [
