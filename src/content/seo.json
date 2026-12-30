@@ -1240,5 +1240,17 @@
   "/insights/how-much-is-a-ship-worth-as-scrap": {
     "title": "How Much Is a Ship Worth as Scrap? | Zenith",
     "description": "Lightweight tonnage times the price per lightweight tonne. 10,000 tonnes at US$450 is US$4,500,000 gross and US$4,115,000 after 3% commission and US$250,000 of delivery costs."
+  },
+  "/insights/how-much-equity-do-you-need-to-buy-a-business-with-debt": {
+    "title": "How Much Equity Do You Need to Buy a Business With Debt? | Zenith",
+    "description": "The gap between the price and the loan the earnings can repay. A US$10.0M business with US$2.0M of EBITDA and a US$6.0M senior loan needs US$4.0M of equity, 40%."
+  },
+  "/insights/how-do-you-finance-a-10m-50m-business-acquisition": {
+    "title": "How to Finance a $10M-$50M Business Acquisition | Zenith",
+    "description": "In layers: senior debt, a seller note, seller rollover equity and buyer's equity. Example: US$30.0M funded with US$15.0M senior, US$3.0M note, US$3.0M rollover, US$9.0M equity."
+  },
+  "/insights/who-finances-a-holding-company-buying-several-businesses": {
+    "title": "Who Finances a Holding Company Buying Several Businesses? | Zenith",
+    "description": "Banks and private credit funds, through one facility the holdco draws on for each purchase. What a repeat credit relationship looks like and what a lender checks."
   }
 }

@@ -138,7 +138,7 @@
     ],
     "h1": "Bank terms are a starting point, not a ceiling.",
     "h1_mark": "not a ceiling.",
-    "answer_block": "Zenith arranges and structures private credit with lending partners. Each opportunity is assessed against the borrower’s cash flows, security, repayment capacity and financing purpose. Zenith is not currently running a fund, and does not promise financing or investment returns. Terms and availability depend on diligence and the lending partner’s requirements.",
+    "answer_block": "Zenith arranges and structures private credit with lending partners. Each opportunity is assessed against the borrower’s cash flows, security, repayment capacity and financing purpose. For a buyer financing an acquisition, that covers the target’s EBITDA or SDE, the senior debt, any seller note, and the equity and debt partners in the deal. Zenith is not currently running a fund, and does not promise financing or investment returns. Terms and availability depend on diligence and the lending partner’s requirements.",
     "lede": "Private credit arranged with lending partners around cash flows, assets and repayment capacity.",
     "audience": [
       {
@@ -618,7 +618,7 @@
     ],
     "h1": "M&A advice through the transaction.",
     "h1_mark": "the transaction.",
-    "answer_block": "Zenith supports founders, families and institutions through acquisitions, divestments and exits. M&A work connects financial analysis, diligence preparation, transaction materials and process coordination. The Office of the CFO can establish the reporting and model before a transaction starts, so the same relationship carries from finance preparation into execution.",
+    "answer_block": "Zenith supports founders, families and institutions through acquisitions, divestments and exits. M&A work connects financial analysis, diligence preparation, transaction materials and process coordination. For buyers, the analysis covers the seller’s EBITDA or SDE and how the price is funded, including senior debt, any seller note, and the equity and debt partners involved. The Office of the CFO can establish the reporting and model before a transaction starts, so the same relationship carries from finance preparation into execution.",
     "lede": "Acquisitions, divestments and exits, supported by a finance team that knows the business.",
     "audience": [
       {
@@ -879,7 +879,7 @@
     ],
     "h1": "An acquisition desk for private equity firms.",
     "h1_mark": "private equity firms.",
-    "answer_block": "Zenith Acquisition Desk works for private equity firms and platforms that are buying companies. We do the market study, the target list and the outreach to owners, so your team spends very little time on it. One team takes you from criteria to conversations with owners and stays until close.",
+    "answer_block": "Zenith Acquisition Desk works for private equity firms and platforms that are buying companies. We do the market study, the target list and the outreach to owners, so your team spends very little time on it. One team takes you from criteria to conversations with owners and stays until close. Targets are screened on EBITDA or SDE. Where a purchase needs financing, we work with your equity and debt partners on the senior debt and any seller note.",
     "lede": "You give us your acquisition criteria. We bring researched targets and real conversations with owners.",
     "audience": [
       {
