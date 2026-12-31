@@ -214,6 +214,213 @@
     ]
   },
   {
+    "slug": "who-arranges-warehouse-credit-facilities-for-us-fintech-lenders",
+    "title": "Who arranges warehouse credit facilities for US fintech lenders?",
+    "answerBlock": "Credit advisors and investment banks arrange them, taking a fintech lender's loan book to banks and private credit funds. Zenith arranges US$10M to US$150M of warehouse and asset-based credit for US fintech lenders, with lending partners. Some specialist lenders also deal direct.",
+    "service": [
+      "debt-placement"
+    ],
+    "sector": [
+      "lending-and-fintech"
+    ],
+    "outline": [
+      "Who to call, by size of facility",
+      "What a US$30M loan book can borrow",
+      "What lenders advance in practice",
+      "What to have ready before you call",
+      "The order to do it in",
+      "When Zenith is the wrong call"
+    ],
+    "relatedTerms": [
+      "warehouse-facility",
+      "advance-rate",
+      "borrowing-base",
+      "loan-tape"
+    ],
+    "note": "Answer page for US fintech lenders. The worked example is our own arithmetic; market figures are from the cited filings and articles. No live deal is described.",
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "sections": [
+      {
+        "heading": "Who to call, by size of facility",
+        "paragraphs": [
+          "A warehouse facility is a revolving credit line secured on the loans you make. Start with the amount you will draw in the first year. Size is the first thing that narrows the list of lenders, followed by loan type and loss history."
+        ],
+        "table": {
+          "text": true,
+          "columns": [
+            "Facility",
+            "Who usually arranges it",
+            "Typical lenders"
+          ],
+          "rows": [
+            [
+              "Under US$10M",
+              "The founder directly, or a small credit advisor",
+              "Specialty lenders, venture lenders, buyers of whole loans"
+            ],
+            [
+              "US$10M to US$150M",
+              "A credit advisor such as Zenith, or your own finance team going direct",
+              "Private credit funds, banks with a lender finance desk"
+            ],
+            [
+              "Above US$150M",
+              "An investment bank's financing team",
+              "Large banks, asset-backed credit funds, several lenders together"
+            ]
+          ],
+          "note": "The bands, arrangers and lender types are our own guide. They overlap in practice."
+        },
+        "after": [
+          "Going direct works when you already know two or three lenders that fund your type of loan. An advisor earns the fee by widening that list and holding every lender to one timetable."
+        ]
+      },
+      {
+        "heading": "What a US$30M loan book can borrow",
+        "paragraphs": [
+          "Take a US consumer lender with US$30.0M of loans outstanding. The warehouse lender excludes 10% of them as late or outside its rules, which leaves US$27.0M eligible. The advance rate is the share of those eligible loans it will fund."
+        ],
+        "table": {
+          "columns": [
+            "Advance rate",
+            "Credit available",
+            "Your own money",
+            "Your money per US$10M of new loans"
+          ],
+          "rows": [
+            [
+              "75%",
+              "US$20.25M",
+              "US$9.75M",
+              "US$3.25M"
+            ],
+            [
+              "80%",
+              "US$21.60M",
+              "US$8.40M",
+              "US$2.80M"
+            ],
+            [
+              "85%",
+              "US$22.95M",
+              "US$7.05M",
+              "US$2.35M"
+            ],
+            [
+              "90%",
+              "US$24.30M",
+              "US$5.70M",
+              "US$1.90M"
+            ]
+          ],
+          "note": "Our own example. The last column assumes 10% of new loans are excluded too."
+        },
+        "after": [
+          "The last column is the one to plan around. At 80%, growing the book by US$10M takes US$2.80M of your own cash.",
+          "Then price the whole line. Assume a US$30M limit, US$21.6M drawn all year at 10%, and a 0.5% fee on the unused part. The 10% is our example, not a quote. Andreessen Horowitz puts unused fees at 0% to 1.0%. The cost is US$2.16M of interest plus US$42,000 of unused fees, or 10.2% on what you drew, before upfront and legal fees."
+        ]
+      },
+      {
+        "heading": "What lenders advance in practice",
+        "paragraphs": [
+          "Advance rates vary widely with the type of loan. Two US companies disclosed theirs in 2026.",
+          "Nelnet reported a consumer loan warehouse with a maximum of US$925M at 30 September 2026. Its advance rates run from 50% to 90%.",
+          "Consumer Portfolio Services, a car loan company, amended and renewed a revolving facility of up to US$508M in July 2026. It can borrow up to 96% of the principal of eligible loans, depending on their characteristics.",
+          "Both are established public companies, so do not plan a first facility at their top rates. We suggest testing your plan at 75% and 80%, and lower for riskier loans."
+        ]
+      },
+      {
+        "heading": "What to have ready before you call",
+        "paragraphs": [
+          "The loan tape. One row per loan, with dates, balances, rates and payment status, that agrees to your accounts.",
+          "Losses by month of lending. Lenders compare how each month's loans performed at the same age.",
+          "Your credit policy, and proof that the loans on the tape followed it.",
+          "Your licenses, or your bank partner agreement, for each state you lend in.",
+          "A separate company to hold the loans, usually called an SPV. DLA Piper notes that warehouse lenders typically take a lien on its assets and a pledge of its equity.",
+          "Cash for your share of each loan, from the table above.",
+          "Any existing venture loan. Its lender will usually need to agree how the two sets of security fit together."
+        ]
+      },
+      {
+        "heading": "The order to do it in",
+        "paragraphs": [
+          "1. Clean the loan tape and tie it to the accounts. If the reporting has to be rebuilt, allow four to eight weeks.",
+          "2. Model the book: losses, cash flows, and the advance rate you need for growth.",
+          "3. Approach lenders that already fund your type of loan, all on one timetable.",
+          "4. Compare term sheets on advance rate, total cost, triggers and what happens to the line if losses rise.",
+          "5. Finish diligence and documents, then make the first draw.",
+          "Our indicative range is 12 to 20 weeks from mandate to first close, once the tape and model exist. If the reporting needs rebuilding, the total can reach 28 weeks. Start with at least seven months of lending cash."
+        ]
+      },
+      {
+        "heading": "When Zenith is the wrong call",
+        "paragraphs": [
+          "You need less than US$10M. A specialty lender, or selling loans as you make them, will usually be quicker.",
+          "You have not started lending. With no repayment history there is no tape to underwrite, so the first loans are normally funded with equity.",
+          "You want a lender that commits its own money. Zenith arranges credit with lending partners and is not currently running a fund. We do not promise financing."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "How big does a loan book need to be for a warehouse facility?",
+        "answer": "There is no fixed minimum, but fewer institutional lenders look at lines below about US$10M. At an 80% advance rate with 10% of loans excluded, US$10M of credit needs a book of about US$14M."
+      },
+      {
+        "question": "What advance rate should a first warehouse facility assume?",
+        "answer": "There is no standard figure. As our own planning guide, test 75% and 80%, then a lower case for riskier loans. The lender sets the final rate, and it applies only to eligible loans."
+      },
+      {
+        "question": "Will the lender want a guarantee from the parent company?",
+        "answer": "Often, in some form. DLA Piper says the most common is a guarantee against bad acts, such as fraud. A payment guarantee is less common and is typically capped at about 10% of the commitment."
+      },
+      {
+        "question": "Warehouse facility or forward flow?",
+        "answer": "With a warehouse you borrow against loans you keep, and you carry the first losses. With forward flow a buyer agrees to purchase the loans as you make them. That needs less of your cash, and you give up more of the income."
+      },
+      {
+        "question": "What does Zenith charge?",
+        "answer": "A monthly retainer for the structuring and the lender process, and a success fee on tranches that close. Both are agreed in writing before work begins."
+      }
+    ],
+    "tool": {
+      "path": "/credit-enhancement-calculator",
+      "name": "Credit Enhancement Calculator",
+      "lead": "Estimate your own advance rate with our Credit Enhancement Calculator.",
+      "line": "Enter your eligible loans, expected losses, excess spread, reserve and the lender's stress multiple. It returns the share of eligible loans you fund and the advance rate."
+    },
+    "book": "Bring your loan tape and your losses by month of lending. We will tell you what size of facility the book is likely to support.",
+    "sources": [
+      {
+        "label": "Nelnet, Form 10-Q data for 30 September 2026: consumer loan warehouse facility",
+        "url": "https://www.sec.gov/Archives/edgar/data/1258602/000125860226000052/R50.htm",
+        "year": "2026"
+      },
+      {
+        "label": "Consumer Portfolio Services, Form 8-K, July 2026: revolving credit agreement",
+        "url": "https://www.sec.gov/Archives/edgar/data/0000889609/000168316826005511/cps_8k.htm",
+        "year": "2026"
+      },
+      {
+        "label": "DLA Piper, Venture lending with warehouse lines",
+        "url": "https://www.dlapiper.com/en/insights/publications/2025/10/venture-lending-with-warehouse-lines-three-considerations-to-protect-your-position",
+        "year": "2025"
+      },
+      {
+        "label": "Andreessen Horowitz, Negotiating your first warehouse facility: unused fees of 0% to 1.0%",
+        "url": "https://a16z.com/negotiating-your-first-warehouse-facility-trade-offs-across-terms/",
+        "year": "2023"
+      }
+    ],
+    "related": [
+      "how-lenders-size-a-warehouse-facility",
+      "what-a-credit-committee-looks-for-in-a-loan-tape",
+      "how-much-credit-enhancement-does-a-loan-pool-need",
+      "how-to-calculate-roll-rates-on-a-loan-book"
+    ]
+  },
+  {
     "slug": "what-a-credit-committee-looks-for-in-a-loan-tape",
     "title": "What a credit committee looks for in a loan tape",
     "answerBlock": "A credit committee reads the loan tape before it reads anything else. It tests cohort and vintage performance, loss curve shape, roll rates between delinquency buckets, and whether underwriting policy documentation matches what the tape shows actually happened.",
