@@ -1359,5 +1359,146 @@
         "caption": "Pricing depends on the fund's age, the assets and how many buyers want them. Source: Jefferies, Global Secondary Market Review, January 2025."
       }
     }
+  },
+  {
+    "id": "family-office-credit",
+    "tab": "Credit deals for family offices",
+    "kicker": "Family offices",
+    "h1": "Private credit deals for family offices.",
+    "lede": "For families who want private credit and have no investment team. One deal at a time, US$2M to US$5M each, with a written analysis.",
+    "pic": [
+      "The deal",
+      "The analysis",
+      "Your decision"
+    ],
+    "picNote": [
+      "borrower · security",
+      "memo · risks",
+      "US$2M to US$5M"
+    ],
+    "gapTitle": "Most private credit reaches families only through funds.",
+    "gap": [
+      "A family that has built or sold a business often has capital to invest and no investment team. Hiring one for private credit is expensive when you are just starting to allocate.",
+      "So many families reach private credit only through funds, or through one-off introductions that arrive with no analysis. The single deals that credit funds see rarely reach them."
+    ],
+    "do": [
+      [
+        "Single deals",
+        "One credit deal at a time, US$2M to US$5M each. You see the deal before you commit and say yes or no to each one. The structure is set per deal."
+      ],
+      [
+        "A written analysis",
+        "Every deal comes with a memo: the borrower, the security, the cash flows and what can go wrong."
+      ],
+      [
+        "Co-investment",
+        "Where a credit fund is lending and allows it, you invest beside it. Terms and minimums are set per deal."
+      ],
+      [
+        "Deal review",
+        "For families without an investment team. We review credit deals that others send you and write up the borrower, the security and the risks."
+      ],
+      [
+        "Insights",
+        "Our notes on credit markets, published on Insights and sent by email in Zenith credit notes."
+      ]
+    ],
+    "doLabel": "What you get",
+    "steps": [
+      [
+        "Tell us your brief",
+        "Size per deal, term, sectors, and what you will not invest in."
+      ],
+      [
+        "See the deal",
+        "The memo and documents, after a professional investor check and a signed NDA."
+      ],
+      [
+        "Decide",
+        "Invest or pass. Each deal stands alone."
+      ]
+    ],
+    "proof": "We work with about 75 credit funds. One current mandate is a US$250M term sheet for an emerging market consumer lender. The deals we show families come from that work. Names are shared only under a signed NDA.",
+    "links": [
+      [
+        "/insights",
+        "Read our insights"
+      ]
+    ],
+    "faq": [
+      [
+        "Who can invest?",
+        "Professional investors only, subject to the rules of each transaction."
+      ],
+      [
+        "Do we have to commit to a programme?",
+        "No. Each deal stands alone, and you can pass on any of them."
+      ],
+      [
+        "What do we see before deciding?",
+        "The memo, the financials and the legal documents, under a signed NDA."
+      ],
+      [
+        "What happens if the borrower does not pay?",
+        "You can lose money. The memo sets out the security, who enforces it and what a recovery could look like."
+      ],
+      [
+        "How are you paid?",
+        "On deals we arrange, the borrower pays us, and the memo says so. When we review deals for you, you pay us, agreed in writing before work begins. We tell you in writing if both apply to one deal."
+      ],
+      [
+        "Can you review deals that others send us?",
+        "Yes. We write up the borrower, the security and the risks, the same way we do for our own deals."
+      ],
+      [
+        "We have no investment team. Where do we start?",
+        "With your brief. You read one memo and judge the work before you invest anything."
+      ]
+    ],
+    "fit": [
+      [
+        "Investment",
+        "US$2M to US$5M per deal"
+      ],
+      [
+        "Investors",
+        "Family offices and other professional investors"
+      ],
+      [
+        "Deals",
+        "Secured and asset-backed private credit"
+      ],
+      [
+        "Commitment",
+        "Deal by deal"
+      ]
+    ],
+    "fitLabel": "Who it fits",
+    "send": {
+      "items": [
+        "The size you want to invest per deal",
+        "The term and sectors you prefer",
+        "What you will not invest in"
+      ],
+      "reply": "We reply within 5 working days. Deals are shown only to professional investors, under a signed NDA."
+    },
+    "risk": "For professional investors only. Private credit is illiquid and you can lose some or all of the money you invest. Security does not guarantee repayment. On deals we arrange, Zenith is paid by the borrower, and our memos are not independent research. Nothing on this page is an offer or investment advice, and it is not directed at anyone in a place where that would be unlawful. Past transactions do not predict future results. Zenith does not give tax or legal advice. Regulated transactions are carried out by or through licensed partners. Zenith never asks for money or personal details through unsolicited calls or messages.",
+    "cta": "Book a call and tell us what you want to invest in. If we have nothing that fits, we will say so.",
+    "pillar": "investment-management",
+    "path": "/investment-management/credit-deals-for-family-offices",
+    "leads": [
+      "Lavine",
+      "Shreyas"
+    ],
+    "ctaLink": [
+      "https://calendly.com/hemlani-lavine",
+      "Book a call with Lavine"
+    ],
+    "newsletter": {
+      "title": "Zenith credit notes",
+      "line": "A short email on private credit: how deals are structured, what to ask before you invest, and what we are seeing in the market.",
+      "consent": "I am a professional investor and agree to receive emails from Zenith.",
+      "note": "For information only. Zenith credit notes is not investment advice, research or an offer to buy or sell any investment, and it does not describe specific deals. Any investment is offered only to professional investors, through the documents for that deal. Unsubscribe at any time by replying to any email."
+    }
   }
 ]
