@@ -1400,7 +1400,7 @@
       ],
       [
         "Insights",
-        "Our notes on credit markets, published on Insights and sent by email on request."
+        "Our notes on credit markets, published on Insights and sent by email in Zenith credit notes."
       ]
     ],
     "doLabel": "What you get",
@@ -1423,16 +1423,7 @@
       [
         "/insights",
         "Read our insights"
-      ],
-      [
-        "/contact",
-        "Ask for our notes by email"
       ]
-    ],
-    "lead": [
-      "S",
-      "Shreyas",
-      "Co-Founder and Head of Capital Markets"
     ],
     "faq": [
       [
@@ -1492,8 +1483,22 @@
       "reply": "We reply within 5 working days. Deals are shown only to professional investors, under a signed NDA."
     },
     "risk": "For professional investors only. Private credit is illiquid and you can lose some or all of the money you invest. Security does not guarantee repayment. On deals we arrange, Zenith is paid by the borrower, and our memos are not independent research. Nothing on this page is an offer or investment advice, and it is not directed at anyone in a place where that would be unlawful. Past transactions do not predict future results. Zenith does not give tax or legal advice. Regulated transactions are carried out by or through licensed partners. Zenith never asks for money or personal details through unsolicited calls or messages.",
-    "cta": "Tell us what you want to invest in. If we have nothing that fits, we will say so.",
+    "cta": "Book a call and tell us what you want to invest in. If we have nothing that fits, we will say so.",
     "pillar": "investment-management",
-    "path": "/investment-management/credit-deals-for-family-offices"
+    "path": "/investment-management/credit-deals-for-family-offices",
+    "leads": [
+      "Lavine",
+      "Shreyas"
+    ],
+    "ctaLink": [
+      "https://calendly.com/hemlani-lavine",
+      "Book a call with Lavine"
+    ],
+    "newsletter": {
+      "title": "Zenith credit notes",
+      "line": "A short email on private credit: how deals are structured, what to ask before you invest, and what we are seeing in the market.",
+      "consent": "I am a professional investor and agree to receive emails from Zenith.",
+      "note": "For information only. Zenith credit notes is not investment advice, research or an offer to buy or sell any investment, and it does not describe specific deals. Any investment is offered only to professional investors, through the documents for that deal. Unsubscribe at any time by replying to any email."
+    }
   }
 ]

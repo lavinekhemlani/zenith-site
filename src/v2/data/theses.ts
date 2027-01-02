@@ -11,6 +11,11 @@ export type Thesis = {
   gapTitle?: string;
   /** Optional heading for the `do` cards (default "What we arrange"); investor pages say "What you get". */
   doLabel?: string;
+  /** More than one lead, by first name (team.json). */
+  leads?: string[];
+  newsletter?: { title: string; line: string; consent: string; note: string };
+  /** CTA button target and label (default: the contact page). */
+  ctaLink?: [string, string];
   /** v2 (26 Dec 2026, from the 4-space competitor study): optional sections. */
   who?: [string, string][];
   uses?: [string, string][];
@@ -54,4 +59,11 @@ export function thesisLead(t: Thesis): Person | undefined {
   const first = t.lead?.[1] ?? "Shreyas";
   const everyone = team.sections.flatMap((s) => s.people as Person[]);
   return everyone.find((p) => p.name.split(" ")[0] === first);
+}
+
+/** All leads for a page: `leads` (first names) when set, else the single lead. */
+export function thesisLeads(t: Thesis): Person[] {
+  if (!t.leads) return [thesisLead(t)].filter(Boolean) as Person[];
+  const everyone = team.sections.flatMap((s) => s.people as Person[]);
+  return t.leads.map((f) => everyone.find((p) => p.name.split(" ")[0] === f)).filter(Boolean) as Person[];
 }

@@ -3,7 +3,8 @@ import { Navigate } from "react-router-dom";
 import { CTASection, FaqAccordion, FaqSchema, V2Page } from "@/v2/components/pagekit";
 import { PeopleGrid, type Person } from "@/v2/components/PersonCard";
 import { ChipLinks, StoryHero, StoryProblem, StorySection, StorySteps } from "@/v2/components/story";
-import { THESES, thesisBySlug, thesisImage, thesisLead, type Thesis } from "@/v2/data/theses";
+import { THESES, thesisBySlug, thesisImage, thesisLeads, type Thesis } from "@/v2/data/theses";
+import { NewsletterForm } from "@/v2/components/NewsletterForm";
 import { DealFlow, ThesisChart, Timeline } from "@/v2/components/ThesisVisuals";
 
 const PILLAR_NAME = { "investment-banking": "Investment Banking", "investment-management": "Investment Management" } as const;
@@ -42,7 +43,7 @@ function Cards({ items }: { items: [string, string][] }) {
   );
 }
 
-function blocks(t: Thesis, story: any, lead: Person | undefined, faq: { question: string; answer: string }[]): Block[] {
+function blocks(t: Thesis, story: any, leads: Person[], faq: { question: string; answer: string }[]): Block[] {
   const b: (Block | false | undefined)[] = [
     { label: "The gap", node: <StoryProblem story={story} /> },
     t.viz && { label: "The market", node: <div className="tv-narrow"><ThesisChart d={t.viz.market} /></div> },
@@ -171,8 +172,9 @@ function blocks(t: Thesis, story: any, lead: Person | undefined, faq: { question
         </div>
       ),
     },
-    lead && { label: "Who leads it", node: <PeopleGrid people={[lead]} /> },
+    leads.length > 0 && { label: "Who leads it", node: <PeopleGrid people={leads} /> },
     { label: "Common questions", node: <FaqAccordion faq={faq} /> },
+    t.newsletter && { label: "Newsletter", node: <NewsletterForm d={t.newsletter} source={t.path} /> },
     t.send && {
       label: "What to send us",
       node: (
@@ -194,7 +196,7 @@ export default function ThesisPage({ id }: { id: string }) {
   const t = thesisBySlug(id);
   if (!t) return <Navigate to="/" replace />;
   const faq = t.faq.map(([question, answer]) => ({ question, answer }));
-  const lead: Person | undefined = thesisLead(t);
+  const leads = thesisLeads(t);
   const story = {
     // Short heading like the industry pages: the gap's first sentence; the rest stays as the lines.
     problem: (() => {
@@ -205,7 +207,7 @@ export default function ThesisPage({ id }: { id: string }) {
     visual: { type: "flow" as const, title: t.tab, nodes: t.pic.map((title, i) => ({ title, sub: t.picNote[i], tags: t.picTags?.[i] })), gap: t.picGap },
   };
   const others = THESES.filter((x) => x.id !== t.id).map((x) => ({ to: x.path, label: x.tab }));
-  const list = blocks(t, story, lead, faq);
+  const list = blocks(t, story, leads, faq);
 
   return (
     <V2Page title={`${t.tab} | Zenith`} description={t.lede.slice(0, 155)}>
@@ -228,7 +230,7 @@ export default function ThesisPage({ id }: { id: string }) {
         <ChipLinks items={others} />
       </StorySection>
 
-      <CTASection body={t.cta} />
+      <CTASection body={t.cta} {...(t.ctaLink ? { linkTo: t.ctaLink[0], linkLabel: t.ctaLink[1] } : {})} />
     </V2Page>
   );
 }
