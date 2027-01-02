@@ -9,6 +9,8 @@ export type Thesis = {
   pic: string[]; picNote: string[]; gap: string[]; do: [string, string][]; steps: [string, string][];
   proof: string; proofFlag?: boolean; tool?: [string, string]; faq: [string, string][]; lead?: string[];
   gapTitle?: string;
+  /** Optional heading for the `do` cards (default "What we arrange"); investor pages say "What you get". */
+  doLabel?: string;
   /** v2 (26 Dec 2026, from the 4-space competitor study): optional sections. */
   who?: [string, string][];
   uses?: [string, string][];
@@ -43,6 +45,7 @@ const IMAGE: Record<string, string> = {
   maritime: "https://images.pexels.com/photos/36112907/pexels-photo-36112907.jpeg?auto=compress&cs=tinysrgb&w=1600",
   "lp-liquidity": IMG.desk,
   secondaries: IMG.skyline,
+  "family-office-credit": IMG.atrium,
 };
 export const thesisImage = (id: string) => IMAGE[id] ?? IMG.city;
 

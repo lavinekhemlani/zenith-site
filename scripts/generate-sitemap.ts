@@ -185,6 +185,7 @@ const mainRoutes: SitemapEntry[] = [
   { path: "/investment-banking/maritime", changefreq: "monthly", priority: "0.7" },
   { path: "/investment-management/lp-liquidity", changefreq: "monthly", priority: "0.7" },
   { path: "/investment-management/secondaries", changefreq: "monthly", priority: "0.7" },
+  { path: "/investment-management/credit-deals-for-family-offices", changefreq: "monthly", priority: "0.7" },
   { path: "/v1/blog", changefreq: "weekly", priority: "0.8" },
   { path: "/work", changefreq: "monthly", priority: "0.8" },
   { path: "/insights", changefreq: "monthly", priority: "0.8" },

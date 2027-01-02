@@ -214,6 +214,7 @@ const CRUMB_LABELS = {
   maritime: "Maritime",
   "lp-liquidity": "LP Liquidity",
   secondaries: "Secondaries",
+  "credit-deals-for-family-offices": "Credit Deals for Family Offices",
   industries: "Industries",
   "lending-and-fintech": "Lending and Fintech",
   "infrastructure-and-energy": "Infrastructure and Energy",

@@ -49,7 +49,7 @@ function blocks(t: Thesis, story: any, lead: Person | undefined, faq: { question
     t.who && { label: "Who it is for", node: <Cards items={t.who} /> },
     t.uses && { label: "What the cash is for", node: <Cards items={t.uses} /> },
     {
-      label: "What we arrange",
+      label: t.doLabel ?? "What we arrange",
       node: (
         <>
           <Cards items={t.do} />
